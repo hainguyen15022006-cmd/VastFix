@@ -22,7 +22,7 @@ for (const status of statuses) {
     if (status === "SUBMITTED") await expect(page.getByRole("button", { name: "Tiếp nhận" })).toBeVisible();
     if (status === "TRIAGED") await expect(page.getByRole("button", { name: "Phân công" })).toBeVisible();
     await page.getByRole("button", { name: "Lịch sử" }).click();
-    await expect(page.getByText("ISSUE_TRIAGED")).toBeVisible();
+    await expect(page.getByText("Quản lý tiếp nhận phiếu")).toBeVisible();
   });
 }
 
@@ -99,27 +99,64 @@ for (const [status, action, label] of [["AWAITING_REVIEW", "return-work", "Trả
   });
 }
 
-test("merge comparison stays disabled until merge API is available", async ({ page }) => {
+test("merge comparison posts source target versions and reason", async ({ page }) => {
+  let sent: Record<string, unknown> | null = null;
   await page.route(`**/api/manager/issues/${id}?*`, route => route.fulfill({ json: { issue: issue("TRIAGED"), requestId: id } }));
   await page.route(`**/api/manager/issues/${reportId}?*`, route => route.fulfill({ json: { issue: { ...issue("SUBMITTED"), id: reportId }, requestId: id } }));
+  await page.route("**/api/manager/merges", route => { sent = route.request().postDataJSON(); return route.fulfill({ status: 201, json: { merge: { id: reportId }, issues: {}, requestId: id } }); });
   await page.goto(`/vi/manager/issues/${id}`);
   await page.getByRole("button", { name: "Quan hệ gộp" }).click();
   await page.getByLabel("Mã phiếu nguồn").fill(reportId);
   await page.getByRole("button", { name: "Xem phiếu nguồn" }).click();
   await expect(page.getByRole("heading", { name: "Nguồn" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Chờ API gộp của nhóm" })).toBeDisabled();
+  await page.locator(".vf-workflow-actions textarea").fill("Cùng một đèn bị hỏng");
+  await page.getByLabel("Tôi đã kiểm tra nguồn, đích và lý do").check();
+  await page.getByRole("button", { name: "Gộp phiếu" }).click();
+  expect(sent).toEqual({ sourceIssueId: reportId, targetIssueId: id, expectedSourceVersion: 3, expectedTargetVersion: 3, reason: "Cùng một đèn bị hỏng" });
 });
 
-test("merged sources and review-required issue stay read-only", async ({ page }) => {
-  const merged = { ...issue("TRIAGED"), reviewRequired: true, reports: [...issue("TRIAGED").reports, { reportId: id, issueId: reportId, description: "Ống nước rò rỉ", locationLabel: "A1 · tầng 2", submittedAt: "2026-11-23T07:00:00.000Z", photos: [] }] };
+test("review-required issue can be reviewed with category, priority, due date and reason", async ({ page }) => {
+  let sent: Record<string, unknown> | null = null;
+  const merged = { ...issue("SUBMITTED"), categoryCode: null, dueAt: null, reviewRequired: true, reports: [...issue("SUBMITTED").reports, { reportId: id, issueId: reportId, description: "Ống nước rò rỉ", locationLabel: "A1 · tầng 2", location: { kind: "INDOOR", detail: "Phòng 2-15 - tủ điện phía Tây", latitude: null, longitude: null, snapshot: null }, submittedAt: "2026-11-23T07:00:00.000Z", photos: [] }] };
   await page.route(`**/api/manager/issues/${id}?*`, route => route.fulfill({ json: { issue: merged, requestId: id } }));
+  await page.route("**/api/report-options", route => route.fulfill({ json: { categories: [{ code: "ELECTRICAL", nameVi: "Điện", nameEn: "Electrical" }] } }));
+  await page.route(`**/api/manager/issues/${id}/review-after-unmerge`, route => { sent = route.request().postDataJSON(); return route.fulfill({ json: { issue: { ...merged, reviewRequired: false, status: "TRIAGED" }, event: { id }, requestId: id } }); });
   await page.goto(`/vi/manager/issues/${id}`);
   await expect(page.getByText("Phiếu nguồn cần được quản lý rà lại sau khi hủy gộp.")).toBeVisible();
-  await page.getByRole("button", { name: "Xử lý" }).click();
-  await expect(page.getByRole("button", { name: "Phân công" })).toHaveCount(0);
+  await expect(page.getByText("Phòng 2-15 - tủ điện phía Tây")).toBeVisible();
+  await page.getByLabel("Loại sự cố").selectOption("ELECTRICAL");
+  await page.getByLabel("Hạn xử lý").fill("2026-11-28T14:00");
+  await page.getByLabel("Lý do rà lại nguồn").fill("Đã xác nhận đây là phiếu riêng");
+  await page.getByRole("button", { name: "Xác nhận rà lại" }).click();
+  expect(sent).toEqual({ expectedVersion: 3, categoryCode: "ELECTRICAL", priority: "P1", dueAt: "2026-11-28T07:00:00.000Z", reason: "Đã xác nhận đây là phiếu riêng" });
+});
+
+test("reverse uses mergeId and fresh versions, without placeholder button", async ({ page }) => {
+  let sent: Record<string, unknown> | null = null;
+  const mergeId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  const target = { ...issue("TRIAGED"), activeMerges: [{ id: mergeId, mergeId, sourceIssueId: reportId, targetIssueId: id, mergedAt: "2026-11-25T08:00:00.000Z", reason: "Duplicate" }] };
+  const source = { ...issue("SUBMITTED"), id: reportId };
+  await page.route(`**/api/manager/issues/${id}?*`, route => route.fulfill({ json: { issue: target, requestId: id } }));
+  await page.route(`**/api/manager/issues/${reportId}?*`, route => route.fulfill({ json: { issue: source, requestId: id } }));
+  await page.route(`**/api/manager/merges/${mergeId}/reverse`, route => { sent = route.request().postDataJSON(); return route.fulfill({ json: { merge: { id: mergeId }, issues: {}, requestId: id } }); });
+  await page.goto(`/vi/manager/issues/${id}`);
   await page.getByRole("button", { name: "Quan hệ gộp" }).click();
-  await expect(page.getByText("Ống nước rò rỉ")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Chờ API hủy gộp và mergeId" })).toBeDisabled();
+  await page.getByLabel("Lý do hủy gộp").fill("Không trùng thiết bị");
+  await page.getByRole("button", { name: "Hủy lần gộp này" }).click();
+  expect(sent).toEqual({ expectedSourceVersion: 3, expectedTargetVersion: 3, reason: "Không trùng thiết bị" });
+  await expect(page.getByRole("button", { name: "Chờ API hủy gộp và mergeId" })).toHaveCount(0);
+});
+
+test("mutation permission loss clears protected detail", async ({ page }) => {
+  await page.route(`**/api/manager/issues/${id}?*`, route => route.fulfill({ json: { issue: issue("TRIAGED"), requestId: id } }));
+  await page.route("**/api/manager/staff", route => route.fulfill({ json: { items: [{ id: reportId, name: "Demo staff" }], requestId: id } }));
+  await page.route(`**/api/manager/issues/${id}/assign`, route => route.fulfill({ status: 403, json: { error: { code: "FORBIDDEN", message: "private" }, requestId: id } }));
+  await page.goto(`/vi/manager/issues/${id}`);
+  await page.getByRole("button", { name: "Xử lý" }).click();
+  await page.getByLabel("Nhân viên được giao").selectOption(reportId);
+  await page.getByRole("button", { name: "Phân công" }).click();
+  await expect(page.getByRole("heading", { name: "Bạn không có quyền xem phiếu" })).toBeVisible();
+  await expect(page.getByText("Đèn H2-03 không sáng")).toHaveCount(0);
 });
 
 test("changing source during fetch clears stale comparison", async ({ page }) => {

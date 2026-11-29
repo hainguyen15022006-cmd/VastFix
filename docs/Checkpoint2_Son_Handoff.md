@@ -46,4 +46,4 @@ Theo kế hoạch, SO-03/04 là việc ngày 25–26/11; không nằm trong đ�
 
 ## Bổ sung SO-05/06/07 · 27–29/11
 
-Xem `docs/Checkpoint2_Son_27_29_Demo.md` cho kịch bản MANAGER, kiểm thử và phụ thuộc API. Đã có danh sách nguồn gộp, form rà lại nguồn và so sánh nguồn/đích an toàn khi request đến trễ. Nút gộp/hủy/rà lại vẫn disabled vì remote chưa có API/mergeId. Chưa có ảnh trạng thái trước/sau từ DB thật.
+Xem `docs/Checkpoint2_Son_27_29_Demo.md` cho kịch bản MANAGER, kiểm thử và bằng chứng. Sau khi Hải Anh đưa `feat/cp2-photo-storage`, frontend đã nối POST merge/reverse/review-after-unmerge. Detail đọc `activeMerges` và mergeId; reverse tải lại version hai phiếu trước khi gửi. Commit Sơn mới nhất sửa bổ sung S1–S7 theo feedback leader.

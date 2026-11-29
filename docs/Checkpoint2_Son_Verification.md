@@ -10,5 +10,7 @@
 
 - `tsc --noEmit` và `npm run build` qua junction: đạt.
 - Playwright Chrome: 17/17 ca manager detail đạt; thêm 6 ca queue/detail về mobile, bàn phím, quyền mất, đổi locale và hủy request khi refresh đều đạt. Các ca dùng fixture API.
-- Đã fetch remote trước khi làm: chưa có endpoint merge/reverse/review hoặc `mergeId` trong detail. Vì vậy chưa thể kiểm gộp → hủy → rà lại trên DB, relogin sau gộp hay ảnh trước/sau gộp thật.
-- Script API thật vẫn bị `embedded-postgres` trên đường dẫn OneDrive có Unicode chặn như `docs/Checkpoint2_Son_25_26_Verification.md`; không dùng kết quả fixture để tuyên bố API thật đạt.
+- Sau commit backend `80fbe7b`, contract có merge/reverse/review, activeMerges/outgoingMerge và mergeId. Backend verification của Hải Anh ghi script PostgreSQL/API thật đạt; frontend Playwright chỉ xác nhận payload/response bằng fixture, chưa phải UI + DB thật.
+- Feedback leader S1–S7 đã được áp dụng: review form có category/priority/dueAt/reason; 401/403 mutation xóa nội dung detail; vị trí hiển thị `location.detail`; TRIAGED cho sửa đánh giá; dịch đủ vi/en, bỏ nút reverse giả và dịch nhãn event/field; test cũ được thay bằng merge/review/reverse payload tests; handoff cập nhật theo API mới.
+- Kiểm chứng sau sửa: `npm run build` đạt; suite detail `tests/ui/manager-workflow-fixture.spec.ts` đạt 21/21 trên Chrome; suite queue đạt 16/16 trong lượt chạy chung. Các test này mock HTTP, không chứng minh UI với DB thật.
+- API merge/reverse/review backend đã được Hải Anh kiểm PostgreSQL/API thật theo `docs/Checkpoint2_Backend_Verification_2026-11-26.txt`. Chưa chạy phiên demo UI+DB thật trong lượt kiểm chứng này.

@@ -1,7 +1,7 @@
 import { issueStatuses, type IssueStatus } from "./manager-issues";
 
 export type WorkflowPhoto = { photoId: string; url: string };
-export type WorkflowReport = { reportId: string; issueId: string; description: string; locationLabel: string; submittedAt: string; photos: WorkflowPhoto[] };
+export type WorkflowReport = { reportId: string; issueId: string; description: string; locationLabel: string; location?: { kind: string; detail: string | null; latitude: number | null; longitude: number | null; snapshot: Record<string, unknown> | null }; submittedAt: string; photos: WorkflowPhoto[] };
 export type WorkflowEvent = { id: string; eventType: string; actorUserId: string | null; occurredAt: string; details: Record<string, string | null>; evidencePhotos: WorkflowPhoto[] };
 export type ActiveMerge = { id: string; mergeId: string; sourceIssueId: string; targetIssueId: string; mergedAt: string; reason: string };
 export type ManagerDetail = {
