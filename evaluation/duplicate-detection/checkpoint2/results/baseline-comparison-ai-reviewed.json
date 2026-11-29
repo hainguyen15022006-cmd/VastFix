@@ -4,6 +4,18 @@
   "dataset_sha256_lf": "c020526a57a10c7a376233f775efdd7d447bfc47e47a131a972a90283ceb518c",
   "dataset_git_blob": "3210072f29c351c33c24ccf456f044ac0d436abf",
   "python_version": "3.13.15",
+  "evaluator_sha256": "a2fcf14e14ffef9aca0e0fd550dbeb03f64b1760ebd943b46a2b1f3a73e980fc",
+  "ranking_source_sha256": "fa0868a93f9ddaebec7cc34c03baa2fe8d3d55e78a47e61bb5ee5872420f0fae",
+  "candidate_filter_source_sha256": "27b16ca5dc313909ca74869db1e5d45bb354fea51942223dc74c446584b680cf",
+  "method_configuration": {
+    "candidate_filter": "evaluation/duplicate-detection/evaluate.py::candidate_eligible",
+    "location_category_tie_break": "location similarity, category equality, report UUID",
+    "tfidf": "NFKD + casefold + strip diacritics/map đ→d; log TF; smooth IDF; cosine; report UUID tie break",
+    "baseline": "ai-service/app/ranking.py::baseline-v1",
+    "api_threshold": 0.35,
+    "candidate_limit": 5,
+    "cluster_split_applied_to_full_snapshot_metrics": false
+  },
   "label_status": {
     "AI_REVIEWED": 14,
     "UNCERTAIN": 8,
@@ -14,7 +26,12 @@
   "threshold": 0.35,
   "threshold_note": "existing API default; not tuned on a human-labeled tuning split",
   "positive_queries": 9,
+  "positive_label_cases_before_candidate_filter": 9,
+  "positive_cases_without_eligible_relevant_candidate": 0,
+  "relevant_candidates_filtered_by_eligibility": 2,
   "all_reviewed_cases": 14,
+  "cases_with_candidates_after_eligibility": 11,
+  "eligible_candidate_count_all_reviewed_cases": 28,
   "eligible_candidates_across_positive_queries": 23,
   "cases_without_candidates_after_eligibility": 3,
   "ranking": {
@@ -385,14 +402,19 @@
     ],
     "contract_errors": []
   },
+  "e5_runtime": {
+    "status": "NOT_RUN",
+    "reason": "No local E5 runtime URL supplied; model weights and embedding dependencies are absent.",
+    "expected_model_version": "multilingual-e5-small-q8-v1",
+    "runtime_commit": "7e3dbc5e342a8da664e8c64296748f4ff4483959"
+  },
   "precision_at_threshold": {
     "status": "NOT_REPORTED",
     "reason": "No independent human-reviewed labels."
   },
-  "e5": {
-    "local_status": "NOT_RUN",
-    "reason": "Pinned runtime/model files are not installed in this workspace.",
-    "owner_report_commit": "7e3dbc5",
-    "owner_result_path": "ai-service/evaluation/checkpoint2/evaluation.json"
+  "e5_owner_reference": {
+    "status": "OWNER_REPORTED_NOT_RERUN_IN_THIS_WORKSPACE",
+    "commit": "7e3dbc5e342a8da664e8c64296748f4ff4483959",
+    "result_path": "results/e5-owner-reference.json"
   }
 }

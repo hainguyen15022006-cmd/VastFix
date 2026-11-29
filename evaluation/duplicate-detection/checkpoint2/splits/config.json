@@ -1,11 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "seed": "vastfix-cp2-cluster-split-v1",
   "hash": "sha256(seed + cluster_id), first 32 bits modulo 100",
   "buckets": {"train": "0-59", "tuning": "60-79", "evaluation": "80-99"},
   "grouping_key": "cluster_id / CP1 incident_key only inside offline split preparation",
   "candidate_rule": "Keep candidate reports only when their cluster has the same split as the query cluster.",
   "label_rule": "UNCERTAIN remains separate and excluded from binary ranking metrics.",
+  "minimum_human_reviewed_evaluation_queries": 20,
+  "insufficient_data_rule": "Emit a warning when evaluation has fewer than 20 human-reviewed queries with at least one eligible relevant candidate.",
   "model_input_exclusions": ["cluster_id", "incident_key", "ground-truth labels", "reviewer identity", "adjudication"],
-  "note_vi": "Split manifest được tạo cho kiểm tra kỹ thuật fixture CP1. Chỉ dùng pilot có nguồn và nhãn độc lập làm tập đánh giá chính thức."
+  "note_vi": "Cùng script nhận CP1 fixture hoặc pilot schema. Manifest CP1 là smoke test; chỉ dùng pilot có nguồn và nhãn độc lập làm tập đánh giá chính thức."
 }

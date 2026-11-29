@@ -34,6 +34,35 @@ def test_split_keeps_clusters_disjoint(cp1_data):
     assert sum(len(group) for group in groups) == len({row["incident_key"] for row in cp1_data["reports"]})
 
 
+def test_split_reports_eligibility_exclusions_and_insufficient_evaluation(cp1_data):
+    result = prepare(cp1_data)
+    summary = result["split_summary"]["evaluation"]
+    assert summary["cases"] == 2
+    assert summary["positive_queries_with_candidates"] == 1
+    assert summary["human_reviewed_eligible_queries"] == 0
+    assert result["evaluation_sufficient"] is False
+    assert result["warnings"]
+    reasons = result["excluded_case_counts_by_reason"]["evaluation"]
+    assert sum(reasons.values()) >= 1
+
+
+def test_split_accepts_pilot_cluster_ids_and_keeps_uncertain_out_of_positive_counts():
+    pilot = {
+        "reports": [
+            {"report_id": "q", "cluster_id": "c1"},
+            {"report_id": "p", "cluster_id": "c1"},
+        ],
+        "cases": [{"case_id": "case-u", "query_id": "q", "candidate_ids": ["p"],
+                   "label_status": "UNCERTAIN",
+                   "expected_relationships": [{"candidate_id": "p", "label": "DUPLICATE", "reason": "synthetic unit fixture"}]}],
+    }
+    result = prepare(pilot)
+    split = result["cases"][0]["split"]
+    assert result["cluster_grouping_field"] == "cluster_id"
+    assert result["split_summary"][split]["positive_queries_with_candidates"] == 0
+    assert result["cases"][0]["exclusion_reason"] == "UNCERTAIN_EXCLUDED"
+
+
 def test_agreement_not_claimed_for_small_or_constant_sample():
     left = {("c1", "q", "a"): "DUPLICATE", ("c2", "q", "b"): "DUPLICATE"}
     right = dict(left)
@@ -43,7 +72,7 @@ def test_agreement_not_claimed_for_small_or_constant_sample():
 
 
 def test_agreement_rejects_same_reviewer():
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError):
         calculate({}, {}, "reviewer A", "Reviewer A")
 
 
@@ -73,4 +102,4 @@ def test_methods_share_same_cp1_candidate_cases(cp1_data):
     assert result["ranking"]["tfidf"]["queries"] == 9
     assert result["ranking"]["baseline-v1"]["queries"] == 9
     assert result["precision_at_threshold"]["status"] == "NOT_REPORTED"
-    assert result["e5"]["local_status"] == "NOT_RUN"
+    assert result["e5_runtime"]["status"] == "NOT_RUN"

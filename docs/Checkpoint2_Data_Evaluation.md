@@ -1,67 +1,75 @@
-# Báo cáo CP2 — Dữ liệu và đánh giá AI
+# Báo cáo CP2 — Audit dữ liệu, gán nhãn và đánh giá AI
 
-**Công Thành · 29/11/2026 · `feat/cp2-evaluation-pilot`**
+**Công Thành · 29/11/2026 · nhánh `feat/cp2-evaluation-pilot`**
 
-## Mục tiêu và tình trạng
+## Kết luận trạng thái
 
-Nhánh bổ sung framework thu thập dữ liệu có provenance, gán nhãn độc lập, adjudication, chia cụm và so sánh phương pháp. Pilot thực chưa sẵn sàng nghiệm thu: chưa có quan sát/đóng góp nhóm được nhận, chưa có nhãn người, chưa có agreement hoặc human holdout. Thành Lê sở hữu runtime AI; phần của anh được tham chiếu riêng, không nhận là công việc local của Công Thành.
+Đợt audit thứ hai cải thiện luồng nhập pilot, kiểm tra provenance, phân công reviewer, raw labels/adjudication, split diagnostics và adapter runtime. Các commit gốc `a5bd710` và `73ef038` vẫn nguyên vẹn. Không push hoặc sửa nhánh thành viên khác.
 
-Tài liệu kế hoạch PDF `VastFix_Ke_hoach_Chi_tiet_Checkpoint_2_23-29_11_2026.pdf` không có trong repository. Theo lịch CT-01…CT-07 trong yêu cầu, hạn 23–29/11 đã đến; báo cáo phản ánh trạng thái thấy được ngày 29/11, không tuyên bố đã hoàn thành đúng hạn.
+**Checkpoint 2 chưa hoàn tất để nghiệm thu:** repository hiện có 0 cluster pilot, 0 report pilot, 0 case pilot, 0 nhãn người. Thay đổi này hoàn tất kỹ thuật quy trình và kiểm tra fixture; không thay dữ liệu/người đóng góp còn thiếu bằng dữ liệu giả.
 
-## Dữ liệu, nguồn và nhãn
+Kế hoạch PDF `VastFix_Ke_hoach_Chi_tiet_Checkpoint_2_23-29_11_2026.pdf` không có trong repository. Hạn CT-01…CT-07 ngày 23–29/11 đã đến; báo cáo ghi tình trạng hiện tại, không nhận là hoàn thành đúng hạn.
 
-CP1 nguyên bản có 41 mô tả, 22 case, 26 cluster; mọi report mang provenance `SYNTHETIC_CODEX_2026-11-19`. Dataset, IDs, labels và provenance CP1 được giữ nguyên. Snapshot AI-reviewed có 14 case `AI_REVIEWED`, 8 `UNCERTAIN`, 61 quyết định cặp (20 duplicate, 31 non-duplicate, 10 uncertain), không có `HUMAN_REVIEWED`. Pilot nhận 0 cluster/0 mô tả; contribution CSV chỉ header. Ba scenario draft của Công Thành được tách riêng, ghi do trợ lý soạn/chưa xác minh, không tính vào pilot hay metric. Mục tiêu CT-02 là 10 cluster × ít nhất 5 mô tả (≥50), có tiếng Anh và hard negative có căn cứ mỗi cluster; chưa đạt.
+## Dữ liệu và nguồn gốc
 
-Schema `checkpoint2/dataset/pilot.schema.json` và template ghi cluster, đối tượng/sự cố, vị trí/thời điểm, ngôn ngữ, nguồn `observed`/`scenario`/`synthetic`, tác giả, hai reviewer, adjudicator và trạng thái xác minh. Không tự đặt thời điểm, không đưa thông tin cá nhân. Chỉ ghi observed khi có căn cứ và quyền sử dụng. Duplicate nghĩa là cùng đối tượng bị ảnh hưởng và cùng lần sự cố; cùng vị trí/category/từ khóa là chưa đủ. `UNCERTAIN` giữ riêng, không đổi thành negative.
+CP1 nguyên bản có 41 mô tả, 22 case, 26 incident clusters; toàn bộ gắn `SYNTHETIC_CODEX_2026-11-19`. Dataset, IDs, labels và provenance CP1 không bị sửa. CP1 AI-reviewed có 14 case AI-reviewed, 8 uncertain; 61 pair decisions (20 duplicate, 31 non-duplicate, 10 uncertain), 0 human-reviewed.
 
-Không có nhãn người nên Cohen’s kappa `NOT_CALCULATED`, không có phân xử. Script chỉ tính khi có tối thiểu 20 cặp và mỗi reviewer dùng ít nhất hai lớp. Bảng phân công chính thức nằm ở `labels-raw/assignments.csv`; với tác giả Công Thành là Hoàng Anh + Hải Anh, adjudicator Chúc. Gán nhãn còn draft; mỗi reviewer cần nộp file riêng trước khi đối chiếu, adjudicator chỉ xử lý bất đồng và raw labels được bảo toàn.
+`dataset/pilot.json` là đích pilot chuẩn, hiện rỗng. `contributions-received.csv` chỉ có header. Kế hoạch là 1 cluster chính cho mỗi 7 thành viên cộng 3 cluster thêm của Công Thành (4 tổng của Công Thành) = 10; mọi số nhận/xác minh hiện bằng 0. Ba scenario draft Công Thành ở file riêng và không được tính là quan sát/đóng góp đã nhận. Synthetic fixture CP1, scenario drafts và pilot data là ba nguồn riêng.
 
-## Split và kết quả so sánh
+### Nhập pilot
 
-`prepare_splits.py` dùng SHA-256 với seed `vastfix-cp2-cluster-split-v1`, tỉ lệ bucket 60/20/20. Cluster không rò qua split; case chỉ giữ candidate cùng split; labels và `incident_key` không đưa vào scorer. Smoke test CP1: 26 cluster thành 18/5/3; 22 case thành 9/11/2; lần lượt 9/7/1 case còn candidate và 6/21/4 candidate bị loại vì khác split (train/tuning/evaluation). Evaluation chỉ còn một case có candidate, nên không thể xem là holdout có ý nghĩa. Fixture synthetic/AI-reviewed này chỉ kiểm tra kỹ thuật.
+`prepare_pilot.py` kiểm tra CSV trước khi import. Ngưỡng mặc định: ít nhất 10 cluster, 5 mô tả mỗi cluster (ít nhất 4 tiếng Việt + 1 tiếng Anh), category code (hoặc `UNKNOWN` tường minh), một hard-negative reference tới cluster khác tồn tại, vị trí, nguồn, tác giả, trạng thái `RECEIVED` + `VERIFIED`; observed cần ISO-8601 timestamp có timezone. Scenario giữ origin riêng, không được gọi là observed; synthetic bị từ chối khỏi pilot. Import thất bại thì không ghi đè `pilot.json`.
 
-`compare_methods.py` chạy trên toàn snapshot AI-reviewed, không áp dụng split: cùng 9 query dương và 23 candidate đủ điều kiện, CP1 candidate filtering, tie-break xác định. Location/category xếp theo vị trí rồi category; TF-IDF dùng mô tả; baseline-v1 gọi endpoint FastAPI `/duplicates` với threshold mặc định 0.35. Đây là ranking/API contract kiểm tra riêng, không phải end-to-end.
+Khi chạy với CSV hiện tại, validator báo 0/10 cluster và không import. Chưa xác nhận được vị trí/sự cố của nhóm vì chưa có contribution thực. Schema/template được mở rộng để giữ nguồn từng mô tả, tác giả và loại vị trí.
 
-| Phương pháp / nguồn | Query dương | Recall@3 | Recall@5 | MRR |
+### Gán nhãn
+
+`validate_labels.py` kiểm tra ba vai trò khác nhau, tác giả không tự review/adjudicate, một reviewer cho mỗi raw file, reviewer khớp assignment, timestamp có timezone, cluster/case/report references hợp lệ, và đủ hai raw labels trước khi coi một pair là hoàn tất. Adjudication chỉ hợp lệ khi raw labels bất đồng và phải giữ nguyên hai nhãn đầu vào. `agreement.py` yêu cầu tên reviewer khác nhau, timestamp hợp lệ, pair keys giống hệt nhau và tối thiểu 20 cặp với biến thiên lớp; `UNCERTAIN` là lớp riêng, không chuyển thành negative.
+
+Hiện assignment là pending/draft theo thành viên; raw files không có nhãn. Label validator báo cấu trúc `VALID` nhưng `readiness=PENDING` (pilot 0, raw labels 0); không tính kappa, không adjudicate, không tạo nhãn người.
+
+## Chia split và lý do evaluation quá nhỏ
+
+`prepare_splits.py` hỗ trợ CP1 `incident_key` và pilot `cluster_id`, dùng SHA-256 với seed `vastfix-cp2-cluster-split-v1`. Cluster không rò qua train/tuning/evaluation; candidate khác split bị loại và có ID/lý do trong manifest. `UNCERTAIN` không tính vào query dương. Ngưỡng đánh giá mặc định cảnh báo khi có dưới 20 human-reviewed eligible queries.
+
+Smoke test CP1: 26 cluster → train/tuning/evaluation **18/5/3**; 22 case → **9/11/2**. Candidate counts trước lọc **24/32/5**, sau lọc **18/11/1**; cross-split candidates bị loại **6/21/4**. Query dương AI-reviewed còn candidate **5/3/1**. Evaluation có 0 human-reviewed query, 1 AI-reviewed query còn candidate và 1 candidate. Seed cố định đưa 3 cluster vào evaluation; chỉ C08 giữ được candidate cùng split, C16 là uncertain và không được tính. Đây là nguyên nhân fixture không đủ làm holdout. Không thay đổi labels/candidate sets để làm metric trông tốt hơn.
+
+## Fixture comparison (không phải pilot)
+
+So sánh local được chạy trên CP1 AI-reviewed snapshot, không áp dụng cluster split: cùng 9 query dương, 23 candidate đủ điều kiện trên các query đó, cùng CP1 eligibility rules.
+
+| Phương pháp | Query dương | Recall@3 | Recall@5 | MRR |
 |---|---:|---:|---:|---:|
-| Location/category, local | 9 | 1.000 | 1.000 | 0.833 |
-| TF-IDF, local | 9 | 1.000 | 1.000 | 0.889 |
-| baseline-v1, local | 9 | 1.000 | 1.000 | 0.889 |
-| multilingual-e5-small-q8-v1, artifact Thành Lê | 9 | 1.000 | 1.000 | 0.889 |
+| Location/category | 9 | 1.000 | 1.000 | 0.833 |
+| TF-IDF | 9 | 1.000 | 1.000 | 0.889 |
+| baseline-v1 | 9 | 1.000 | 1.000 | 0.889 |
 
-E5 là số liệu owner-reported ở commit `7e3dbc5e342a8da664e8c64296748f4ff4483959`, revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78`, threshold 0.35, top 5; **chưa tái chạy tại workspace này** do thiếu model/dependencies. Dataset git blob `3210072f29c351c33c24ccf456f044ac0d436abf`. Không trình bày đây là kết quả local hay human-label holdout.
+Đây là metric thăm dò từ AI-reviewed synthetic fixture, không phải human ground truth hoặc test holdout. Trên 14 case API baseline, 11 có candidate sau eligibility (28 candidate tổng); 3 không có candidate/gợi ý; 2/5 case negative-only có gợi ý; không có lỗi response invariant. Hai positive candidates bị lọc bởi eligibility. Precision tại threshold không báo cáo do thiếu nhãn người độc lập. Nhóm ngôn ngữ rất nhỏ (en→vi 4 query, mixed 3, vi→vi và en→en mỗi nhóm 1); không suy rộng.
 
-API baseline kiểm tra 14 case: 3 không có gợi ý, 2 case negative-only có gợi ý, 0 lỗi invariant (≤5 ID, không trùng, chỉ trả candidate request, score 0–1 và giảm dần). Precision tại threshold không báo cáo do không có nhãn người độc lập. Mẫu ngôn ngữ nhỏ: en→vi 4 query, MRR location/category 0.875 và TF-IDF/baseline 0.750; mixed 3 query, cả ba 1.000; vi→vi và en→en mỗi nhóm chỉ 1 query, MRR 1.000. Không suy rộng kết quả này.
+`results/pilot-evaluation.json` ghi pilot `NOT_RUN`, số liệu 0 và metric null. Kết quả fixture nằm riêng ở `results/baseline-comparison-ai-reviewed.json`.
 
-## Phân tích lỗi và diagnostics
+## Runtime E5
 
-Các lỗi dưới đây quan sát trên fixture synthetic/AI-reviewed, không phải sự cố thật được xác nhận. Chi tiết ID nằm trong `results/baseline-comparison-ai-reviewed.json`; E5 owner results chưa kiểm tra lại tại đây.
+Đã kiểm tra `feat/cp2-ai-runtime` ở commit `7e3dbc5e342a8da664e8c64296748f4ff4483959`: scorer thực dùng ONNX, version `multilingual-e5-small-q8-v1`, manifest pin revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78`. Trong workspace này `onnxruntime` và `tokenizers` chưa cài; model `model_quantized.onnx` (118,308,185 bytes) và `tokenizer.json` (17,082,730 bytes) không có. Không tải tự động. **E5 evaluation local: NOT RUN.** Artifact của Thành Lê được giữ ở file provenance riêng; metric owner-reported không được trình bày là kết quả local.
 
-| Case | Quan sát | Diễn giải |
-|---|---|---|
-| C05 | API gợi ý `light04` cho `light03_en`, score 0.360216, case negative-only. | Vị trí/diễn đạt gần nhưng khác đối tượng/tầng; cần tín hiệu nhận diện đối tượng và tầng. |
-| C08 | Heuristic location/category xếp nhầm top; E5 owner artifact xếp `drain` trên query vòi nước. | Từ vựng gần và Việt–Anh; phân biệt vật thể/sự cố, kiểm tra cross-language. |
-| C10 | TF-IDF và baseline xếp `door2` trên cửa liên quan `door`; E5 owner artifact cũng sai top-1. | Khác thiết bị cùng tầng; cần tín hiệu danh tính đối tượng ngoài tương đồng từ. |
-| C12 | TF-IDF và baseline xếp `yard_litter` trên sự cố vũng nước. | Mô tả sân ngoài trời gần nhau, Việt–Anh; phân biệt loại sự cố. |
-| C19 | API gợi ý projector cho query socket, score 0.532740, case negative-only. | Thiếu thông tin; ngưỡng hiện có không chặn false suggestion. |
+Đã thêm adapter tùy chọn `compare_methods.py --e5-url http://127.0.0.1:8000`. Nó xác minh model version từ `/health`, gửi cùng query/candidate request như baseline và TF-IDF, kiểm tra response contract và ghi ranking/no-suggestion. Để dùng cần chạy đúng runtime commit trong detached worktree, model khớp manifest và threshold 0.35. Chưa chạy adapter vì dependencies/model/runtime không có.
 
-Chẩn đoán bổ sung: C03 mô phỏng sự cố tái diễn tháng 10/11; report cũ đóng bị loại, report sự cố mới còn đủ điều kiện. C14 “Đèn hỏng” thiếu thông tin, giữ `UNCERTAIN` và không tính lỗi nhị phân. Hai trường hợp này không tính như lỗi metric.
+## Lệnh và kiểm thử
 
-## Tái lập, hạn chế, bước tiếp theo
-
-Từ repository root (Python 3.13, dependency đã cài):
+Từ repository root:
 
 ```powershell
+python evaluation/duplicate-detection/checkpoint2/prepare_pilot.py
 python evaluation/duplicate-detection/checkpoint2/prepare_splits.py
 python evaluation/duplicate-detection/checkpoint2/compare_methods.py
-python evaluation/duplicate-detection/checkpoint2/agreement.py --left evaluation/duplicate-detection/checkpoint2/labels-raw/reviewer-a.csv --right evaluation/duplicate-detection/checkpoint2/labels-raw/reviewer-b.csv
+python evaluation/duplicate-detection/checkpoint2/validate_labels.py
 python -m pytest -q evaluation/duplicate-detection
 ```
 
-Contract tests: từ `ai-service`, chạy `..\.venv\Scripts\python.exe -m pytest -q tests/test_contract.py`. Thực thi được: 19/19 evaluation tests và 14/14 contract tests qua; có cảnh báo Starlette TestClient/httpx deprecated. Chưa chạy agreement trên dữ liệu reviewer vì chưa nhận nhãn.
+AI contract tests: từ thư mục `ai-service`, chạy `..\\.venv\\Scripts\\python.exe -m pytest -q tests/test_contract.py`.
 
-Giới hạn: fixture nhỏ, synthetic, AI-reviewed và không đại diện USTH; có thể bias theo kịch bản; split evaluation quá nhỏ; không có human ground truth, confidence interval hoặc precision; E5 chưa rerun; Docker/full-app integration chưa chạy. Không dùng metric để tuyên bố model sẵn sàng vận hành.
+Audit tests: **33/33 evaluation tests pass**, **14/14 AI contract tests pass**. Có một cảnh báo Starlette TestClient/httpx deprecated. Tests mới kiểm tra import gates, provenance, thiếu cluster/mô tả/tiếng Anh/category, hard-negative reference sai, tự review, reviewer độc lập, timestamp, uncertain, adjudication, output schema fields và cluster leakage. Test labels dùng dữ liệu synthetic in-memory, không ghi thành raw labels hay pilot records. `git diff --check` và working-tree validation được chạy trước commit cuối.
 
-Việc tiếp theo: nhận/xác minh tối thiểu 10 cluster/50 mô tả, khóa dataset, gán hai reviewer độc lập, lưu raw labels riêng, tính agreement trước adjudication, chia split mới theo cluster và chạy ba phương pháp trên đúng candidate set. Chỉ báo precision khi nhãn người đủ. `future-clusters.csv` có 22 chủ đề đề xuất, không phải sự cố đã thu thập.
+## Còn pending
 
-Phạm vi hiện hoàn tất ở mức framework và báo cáo tái lập trên fixture; pilot, agreement, human holdout và xác nhận runtime E5 còn pending. Bản sửa test CP1 chỉ xử lý UTF-8 và hash LF để chạy nhất quán trên Windows, không đổi dataset/labels.
+Cần thành viên nộp và xác minh tối thiểu 10 cluster/50 mô tả; sau đó khóa dataset, lập case/candidate sets, gán hai reviewer, lưu raw files riêng và timestamp thật, tính agreement trước adjudication, tạo split theo cluster rồi đánh giá holdout. Cần runtime E5 đúng commit cùng model/dependencies để chạy adapter. Cho tới khi các bước này có dữ liệu và bằng chứng, pilot metrics, precision, agreement, adjudication và E5 local result tiếp tục là **pending/NOT RUN**.

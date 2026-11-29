@@ -15,6 +15,7 @@ Thư mục này mở rộng quy trình CP1, đồng thời giữ nguyên các t�
 - `dataset/pilot.schema.json`: schema cho cluster, mô tả và query/candidate case.
 - `dataset/contribution-template.csv`: mẫu một dòng cho mỗi mô tả; điền 5 dòng trở lên cho mỗi cụm.
 - `dataset/contributions-received.csv`: hiện chỉ có header; không ghi nhận đóng góp chưa có bằng chứng.
+- `dataset/pilot.json`: vị trí canonical của pilot; hiện có 0 cluster, 0 report và 0 case.
 - `dataset/contribution-status.csv`: tiến độ theo người đóng góp, hiện `NOT_RECEIVED`.
 - `dataset/scenario-drafts.json`: ba cụm scenario tách khỏi pilot; cần người phụ trách xem và xác nhận trước khi dùng.
 - `provenance/README.md`: quy tắc nguồn, xác minh, riêng tư và phân loại observed/scenario/synthetic.
@@ -26,6 +27,8 @@ Thư mục này mở rộng quy trình CP1, đồng thời giữ nguyên các t�
 - `compare_methods.py`: location/category, TF-IDF và xếp hạng CP1 baseline trên cùng case/candidate list.
 - `prepare_splits.py`: tạo split theo cụm, lọc candidate ngoài split và báo số lượng; không đưa `incident_key` hoặc nhãn vào mô hình.
 - `agreement.py`: Cohen's kappa cho hai file reviewer độc lập; trả trạng thái không tính được khi dữ liệu ít hoặc lệch lớp.
+- `prepare_pilot.py`: kiểm tra/import CSV; không tạo hay điền dữ liệu thay thành viên.
+- `validate_labels.py`: kiểm tra phân công, raw labels, timestamp, case references và adjudication.
 
 ## Quy trình đóng góp
 
@@ -43,18 +46,34 @@ Từ repository root, với Python 3.13 và dependencies của AI service đã c
 ```powershell
 python evaluation/duplicate-detection/checkpoint2/prepare_splits.py
 python evaluation/duplicate-detection/checkpoint2/compare_methods.py
-python evaluation/duplicate-detection/checkpoint2/agreement.py --left evaluation/duplicate-detection/checkpoint2/labels-raw/reviewer-a.csv --right evaluation/duplicate-detection/checkpoint2/labels-raw/reviewer-b.csv
+python -m pytest -q evaluation/duplicate-detection/checkpoint2
 python -m pytest -q evaluation/duplicate-detection
-python -m pytest -q ai-service/tests/test_contract.py
+Push-Location ai-service
+..\.venv\Scripts\python.exe -m pytest -q tests/test_contract.py
+Pop-Location
 ```
 
-`compare_methods.py` chạy trên bản AI-reviewed CP1, ghi rõ provenance của nhãn và không gọi E5. Để chạy E5 cần ghép runtime đã pin ở `feat/cp2-ai-runtime`, cài dependencies embedding, chuẩn bị đúng model theo manifest và chạy evaluator với cùng dataset/candidate lists. Runtime hiện có output của Thành Lê tại commit được ghi trong báo cáo; máy hiện tại chưa có model files/dependencies để tái chạy E5.
+`compare_methods.py` mặc định chạy fixture AI-reviewed CP1; kết quả không phải pilot. Adapter `--e5-url http://127.0.0.1:8000` kiểm tra `/health` xác nhận model version rồi gửi tới E5 runtime đúng query/candidate request đã dùng cho local baseline/TF-IDF; response contract và metric được ghi riêng. Dùng runtime source tại commit `7e3dbc5e342a8da664e8c64296748f4ff4483959` trong detached worktree, cấu hình threshold `0.35`, model dir theo `ai-service/model-manifest.json`, rồi chạy `compare_methods.py --e5-url ...`. Không checkout lên nhánh teammate.
+
+E5 chưa chạy được trong workspace audit: `onnxruntime`/`tokenizers` chưa cài, model files `model_quantized.onnx` (118,308,185 bytes) và `tokenizer.json` (17,082,730 bytes) không có. Không tải model tự động. Vì thiếu dependency và model, output giữ `NOT_RUN`; artifact của Thành Lê nằm riêng dưới `results/e5-owner-reference.json`, không xem là kết quả tái lập local.
 
 `--reviewed-only` của evaluator CP1 chỉ chọn `HUMAN_REVIEWED`; chạy trên dữ liệu hiện tại phải cho 0 case và metric `null`. Không thay cờ này bằng cách coi nhãn AI là nhãn người.
 
+## Nhập đóng góp và kiểm tra reviewer
+
+Thành viên điền `dataset/contributions-received.csv` theo header `contribution-template.csv`, mỗi mô tả một dòng. Chạy từ repository root:
+
+```powershell
+python evaluation/duplicate-detection/checkpoint2/prepare_pilot.py
+```
+
+Importer yêu cầu tối thiểu 10 cluster, 5 mô tả/cluster (ít nhất 4 tiếng Việt + 1 tiếng Anh), category code (hoặc `UNKNOWN` rõ ràng), hard-negative reference hợp lệ, location/source/author, trạng thái `RECEIVED` + `VERIFIED`, và thời gian có timezone cho `observed`. `synthetic` bị từ chối khỏi pilot; `scenario` vẫn được đánh dấu rõ và không báo cáo như quan sát thật. Khi validation lỗi, lệnh exit khác 0 và không ghi đè `pilot.json`.
+
+Raw label CSV cần các cột trong `labels-raw/reviewer-template.csv`, gồm `cluster_id`, cặp report, reviewer và `reviewed_at` ISO-8601 có timezone. Sau khi có pilot cases và hai file raw độc lập, chạy `validate_labels.py`; kết quả phân biệt lỗi cấu trúc với `readiness=PENDING`, incomplete reviewer pairs và bất đồng chưa adjudicate. Kappa chỉ chạy với cùng pair keys của hai reviewer khác nhau; `UNCERTAIN` giữ lớp riêng.
+
 ## Chia tuning/evaluation
 
-`prepare_splits.py` chia `incident_key` bằng SHA-256 với seed cố định vào train/tuning/evaluation (60/20/20 theo bucket). Mọi report của cùng incident cluster thuộc đúng một split; case chỉ giữ candidate cùng split với query. Case/candidate bị lọc và uncertain được thống kê, không chuyển thành negative. Script chỉ xuất manifest ID và count; nó không truyền cluster key, reviewer, nhãn hoặc adjudication tới scorer.
+`prepare_splits.py` chia CP1 `incident_key` hoặc pilot `cluster_id` bằng SHA-256 với seed cố định vào train/tuning/evaluation (60/20/20 theo bucket). Mọi report của cùng cluster thuộc đúng một split; case chỉ giữ candidate cùng split với query. Case/candidate bị lọc và uncertain được thống kê, không chuyển thành negative. Script chỉ xuất manifest ID và count; nó không truyền cluster key, reviewer, nhãn hoặc adjudication tới scorer. `--data .../dataset/pilot.json` tạo manifest pilot. Dưới 20 query `HUMAN_REVIEWED` đủ candidate sẽ kèm cảnh báo; CP1 smoke test hiện chỉ có 1 query dương còn candidate ở evaluation split và 0 query người.
 
 Manifest trên CP1 là kiểm tra kỹ thuật trên dữ liệu synthetic/AI-reviewed, không phải tập đánh giá pilot. Hiện số case dương đủ nhãn ở evaluation split quá ít để báo metric. Không tuning threshold trên tập evaluation. Khi có pilot thật, đóng băng phiên bản dữ liệu và labels trước khi tạo manifest mới.
 
