@@ -52,7 +52,7 @@ def validate_rows(rows, minimum_clusters=10, minimum_descriptions=5, minimum_vie
         location_kind = row.get("location_kind", "").upper()
         if location_kind not in {"INDOOR", "OUTDOOR"}:
             errors.append({"line": line, "code": "INVALID_LOCATION_KIND", "value": location_kind})
-        elif location_kind == "INDOOR" and not (row.get("building") and (row.get("floor") or row.get("area"))):
+        elif location_kind == "INDOOR" and not (row.get("building") and row.get("floor") and row.get("area")):
             errors.append({"line": line, "code": "INSUFFICIENT_INDOOR_LOCATION"})
         if row.get("collection_status", "").upper() != "RECEIVED":
             errors.append({"line": line, "code": "NOT_RECEIVED", "value": row.get("collection_status")})

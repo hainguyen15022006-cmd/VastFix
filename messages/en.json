@@ -353,6 +353,7 @@
       "ISSUE_CLOSED": "Issue closed",
       "ISSUE_REOPENED": "Issue reopened",
       "WORK_PROGRESS_UPDATED": "Progress recorded"
-    }
+    },
+    "locationDetail": "Location details"
   }
 }

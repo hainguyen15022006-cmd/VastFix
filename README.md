@@ -2,16 +2,16 @@
 
 VastFix is a proposed web application for reporting and resolving campus infrastructure issues. It is the final-year group project of seven Information and Communication Technology students at the University of Science and Technology of Hanoi (USTH) for the 2026–2027 academic year.
 
-**Project status:** Checkpoint 1 reporter and manager interfaces are integrated with the reporting APIs, authentication foundation and FastAPI duplicate-ranking service. The target submission date is **12 January 2027**.
+**Project status:** `finircp2` integrates the seven members’ CP2 work: reporter/staff/manager workflow, private photos, reversible merges, AI runtime and data/QA tooling. Verified human pilot contributions and labels are still pending; this is not a claim of supervisor acceptance. Target submission: **12 January 2027**.
 
-## Checkpoint 2 backend on this branch
+## Checkpoint 2
 
-Private photo uploads/authorized reads and merge/reverse/review APIs are implemented on `feat/cp2-photo-storage`, building on Chúc’s workflow API. Report originals and submitted photos remain unchanged during merges. Backend checks cover real auth/database/files, concurrent actions and restored-source review. Full CP2 frontend integration is still pending.
+- [Run, accounts, owners and demo](docs/Checkpoint2_Final_Handoff.md)
+- [Final technical verification and pending human data](docs/Checkpoint2_Final_Verification.md)
+- [Backend contract](docs/Checkpoint2_Backend_Contract.md), [ERD/state](docs/Checkpoint2_ERD_State.md), [photo API](docs/Photo_API_CP2.md)
+- [Complete the independent pilot](evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md)
 
-- [Backend contract](docs/Checkpoint2_Backend_Contract.md)
-- [Team handoff and demo scenarios](docs/Checkpoint2_Backend_Handoff.md)
-- [ERD and state model](docs/Checkpoint2_ERD_State.md)
-- [Photo API](docs/Photo_API_CP2.md)
+Use `compose.yaml` + `compose.cp2.yaml` for the production-mode local review stack with real authentication; add `ai-service/compose.e5.yaml` for E5. The original development Compose path remains available. Keep existing volumes; do not reset the group database.
 
 ## Problem
 
@@ -27,7 +27,7 @@ VastFix will support the full workflow from an initial report to a verified reso
 4. The assigned staff member updates progress and submits completion notes and evidence.
 5. The manager closes the issue, and the reporter can confirm the outcome or report that it is unsatisfactory.
 
-AI will assist with duplicate suggestions and, if time permits, category suggestions. It will **not** automatically merge reports, set priorities, assign staff, or close issues. Merge actions must be reversible and recorded in an activity log.
+AI will assist with duplicate suggestions and category suggestions in a later checkpoint. It will **not** automatically merge reports, set priorities, assign staff, or close issues. Merge actions must be reversible and recorded in an activity log.
 
 ## Initial scope
 

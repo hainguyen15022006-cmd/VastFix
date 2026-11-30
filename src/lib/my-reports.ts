@@ -18,7 +18,7 @@ function project(report: OwnReport, locale: "vi" | "en") {
   if (!source) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy phiếu của báo cáo");
   const effective = source.outgoingMerges[0]?.target ?? source;
   return {
-    id: report.id, description: report.description, locationLabel: locationLabel(report, locale), status: effective.status,
+    id: report.id, description: report.description, locationLabel: locationLabel(report, locale), locationDetail: report.locationDetail, status: effective.status,
     updatedAt: effective.events.at(-1)?.occurredAt ?? report.submittedAt,
     version: effective.events.length, dueAt: effective.dueAt, merged: source.outgoingMerges.length > 0,
     reviewRequired: source.reviewRequired, photos: report.photos, returnReason: null,

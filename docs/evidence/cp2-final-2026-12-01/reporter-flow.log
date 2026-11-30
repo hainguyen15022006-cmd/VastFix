@@ -1,0 +1,12 @@
+
+> vastfix@0.1.0 test:reporter-flow
+> node scripts/check-reporter-flow.mjs
+
+PASS anonymous catalog request rejected
+PASS real Better Auth sign-in through the existing login UI
+PASS DB catalogs and real Next.js candidate retrieval reach fixture AI and render suggestions
+PASS AI unavailable still creates exactly one Report, Issue and event for the signed-in reporter
+PASS Sơn's manager UI shows the report just submitted through Dương's form
+PASS staff can access report catalogs but cannot access manager queue
+PASS sign-out revokes access; reporter UI has no uncaught browser errors
+Reporter integration passed. Database: isolated PostgreSQL 17; AI: test fixture, not ranking evaluation.

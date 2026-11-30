@@ -6,7 +6,7 @@ export type Photo = { id: string };
 export type Entry = { id: string; description: string; locationLabel: string; status: Status; updatedAt: string };
 export type Event = { id: string; type: string; note: string | null; createdAt: string };
 export type Detail = Entry & {
-  version: number; dueAt: string | null; merged: boolean; reviewRequired: boolean;
+  locationDetail?: string | null; version: number; dueAt: string | null; merged: boolean; reviewRequired: boolean;
   photos: Photo[]; evidencePhotos: Photo[]; events: Event[]; returnReason: string | null;
 };
 export type PageData = { items: Entry[]; nextCursor: string | null };
@@ -21,6 +21,7 @@ const entry = (v: unknown): v is Entry & Record<string, unknown> => obj(v) && uu
   && statuses.includes(v.status as Status) && date(v.updatedAt);
 const photos = (v: unknown): v is Photo[] => Array.isArray(v) && v.every(p => obj(p) && uuid(p.id));
 export const isDetail = (v: unknown): v is Detail => entry(v) && obj(v) && Number.isSafeInteger(v.version) && Number(v.version) >= 0
+  && (v.locationDetail === undefined || v.locationDetail === null || str(v.locationDetail))
   && (v.dueAt === null || date(v.dueAt)) && typeof v.merged === "boolean" && typeof v.reviewRequired === "boolean"
   && photos(v.photos) && photos(v.evidencePhotos) && (v.returnReason === null || str(v.returnReason))
   && Array.isArray(v.events) && v.events.every(e => obj(e) && uuid(e.id) && str(e.type) && (e.note === null || str(e.note)) && date(e.createdAt));
@@ -57,7 +58,7 @@ export async function getDetail(path: string, signal: AbortSignal): Promise<Deta
     if (!origin) throw new Cp2Error(502);
     const lastReturn = [...issue.history].reverse().find(e => e.eventType === "WORK_RETURNED");
     const result = {
-      id: issue.id, description: origin.description, locationLabel: origin.locationLabel, status: issue.status,
+      id: issue.id, description: origin.description, locationLabel: origin.locationLabel, locationDetail: origin.location?.detail ?? null, status: issue.status,
       updatedAt: issue.history.at(-1)?.occurredAt ?? issue.createdAt, version: issue.version,
       dueAt: issue.dueAt, merged: issue.mergedIntoIssueId !== null, reviewRequired: issue.reviewRequired,
       photos: issue.reports.flatMap(r => r.photos.map(p => ({ id: p.photoId }))),

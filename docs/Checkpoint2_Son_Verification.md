@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # Sơn · Kiểm chứng SO-01/02
 
 - Đối chiếu kế hoạch CP2 trang 13–14, contract đề xuất của Chúc commit `11809a6`, queue và auth CP1.

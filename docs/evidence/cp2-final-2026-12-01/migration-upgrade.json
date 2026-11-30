@@ -1,0 +1,42 @@
+{
+  "scope": "CP1 baseline upgraded to CP2 on isolated Docker DB",
+  "tables": {
+    "User": {
+      "originalRows": 3,
+      "unchanged": true
+    },
+    "Report": {
+      "originalRows": 3,
+      "unchanged": true
+    },
+    "Issue": {
+      "originalRows": 3,
+      "unchanged": true
+    },
+    "IssueEvent": {
+      "originalRows": 3,
+      "unchanged": true
+    },
+    "IssueMerge": {
+      "originalRows": 0,
+      "unchanged": true
+    },
+    "Building": {
+      "originalRows": 1,
+      "unchanged": true
+    },
+    "Floor": {
+      "originalRows": 2,
+      "unchanged": true
+    },
+    "Area": {
+      "originalRows": 2,
+      "unchanged": true
+    },
+    "Category": {
+      "originalRows": 2,
+      "unchanged": true
+    }
+  },
+  "newPhotoTable": true
+}

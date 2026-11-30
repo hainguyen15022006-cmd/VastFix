@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # CP2 - bàn giao phần backend của Hải Anh
 
 Nhánh: `feat/cp2-photo-storage`. Commit `304c893` là phần ảnh đã bàn giao trước; phần gộp/rà lại và sửa workflow nằm ở commit tiếp theo trên cùng nhánh. Lấy commit mới nhất trên nhánh, tránh dùng một nửa bộ thay đổi.

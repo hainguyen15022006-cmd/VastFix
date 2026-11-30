@@ -8,7 +8,7 @@ function wire(v: Omit<typeof item, "photos" | "evidencePhotos" | "events"> & { p
   return { id: v.id, originReportId: photoId, status: v.status, categoryCode: "ELECTRICAL", priority: "P1", dueAt: v.dueAt,
     createdAt: v.updatedAt, closedAt: null, assigneeId: id, assignee: { id, name: "Staff" }, version: v.version,
     reviewRequired: v.reviewRequired, mergedIntoIssueId: v.merged ? photoId : null,
-    reports: [{ reportId: photoId, issueId: id, description: v.description, locationLabel: v.locationLabel, submittedAt: v.updatedAt,
+    reports: [{ reportId: photoId, issueId: id, description: v.description, locationLabel: v.locationLabel, location: { kind: "INDOOR", detail: "Phòng 205, bóng đèn cạnh cửa", latitude: null, longitude: null, snapshot: null }, submittedAt: v.updatedAt,
       photos: v.photos.map((p: {id:string}) => ({photoId:p.id,url:`/api/photos/${p.id}`})) }],
     history: [...v.events.map((e: {id:string;type:string;note:string|null;createdAt:string}) => ({id:e.id,eventType:e.type,actorUserId:id,occurredAt:e.createdAt,details:{reason:e.note},evidencePhotos:[]})),
       ...v.evidencePhotos.map((p: {id:string}) => ({id:p.id,eventType:"WORK_SUBMITTED",actorUserId:id,occurredAt:v.updatedAt,details:{},evidencePhotos:[{photoId:p.id,url:`/api/photos/${p.id}`}]}))] };
@@ -193,4 +193,19 @@ test("CP2 fixture: reload removes consumed draft after a committed submit loses 
   await page.getByRole("button", { name: "Tải lại dữ liệu" }).click();
   await expect(page.getByRole("button", { name: "Gửi quản lý duyệt" })).toBeEnabled();
   await expect(page.getByText("consumed.png", { exact: true })).toHaveCount(0);
+});
+
+
+test("CP2 staff preserves precise indoor location", async ({ page }) => {
+  await detail(page);
+  await expect(page.getByText("Chi tiết vị trí: Phòng 205, bóng đèn cạnh cửa")).toBeVisible();
+});
+
+test("CP2 revoked work upload 404 clears protected job", async ({ page }) => {
+  await detail(page, { status: "IN_PROGRESS" });
+  await page.route("**/api/uploads", r => r.fulfill({ status: 404, json: { requestId } }));
+  await page.getByLabel("Chọn ảnh").setInputFiles({ name: "revoked.png", mimeType: "image/png", buffer: png });
+  await page.getByRole("button", { name: "Tải ảnh lên", exact: true }).click();
+  await expect(page.getByText(item.description, { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Gửi quản lý duyệt" })).toHaveCount(0);
 });

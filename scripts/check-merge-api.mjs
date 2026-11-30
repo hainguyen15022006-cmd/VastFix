@@ -184,6 +184,12 @@ try{
   await checkRace([raw("manager",`manager/merges/${cm.merge.mergeId}/reverse`,cr),raw("managerB",`manager/issues/${ct}/close`,{expectedVersion:cv,evidenceReviewed:true})],[200]);
   pass("reverse versus close cannot both commit from the same target version");
 
+  const concurrentClose=await make("Concurrent close fixture");await awaiting(concurrentClose);
+  const closeVersion=(await detail(concurrentClose)).version;
+  await checkRace([raw("manager",`manager/issues/${concurrentClose}/close`,{expectedVersion:closeVersion,evidenceReviewed:true}),raw("managerB",`manager/issues/${concurrentClose}/close`,{expectedVersion:closeVersion,evidenceReviewed:true})],[200]);
+  assert.equal((await detail(concurrentClose)).history.filter(e=>e.eventType==="ISSUE_CLOSED").length,1);
+  pass("concurrent close requests from two managers commit exactly one closure event");
+
   const active=(await db.query('SELECT "sourceIssueId","targetIssueId" FROM "IssueMerge" WHERE "reversedAt" IS NULL')).rows;
   const sources=new Set(active.map(m=>m.sourceIssueId));assert.equal(sources.size,active.length);assert.ok(active.every(m=>!sources.has(m.targetIssueId)));
   const originals=new Map(reportBefore.map(r=>[r.data.id,r.data]));

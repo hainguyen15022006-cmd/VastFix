@@ -166,7 +166,8 @@ def test_disagreement_can_be_adjudicated_without_overwriting_raw_labels():
              "reports": [{"report_id": "report-0-0", "cluster_id": "cluster-0"},
                          {"report_id": "report-0-1", "cluster_id": "cluster-0"}],
              "cases": [{"case_id": "case-1", "query_id": "report-0-0",
-                        "candidate_ids": ["report-0-1"], "label_status": "HUMAN_REVIEWED"}]}
+                        "candidate_ids": ["report-0-1"], "label_status": "UNCERTAIN",
+                        "expected_relationships": [{"candidate_id": "report-0-1", "label": "UNCERTAIN", "reason": "not enough occurrence evidence"}]}]}
     first = raw_row("Reviewer A", "UNCERTAIN")
     second = raw_row("Reviewer B", "DUPLICATE")
     adjudication = {
@@ -184,3 +185,25 @@ def test_disagreement_can_be_adjudicated_without_overwriting_raw_labels():
     assert result["readiness"] == "READY_FOR_EVALUATION"
     assert result["raw_label_distribution"] == {"UNCERTAIN": 1, "DUPLICATE": 1}
     assert result["unadjudicated_disagreements"] == []
+
+
+def test_entirely_unlabeled_pair_and_case_cannot_be_ready():
+    pilot = {"clusters": [{"cluster_id": "cluster-0"}],
+             "reports": [{"report_id": f"report-0-{i}", "cluster_id": "cluster-0"} for i in range(3)],
+             "cases": [{"case_id": "case-1", "query_id": "report-0-0", "candidate_ids": ["report-0-1", "report-0-2"], "label_status": "PENDING"},
+                       {"case_id": "case-2", "query_id": "report-0-1", "candidate_ids": ["report-0-2"], "label_status": "PENDING"}]}
+    result = validate_workflow([assignment()], pilot, [(Path("a.csv"), [raw_row("Reviewer A", "DUPLICATE")]), (Path("b.csv"), [raw_row("Reviewer B", "DUPLICATE")])])
+    assert result["readiness"] == "PENDING"
+    assert result["expected_pair_count"] == 3
+    assert len(result["incomplete_independent_pairs"]) == 2
+    assert all(not row["received_reviewers"] for row in result["incomplete_independent_pairs"])
+
+
+def test_claiming_human_review_does_not_replace_missing_raw_labels():
+    pilot = {"clusters": [{"cluster_id": "cluster-0"}],
+             "reports": [{"report_id": f"report-0-{i}", "cluster_id": "cluster-0"} for i in range(3)],
+             "cases": [{"case_id": "case-1", "query_id": "report-0-0", "candidate_ids": ["report-0-1", "report-0-2"], "label_status": "HUMAN_REVIEWED",
+                        "expected_relationships": [{"candidate_id": f"report-0-{i}", "label": "DUPLICATE", "reason": "unit fixture"} for i in (1, 2)]}]}
+    result = validate_workflow([assignment()], pilot, [(Path("a.csv"), [raw_row("Reviewer A", "DUPLICATE")]), (Path("b.csv"), [raw_row("Reviewer B", "DUPLICATE")])])
+    assert result["readiness"] == "PENDING"
+    assert "FINAL_LABEL_MISMATCH" in {e["code"] for e in result["errors"]}

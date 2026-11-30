@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Stack real signup, Mailpit verification and audited manager/staff provisioning",
+    "Reporter creates a real report with uploaded photo; my-reports ownership and photo access enforced",
+    "Assigned staff starts and saves progress/materials through UI; reload reads real persisted history",
+    "Two real manager tabs: stale close returns 409, reloads and produces exactly one closure event",
+    "Real upload/submit, manager return, second submission and close preserve both evidence histories",
+    "Reporter sees closed result without internal notes; reopening revokes previous staff access",
+    "Manager UI performs merge, reverse and review on real DB; original Reports preserved",
+    "My-reports pagination, filters, merge/unmerge projection preserve ownership and original descriptions",
+    "Indoor precise location survives reporter/staff views; revoked upload 404 clears protected job",
+    "Full Docker stack stop/up preserves DB, real session and exact stored photo bytes",
+    "Docker E5 health/runtime verified; AI-off fallback accepts Report and AI restarts ready"
+  ],
+  "database": "isolated Docker PostgreSQL 17",
+  "auth": "real Better Auth sessions from verified test accounts",
+  "photos": "real generated synthetic PNG bytes; not repair evidence",
+  "managerActions": "real browser UI",
+  "reporterStaff": "real browser UI",
+  "ai": "real E5 Docker + controlled AI-off fallback",
+  "timestamp": "2026-11-30T17:32:36.607Z"
+}

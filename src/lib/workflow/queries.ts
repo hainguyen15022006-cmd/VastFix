@@ -77,7 +77,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
           select: { id: true, sourceIssueId: true, targetIssueId: true, mergedAt: true, reason: true,
             source: { select: { id: true, originReport: { select: reportFields } } } } },
         events: { orderBy: [{ occurredAt: "asc" }, { id: "asc" }],
-          select: { id: true, actorUserId: true, eventType: true, occurredAt: true, details: true } },
+          select: { id: true, actorUserId: true, eventType: true, occurredAt: true, details: true, actor: { select: { name: true } } } },
       },
     });
     if (!issue) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy phiếu");
@@ -101,7 +101,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
     }
 
     const history = issue.events.map(event => ({
-      ...event,
+      id: event.id, actorUserId: event.actorUserId, actorName: event.actor.name, eventType: event.eventType, occurredAt: event.occurredAt,
       details: isRecord(event.details)
         ? Object.fromEntries(Object.entries(event.details).filter(([key, value]) =>
           publicDetailKeys.includes(key) && (value === null || typeof value === "string")))

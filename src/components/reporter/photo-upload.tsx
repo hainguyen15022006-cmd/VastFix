@@ -27,7 +27,7 @@ export function PhotoUpload({ purpose, issueId, value, onChange, disabled = fals
       if (mounted.current) {
         const failure = cp2Failure(e);
         onChange(current.current.map(p => p.key === photo.key ? { ...p, error: failure } : p));
-        if ([401, 403].includes(failure.status)) onAccessLost?.(failure);
+        if ([401, 403].includes(failure.status) || (purpose === "WORK_EVIDENCE" && failure.status === 404)) onAccessLost?.(failure);
       }
     } finally { clearTimeout(timer); lock.current = false; if (mounted.current) { setWorking(null); onBusy(false); } }
   }

@@ -353,6 +353,7 @@
       "ISSUE_CLOSED": "Đã đóng phiếu",
       "ISSUE_REOPENED": "Đã mở lại",
       "WORK_PROGRESS_UPDATED": "Đã ghi tiến độ"
-    }
+    },
+    "locationDetail": "Chi tiết vị trí"
   }
 }

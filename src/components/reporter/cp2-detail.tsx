@@ -67,7 +67,7 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
     {loading && <p role="status">{t("loading")}</p>}
     {notice && <p role="status" className="vf-report-notice">{notice}</p>}
     {item && <><article className="vf-cp2-card"><span className="vf-badge">{t(`statuses.${item.status}`)}</span>
-      <p className="vf-cp2-description">{item.description}</p><p>{item.locationLabel}</p>
+      <p className="vf-cp2-description">{item.description}</p><p>{item.locationLabel}</p>{item.locationDetail && item.locationDetail !== item.locationLabel && <p className="vf-cp2-description">{t("locationDetail")}: {item.locationDetail}</p>}
       <dl><dt>{t("updated")}</dt><dd><Timestamp value={item.updatedAt} /></dd><dt>{t("due")}</dt><dd>{item.dueAt ? <Timestamp value={item.dueAt} /> : t("noDue")}</dd></dl>
       {item.merged && <p className="vf-report-notice">{t("merged")}</p>}{item.reviewRequired && <p className="vf-report-notice">{t("reviewRequired")}</p>}
       {item.returnReason && <div className="vf-report-notice"><h2>{t("returned")}</h2><p className="vf-cp2-description">{item.returnReason}</p></div>}

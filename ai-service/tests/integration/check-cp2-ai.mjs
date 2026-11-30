@@ -70,7 +70,7 @@ try{
     let text="";for await(const chunk of req)text+=chunk;const data=JSON.parse(text);lastCandidates=data.candidates.map(c=>c.issue_id);
     if(aiMode==="error"){res.writeHead(503).end();return;}
     if(aiMode==="timeout"){await new Promise(r=>setTimeout(r,6000));res.writeHead(503).end();return;}
-    const upstream=await fetch("http://127.0.0.1:18481/duplicates", {
+    const upstream=await fetch((process.env.CP2_E5_URL || "http://127.0.0.1:18481") + "/duplicates", {
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
     });
     assert.equal(upstream.status,200);
@@ -80,7 +80,7 @@ try{
     assert.ok(ranked.suggestions.every(s=>data.candidates.some(c=>c.report_id===s.report_id)));
     res.writeHead(200,{"Content-Type":"application/json"});res.end(JSON.stringify(ranked));
   });ai.listen(aiPort,"127.0.0.1");await once(ai,"listening");
-  web=run(["node_modules/next/dist/bin/next","dev","--hostname","127.0.0.1","--port",String(port)]);
+  web=run(["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)]);
   let ready=false;for(let i=0;i<400&&web.exitCode===null;i++){try{if((await fetch(base+"/api/health")).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(ready,logs);
   for(const user of Object.values(users)){
     const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});
@@ -205,7 +205,8 @@ try{
   const sources=new Set(active.map(m=>m.sourceIssueId));assert.equal(sources.size,active.length);assert.ok(active.every(m=>!sources.has(m.targetIssueId)));
   const originals=new Map(reportBefore.map(r=>[r.data.id,r.data]));
   for(const {data} of await reportSnapshot())if(originals.has(data.id))assert.deepEqual(data,originals.get(data.id));
-  await writeFile(resolve("../merge-api-verification.json"),JSON.stringify({checks,scope:"Real merge/reverse/review APIs, Better Auth, PostgreSQL 17, real evidence image uploads; Candidate capture proxy forwards every request to real E5 FastAPI; model version, IDs and top5 checked"},null,2));
+  await mkdir("test-results/cp2-ai",{recursive:true});
+  await writeFile(resolve("test-results/cp2-ai/results.json"),JSON.stringify({checks,scope:"Real merge/reverse/review APIs, Better Auth, PostgreSQL 17, real evidence image uploads; Candidate capture proxy forwards every request to real E5 FastAPI; model version, IDs and top5 checked"},null,2));
   console.log(`PASS merge API: ${checks.length} groups; active graph remains a one-level star and original Reports are unchanged.`);
 }catch(error){
   console.error((error?.stack||String(error)).replaceAll(password,"[test-password]").replaceAll(dbPassword,"[db-password]"));

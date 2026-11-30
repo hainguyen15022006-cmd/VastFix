@@ -2,7 +2,7 @@ import { issueStatuses, type IssueStatus } from "./manager-issues";
 
 export type WorkflowPhoto = { photoId: string; url: string };
 export type WorkflowReport = { reportId: string; issueId: string; description: string; locationLabel: string; location?: { kind: string; detail: string | null; latitude: number | null; longitude: number | null; snapshot: Record<string, unknown> | null }; submittedAt: string; photos: WorkflowPhoto[] };
-export type WorkflowEvent = { id: string; eventType: string; actorUserId: string | null; occurredAt: string; details: Record<string, string | null>; evidencePhotos: WorkflowPhoto[] };
+export type WorkflowEvent = { id: string; eventType: string; actorUserId: string | null; actorName?: string; occurredAt: string; details: Record<string, string | null>; evidencePhotos: WorkflowPhoto[] };
 export type ActiveMerge = { id: string; mergeId: string; sourceIssueId: string; targetIssueId: string; mergedAt: string; reason: string };
 export type ManagerDetail = {
   id: string; originReportId: string; status: IssueStatus; categoryCode: string | null;
@@ -22,6 +22,12 @@ const stringOrNull = (value: unknown): value is string | null => typeof value ==
 const dateOrNull = (value: unknown): value is string | null => value === null || (typeof value === "string" && Number.isFinite(Date.parse(value)));
 const photos = (value: unknown): value is WorkflowPhoto[] => Array.isArray(value) && value.every(p => record(p) && typeof p.photoId === "string" && p.url === `/api/photos/${p.photoId}`);
 
+const location = (value: unknown) => value === undefined || (record(value)
+  && ["INDOOR", "OUTDOOR"].includes(value.kind as string) && stringOrNull(value.detail)
+  && (value.latitude === null || (typeof value.latitude === "number" && Number.isFinite(value.latitude)))
+  && (value.longitude === null || (typeof value.longitude === "number" && Number.isFinite(value.longitude)))
+  && (value.snapshot === null || record(value.snapshot)));
+
 export function isManagerDetail(value: unknown): value is ManagerDetail {
   if (!record(value) || typeof value.id !== "string" || typeof value.originReportId !== "string"
     || !issueStatuses.includes(value.status as IssueStatus) || !stringOrNull(value.categoryCode)
@@ -31,9 +37,9 @@ export function isManagerDetail(value: unknown): value is ManagerDetail {
     || !Number.isInteger(value.version) || (value.version as number) < 0 || typeof value.reviewRequired !== "boolean"
     || !stringOrNull(value.mergedIntoIssueId) || !Array.isArray(value.reports) || !Array.isArray(value.history)) return false;
   return value.reports.every(report => record(report) && typeof report.reportId === "string" && typeof report.issueId === "string"
-    && typeof report.description === "string" && typeof report.locationLabel === "string" && dateOrNull(report.submittedAt) && report.submittedAt !== null && photos(report.photos))
+    && typeof report.description === "string" && typeof report.locationLabel === "string" && location(report.location) && dateOrNull(report.submittedAt) && report.submittedAt !== null && photos(report.photos))
     && value.history.every(event => record(event) && typeof event.id === "string" && typeof event.eventType === "string"
-      && stringOrNull(event.actorUserId) && dateOrNull(event.occurredAt) && event.occurredAt !== null
+      && stringOrNull(event.actorUserId) && (event.actorName === undefined || typeof event.actorName === "string") && dateOrNull(event.occurredAt) && event.occurredAt !== null
       && record(event.details) && Object.values(event.details).every(stringOrNull) && photos(event.evidencePhotos));
 }
 

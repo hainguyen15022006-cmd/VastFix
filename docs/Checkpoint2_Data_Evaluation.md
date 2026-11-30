@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # Báo cáo CP2 — Audit dữ liệu, gán nhãn và đánh giá AI
 
 **Công Thành · 29/11/2026 · nhánh `feat/cp2-evaluation-pilot`**

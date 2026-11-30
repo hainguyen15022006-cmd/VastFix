@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # Sơn · Checkpoint 2, phần 23–24/11/2026
 
 Nhánh: `feat/cp2-manager-workflow-ui`, tách từ `main` CP1. Phạm vi SO-01 và SO-02. Bản API tham chiếu là tài liệu **đề xuất** trên `origin/feat/cp2-workflow-api` commit `11809a6`; kế hoạch CP2 không tự xác nhận contract đã khóa. Không đổi schema/API của người khác.

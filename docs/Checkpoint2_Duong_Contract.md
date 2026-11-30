@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # CP2 - contract frontend Dương sau khi ghép GitHub
 
 Ngày 30/11/2026. Thay thế bản DTO đề xuất trước đó. Đã ghép `origin/feat/cp2-manager-workflow-ui` tại `6576c42`, bao gồm backend workflow Chúc `11809a6` và storage/merge Hải Anh `80fbe7b`. Không thay tên field hoặc response API của các bạn.

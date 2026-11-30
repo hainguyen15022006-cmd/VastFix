@@ -1,3 +1,5 @@
+> Bàn giao cá nhân tại thời điểm nộp; trạng thái tích hợp hiện tại và phần đã sửa nằm trong [finircp2](Checkpoint2_Final_Handoff.md) và [kết quả cuối](Checkpoint2_Final_Verification.md). Các câu “chưa push/chưa ghép” bên dưới là lịch sử.
+
 # Dương CP2 - kiểm chứng sau khi cập nhật GitHub
 
 Ngày 30/11/2026, Asia/Saigon. Thay thế báo cáo cũ chỉ có fixture và thiếu backend. Nhánh local feat/duong-reporter-frontend, nền merge c42b523. Không dùng kết quả QA của người khác như kết quả tự chạy.

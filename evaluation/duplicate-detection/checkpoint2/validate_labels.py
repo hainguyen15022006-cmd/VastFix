@@ -67,9 +67,21 @@ def validate_workflow(assignments_rows, pilot, raw_files=(), adjudication_rows=(
     unassigned_pilot_clusters = sorted(cluster_ids - {
         cid for cid, assignment in assignments.items() if assignment["status"] == "ASSIGNED"
     })
+    expected_pairs = set()
+    if len(case_map) != len(pilot.get("cases", [])):
+        errors.append({"code": "DUPLICATE_CASE_ID"})
+    for case_id, case in case_map.items():
+        qid = case.get("query_id")
+        cid = report_cluster.get(qid)
+        candidates = case.get("candidate_ids", [])
+        if cid is None or len(candidates) != len(set(candidates)) or qid in candidates or not candidates or any(c not in report_ids for c in candidates):
+            errors.append({"code": "INVALID_CASE_REFERENCES", "case_id": case_id})
+            continue
+        expected_pairs.update((cid, case_id, qid, candidate) for candidate in candidates)
     raw_by_pair = defaultdict(dict)
     label_counts = defaultdict(int)
     incomplete_pairs = []
+    final_labels = {}
     raw_count = 0
 
     for path, rows in raw_files:
@@ -97,6 +109,8 @@ def validate_workflow(assignments_rows, pilot, raw_files=(), adjudication_rows=(
             raw_count += 1
             if not timestamp_ok(row["reviewed_at"]):
                 errors.append({"file": str(path), "line": line, "code": "INVALID_REVIEW_TIMESTAMP"})
+            if not row["reason"].strip():
+                errors.append({"file": str(path), "line": line, "code": "LABEL_REASON_REQUIRED"})
             if label not in LABELS:
                 errors.append({"file": str(path), "line": line, "code": "INVALID_LABEL", "label": label})
             assignment = assignments.get(cid)
@@ -130,9 +144,15 @@ def validate_workflow(assignments_rows, pilot, raw_files=(), adjudication_rows=(
             r1, r2 = sorted(labels)
             if labels[r1]["label"] != labels[r2]["label"]:
                 disagreements[key] = {"reviewers": {r1, r2}, "labels": {r1: labels[r1]["label"], r2: labels[r2]["label"]}}
-        elif assignment and labels:
-            incomplete_pairs.append({"key": key, "received_reviewers": sorted(labels),
-                                     "required_reviewers": sorted(assignment["reviewers"])})
+            else:
+                final_labels[key] = {"label": labels[r1]["label"], "reason": labels[r1]["reason"], "reviewers": [r1, r2]}
+    # Cover every declared pair, including pairs/cases absent from ALL raw files.
+    for key in sorted(expected_pairs):
+        assignment = assignments.get(key[0])
+        received = set(raw_by_pair.get(key, {}))
+        required = assignment["reviewers"] if assignment else set()
+        if not required or received != required:
+            incomplete_pairs.append({"key": key, "received_reviewers": sorted(received), "required_reviewers": sorted(required)})
 
     adjudicated = set()
     for line, row in enumerate(adjudication_rows, 2):
@@ -161,10 +181,25 @@ def validate_workflow(assignments_rows, pilot, raw_files=(), adjudication_rows=(
         if key in adjudicated:
             errors.append({"line": line, "code": "DUPLICATE_ADJUDICATION", "key": key})
         adjudicated.add(key)
+        final_labels[key] = {"label": row["final_label"].strip().upper(), "reason": row["reason"].strip(), "reviewers": [r1, r2]}
+        if not row["reason"].strip():
+            errors.append({"line": line, "code": "ADJUDICATION_REASON_REQUIRED", "key": key})
 
     pending = [key for key in disagreements if key not in adjudicated]
     unreviewed_cases = sorted(case_id for case_id, case in case_map.items()
                               if case.get("label_status") not in {"HUMAN_REVIEWED", "UNCERTAIN"})
+    for case_id, case in case_map.items():
+        if case.get("label_status") not in {"HUMAN_REVIEWED", "UNCERTAIN"}:
+            continue
+        declared = case.get("expected_relationships", [])
+        mapping = {row["candidate_id"]: row.get("label") for row in declared}
+        if len(mapping) != len(declared) or set(mapping) != set(case.get("candidate_ids", [])):
+            errors.append({"code": "FINAL_RELATIONSHIPS_INCOMPLETE", "case_id": case_id})
+        for candidate_id, label in mapping.items():
+            key = (report_cluster.get(case.get("query_id")), case_id, case.get("query_id"), candidate_id)
+            resolved = final_labels.get(key)
+            if resolved is None or resolved["label"] != label:
+                errors.append({"code": "FINAL_LABEL_MISMATCH", "case_id": case_id, "candidate_id": candidate_id})
     readiness = "READY_FOR_EVALUATION"
     if (errors or not cluster_ids or not case_map or unassigned_pilot_clusters or not raw_by_pair
         or incomplete_pairs or pending or unreviewed_cases):
@@ -173,7 +208,8 @@ def validate_workflow(assignments_rows, pilot, raw_files=(), adjudication_rows=(
         "status": "VALID" if not errors else "INVALID",
         "readiness": readiness,
         "assignment_count": len(assignments), "pilot_cluster_count": len(cluster_ids),
-        "raw_label_count": raw_count, "raw_label_distribution": dict(label_counts),
+        "raw_label_count": raw_count, "expected_pair_count": len(expected_pairs),
+        "resolved_pairs": [dict(cluster_id=k[0], case_id=k[1], query_id=k[2], candidate_id=k[3], **value) for k, value in sorted(final_labels.items())], "raw_label_distribution": dict(label_counts),
         "unassigned_pilot_clusters": unassigned_pilot_clusters,
         "unreviewed_or_unresolved_cases": unreviewed_cases,
         "incomplete_independent_pairs": incomplete_pairs,
