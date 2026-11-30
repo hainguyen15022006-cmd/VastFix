@@ -18,10 +18,19 @@
     "db:seed": "tsx database-starter/prisma/seed.ts",
     "db:verify": "tsx database-starter/scripts/verify.ts",
     "db:studio": "prisma studio --config database-starter/prisma7.config.ts",
+    "demo:env": "node scripts/setup-auth-env.mjs && node scripts/setup-demo-env.mjs",
+    "stack:up": "docker compose up -d --build --wait",
+    "stack:ps": "docker compose ps -a",
+    "stack:logs": "docker compose logs --tail=100",
+    "stack:down": "docker compose down",
+    "check:integration": "node --env-file=.env scripts/check-integration.mjs",
     "auth:bootstrap-manager": "tsx scripts/bootstrap-manager.ts",
     "auth:setup": "node scripts/setup-auth-env.mjs",
     "test:ui": "playwright test",
-    "test:reporter-flow": "node scripts/check-reporter-flow.mjs"
+    "test:reporter-flow": "node scripts/check-reporter-flow.mjs",
+    "check:stack-browser": "node --env-file=.env scripts/check-stack-browser.mjs --write",
+    "test:photos": "node scripts/check-photo-api.mjs",
+    "test:merges": "node scripts/check-merge-api.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -34,7 +43,8 @@
     "pg": "^8.16.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

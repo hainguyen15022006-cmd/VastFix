@@ -2,7 +2,16 @@
 
 VastFix is a proposed web application for reporting and resolving campus infrastructure issues. It is the final-year group project of seven Information and Communication Technology students at the University of Science and Technology of Hanoi (USTH) for the 2026–2027 academic year.
 
-**Branch status:** Checkpoint 1 reporter and manager interfaces are integrated with the reporting APIs and authentication foundation. The target submission date is **12 January 2027**.
+**Project status:** Checkpoint 1 reporter and manager interfaces are integrated with the reporting APIs, authentication foundation and FastAPI duplicate-ranking service. The target submission date is **12 January 2027**.
+
+## Checkpoint 2 backend on this branch
+
+Private photo uploads/authorized reads and merge/reverse/review APIs are implemented on `feat/cp2-photo-storage`, building on Chúc’s workflow API. Report originals and submitted photos remain unchanged during merges. Backend checks cover real auth/database/files, concurrent actions and restored-source review. Full CP2 frontend integration is still pending.
+
+- [Backend contract](docs/Checkpoint2_Backend_Contract.md)
+- [Team handoff and demo scenarios](docs/Checkpoint2_Backend_Handoff.md)
+- [ERD and state model](docs/Checkpoint2_ERD_State.md)
+- [Photo API](docs/Photo_API_CP2.md)
 
 ## Problem
 
@@ -61,8 +70,9 @@ The Checkpoint 1 database foundation is in [`database-starter/`](database-starte
 - [Local verification results](database-starter/VERIFICATION.md)
 - [Approved API contract v1](docs/VastFix_API_Contract_v1_Da_chot_2026-11-16.md)
 - [Report-Issue design](docs/VastFix_Report_Issue_ERD_Draft_2026-11-11.md)
+- [Checkpoint 1 FastAPI service and duplicate-ranking spike](ai-service/README.md)
 
-The web API, authentication, runtime authorization, AI service, and merge/unmerge operations are not implemented in this database starter.
+The FastAPI service runs separately from the database starter. It consumes candidate reports selected by the Next.js backend.
 
 ## Local web foundation
 
@@ -82,3 +92,30 @@ Dương's reporting form is available at `/vi/reports/new` and `/en/reports/new`
 - [Sơn: shared components and original frontend handoff](docs/Son_Frontend_Handoff.md)
 
 Build with `npm run build`; run browser checks with `npm run test:ui` and the isolated PostgreSQL integration with `npm run test:reporter-flow`. See the handoff for prerequisites. The integration harness uses fixture AI responses and does not assess ranking quality. Existing v1 report payloads, schema and seed are unchanged by the reporter feature.
+
+## Shared stack (Docker Compose)
+
+`npm run stack:up` builds and starts PostgreSQL, migrations and seed, Mailpit, the FastAPI service and the web app; `npm run check:integration` runs the end-to-end checks. See [Hoang_Anh_Checkpoint1.md](docs/Hoang_Anh_Checkpoint1.md).
+
+
+## Integrated checkpoint fixes 22 November 2026
+
+The shared branch includes every member's implementation and the independent evaluation dataset. See [the integration verification record](docs/Checkpoint1_Integration_Verification_2026-11-22.txt) for the integration checks. The AI label review and remaining uncertain cases are recorded below.
+
+From the repository root with Node 24 and Docker Desktop running:
+
+```sh
+npm ci
+npm run demo:env
+npm run stack:up
+npm run check:integration -- --fallback --auth
+npm run check:stack-browser
+```
+
+The browser check requires Chrome (or `PLAYWRIGHT_CHANNEL=chromium` with Playwright Chromium installed). It creates a verified synthetic reporter and marked test reports, including more than 25 reports to check pagination, on the local stack. It verifies the actual Docker UI with FastAPI and PostgreSQL; the manager uses the explicit local demo session. Use a dedicated local test stack when keeping demo data clean matters. `STACK_DATABASE_URL`, `WEB_URL`, `MAIL_URL`, and the `VASTFIX_*_PORT` variables support separate test ports.
+
+The Docker development server uses Webpack and explicitly permits the loopback dev origin. Demo authentication retains the development-only and loopback checks. Auth fields remain disabled until the client is ready, and native fallback uses POST. The checkpoint queue shows SUBMITTED issues, supports loading subsequent pages, and localizes system location labels with optional `locale=vi|en`; report descriptions stay unchanged.
+
+The repeatable seed now includes H2-03, the difficult H2-04 negative, and a different-floor plumbing negative TAP-1. A1 and these locations/categories are fictional demo catalogs, not an approved campus inventory.
+
+[Independent evaluation data and instructions](evaluation/duplicate-detection/README.md) include reproducible baseline/E5 outputs and a pinned model manifest. The generated source remains provisional/uncertain. A separate AI label review dated 23 November records 14 AI_REVIEWED cases and eight UNCERTAIN cases; no human approval is inferred. See [the complete label review](evaluation/duplicate-detection/AI_Label_Review_2026-11-23.txt).
