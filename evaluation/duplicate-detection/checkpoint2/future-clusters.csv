@@ -1,0 +1,23 @@
+cluster_theme,data_origin,scope,hard_negative,priority,status
+Ceiling light outage,observed-or-scenario,Specific luminaire and exact corridor zone,Adjacent luminaire with same symptom,high,PROPOSED_NOT_COLLECTED
+Light flicker versus outage,observed-or-scenario,Same luminaire symptom progression and repair history,Another luminaire in same area,high,PROPOSED_NOT_COLLECTED
+Door hinge loose,observed-or-scenario,Door leaf and hinge identifier,Lock/latch fault on same door,high,PROPOSED_NOT_COLLECTED
+Door closer weak,observed-or-scenario,Door identifier and closing behavior,Door lock fault,medium,PROPOSED_NOT_COLLECTED
+Window latch jam,observed-or-scenario,Window identifier and room,Glass crack on nearby window,medium,PROPOSED_NOT_COLLECTED
+Socket without power,observed-or-scenario,Socket and bench identifier,Indicator lamp fault with power present,high,PROPOSED_NOT_COLLECTED
+Network access point outage,observed-or-scenario,AP/SSID and coverage map,Nearby room using separate AP,high,PROPOSED_NOT_COLLECTED
+Projector no image,observed-or-scenario,Device identifier and tested input,Remote battery issue,high,PROPOSED_NOT_COLLECTED
+Air conditioner leak,observed-or-scenario,Unit identifier and water source,Noise from same unit,high,PROPOSED_NOT_COLLECTED
+Air conditioner noise,observed-or-scenario,Unit identifier and time/repair interval,Water leak from same unit,medium,PROPOSED_NOT_COLLECTED
+Tap leak,observed-or-scenario,Tap number and restroom,Adjacent tap leak,high,PROPOSED_NOT_COLLECTED
+Blocked floor drain,observed-or-scenario,Drain identifier and water spread,Leaking tap in same restroom,high,PROPOSED_NOT_COLLECTED
+Toilet flush fault,observed-or-scenario,Stall/toilet identifier,Nearby sink fault,medium,PROPOSED_NOT_COLLECTED
+Elevator button fault,observed-or-scenario,Elevator bank and button floor,Display fault in same lobby,medium,PROPOSED_NOT_COLLECTED
+Stairwell emergency light,observed-or-scenario,Stairwell and fixture identifier,Nearby corridor light,high,PROPOSED_NOT_COLLECTED
+Fire door does not close,observed-or-scenario,Door identifier and closer/hinge detail,Lock cylinder fault,high,PROPOSED_NOT_COLLECTED
+Roof leak recurrence,observed-or-scenario,Room below and rainfall/repair time,Separate plumbing leak in room,high,PROPOSED_NOT_COLLECTED
+Floor tile damage,observed-or-scenario,Tile row/room and hazard extent,Nearby wall crack,medium,PROPOSED_NOT_COLLECTED
+Waste overflow,observed-or-scenario,Bin location and collection time,Spill on nearby floor,medium,PROPOSED_NOT_COLLECTED
+Outdoor path lighting,observed-or-scenario,Post number and campus zone,Adjacent post with same symptom,medium,PROPOSED_NOT_COLLECTED
+Access reader failure,observed-or-scenario,Door/reader identifier and credential test,Door mechanical fault,medium,PROPOSED_NOT_COLLECTED
+Water pressure drop,observed-or-scenario,Building/floor/fixture scope and time,Single tap obstruction,high,PROPOSED_NOT_COLLECTED

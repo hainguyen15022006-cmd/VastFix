@@ -1,0 +1,21 @@
+{
+  "status": "OWNER_REPORTED_NOT_RERUN_IN_THIS_WORKSPACE",
+  "branch": "feat/cp2-ai-runtime",
+  "commit": "7e3dbc5e342a8da664e8c64296748f4ff4483959",
+  "evaluation_artifact": "ai-service/evaluation/checkpoint2/evaluation.json",
+  "evaluation_artifact_git_blob": "a742564236050a425f4f750e2d173b38280f0655",
+  "runtime_provenance_artifact": "ai-service/evaluation/checkpoint2/provenance.json",
+  "runtime_provenance_git_blob": "0e507f12b510dc92bf3ae2f416bdf24101f0402e",
+  "model_manifest_git_blob": "08abaea0fb38159eca16dd1dd30c24492c244a05",
+  "dataset_git_blob": "3210072f29c351c33c24ccf456f044ac0d436abf",
+  "model_version": "multilingual-e5-small-q8-v1",
+  "model_repository_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "threshold": 0.35,
+  "candidate_limit": 5,
+  "labels": "AI_REVIEWED only; 8 uncertain cases excluded; zero human-reviewed cases",
+  "queries": 9,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "mrr": 0.889,
+  "reproduction_note_vi": "Số liệu được đọc từ artifact Thành Lê trên commit đã pin; workspace này không có E5 model files hoặc dependencies embedding nên chưa chạy lại. Không gán kết quả này cho lượt thực thi local của Công Thành."
+}

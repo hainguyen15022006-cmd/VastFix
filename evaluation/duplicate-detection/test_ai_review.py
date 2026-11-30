@@ -10,7 +10,9 @@ from materialize_review import materialize
 
 
 def source_and_review():
-    return (HERE / "dataset.json").read_bytes(), json.loads((HERE / "label-review-2026-11-23.json").read_text(encoding="utf-8"))
+    return (HERE / "dataset.json").read_bytes(), json.loads(
+        (HERE / "label-review-2026-11-23.json").read_text(encoding="utf-8")
+    )
 
 
 def test_review_is_reproducible_and_preserves_all_original_reports():

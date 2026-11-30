@@ -1,0 +1,451 @@
+{
+  "schema_version": 2,
+  "seed": "vastfix-cp2-cluster-split-v1",
+  "algorithm": "sha256(seed + cluster_id), first 32 bits modulo 100; 0-59 train, 60-79 tuning, 80-99 evaluation",
+  "minimum_evaluation_human_queries": 20,
+  "source_notice": "Split by cluster. CP1 is synthetic/AI-reviewed; a pilot split is valid only with independent HUMAN_REVIEWED cases.",
+  "cluster_grouping_field": "incident_key",
+  "cluster_assignments": {
+    "train": [
+      "ac_noise",
+      "door",
+      "door2",
+      "drain",
+      "gate_light",
+      "hall_dirty",
+      "hall_wet",
+      "light03_a2",
+      "light03_flicker",
+      "light03_floor3",
+      "light03_oct",
+      "light04_nov",
+      "projector",
+      "socket",
+      "tap2",
+      "wifi",
+      "wifi_room102",
+      "yard_puddle"
+    ],
+    "tuning": [
+      "ac_leak",
+      "isolated",
+      "light03_nov",
+      "projector_remote",
+      "yard_litter"
+    ],
+    "evaluation": [
+      "gate_camera",
+      "tap",
+      "unknown"
+    ]
+  },
+  "cluster_counts": {
+    "train": 18,
+    "tuning": 5,
+    "evaluation": 3
+  },
+  "split_summary": {
+    "train": {
+      "cases": 9,
+      "candidate_count_after_split": 18,
+      "candidate_count_before_split": 24,
+      "cross_split_candidate_count": 6,
+      "positive_queries_with_candidates": 5,
+      "positive_candidate_count": 6,
+      "label_status_UNCERTAIN": 3,
+      "human_reviewed_eligible_queries": 0,
+      "human_reviewed_eligible_candidates": 0,
+      "label_status_AI_REVIEWED": 6
+    },
+    "tuning": {
+      "cases": 11,
+      "candidate_count_after_split": 11,
+      "candidate_count_before_split": 32,
+      "cross_split_candidate_count": 21,
+      "positive_queries_with_candidates": 3,
+      "positive_candidate_count": 7,
+      "label_status_UNCERTAIN": 4,
+      "human_reviewed_eligible_queries": 0,
+      "human_reviewed_eligible_candidates": 0,
+      "label_status_AI_REVIEWED": 7
+    },
+    "evaluation": {
+      "cases": 2,
+      "candidate_count_after_split": 1,
+      "candidate_count_before_split": 5,
+      "cross_split_candidate_count": 4,
+      "positive_queries_with_candidates": 1,
+      "positive_candidate_count": 1,
+      "label_status_AI_REVIEWED": 1,
+      "human_reviewed_eligible_queries": 0,
+      "human_reviewed_eligible_candidates": 0,
+      "label_status_UNCERTAIN": 1
+    }
+  },
+  "excluded_case_counts_by_reason": {
+    "train": {
+      "UNCERTAIN_EXCLUDED": 3,
+      "NEGATIVE_ONLY_NO_POSITIVE_RANKING_METRIC": 1
+    },
+    "tuning": {
+      "UNCERTAIN_EXCLUDED": 4,
+      "NO_CANDIDATES_AFTER_SPLIT": 4
+    },
+    "evaluation": {
+      "UNCERTAIN_EXCLUDED": 1
+    }
+  },
+  "evaluation_sufficient": false,
+  "warnings": [
+    "Insufficient human-labeled evaluation queries: 0 < 20."
+  ],
+  "cases": [
+    {
+      "case_id": "C01",
+      "split": "tuning",
+      "query_id": "feb34570-3dc7-5a10-bcf2-8d3fa299e826",
+      "candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0",
+        "cf6ee5b8-72de-5e97-a295-a61ef2d27c69"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C02",
+      "split": "tuning",
+      "query_id": "52f99590-f71d-5959-a677-f644b18cc192",
+      "candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e",
+        "feb34570-3dc7-5a10-bcf2-8d3fa299e826"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0"
+      ],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C03",
+      "split": "tuning",
+      "query_id": "cb83d961-8eeb-551c-92be-94a8f9ece522",
+      "candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e",
+        "feb34570-3dc7-5a10-bcf2-8d3fa299e826",
+        "ca025e8a-5069-5cb8-a89b-3d3b75f70ef8"
+      ],
+      "candidate_count": 3,
+      "excluded_candidate_ids": [
+        "fdf19fc4-ae1a-5bfa-b9e5-87184c412620",
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0"
+      ],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C04",
+      "split": "tuning",
+      "query_id": "cb83d961-8eeb-551c-92be-94a8f9ece522",
+      "candidate_ids": [],
+      "candidate_count": 0,
+      "excluded_candidate_ids": [
+        "fdf19fc4-ae1a-5bfa-b9e5-87184c412620",
+        "46a20995-ff82-5251-89a4-d5fc88217f25"
+      ],
+      "exclusion_reason": "NO_CANDIDATES_AFTER_SPLIT",
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C05",
+      "split": "tuning",
+      "query_id": "feb34570-3dc7-5a10-bcf2-8d3fa299e826",
+      "candidate_ids": [],
+      "candidate_count": 0,
+      "excluded_candidate_ids": [
+        "3fee1d06-d73e-5a67-b9e1-8e57964e03e9",
+        "181fdb27-a919-5fc4-9eb3-ec788e15749f",
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0"
+      ],
+      "exclusion_reason": "NO_CANDIDATES_AFTER_SPLIT",
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C06",
+      "split": "train",
+      "query_id": "4af9e271-8ec3-57a5-9c1b-1489f4bec8dd",
+      "candidate_ids": [
+        "07bbcc1c-138d-553c-992f-c0cf50ef20bd"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "e59f6bb1-7d70-5d4b-82d1-8c5549d4df95",
+        "ad4aa8b1-773a-5ec8-bdec-594dce4bf0d0"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C07",
+      "split": "tuning",
+      "query_id": "8bc268fc-c3da-5358-be80-9f886f149566",
+      "candidate_ids": [
+        "ad4aa8b1-773a-5ec8-bdec-594dce4bf0d0"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "fc7f1417-7899-57f6-bafa-2b623bdd8713",
+        "07bbcc1c-138d-553c-992f-c0cf50ef20bd"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C08",
+      "split": "evaluation",
+      "query_id": "1498ed8c-834d-55aa-8b0e-0e2aba5a41c6",
+      "candidate_ids": [
+        "64c33cc9-059a-5d75-a302-ac2dc2e9bc24"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "0c5568ce-77b4-5e1d-9d08-9481af725eb2",
+        "ed9f3912-6478-5926-9446-13754b72a8e8"
+      ],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C09",
+      "split": "train",
+      "query_id": "bab6bc16-9918-50ec-8090-f6cfdeca8778",
+      "candidate_ids": [
+        "fe48db08-f8f6-5e8f-9853-7adffcb404bd",
+        "7674a2f3-2b56-50f2-9924-61248b11436a",
+        "1bce4f29-0f3c-5698-86df-2c0e56293983"
+      ],
+      "candidate_count": 3,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C10",
+      "split": "train",
+      "query_id": "c25a8726-7083-505f-9c6e-a859bd9615a8",
+      "candidate_ids": [
+        "1bce4f29-0f3c-5698-86df-2c0e56293983",
+        "c60abaeb-e665-5a18-ae2f-06b04888c014"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C11",
+      "split": "train",
+      "query_id": "dafb2c78-d3d2-5faf-83e8-44f497f94a0b",
+      "candidate_ids": [
+        "55c5d03b-14ab-57f3-82a6-6e6137877751",
+        "eca5f681-18e2-5477-9bad-ff13ae33d164"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [
+        "ea81f9a4-8ba7-584e-952e-580d3829db7d"
+      ],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C12",
+      "split": "train",
+      "query_id": "6a11a401-de25-567b-9f89-df888c41ea1e",
+      "candidate_ids": [
+        "eca5f681-18e2-5477-9bad-ff13ae33d164"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "f6924e13-16e7-58d3-9194-24b6e9b5e410",
+        "ea81f9a4-8ba7-584e-952e-580d3829db7d"
+      ],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C13",
+      "split": "train",
+      "query_id": "23662ddf-ef86-5691-affa-0ea84294e334",
+      "candidate_ids": [
+        "f8174fcf-e336-5769-96eb-383e63e55ab1",
+        "ef62cd04-0faf-5235-929b-fc3a34aba3e2"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C14",
+      "split": "tuning",
+      "query_id": "f4cb4b72-fda3-5303-88e7-0e350952a5a3",
+      "candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0",
+        "cf6ee5b8-72de-5e97-a295-a61ef2d27c69"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C15",
+      "split": "tuning",
+      "query_id": "6b1abeaa-866a-5a96-bc2d-b7e776a01558",
+      "candidate_ids": [],
+      "candidate_count": 0,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": "NO_CANDIDATES_AFTER_SPLIT",
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C16",
+      "split": "evaluation",
+      "query_id": "c7677a7b-95a8-5246-bb84-b906b216a6be",
+      "candidate_ids": [],
+      "candidate_count": 0,
+      "excluded_candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e",
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C17",
+      "split": "tuning",
+      "query_id": "feb34570-3dc7-5a10-bcf2-8d3fa299e826",
+      "candidate_ids": [],
+      "candidate_count": 0,
+      "excluded_candidate_ids": [
+        "fdf19fc4-ae1a-5bfa-b9e5-87184c412620",
+        "46a20995-ff82-5251-89a4-d5fc88217f25"
+      ],
+      "exclusion_reason": "NO_CANDIDATES_AFTER_SPLIT",
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C18",
+      "split": "tuning",
+      "query_id": "cb83d961-8eeb-551c-92be-94a8f9ece522",
+      "candidate_ids": [
+        "ca025e8a-5069-5cb8-a89b-3d3b75f70ef8",
+        "d56063f7-6c42-52a6-a35e-646807fb544e"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C19",
+      "split": "train",
+      "query_id": "0342886c-1c44-590f-8a91-e6eafc0bf86d",
+      "candidate_ids": [
+        "07bbcc1c-138d-553c-992f-c0cf50ef20bd",
+        "fc7f1417-7899-57f6-bafa-2b623bdd8713"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [
+        "ad4aa8b1-773a-5ec8-bdec-594dce4bf0d0"
+      ],
+      "exclusion_reason": "NEGATIVE_ONLY_NO_POSITIVE_RANKING_METRIC",
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C20",
+      "split": "tuning",
+      "query_id": "feb34570-3dc7-5a10-bcf2-8d3fa299e826",
+      "candidate_ids": [
+        "d56063f7-6c42-52a6-a35e-646807fb544e"
+      ],
+      "candidate_count": 1,
+      "excluded_candidate_ids": [
+        "3fee1d06-d73e-5a67-b9e1-8e57964e03e9",
+        "181fdb27-a919-5fc4-9eb3-ec788e15749f",
+        "b027c2f4-a43e-577d-9afd-9cba4b8415c0",
+        "cf6ee5b8-72de-5e97-a295-a61ef2d27c69",
+        "f8174fcf-e336-5769-96eb-383e63e55ab1"
+      ],
+      "exclusion_reason": "UNCERTAIN_EXCLUDED",
+      "label_status": "UNCERTAIN",
+      "eligible_positive_query": false
+    },
+    {
+      "case_id": "C21",
+      "split": "train",
+      "query_id": "d2d96a50-6206-580c-8e2f-de7a0b3e6a29",
+      "candidate_ids": [
+        "c25a8726-7083-505f-9c6e-a859bd9615a8",
+        "1bce4f29-0f3c-5698-86df-2c0e56293983",
+        "c60abaeb-e665-5a18-ae2f-06b04888c014"
+      ],
+      "candidate_count": 3,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    },
+    {
+      "case_id": "C22",
+      "split": "train",
+      "query_id": "d2d96a50-6206-580c-8e2f-de7a0b3e6a29",
+      "candidate_ids": [
+        "c25a8726-7083-505f-9c6e-a859bd9615a8",
+        "c60abaeb-e665-5a18-ae2f-06b04888c014"
+      ],
+      "candidate_count": 2,
+      "excluded_candidate_ids": [],
+      "exclusion_reason": null,
+      "label_status": "AI_REVIEWED",
+      "eligible_positive_query": true
+    }
+  ],
+  "model_input_fields": [
+    "query description/category/location/time",
+    "eligible candidate IDs/descriptions/category/location/time"
+  ],
+  "forbidden_model_fields": [
+    "incident_key",
+    "cluster_id",
+    "labels",
+    "reviewer",
+    "adjudication",
+    "source provenance"
+  ]
+}

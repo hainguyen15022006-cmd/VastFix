@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NOT_SUBMITTED",
+  "provenance": "ASSISTANT_GENERATED_SCENARIO_DRAFT_2026-11-29",
+  "notice_vi": "Ba scenario giả lập để Công Thành xem xét. Không phải quan sát thực, chưa xác minh vị trí/thiết bị, chưa được reviewer gán nhãn và không tính vào pilot hoặc chỉ số.",
+  "clusters": [
+    {
+      "cluster_id": "CT-CP2-SCENARIO-01",
+      "object_or_incident": "Scenario: cửa phòng học bị xệ do bản lề dưới lỏng",
+      "location": {"kind": "INDOOR", "building": "A1 (giả lập)", "floor": "2 (giả lập)", "area": "phòng 205 (giả lập)", "detail": "cửa phòng 205"},
+      "source": "Assistant-generated scenario; no field observation",
+      "observed_at": null,
+      "data_origin": "scenario",
+      "author": "Assistant draft for Công Thành review",
+      "independent_reviewers": [],
+      "adjudicator": null,
+      "collection_status": "DRAFT",
+      "verification_status": "NOT_VERIFIED",
+      "descriptions": [
+        {"report_id": "CT-CP2-SCENARIO-01-VI-1", "description": "Cửa phòng 205 bị xệ, bản lề dưới có vẻ lỏng.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-01-VI-2", "description": "Đóng cửa phòng 205 thấy cánh cửa lệch xuống.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-01-VI-3", "description": "Bản lề phía dưới cửa phòng 205 bị lung lay.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-01-VI-4", "description": "Cửa phòng học 205 khó khép vì cánh bị xệ.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-01-EN-1", "description": "The door to room 205 sags and its lower hinge seems loose.", "language": "en"}
+      ],
+      "difficult_negative": {"object_or_incident": "Scenario: tay nắm cùng cửa bị lỏng", "data_origin": "scenario", "label": "PENDING_INDEPENDENT_REVIEW"}
+    },
+    {
+      "cluster_id": "CT-CP2-SCENARIO-02",
+      "object_or_incident": "Scenario: ổ cắm điện bàn thực hành không cấp điện",
+      "location": {"kind": "INDOOR", "building": "A2 (giả lập)", "floor": "1 (giả lập)", "area": "phòng thực hành 101 (giả lập)", "detail": "ổ cắm S-01 bàn 3"},
+      "source": "Assistant-generated scenario; no field observation",
+      "observed_at": null,
+      "data_origin": "scenario",
+      "author": "Assistant draft for Công Thành review",
+      "independent_reviewers": [],
+      "adjudicator": null,
+      "collection_status": "DRAFT",
+      "verification_status": "NOT_VERIFIED",
+      "descriptions": [
+        {"report_id": "CT-CP2-SCENARIO-02-VI-1", "description": "Ổ cắm S-01 ở bàn 3 phòng thực hành không có điện.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-02-VI-2", "description": "Cắm thiết bị vào ổ S-01 bàn số 3 nhưng không lên nguồn.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-02-VI-3", "description": "Ổ điện S-01 tại bàn 3 bị mất điện.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-02-VI-4", "description": "Bàn 3 phòng lab, ổ cắm S-01 không hoạt động.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-02-EN-1", "description": "Outlet S-01 at bench 3 in the lab has no power.", "language": "en"}
+      ],
+      "difficult_negative": {"object_or_incident": "Scenario: đèn báo trên ổ cắm không sáng nhưng ổ vẫn cấp điện", "data_origin": "scenario", "label": "PENDING_INDEPENDENT_REVIEW"}
+    },
+    {
+      "cluster_id": "CT-CP2-SCENARIO-03",
+      "object_or_incident": "Scenario: cửa thoát hiểm đóng không kín do tay co thủy lực",
+      "location": {"kind": "INDOOR", "building": "B1 (giả lập)", "floor": "3 (giả lập)", "area": "hành lang phía đông (giả lập)", "detail": "cửa thoát hiểm E-03"},
+      "source": "Assistant-generated scenario; no field observation",
+      "observed_at": null,
+      "data_origin": "scenario",
+      "author": "Assistant draft for Công Thành review",
+      "independent_reviewers": [],
+      "adjudicator": null,
+      "collection_status": "DRAFT",
+      "verification_status": "NOT_VERIFIED",
+      "descriptions": [
+        {"report_id": "CT-CP2-SCENARIO-03-VI-1", "description": "Cửa thoát hiểm E-03 tầng 3 đóng lại rất chậm.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-03-VI-2", "description": "Tay co cửa E-03 bị yếu nên cửa không tự khép nhanh.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-03-VI-3", "description": "Cửa thoát hiểm hành lang phía đông đóng không kín.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-03-VI-4", "description": "Cửa E-03 bị giữ hé sau khi có người đi qua.", "language": "vi"},
+        {"report_id": "CT-CP2-SCENARIO-03-EN-1", "description": "Fire door E-03 in the east corridor does not close fully on its own.", "language": "en"}
+      ],
+      "difficult_negative": {"object_or_incident": "Scenario: chốt khóa cửa E-03 bị kẹt khi mở bằng chìa", "data_origin": "scenario", "label": "PENDING_INDEPENDENT_REVIEW"}
+    }
+  ]
+}

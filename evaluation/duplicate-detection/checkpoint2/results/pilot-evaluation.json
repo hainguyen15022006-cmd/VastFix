@@ -1,0 +1,17 @@
+{
+  "status": "NOT_RUN",
+  "dataset": "../dataset/pilot.json",
+  "dataset_version": "cp2-pilot-pending-contributions",
+  "reports": 0,
+  "clusters": 0,
+  "cases": 0,
+  "human_reviewed_cases": 0,
+  "metrics": {
+    "recall_at_3": null,
+    "recall_at_5": null,
+    "mrr": null,
+    "precision_at_threshold": null
+  },
+  "reason": "No verified team contributions or independent human labels/cases have been received.",
+  "synthetic_fixture_metrics_are_separate": true
+}
