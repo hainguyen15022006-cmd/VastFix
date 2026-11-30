@@ -1,59 +1,58 @@
-# Dương CP2 - kết quả kiểm chứng
+# Dương CP2 - kiểm chứng sau khi cập nhật GitHub
 
-Ngày 30/11/2026 (Asia/Saigon). Nền Git `e489814`; thay đổi CP2 local chưa commit.
-Môi trường: Windows, Node v24.21.0, npm 11.19.0, Next 16.4.6, Playwright dùng Chrome.
+Ngày 30/11/2026, Asia/Saigon. Thay thế báo cáo cũ chỉ có fixture và thiếu backend. Nhánh local feat/duong-reporter-frontend, nền merge c42b523. Không dùng kết quả QA của người khác như kết quả tự chạy.
 
-## Kết quả thực chạy
+## Remote đã kiểm bằng git fetch origin
 
-| Kiểm tra | Kết quả | Phạm vi |
+| Thành viên / nhánh | Commit remote | Kết quả kiểm tra |
 | --- | --- | --- |
-| `npm run typecheck` | PASS | Prisma generate + Next route types + TypeScript |
-| `npm run build`, cờ ảnh true | PASS | Build có frontend ảnh để kiểm thử fixture |
-| `PLAYWRIGHT_CHANNEL=chrome npm run test:ui` | PASS: **39/39**, 21.0 giây | 13 ca CP2 mới + 26 ca sẵn có; phần CP2 dùng API fixture |
-| Build mặc định, không đặt cờ ảnh | PASS | Build cuối đã trở lại chế độ tương thích backend CP1 không nhận photoIds |
-| `git diff --check` | PASS | Không lỗi whitespace |
-| `npm run test:reporter-flow` | FAIL ở harness, chưa chạy luồng | Lượt ngoài sandbox dừng ở `scripts/check-reporter-flow.mjs:155`: catch đọc `error.message` khi error undefined. Không đủ log để kết luận nguyên nhân khởi tạo PostgreSQL. Không tuyên bố DB/auth tích hợp đạt. |
+| Chúc - feat/cp2-workflow-api | [11809a6](https://github.com/hainguyen15022006-cmd/VastFix/commit/11809a6) | Staff list/detail/start/progress/submit, manager workflow đã có |
+| Hải Anh - feat/cp2-photo-storage | [80fbe7b](https://github.com/hainguyen15022006-cmd/VastFix/commit/80fbe7b) | Upload/read/delete draft, photoIds, merge/reverse/review đã có |
+| Sơn - feat/cp2-manager-workflow-ui | [6576c42](https://github.com/hainguyen15022006-cmd/VastFix/commit/6576c42) | Manager UI mới nhất, chứa backend trên; đã merge vào local |
+| Hoàng Anh - test/cp2-integration-qa | [a438978](https://github.com/hainguyen15022006-cmd/VastFix/commit/a438978) | Có QA/runbook/demo và bằng chứng Docker; đã đọc, không ghi đè UI Sơn mới bằng nhánh QA cũ hơn |
+| Thành Lê - feat/cp2-ai-runtime | [7e3dbc5](https://github.com/hainguyen15022006-cmd/VastFix/commit/7e3dbc5) | Có runtime CP2; nhánh riêng, chưa ghép trong tác vụ frontend này |
+| Công Thành - feat/cp2-evaluation-pilot | [1c421ab](https://github.com/hainguyen15022006-cmd/VastFix/commit/1c421ab) | Có pilot/labeling workflow; chưa xác nhận nhãn con người hoặc ghép vào nhánh Dương |
 
-Build/test trong sandbox Windows gặp lỗi junction Access denied hoặc không khởi động server. Đã chạy lại ngoài sandbox với quyền được cấp. Lượt UI đầu 34/37: 3 lỗi locator chọn thêm route announcer của Next.js; đã giới hạn locator vào main, bổ sung 2 ca, chạy lại đủ 39 ca đạt.
+Remote main còn ở 6e33c1b. Có code trên nhánh không đồng nghĩa đã merge main hoặc được supervisor nghiệm thu.
 
-## CP2 đã kiểm bằng fixture
+## Kết quả tự chạy trên máy này
 
-1. STAFF start chỉ gửi một POST dù double-click; expectedVersion đúng.
-2. Ghi tiến độ/vật tư giữ nguyên dấu, khoảng trắng và xuống dòng; dùng version mới sau response.
-3. Chặn nộp thiếu ảnh; upload đúng purpose/issueId; nộp đúng evidencePhotoIds; AWAITING_REVIEW khóa form, reload giữ trạng thái từ API fixture.
-4. 409 khóa ghi cho đến tải lại.
-5. 401 và 403 sau thao tác xóa chi tiết riêng tư.
-6. merged và reviewRequired khóa thao tác.
-7. Nhánh trả lại hiện lý do, ảnh cũ và history; giao diện English 390×844 không tràn ngang.
-8. Ảnh SVG/quá 5 MiB bị chặn; lỗi upload có retry; lỗi 422 giữ ghi chú và ảnh đã upload.
-9. Tải trang tiếp theo lỗi giữ bản ghi cũ; lỗi quyền khi tải tiếp xóa danh sách.
-10. Chi tiết REPORTER chỉ đọc; URL ảnh được dựng từ ID cùng origin; không có nút start/xóa ảnh gốc.
-11. Response sai kiểu version không mở hành động.
-12. Mất quyền ngay trong upload xóa dữ liệu công việc.
-13. Ảnh báo cáo: chặn gửi khi chưa upload; lỗi submit giữ bản nháp; gửi lại không upload ảnh lần hai.
+Windows, Node 24.21.0, Next 16.4.6, Chrome, PostgreSQL 17 riêng.
 
-## Bằng chứng giao diện
+| Kiểm tra | Kết quả |
+| --- | --- |
+| npm run typecheck | PASS trên code cuối |
+| npm run build | PASS trên code cuối, routes CP2 đầy đủ; upload bật mặc định |
+| npm run test:ui (67 ca) | 66 PASS; 1 ca manager reverse bị race trong test. Đã sửa expect thành expect.poll, chạy lại ca đó PASS. Không còn ca thất bại chưa xử lý. Đây là 67 ca được xác minh qua lượt đầy đủ + lượt chạy lại, không phải một lượt 67/67. |
+| node scripts/check-duong-cp2.mjs | **PASS 5 nhóm, DB/API/ảnh thật**; kết quả JSON đính kèm |
+| git diff --check | PASS |
 
-- `docs/evidence/cp2-duong-2026-11-30/staff-mobile-en-fixture.png`: STAFF trả lại, tiếng Anh, viewport 390px.
-- `docs/evidence/cp2-duong-2026-11-30/report-desktop-vi-fixture.png`: REPORTER chỉ đọc, desktop Việt.
+Các ca CP2 fixture kiểm payload theo contract thật, upload retry/delete draft, lỗi quyền, version, merged/reviewRequired, mobile, giữ bản nháp, không tái dùng ảnh đã submit khi mất response. Test manager reverse trước đây assert biến sent ngay sau click trong khi handler còn đọc detail; chờ điều kiện bằng expect.poll giải quyết race, không sửa backend để làm test qua.
 
-Đã mở xem cả hai ảnh: nội dung vừa chiều ngang, không chồng chữ. Ảnh hiện trạng là PNG trắng 1×1 trong test, không phải ảnh sửa chữa. Screenshot chỉ chứng minh bố cục; không chứng minh backend hoặc lưu ảnh thật.
+## Luồng tích hợp thật đã đạt
 
-## Chưa kiểm / blocker
+1. REPORTER gửi form có upload PNG qua backend storage thật; mở my-reports/detail, đọc ảnh. Người báo khác nhận 404 khi đoán Report ID hoặc Photo ID; danh sách chỉ có dữ liệu của mình; không phiên 401.
+2. MANAGER triage/assign qua API thật. STAFF B bị 404 với việc STAFF A; REPORTER không mở được staff API. STAFF A dùng UI bắt đầu, lưu progress/vật tư, reload kiểm DB giữ nội dung có dấu/xuống dòng.
+3. STAFF upload WORK_EVIDENCE và nộp qua UI; manager trả lại qua API. UI hiện reason/ảnh cũ; nộp lần hai tạo 2 event và 2 ảnh evidence, manager close. UI khóa sau đóng.
+4. REPORTER nhìn thấy CLOSED, ảnh gốc/description không đổi, evidence được đọc theo quyền; JSON không lộ staff ID hoặc ghi chú nội bộ. Manager reopen thu hồi quyền staff cũ với detail và ảnh, UI xóa nội dung.
+5. Gộp/hủy gộp qua API thật: my-reports chỉ hiện nguyên văn nguồn của mình, không lộ description đích của người khác; reverse cập nhật merged/reviewRequired. Tạo thêm dữ liệu qua API, list 25 mục và trang sau có đủ 27 Report của chủ sở hữu, không trùng và không lẫn Report khác. Query status sai bị 400.
 
-| Hạng mục | Trạng thái | Người cần tiếp nhận |
-| --- | --- | --- |
-| Contract được nhóm chốt; API my-reports/staff/upload/photo/report có ảnh | BLOCKED: chưa có trong checkout | Chúc + Hải Anh |
-| Luồng STAFF/REPORTER bằng tài khoản thật trên DB, manager return/close | NOT RUN | Hoàng Anh + BE + Sơn |
-| Quyền ảnh server, MIME signature, orphan cleanup, volume/restart | NOT RUN | Hải Anh + Hoàng Anh |
-| Hai phiên cạnh tranh, stale version tại DB, merge/unmerge và quyền ảnh sau reverse | NOT RUN | Chúc + Hải Anh + Hoàng Anh |
-| Test reporter-flow với PostgreSQL thử riêng | BLOCKED: harness lỗi như trên | Hoàng Anh |
-| Máy thứ hai, Safari, iOS/Android thật | NOT RUN | Hoàng Anh + Dương |
-| Video demo, người nhận xác nhận, merge bản chung | NOT DONE | Nhóm |
-| Nhãn độc lập/dữ liệu quan sát thực | NOT DONE | Dương + Công Thành |
+Tài khoản được seed đã xác minh trong DB thử, sau đó đăng nhập qua Better Auth thật; không dùng demo-session bypass. Không phải test email verification. Reporter/staff thao tác bằng Chrome; manager điều khiển qua API, không tuyên bố demo đủ ba UI. Ảnh là byte PNG synthetic màu xanh, không phải bằng chứng sửa thiết bị. AI tắt trong integration để kiểm report không bị chặn.
 
-Giới hạn: ảnh đã hiển thị không tự biến mất ngay khi vai đổi ở nơi khác; quyền đọc phải được server kiểm mỗi request và response ảnh phải no-store. Các lỗi 401/403 từ thao tác JSON/upload sẽ xóa nội dung. Chưa có polling/realtime thu hồi ảnh đang nằm trong bộ nhớ trình duyệt.
+## Bằng chứng
 
-## Chạy lại
+- [results.json](evidence/cp2-duong-2026-11-30/real/results.json): 5 nhóm PASS, timestamp, scope.
+- [staff-returned-mobile.png](evidence/cp2-duong-2026-11-30/real/staff-returned-mobile.png): STAFF thật sau trả lại, viewport 390px, không tràn ngang.
+- [reporter-closed-desktop.png](evidence/cp2-duong-2026-11-30/real/reporter-closed-desktop.png): REPORTER thật xem kết quả đóng và ảnh.
 
-Xem `Checkpoint2_Duong_Handoff.md`. Để test đủ 39 ca cần build với `NEXT_PUBLIC_CP2_UPLOADS_ENABLED=true`; ở build mặc định, ca upload báo cáo sẽ SKIP có lý do. Không coi SKIP là PASS. Fixture chỉ nằm trong Playwright, không có fallback mock trong frontend sản phẩm.
+Ảnh cũ có hậu tố fixture ở thư mục cha vẫn chỉ là kiểm thử mô phỏng. Không dùng chúng làm bằng chứng DB thật.
+
+## Còn giới hạn
+
+- Chưa push/PR, chưa merge main, chưa có người nhận nhóm xác nhận. API my-reports mới cần Chúc/Hải Anh review.
+- Chưa chạy Docker restart/volume, máy thứ hai, Safari hoặc điện thoại thật, tải lớn, toàn bộ suite backend merge/photo của nhóm. Không suy ra các kiểm tra này từ 5 nhóm integration.
+- Script reporter-flow cũ từng lỗi khởi chạy; không coi đã sửa hoặc chạy lại script đó. Script mới dùng cluster/cổng riêng và đã chạy được PostgreSQL thật.
+- Ảnh đang hiển thị không tự thu hồi khỏi bộ nhớ khi vai đổi ở tab khác; server kiểm quyền từng request. 401/403/404 từ thao tác/reload xóa dữ liệu chi tiết.
+- Video demo, contribution dữ liệu thực và nhãn độc lập vẫn cần Dương/nhóm thực hiện. Bản synthetic được gắn nhãn nguồn rõ.
+
+Xem Handoff để chạy lại và Contract để review API.

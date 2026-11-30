@@ -18,7 +18,7 @@ test("CP2 fixture: report photo is uploaded once and retained after rejected sub
   await page.route("**/api/uploads", r => {
     uploads++;
     expect(r.request().postData()).toContain('name="purpose"\r\n\r\nREPORT');
-    return r.fulfill({ status: 201, json: { photo: { id: receipt.report.id }, requestId } });
+    return r.fulfill({ status: 201, json: { photo: { photoId: receipt.report.id }, requestId } });
   });
   await page.route("**/api/reports", r => {
     submissions++;

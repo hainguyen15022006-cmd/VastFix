@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { act, getDetail, cp2Failure, uuid, Cp2Error, type Detail } from "@/lib/cp2-api";
 import { Failure, PhotoGallery, Timestamp } from "./cp2-common";
@@ -8,6 +8,7 @@ import { PhotoUpload, type DraftPhoto } from "./photo-upload";
 
 export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }) {
   const t = useTranslations("CP2");
+  const locale = useLocale();
   const [item, setItem] = useState<Detail | null>(null), [error, setError] = useState<Cp2Error | null>(null);
   const [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [stale, setStale] = useState(false);
   const [note, setNote] = useState(""), [materials, setMaterials] = useState(""), [completion, setCompletion] = useState("");
@@ -20,11 +21,20 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
     const timer = setTimeout(() => c.abort(), 15_000);
     try {
       if (!uuid(id)) throw new Cp2Error(404);
-      const data = await getDetail(`${base}/${encodeURIComponent(id)}`, c.signal);
-      if (run === generation.current) { setItem(data); setStale(false); }
-    } catch (e) { if (run === generation.current) setError(cp2Failure(e)); }
+      const data = await getDetail(`${base}/${encodeURIComponent(id)}?locale=${locale}`, c.signal);
+      if (run === generation.current) {
+        setItem(data); setStale(false);
+        // A POST can commit even when its response/follow-up GET is lost.
+        // Already-linked evidence must never remain as a reusable draft.
+        setPhotos(old => old.filter(p => !data.evidencePhotos.some(saved => saved.id === p.id)));
+        if (data.status === "AWAITING_REVIEW" || data.status === "CLOSED") setCompletion("");
+      }
+    } catch (e) { if (run === generation.current) {
+      const failure = cp2Failure(e); setError(failure);
+      if ([401, 403, 404].includes(failure.status)) { setPhotos([]); setNote(""); setMaterials(""); setCompletion(""); }
+    } }
     finally { clearTimeout(timer); if (run === generation.current) setLoading(false); }
-  }, [base, id]);
+  }, [base, id, locale]);
   useEffect(() => { void load(); return () => { generation.current++; controller.current?.abort(); }; }, [load]);
   async function action(kind: "start" | "progress" | "submit") {
     if (!item || lock.current || stale || uploading) return;
@@ -35,8 +45,8 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
     const timer = setTimeout(() => c.abort(), 20_000);
     try {
       const data = await act(id, kind, { expectedVersion: item.version,
-        ...(kind === "progress" ? { note, materials } : {}),
-        ...(kind === "submit" ? { completionNote: completion, evidencePhotoIds: photos.map(p => p.id) } : {}) }, c.signal);
+        ...(kind === "progress" ? { progressNote: note, materials } : {}),
+        ...(kind === "submit" ? { completionNote: completion, evidencePhotoIds: photos.map(p => p.id) } : {}) }, c.signal, locale);
       if (run !== generation.current) return;
       setItem(data); setNotice(t("saved"));
       if (kind === "progress") { setNote(""); setMaterials(""); }
@@ -72,7 +82,7 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
           <button className="vf-button" type="submit">{t("saveProgress")}</button></fieldset></form>
         <form onSubmit={e => { e.preventDefault(); void action("submit"); }}><fieldset disabled={locked}><legend>{t("completion")}</legend>
           <label className="vf-field"><span>{t("completionNote")}</span><textarea required maxLength={5000} rows={4} value={completion} onChange={e => setCompletion(e.target.value)} /></label>
-          <PhotoUpload purpose="COMPLETION" issueId={id} value={photos} onChange={setPhotos} disabled={busy || stale || item.merged || item.reviewRequired} onBusy={setUploading}
+          <PhotoUpload purpose="WORK_EVIDENCE" issueId={id} value={photos} onChange={setPhotos} disabled={busy || stale || item.merged || item.reviewRequired} onBusy={setUploading}
             onAccessLost={failure => { setError(failure); setItem(null); setStale(true); setUploading(false); setPhotos([]); setNote(""); setMaterials(""); setCompletion(""); }} />
           <p>{t("submitHelp")}</p><button className="vf-button vf-primary" type="submit">{t("submitWork")}</button></fieldset></form>
       </div>}

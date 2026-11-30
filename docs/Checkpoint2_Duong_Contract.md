@@ -1,77 +1,37 @@
-# CP2 - đề xuất contract frontend của Dương
+# CP2 - contract frontend Dương sau khi ghép GitHub
 
-Ngày 30/11/2026. Trạng thái: **DRAFT, chưa được Chúc/Hải Anh/Sơn xác nhận**.
-Đây là DTO frontend đề xuất để kiểm thử trước khi backend CP2 được bàn giao; không phải API đã có trên bản chung. Các endpoint CP2 bên dưới chưa tồn tại trong checkout `e489814`. Không thay API v1, schema hoặc migration.
+Ngày 30/11/2026. Thay thế bản DTO đề xuất trước đó. Đã ghép `origin/feat/cp2-manager-workflow-ui` tại `6576c42`, bao gồm backend workflow Chúc `11809a6` và storage/merge Hải Anh `80fbe7b`. Không thay tên field hoặc response API của các bạn.
 
-## Luồng và component (DU-01)
+## Contract đã nối
 
-```text
-REPORTER: Báo sự cố → chọn ảnh → tải từng ảnh → gửi → biên nhận
-          Báo cáo của tôi → lọc/tải thêm → chi tiết nguyên văn + ảnh + trạng thái
-STAFF:    Công việc được giao → chi tiết → bắt đầu → tiến độ/vật tư
-          → ghi chú + ảnh hoàn thành → nộp → chờ duyệt
-          → nếu trả lại: xem lý do/ảnh cũ → bổ sung → nộp lại
-```
+- Staff list: GET `/api/staff/issues?locale=vi|en&status=...&cursor=...`, `{items,nextCursor,requestId}`; mỗi item có issueId/summary/locationLabel/status/createdAt. Adapter chuyển sang view model của FE.
+- Staff detail: GET `/api/staff/issues/:id?locale=...`, `{issue,requestId}`; dùng reports/history/version/reviewRequired/mergedIntoIssueId theo `Checkpoint2_Workflow_API.md`.
+- POST start: `{expectedVersion}`; progress: `{expectedVersion,progressNote,materials}`; submit: `{expectedVersion,completionNote,evidencePhotoIds}`. Mutation trả issue rút gọn; FE đọc lại detail sau thành công. Nếu kết quả chưa chắc, khóa ghi đến khi tải lại.
+- Upload: multipart file + purpose REPORT hoặc WORK_EVIDENCE; WORK_EVIDENCE có issueId. Nhận `photo.photoId`. GET `/api/photos/:id` có session, no-store. DELETE cùng URL chỉ xóa draft; lỗi giữ draft để người dùng xử lý. Xem `Photo_API_CP2.md`.
+- Report: POST v1 thêm photoIds khi có ảnh; receipt giữ nguyên. Ảnh được bật mặc định trên nền CP2 đã ghép; có thể tắt khi build bằng `NEXT_PUBLIC_CP2_UPLOADS_ENABLED=false`.
 
-`Cp2List`: loading/rỗng/lỗi, phân trang, bộ lọc, chống response cũ.
-`Cp2Detail`: chi tiết, khóa theo trạng thái, progress/submit, history.
-`PhotoUpload`: chọn/xóa bản nháp, tối đa 3 ảnh, upload từng ảnh, retry; không thay ảnh Report đã gửi.
-`PhotoGallery`: chỉ URL cùng origin `/api/photos/:id`; lỗi ảnh có retry.
-`cp2-api.ts`: DTO, kiểm response, cache no-store, không có dữ liệu mô phỏng runtime.
+Không có fixture trong runtime sản phẩm. Unit/browser fixture chỉ nằm trong tests.
 
-## Quy ước đề xuất
+## API Báo cáo của tôi bổ sung trong thay đổi Dương
 
-UUID cho ID/requestId, ISO 8601 có timezone cho thời gian. Frontend hiển thị Asia/Ho_Chi_Minh.
-Mọi response JSON thành công có `requestId`; lỗi giữ envelope v1 `{error:{code,message},requestId}`.
-Frontend không gửi actor, reporterId, assigneeId hoặc role. Backend lấy từ session và kiểm quyền mỗi request.
+Remote được kiểm chưa có hai endpoint này. Bổ sung lớp đọc, không migration hoặc thay schema:
 
-Entry:
-```ts
-{ id: string; description: string; locationLabel: string;
-  status: 'SUBMITTED'|'TRIAGED'|'ASSIGNED'|'IN_PROGRESS'|'AWAITING_REVIEW'|'CLOSED';
-  updatedAt: string }
-```
+| API | Response |
+| --- | --- |
+| GET /api/my/reports?locale=vi|en&status=...&cursor=... | `{items:[{id,description,locationLabel,status,updatedAt}],nextCursor,requestId}` |
+| GET /api/my/reports/:reportId?locale=... | `{item,requestId}` |
 
-Detail mở rộng Entry:
-```ts
-{ version: number; dueAt: string|null; merged: boolean; reviewRequired: boolean;
-  photos: {id:string}[]; evidencePhotos: {id:string}[];
-  returnReason: string|null;
-  events: {id:string;type:string;note:string|null;createdAt:string}[] }
-```
+Detail item gồm id, description, locationLabel, status, updatedAt, version, dueAt, merged, reviewRequired, photos:[{id}], evidencePhotos:[{id}], events:[{id,type,note:null,createdAt}], returnReason:null. ID ở đây là Report ID.
 
-`id` trong `/my/reports` là Report ID; trong `/staff/issues` là Issue ID. `description` của Report phải nguyên văn; backend chỉ trả thông tin mà người xem được phép nhận. Cần Chúc xác nhận phép chiếu status/version/merged từ Issue sang Report detail. Không trả ảnh/danh tính/báo cáo người khác cho REPORTER. STAFF chỉ thấy việc đang được giao còn hiệu lực. History `note` chỉ chứa nội dung được phép công khai theo vai; chưa hiển thị actor vì contract tên hiển thị chưa chốt.
+Luôn lấy user từ session và WHERE reporterId=user.id, kể cả manager/staff truy cập mục cá nhân. Người khác đọc detail nhận 404; không phiên 401; query sai 400. Không trả reporterId/email, báo cáo khác, danh tính staff, ghi chú nội bộ hoặc vật tư cho REPORTER. History chỉ có loại sự kiện và thời điểm; ảnh gốc chỉ của Report đó.
 
-| API | Input | Output |
-| --- | --- | --- |
-| GET /api/my/reports | status?, cursor? | `{items:Entry[],nextCursor:string|null,requestId}` |
-| GET /api/my/reports/:id | Report ID | `{item:Detail,requestId}` |
-| GET /api/staff/issues | status?, cursor? | cùng envelope list |
-| GET /api/staff/issues/:id | Issue ID | `{item:Detail,requestId}` |
-| POST /api/staff/issues/:id/start | `{expectedVersion}` | Detail mới sau transaction |
-| POST /api/staff/issues/:id/progress | `{expectedVersion,note,materials}` | Detail mới; note nguyên văn 1-5000 ký tự, materials text 0-2000 |
-| POST /api/staff/issues/:id/submit | `{expectedVersion,completionNote,evidencePhotoIds}` | Detail mới, AWAITING_REVIEW |
-| POST /api/uploads | multipart `file`, `purpose=REPORT` hoặc `COMPLETION`; COMPLETION có `issueId` | HTTP 201 `{photo:{id},requestId}` |
-| GET /api/photos/:id | cookie session | bytes ảnh với quyền theo quan hệ hiện hành; không redirect URL public |
-| POST /api/reports | payload v1 + `photoIds` khi có ảnh | receipt v1 không đổi |
+Nguồn đang gộp lấy status/dueAt/evidence của đích hiệu lực, vẫn giữ nguyên description/ảnh của Report nguồn. Sau reverse dùng lại nguồn và reviewRequired. Chi tiết được đọc trong RepeatableRead để quan hệ và quyền ảnh nhất quán. API ảnh kiểm quyền lại tại mỗi request. Phân trang 25 mục, thứ tự submittedAt rồi id giảm dần; lọc status theo Issue hiệu lực.
 
-**Cần chốt trước nối thật:** enum purpose; `photoIds`; tên envelope `item/items`; `merged`; hình thức vật tư (text hay structured rows); cách paging/status; lọc history theo vai. Nếu backend đã có contract khác, cập nhật adapter và fixture theo contract ấy, không yêu cầu backend đổi âm thầm.
+## UI và lỗi
 
-## Lỗi và thao tác ghi
+REPORTER: form ảnh → biên nhận → my-reports → detail chỉ đọc.
+STAFF: list → detail → start → progress/materials → upload/submit → awaiting review; return hiển thị reason và ảnh cũ; closed không có form sửa.
 
-401/403: xóa dữ liệu chi tiết/danh sách đang hiển thị; 401 có link đăng nhập. 404: không tìm thấy hoặc chưa có dịch vụ.
-409: khóa thao tác cho đến tải lại. Timeout, lỗi mạng, 5xx hoặc response không đúng cấu trúc sau POST: không báo thành công, khóa để tải lại trước khi gửi tiếp. 400/422 giữ bản nháp để sửa. Không tự retry thao tác nghiệp vụ. Ref khóa đồng bộ chống double click.
+401/403/404 xóa chi tiết không còn quyền; 409 khóa ghi đến reload; timeout/response lỗi không tự retry nghiệp vụ. Ref chống double-click. Reload đối chiếu evidence đã liên kết để không tái dùng draft của lần submit đã thành công nhưng mất response.
 
-Backend cần kiểm version, trạng thái, assignee, merged/reviewRequired, quyền/owner/purpose/Issue của ảnh và ghi event trong cùng transaction. Frontend disabled không thay thế các kiểm tra này.
-
-## Bật ảnh báo cáo
-
-`NEXT_PUBLIC_CP2_UPLOADS_ENABLED=true` lúc build chỉ sau khi upload/read và POST reports hỗ trợ photoIds thật. Mặc định tắt vì validator v1 hiện chỉ nhận description/proposedCategoryCode/location. Khi tắt, UI báo ảnh chưa được bật; báo cáo không ảnh vẫn gửi đúng v1.
-Test frontend có thể build cờ true với API được Playwright intercept. Không dùng build này để tuyên bố tích hợp backend hiện tại.
-Draft bị xóa khỏi UI không xóa file server: Hải Anh cần TTL/cleanup orphan và liên kết ảnh một lần. Browser chỉ kiểm size/MIME; backend bắt buộc kiểm chữ ký file. Quyền ảnh, volume, restart và idempotency tạo Report thuộc tích hợp backend, chưa được chứng minh bởi test UI.
-
-## Phối hợp Sơn
-
-Thay shared shell: thêm liên kết My reports / Assigned jobs; import stylesheet CP2 trong locale layout. Thêm namespace CP2 và hai nhãn Common trong vi/en. CSS mới được đặt riêng. Những thay đổi này cần Sơn review; chưa có xác nhận bàn giao. Không sửa manager queue.
-
-Hướng dẫn route Next.js đọc từ [tài liệu chính thức](https://nextjs.org/docs/app/api-reference/file-conventions/page) vì bản node_modules hiện tại không có thư mục `next/dist/docs` được AGENTS.md dẫn chiếu.
+Shared shell/locale/CSS là thay đổi cần Sơn review. Backend my-reports cần Chúc/Hải Anh review trước ghép main. Không tự coi review nhóm đã hoàn tất.

@@ -143,7 +143,7 @@ test("reverse uses mergeId and fresh versions, without placeholder button", asyn
   await page.getByRole("button", { name: "Quan hệ gộp" }).click();
   await page.getByLabel("Lý do hủy gộp").fill("Không trùng thiết bị");
   await page.getByRole("button", { name: "Hủy lần gộp này" }).click();
-  expect(sent).toEqual({ expectedSourceVersion: 3, expectedTargetVersion: 3, reason: "Không trùng thiết bị" });
+  await expect.poll(() => sent).toEqual({ expectedSourceVersion: 3, expectedTargetVersion: 3, reason: "Không trùng thiết bị" });
   await expect(page.getByRole("button", { name: "Chờ API hủy gộp và mergeId" })).toHaveCount(0);
 });
 

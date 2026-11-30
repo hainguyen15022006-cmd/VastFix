@@ -1,65 +1,44 @@
-# Dương - bàn giao frontend CP2
+# Dương - bàn giao CP2 đã nối backend
 
-Ngày thực hiện: 30/11/2026. Kế hoạch gốc: 23-29/11/2026, trang 11-12. Nền code: `e489814`.
+Ngày 30/11/2026. Đã fetch GitHub và merge local `feat/cp2-manager-workflow-ui` tại `6576c42`, mang theo workflow `11809a6` và photo/merge `80fbe7b`. Thay thế nhận định cũ “checkout thiếu backend CP2”. Chưa push hoặc mở PR.
 
-## Đã triển khai local
+## Đã làm
 
-- `/vi|en/my-reports`, `/vi|en/my-reports/:id`: danh sách theo trạng thái, tải thêm, chi tiết nguyên văn, ảnh riêng tư, lịch sử.
-- `/vi|en/staff/issues`, `/vi|en/staff/issues/:id`: danh sách, bắt đầu, tiến độ/vật tư dạng text, ghi chú + ảnh hoàn thành, nộp chờ duyệt. Hiển thị lý do trả lại và minh chứng cũ; không có nút STAFF tự đóng.
-- Khóa thao tác sau nộp, CLOSED, merged hoặc reviewRequired; 409 yêu cầu tải lại; chống bấm lặp; không tự retry nghiệp vụ khi kết quả không chắc.
-- Upload JPEG/PNG/WebP tối đa 5 MiB, 3 ảnh; chọn/xóa bản nháp, upload từng ảnh, retry; giữ ID ảnh khi submit lỗi.
-- Giao diện Việt/Anh và CSS mobile; mô tả, ghi chú không dịch, giữ xuống dòng.
-- Đề xuất contract/component/luồng và điểm cần xác nhận trong `Checkpoint2_Duong_Contract.md`.
+- `/vi|en/reports/new`: upload REPORT, gửi photoIds đúng backend; xóa ảnh nháp gọi DELETE.
+- `/vi|en/my-reports` và `/:id`: danh sách, lọc/phân trang, ảnh gốc, trạng thái/kết quả; thêm API đọc giới hạn chủ sở hữu vì remote chưa có.
+- `/vi|en/staff/issues` và `/:id`: list/detail/start/progress/materials/submit nối API thật; ảnh WORK_EVIDENCE; request dùng expectedVersion.
+- Hiển thị lý do trả lại, minh chứng cũ, lịch sử tiến độ/vật tư; khóa sau submit/closed/merged/reviewRequired. Xử lý 401/403/404/409 và kết quả ghi chưa chắc; chống gửi lặp.
+- Việt/Anh, 390px, mô tả/ghi chú giữ nguyên. Build và kiểm thử theo Verification.
+- Script `scripts/check-duong-cp2.mjs`: PostgreSQL thử riêng, Better Auth thật, Chrome và byte ảnh thật (ảnh synthetic diễn tập), không sửa DB nhóm.
 
-## Mức hoàn thành theo DU-01…07
-
-| Mã | Trạng thái thực tế |
-| --- | --- |
-| DU-01 | Đã viết luồng, component và nhu cầu field local; chưa gửi/xác nhận với BE |
-| DU-02 | Đã dựng routes/states và fixture trong test; contract chưa khóa |
-| DU-03 | Frontend gọi endpoint đề xuất; API my-reports/staff/upload chưa có nên tích hợp thật BLOCKED |
-| DU-04 | Có form và xử lý response; luồng thật trên DB BLOCKED |
-| DU-05 | Đã xử lý khóa, lỗi và vi/en ở FE; backend quyền vẫn cần QA |
-| DU-06 | Xem kết quả kiểm thử thực chạy trong Verification; fixture không thay QA backend |
-| DU-07 | Có kịch bản dưới đây; demo ba vai thật/ảnh thực chưa chạy |
-
-Chưa đánh dấu DONE toàn phần: chưa lên bản chung, chưa có người nhận xác nhận, chưa có API CP2 trong checkout. Không có push/PR hoặc tin nhắn đã gửi thay Dương.
-
-## Chạy và review
-
-Tại gốc review-source dùng Node 24 theo package engines. Các dependency đã có trong checkout.
+## Chạy
 
 ```powershell
 npm run typecheck
-# Chỉ bật sau BE tích hợp, hoặc để chạy test fixture:
-$env:NEXT_PUBLIC_CP2_UPLOADS_ENABLED = 'true'
 npm run build
 $env:PLAYWRIGHT_CHANNEL = 'chrome'
 npm run test:ui
+node scripts/check-duong-cp2.mjs
 ```
 
-Không bật flag ảnh trên build dùng backend CP1. Muốn trở lại build không ảnh: bỏ biến và build lại. Cờ là build-time, không phải runtime.
+Script tạo tài khoản thử đã xác minh trong PostgreSQL riêng rồi đăng nhập qua Better Auth. Không phải kiểm thử đăng ký/xác minh email. Không ghi .env, không dùng DB đang cấu hình. DB thử được giữ dưới data/private/duong-cp2-* sau khi server dừng để điều tra; không commit thư mục này. Cổng mặc định web 3138, DB 55488; đổi bằng DUONG_TEST_PORT/DUONG_TEST_DB_PORT. AI tắt trong test này để kiểm báo cáo vẫn gửi được.
 
-### Đầu việc cần người nhận
+## Demo Dương 3-4 phút trên stack chung
 
-1. Chúc: xác nhận DTO/envelope/vật tư và triển khai list/detail/start/progress/submit đúng quyền/version. Không trả ghi chú nội bộ cho REPORTER nếu không được phép.
-2. Hải Anh: upload/read ảnh, liên kết photoIds khi tạo Report, TTL ảnh nháp; kiểm quyền và lưu volume.
-3. Sơn: review shell/namespace CP2/viewer và ghép với manager review/return/close.
-4. Hoàng Anh: test tài khoản thật REPORTER A/B và STAFF A/B, 401/403/409, gộp/hủy gộp, reload/restart, thử máy sạch.
+1. REPORTER riêng tạo [CP2-DEMO] Đèn H2-03 không sáng, chọn vị trí thật trong catalog, upload ảnh diễn tập, gửi, mở Báo cáo của tôi kiểm nguyên văn/ảnh.
+2. Sơn MANAGER tiếp nhận và phân công STAFF A; Dương chuyển profile STAFF A, vào Công việc được giao và bắt đầu.
+3. Ghi tiến độ có xuống dòng, vật tư “Bóng LED: 1 cái”, lưu rồi reload. Nhập ghi chú hoàn thành, upload ảnh và nộp chờ duyệt.
+4. Sơn trả lại có lý do; Dương reload, xem lý do và ảnh cũ, bổ sung ảnh mới rồi nộp. Sơn duyệt đóng; Dương reload để thấy CLOSED và form khóa.
 
-## Kịch bản Dương 3-4 phút (chỉ chạy khi BE sẵn sàng)
+Không gọi ảnh diễn tập là bằng chứng sửa thiết bị thật. Bằng chứng local trong `docs/evidence/cp2-duong-2026-11-30/real/`.
 
-1. REPORTER riêng: tạo “[CP2-DEMO] Đèn H2-03 không sáng”, chọn A1/tầng 2/hành lang từ catalog thật. Chọn ảnh diễn tập không có người/biển số, tải lên rồi gửi. Vào Báo cáo của tôi, mở chi tiết và kiểm tra nguyên văn/ảnh.
-2. Sơn MANAGER tiếp nhận và phân công STAFF A. Dương đăng nhập STAFF A ở profile riêng; mở Công việc được giao → chi tiết → Bắt đầu.
-3. Ghi “Đã kiểm tra nguồn điện\nThay bóng thử nghiệm”, vật tư “Bóng LED: 1 cái”; lưu, tải lại để kiểm tra event. Ghi chú hoàn thành + ảnh minh chứng diễn tập; tải ảnh rồi gửi quản lý duyệt.
-4. Sơn trả lại có lý do. Tải lại chi tiết, đọc lý do, giữ ảnh cũ, bổ sung ảnh/ghi chú và nộp lại. Sơn đóng; tải lại để thấy CLOSED và không còn form sửa.
+## Còn lại trước DONE theo kế hoạch
 
-Không gọi diễn tập là sửa thiết bị thật. Không sửa DB thủ công để làm bằng chứng luồng. Chưa có video hoặc ảnh demo backend thật.
+- Chúc/Hải Anh review API my-reports và adapter; Sơn review shell/locale. Hoàng Anh chạy trên stack chung/máy thứ hai và xác nhận bàn giao.
+- Push/PR, ghép main, video demo; chưa làm và chưa tự coi có xác nhận nhóm.
+- Dữ liệu chung: cp2-duong-scenario.json mới là AI-generated synthetic draft; Dương/Công Thành cần kiểm. Không có nhãn độc lập thay người thật; cần cụm của Hải Anh/Chúc để Dương đọc nhãn.
+- Chưa tuyên bố toàn CP2 của nhóm hoàn tất: AI runtime/evaluation mới có nhánh riêng, không thuộc lần merge frontend này.
 
-## Tin nhắn bàn giao để Dương tự gửi
+## Tin nhắn bàn giao để Dương gửi
 
-> [CP2] Dương / 30-11 / DU-01…DU-07: đã làm frontend my-reports/staff/ảnh/tiến độ/nộp minh chứng local. Contract hiện là đề xuất, cần Chúc/Hải Anh xác nhận endpoint và DTO trước nối thật. Bằng chứng UI fixture và lệnh kiểm ở Checkpoint2_Duong_Verification.md. Sơn review shell/locale/viewer; Hoàng Anh kiểm lại trên stack chung sau khi có BE. Chưa có commit/PR của thay đổi CP2 và chưa nghiệm thu tích hợp thật.
-
-## Đóng góp dữ liệu chung
-
-`docs/cp2-duong-scenario.json` có 4 cách diễn đạt Việt, 1 Anh và một negative khó. Nguồn **AI-generated synthetic scenario**, vị trí demo; không phải khảo sát. Dương cần kiểm tra/sửa và Công Thành quyết định có nhận vào nhóm synthetic không. Chưa có nhãn độc lập; không giả danh Dương/Sơn/Thành Lê đã duyệt. Việc Dương đọc cụm của Hải Anh/Chúc cần dữ liệu thật từ nhóm, chưa thể thay thế bằng tự tạo nhãn.
+> [CP2] Dương / 30-11: đã ghép workflow + ảnh + manager mới nhất, nối reporter/staff UI và bổ sung my-reports theo quyền chủ sở hữu. Luồng tạo báo cáo có ảnh → start → progress → submit → return → nộp lại → close đã chạy trên DB/API thật ở máy local. Xem Verification và evidence/real. Nhờ Chúc/Hải Anh review API đọc, Sơn review UI chung, Hoàng Anh chạy stack nhóm. Chưa có PR/push hoặc xác nhận nghiệm thu.

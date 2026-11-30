@@ -351,7 +351,8 @@
       "WORK_SUBMITTED": "Đã nộp minh chứng",
       "WORK_RETURNED": "Yêu cầu bổ sung",
       "ISSUE_CLOSED": "Đã đóng phiếu",
-      "ISSUE_REOPENED": "Đã mở lại"
+      "ISSUE_REOPENED": "Đã mở lại",
+      "WORK_PROGRESS_UPDATED": "Đã ghi tiến độ"
     }
   }
 }

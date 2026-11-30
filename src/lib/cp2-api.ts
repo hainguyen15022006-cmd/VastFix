@@ -1,4 +1,5 @@
-// CP2 frontend proposal; see docs/Checkpoint2_Duong_Contract.md. No runtime fixtures.
+// Adapts the merged CP2 backend contract into reporter/staff view models.
+import { isManagerDetail } from "./manager-workflow";
 export const statuses = ["SUBMITTED", "TRIAGED", "ASSIGNED", "IN_PROGRESS", "AWAITING_REVIEW", "CLOSED"] as const;
 export type Status = typeof statuses[number];
 export type Photo = { id: string };
@@ -40,24 +41,51 @@ async function request(path: string, signal: AbortSignal, body?: Record<string, 
 }
 export async function getPage(path: string, signal: AbortSignal): Promise<PageData> {
   const d = await request(path, signal);
+  if (path.startsWith("/api/staff/")) {
+    if (!Array.isArray(d.items)) throw new Cp2Error(502);
+    d.items = d.items.map(v => obj(v) ? { id: v.issueId, description: v.summary, locationLabel: v.locationLabel, status: v.status, updatedAt: v.createdAt } : v);
+  }
   if (!Array.isArray(d.items) || !d.items.every(entry) || !(d.nextCursor === null || (str(d.nextCursor) && d.nextCursor.length > 0))) throw new Cp2Error(502);
   return d as unknown as PageData;
 }
 export async function getDetail(path: string, signal: AbortSignal): Promise<Detail> {
   const d = await request(path, signal);
+  if (path.startsWith("/api/staff/")) {
+    if (!isManagerDetail(d.issue)) throw new Cp2Error(502);
+    const issue = d.issue;
+    const origin = issue.reports.find(r => r.reportId === issue.originReportId);
+    if (!origin) throw new Cp2Error(502);
+    const lastReturn = [...issue.history].reverse().find(e => e.eventType === "WORK_RETURNED");
+    const result = {
+      id: issue.id, description: origin.description, locationLabel: origin.locationLabel, status: issue.status,
+      updatedAt: issue.history.at(-1)?.occurredAt ?? issue.createdAt, version: issue.version,
+      dueAt: issue.dueAt, merged: issue.mergedIntoIssueId !== null, reviewRequired: issue.reviewRequired,
+      photos: issue.reports.flatMap(r => r.photos.map(p => ({ id: p.photoId }))),
+      evidencePhotos: issue.history.flatMap(e => e.evidencePhotos.map(p => ({ id: p.photoId }))),
+      returnReason: issue.status === "IN_PROGRESS" ? lastReturn?.details.reason ?? null : null,
+      events: issue.history.map(e => ({ id: e.id, type: e.eventType, createdAt: e.occurredAt,
+        note: [e.details.progressNote, e.details.materials, e.details.completionNote, e.details.reason].filter(str).join("\n") || null })),
+    };
+    if (!isDetail(result)) throw new Cp2Error(502);
+    return result;
+  }
   if (!isDetail(d.item)) throw new Cp2Error(502);
   return d.item;
 }
-export async function act(id: string, action: "start" | "progress" | "submit", body: Record<string, unknown>, signal: AbortSignal) {
+export async function act(id: string, action: "start" | "progress" | "submit", body: Record<string, unknown>, signal: AbortSignal, locale = "vi") {
   const d = await request(`/api/staff/issues/${encodeURIComponent(id)}/${action}`, signal, body);
-  if (!isDetail(d.item)) throw new Cp2Error(502);
-  return d.item;
+  if (!obj(d.issue) || d.issue.id !== id || !Number.isSafeInteger(d.issue.version) || !statuses.includes(d.issue.status as Status)) throw new Cp2Error(502);
+  return getDetail(`/api/staff/issues/${encodeURIComponent(id)}?locale=${encodeURIComponent(locale)}`, signal);
 }
-export async function upload(file: File, purpose: "REPORT" | "COMPLETION", issueId: string | undefined, signal: AbortSignal) {
+export async function upload(file: File, purpose: "REPORT" | "WORK_EVIDENCE", issueId: string | undefined, signal: AbortSignal) {
   const body = new FormData(); body.set("file", file); body.set("purpose", purpose);
   if (issueId) body.set("issueId", issueId);
   const d = await request("/api/uploads", signal, body);
-  if (!obj(d.photo) || !uuid(d.photo.id)) throw new Cp2Error(502);
-  return d.photo.id;
+  if (!obj(d.photo) || !uuid(d.photo.photoId)) throw new Cp2Error(502);
+  return d.photo.photoId;
+}
+export async function deleteDraft(id: string, signal: AbortSignal) {
+  const response = await fetch(`/api/photos/${encodeURIComponent(id)}`, { method: "DELETE", credentials: "same-origin", cache: "no-store", signal });
+  if (!response.ok && response.status !== 404) throw new Cp2Error(response.status);
 }
 export const cp2Failure = (e: unknown) => e instanceof Cp2Error ? e : new Cp2Error(0);

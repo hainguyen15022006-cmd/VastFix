@@ -351,7 +351,8 @@
       "WORK_SUBMITTED": "Work submitted",
       "WORK_RETURNED": "Work returned",
       "ISSUE_CLOSED": "Issue closed",
-      "ISSUE_REOPENED": "Issue reopened"
+      "ISSUE_REOPENED": "Issue reopened",
+      "WORK_PROGRESS_UPDATED": "Progress recorded"
     }
   }
 }

@@ -17,7 +17,7 @@ const failure = (error: unknown) => error instanceof ReportApiError ? error : ne
 export function ReportForm() {
   const t = useTranslations("Report");
   const cp2 = useTranslations("CP2");
-  const uploadsEnabled = process.env.NEXT_PUBLIC_CP2_UPLOADS_ENABLED === "true";
+  const uploadsEnabled = process.env.NEXT_PUBLIC_CP2_UPLOADS_ENABLED !== "false";
   const [photos, setPhotos] = useState<DraftPhoto[]>([]);
   const [uploading, setUploading] = useState(false);
   const common = useTranslations("Common");
