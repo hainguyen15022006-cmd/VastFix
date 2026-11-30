@@ -17,6 +17,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <nav aria-label={t("navigation")} className="vf-nav">
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined}><Icon name="home" />{t("home")}</Link>
           <Link href="/reports/new" aria-current={pathname.startsWith("/reports") ? "page" : undefined}><Icon name="pin" />{t("report")}</Link>
+          <Link href="/my-reports" aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}><Icon name="inbox" />{t("myReports")}</Link>
+          <Link href="/staff/issues" aria-current={pathname.startsWith("/staff") ? "page" : undefined}><Icon name="shield" />{t("staffJobs")}</Link>
           <Link href="/manager/issues" aria-current={pathname.startsWith("/manager") ? "page" : undefined}><Icon name="inbox" />{t("queue")}</Link>
           <a href="/account"><Icon name="shield" />{t("account")}</a>
         </nav>
