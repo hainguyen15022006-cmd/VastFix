@@ -1,0 +1,235 @@
+{
+  "date_vietnam": "2026-12-01",
+  "branch": "finircp2",
+  "sources": {
+    "Hai Anh": {
+      "branch": "origin/feat/cp2-photo-storage",
+      "commit": "80fbe7b386aa91c98d9e5267e7a3693700825bc7"
+    },
+    "Chuc": {
+      "branch": "origin/feat/cp2-workflow-api",
+      "commit": "11809a662ebc5764f2398752289f1dc9f58262a7"
+    },
+    "Duong": {
+      "branch": "origin/feat/duong-reporter-frontend",
+      "commit": "e8c4048d602fe54ab2229fe2dda7470a105d2867"
+    },
+    "Son": {
+      "branch": "origin/feat/cp2-manager-workflow-ui",
+      "commit": "6576c42810e77b434a2b6a42129131d35115f488"
+    },
+    "Thanh Le": {
+      "branch": "origin/feat/cp2-ai-runtime",
+      "commit": "7e3dbc5e342a8da664e8c64296748f4ff4483959"
+    },
+    "Cong Thanh": {
+      "branch": "origin/feat/cp2-evaluation-pilot",
+      "commit": "1c421abd58f930e71528637fec598cc687ee40e9"
+    },
+    "Hoang Anh": {
+      "branch": "origin/test/cp2-integration-qa",
+      "commit": "a438978cd2ab75a0fff569313f690ab1d088382f"
+    }
+  },
+  "technical_gates": "PASS",
+  "checkpoint_acceptance": "PENDING_HUMAN_PILOT_AND_SUPERVISOR",
+  "checks": {
+    "build": {
+      "status": "PASS"
+    },
+    "smtp": {
+      "status": "PASS",
+      "tests": 4
+    },
+    "ui": {
+      "status": "PASS",
+      "tests": 69,
+      "scope": "Chrome fixture and route regressions; real full UI proved separately"
+    },
+    "workflow": {
+      "status": "PASS"
+    },
+    "photo_api": {
+      "status": "PASS",
+      "groups": 9
+    },
+    "merge_api": {
+      "status": "PASS",
+      "groups": 12
+    },
+    "reporter_flow": {
+      "status": "PASS",
+      "groups": 7
+    },
+    "ai_unit": {
+      "status": "PASS",
+      "tests": 18
+    },
+    "evaluation_unit": {
+      "status": "PASS",
+      "tests": 38
+    },
+    "ai_real_e5_api": {
+      "status": "PASS",
+      "groups": 12
+    },
+    "host_real_ui": {
+      "status": "PASS",
+      "groups": 9
+    },
+    "docker_demo_run_1": {
+      "status": "PASS",
+      "groups": 10
+    },
+    "docker_demo_run_2": {
+      "status": "PASS",
+      "groups": 10
+    },
+    "docker_final_all_services_restart_and_two_tabs": {
+      "status": "PASS",
+      "groups": 11
+    },
+    "cp1_migration_upgrade": {
+      "status": "PASS",
+      "tables_unchanged": 9
+    },
+    "D01_independent_human_pilot": {
+      "status": "WAITING_FOR_TEAM",
+      "clusters": 0,
+      "reports": 0,
+      "human_labels": 0
+    }
+  },
+  "source_sha256": {
+    "Dockerfile.cp2": "3f46beed21a14d40e3d6f922da8b481f71b4bcb2f5e805d4481634ecff7ef214",
+    "ai-service/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "ai-service/app/embedding.py": "dc14f5fd9ca343c471c4658b9ed38b2310c7e681863bceb2a3793d9394f19de9",
+    "ai-service/app/main.py": "8dde0a26c63e4c0472d0a9d667ab6223bad72cfa01a5060974476aa4116c365a",
+    "ai-service/app/model_files.py": "0fcc628d09dd55a6de3856db5595188462031f3d2943a3b95a788f5ddedf6718",
+    "ai-service/app/ranking.py": "03ea6bd29585c014080e8fec1c6180616184fd560c3b49d29e985ed76a8fd28c",
+    "ai-service/app/schemas.py": "49e52bb09ea4976aad0c3aca278f3914f26d65a35e955e616db2736f68baf87f",
+    "ai-service/compose.e5.yaml": "bc34b764fc8efc0ed043c528fa17d098102c39e492ae28c5852a6fa6d73adbc9",
+    "ai-service/model-manifest.json": "2276aa8bc7a45cf9ac7006d8df09dae51d917186a1c933c4d61e78f1dd1db149",
+    "compose.cp2.yaml": "6f40a9ababe816810de2fc4820639ad4d397b6684843194a9e78970138717ce6",
+    "compose.yaml": "2cf0c89aa686077db99c5f4d8de25691a629924c5eaaeab42daad3cbfda740b5",
+    "database-starter/prisma/schema.prisma": "e069627c90fee4f399fee40114d3bad7111d2fd6627e9943d14ff2c43f850219",
+    "evaluation/duplicate-detection/checkpoint2/agreement.py": "3d61413e4343139b5a7b78d72aa64b42b45da0bb29ac3d97c776940d4bc27691",
+    "evaluation/duplicate-detection/checkpoint2/build_examples.py": "d95a98184f09a5f69e0d4cebcb1c17277e05a94b1d28d90638d758027613e52b",
+    "evaluation/duplicate-detection/checkpoint2/compare_methods.py": "a2fcf14e14ffef9aca0e0fd550dbeb03f64b1760ebd943b46a2b1f3a73e980fc",
+    "evaluation/duplicate-detection/checkpoint2/evaluate_pilot.py": "0dddded28346b824fffbc17f7a5fe3510ecd05fc50c0015f7a26e2526341c262",
+    "evaluation/duplicate-detection/checkpoint2/pilot_workflow.py": "0148ba5c1122938433edd1228c895ef79a856dfec2dbcce0a5bf0697831d58d5",
+    "evaluation/duplicate-detection/checkpoint2/prepare_contribution_templates.py": "ad22cd4cff4a83959d7acfe1f548f102ab1bbc4437693d5b2c58861fda9b97a1",
+    "evaluation/duplicate-detection/checkpoint2/prepare_pilot.py": "70932b6087cd122f7b34be229f3882f6c0fdefb9734d43d970878303a90fcec4",
+    "evaluation/duplicate-detection/checkpoint2/prepare_splits.py": "ecf225068f86ac5ee622b99a63d858ff1b49763f909b35b27c8faea75924dad4",
+    "evaluation/duplicate-detection/checkpoint2/test_checkpoint2.py": "c61be376fc6d44cd264bfeedd8ce908eb23e0dfef643cca130f71f9598de59bc",
+    "evaluation/duplicate-detection/checkpoint2/test_data_workflow.py": "1e6ae0c92e4f472b691b75cd4ea050fd4bccb07f95ccc8481f98daf11fe4805d",
+    "evaluation/duplicate-detection/checkpoint2/test_pilot_workflow.py": "ca3cb5879b7a901012af58e46d0c507b8d1b45bda9605b74d7af70ed8fa87607",
+    "evaluation/duplicate-detection/checkpoint2/validate_labels.py": "ce174e7d39f6e1169eb1ba6b3e2f240d31f128df7b1495bb8db885fe21127d01",
+    "package-lock.json": "c48e8d576beff2ede2742ed4f78af5c54af6395d013622aeb51bdec4752c2b98",
+    "package.json": "335930a7230e8b7a4da9a7520348c12d487360ebb24f6d4ea4add095a379a838",
+    "scripts/bootstrap-manager.ts": "5b46cde5c9ce1d2695a682920276688c7873b573a03a67241cbf443e89709f59",
+    "scripts/check-auth.mjs": "f23b9910f1985a4651b45336aea80d3d1b36eb4feeb1bf38a63f32a1d3a06473",
+    "scripts/check-cp2-integrated.mjs": "c9d66ef1f58acbbfcd18c7a722c159308543c0925057a0ad235abdf6fa8d562b",
+    "scripts/check-duong-cp2.mjs": "9b171118bebb80ec28bc80b3928b0efe2fdd102e577fe5a893d16000a66847cb",
+    "scripts/check-duplicates.mjs": "f10d90a17fb25e0aded081ce58e07a7ce9b373a43fa1f86ee44ced331a54817d",
+    "scripts/check-integration.mjs": "16fcde1b8be2a2186ee6a851d05a87c951d20e69511edc677dd0c509cb415e77",
+    "scripts/check-merge-api.mjs": "959db9571d60080ca1709be6206babf190569820de7a24331ba0d108cebc156b",
+    "scripts/check-photo-api.mjs": "7387832682056e2d4cb79564cb66b683f8971a320d9088cad28b60a75bfbd9ef",
+    "scripts/check-report-api.mjs": "61a781d54c025685d7fca173184f3a619e4d95ac1ca007e7ee2f6980c8ed79a8",
+    "scripts/check-reporter-flow.mjs": "720ab430ec013d544c600a6be27eebddf5a18ffebc1abfa453d9f549f27f66a1",
+    "scripts/check-stack-browser.mjs": "26dd504964a2550b5531beee412a05e9faf69914b98cac7554888599d6d1626c",
+    "scripts/check-workflow-api.mjs": "a6f74b1ec3a82555c75b5fbce9f89adffb78e1cbaff0c04bce5ead2e5f5e7a28",
+    "scripts/cleanup-photo-drafts.ts": "c9e674bafa224d0cbaed8e7f319cad429eb27630e1186a618085760c42a5834f",
+    "scripts/grant-staff.ts": "e27c710dbfd8fcde85491516552a615f14eb04e8efaa3ed07057152151fe1da6",
+    "scripts/lib/development-db.ts": "f11ed2bbfe4a587a75a666bfe697c7ea84ec36ef18fe8ee2f2b37a5ad319524d",
+    "scripts/lib/staff-provisioning.ts": "925f74944d52efdab343a72a83f24537942c1107392a1a82dc42bce9ba5e06a4",
+    "scripts/qa-grant-staff.ts": "21c20abf4a3f45ed33f3a90dce82260bf98c01526e3b7c2feb25872d7f47d715",
+    "scripts/setup-auth-env.mjs": "44f82c99f370e9e1e6ab6b5f6bc12ba534734e5b97bbca42683c44f9b18c2049",
+    "scripts/setup-cp2-review.mjs": "48b563ef66ba252ef6d946e173f9b08b12c6de46e51f02a24d64f2f973ea8562",
+    "scripts/setup-demo-env.mjs": "96532b3106bf0bade5fbbc61b7fcef989e7c1799c340ffff5db858619bbfc35c",
+    "src/app/(auth)/account/page.tsx": "e6f83f13604bcf2d8e7f92bcf4b407b31e32f42af4321ef8904f9d44774ec545",
+    "src/app/(auth)/layout.tsx": "181ecc471bc44002716a3d6e16930a2d9655b66f4d5a05a29ddd479ccdbe7781",
+    "src/app/(auth)/login/page.tsx": "6d7be7f6cfb430479594796239b6d263433a53f6efa5a3113bedafec904fce64",
+    "src/app/(auth)/register/page.tsx": "3e02eac689239bcfcde9411292660b7042ab790ec2185363cfdef551157c97d5",
+    "src/app/[locale]/layout.tsx": "deb7acfb3de84e2ecc94f3755f49b7be6052eb7f4e2fb7b625cbe1b5bd8e5924",
+    "src/app/[locale]/manager/issues/[id]/page.tsx": "34be8f5c61a21d135c03bf151283dc08ec0c155abb328c978f637ee0a9ca3f29",
+    "src/app/[locale]/manager/issues/page.tsx": "03624f937ce22473f7956bd5821d6c2fc31bc49099c7a65c44e84fce48d8498e",
+    "src/app/[locale]/my-reports/[id]/page.tsx": "55323649d0b3036658ba7ee3684e7ff81fc09d0188f0b3bccef65ebd832563cb",
+    "src/app/[locale]/my-reports/page.tsx": "b57268c90768bb0d5f393ca4a24ded7d979537167441bb3acf37c90c1dfe9e86",
+    "src/app/[locale]/page.tsx": "c4a7817266143c79c9f6f0909f683a2ddf7a48ec97a9ca91c9ea68964291c62e",
+    "src/app/[locale]/reports/new/page.tsx": "c60b45eabf15bf4bb8851fb9c2a8ff31e795baad941339e0e744aafadf510501",
+    "src/app/[locale]/staff/issues/[id]/page.tsx": "ab627e41c258ef0ecf2f83b5936c3e82fbc35871f5de802ee574884fcb374e6a",
+    "src/app/[locale]/staff/issues/page.tsx": "d51ff1a66409f73be2f4f63189a17bbe752263bbc6607311e783209afca70e39",
+    "src/app/api/auth/[...all]/route.ts": "8a48e47e4776c44a7eefd5c553067b8b126d360cbf429bf3832fae809d1b11b2",
+    "src/app/api/dev/session/route.ts": "78884df5498e25779da2641b58059a0f4c073bc83ffe664024c53ea76b400d3e",
+    "src/app/api/duplicate-suggestions/route.ts": "013c559ec4184b38c4495e5e31ca339a0fa8df2c11cfc3ed0b2af45f1f629b04",
+    "src/app/api/health/route.ts": "3547ea49bb1c0a6178550e4ccd8a05f1d6298fc00789acfdd6effcbbfaac0ca9",
+    "src/app/api/manager/issues/[id]/[action]/route.ts": "8fa718ee5798c1333e5279733720120a71b6152f8773f93b322cb76b45d25214",
+    "src/app/api/manager/issues/[id]/route.ts": "79b3ce8fd5d8e52af570148b48dcc13e9a21af92c4fdfed4edc6d69f339e982c",
+    "src/app/api/manager/issues/route.ts": "c9c305afc3bb751639fd2106fd5e097983364af80648347679b50a526a6d0421",
+    "src/app/api/manager/merges/[id]/reverse/route.ts": "96d51640133feffd523effda096afcc486816ccdaac625f96c50231cf0ce3714",
+    "src/app/api/manager/merges/route.ts": "9eb1808ce23d3769fca312d900635ee310aec05eb8447627696cf39fa27cdd75",
+    "src/app/api/manager/staff/route.ts": "1a7382f891a511c98e2eaa0e0e3b474e2c3179dc25b5bb7dfd73ea408305c0ff",
+    "src/app/api/me/route.ts": "39c6d21469568d391a0218159ce97cffa9dc8074c9e8db77521eb7a787822d6e",
+    "src/app/api/my/reports/[id]/route.ts": "4a281f9fe9ac077f791d91198e2e305f7b1c78cd0633bd80e499db861704925f",
+    "src/app/api/my/reports/route.ts": "982e5891697adc32aa6f63ed7ba450560f329dfd7b19b1d5a447528a56116fb5",
+    "src/app/api/photos/[id]/route.ts": "f4cc9ae962e8062059c3bda2226789bca4d7ce15bd5a47622196ba8b5de1a318",
+    "src/app/api/report-options/route.ts": "f3d1f2217b9efe4167cc3368e8d31c0d610502aebbdfa7805d0bc9a5d7940846",
+    "src/app/api/reports/route.ts": "e90570e6a9c43ceb962f05ab1dab8aad1e33535e15e24cbfa47564d3543294eb",
+    "src/app/api/staff/issues/[id]/[action]/route.ts": "512e8585e109d03bca9a800e22dd7d9ce02bc7001fab8e8fadb6c2379bfb414b",
+    "src/app/api/staff/issues/[id]/route.ts": "ab6fc88abc02012d109642bbf809d22b1c3f9a44931f7518d16c7de3be8a8e80",
+    "src/app/api/staff/issues/route.ts": "95e50574bc5ddeb7ff8ced0bd70da4aaa188248b3741f2ec59db82405dcb0f67",
+    "src/app/api/uploads/route.ts": "57a6bd6f9d40c36efc603c004dff92ee5bdde8a00de70fdd8ff9b2af2e048f85",
+    "src/app/dev/database/page.tsx": "ed29a76f2e7cbbf6413eeb3cc4a67f1e90a4a45a1e36021f4af19ea9b6102de5",
+    "src/app/dev/layout.tsx": "a94bf566e19a83f3935f3c9e568616b431fa65221a3f32482cb8df9b75a64945",
+    "src/components/account-panel.tsx": "298f9bd2b924856802485f04888282ca45afab5a14f3bc109ce3c496e4005d5a",
+    "src/components/auth-form.tsx": "45db8c938ebcd8d4905fa394cc6ce1f4872f49bd26c790c6e0f422985acc2368",
+    "src/components/manager/manager-issue-detail.tsx": "fa3a87a1d99285b65407bd319e75affc444814a7e3d2e70bf85f562e01f64d7a",
+    "src/components/manager/manager-queue.tsx": "73ad3e16770d8a7540d9912c4dc4891ee1a82435318ecdc5b3d1462f8c794b59",
+    "src/components/reporter/cp2-common.tsx": "93244a2a57d7fa626de83ee9a10aabfa1837e116d093d18aa39e11729e21bdf7",
+    "src/components/reporter/cp2-detail.tsx": "60da3d6f08ce975b5224e6b13c32738b12718ce4e308bad36ab332e61d3f56c3",
+    "src/components/reporter/cp2-list.tsx": "4f9fd9529fe419c0a4a27af9fc7169cff1cbc033109bae21840df98b98d8f9c9",
+    "src/components/reporter/photo-upload.tsx": "b5eb92a7269b31731e8c1da2f92228452b5eb74646c9ca6595e2b155ec5b63b1",
+    "src/components/reporter/report-form.tsx": "fa44a431ccf4fab734a47bbaed57df1f05916167a7ccb8c573dfb8325a6a98e2",
+    "src/components/shared/app-shell.tsx": "2b009fe93a3a8ea99f8cdcc7792d08008408e0679bb232006e88d14a6d555b40",
+    "src/components/shared/icon.tsx": "e8e86d7a34977080f063ae7ce384d82a360ed82657cabaa53cd7d71a1926bb91",
+    "src/components/shared/protected-photo-viewer.tsx": "2e85cde6c1119b62829593f6a0d31fd86dd4c8ab4505e153c825da44fec0129c",
+    "src/i18n/navigation.ts": "2690ead8ed2ea6b1e0c9c160f3a974483d3a7685ff0dcbf3ef79ab47a52202e4",
+    "src/i18n/request.ts": "3d4745b2c67b05d51b4f1e8bccdfff1f52f5c6da91ec8453c5dd60cb3d3f5049",
+    "src/i18n/routing.ts": "450325a7f709f37ee8efe1b678afc4a7c8b91193966cdb94b173ad1eb5032785",
+    "src/lib/api.ts": "1e705d3f018597d2747f6d109f9041dde09d23b8852ab4844b577724b6411462",
+    "src/lib/auth-client.ts": "0e16bb7453403546d91492f9ff458786ad085b7e739a213d148d71fd0065b079",
+    "src/lib/auth.ts": "4dc9ab22a4a3a15f69b89ebcc5e7490771d40e27220b9ac204b194ae6324a785",
+    "src/lib/cp2-api.ts": "067e7260d9ab135fe6c782302d91b7dc0b3292d59b267e048bc8a38cf837ec82",
+    "src/lib/current-user.ts": "09d49266c502ddadbb8c01c87c024c8ea8518cf35d44301d2968f479836d7db4",
+    "src/lib/db.ts": "d75cdfc1bf0fbe71c0eee7da3668df7a2d080c1a2a2e4869ca90129deaecec9a",
+    "src/lib/demo-session.ts": "1fee49e1d177909967cb5b5f9d25d8e394a52df5bb18b73f6ee540508a014b8e",
+    "src/lib/duplicate-candidates.ts": "450c5c7b57473dfc40b65926427fd66269647157b0fa27e93b6e6b650ed0123b",
+    "src/lib/email.ts": "90de4bbaa3c830dfe672fd5deb4d8d955d7ee136862d94a81df93319c35483db",
+    "src/lib/manager-issues.ts": "906cd129f07e2a73c33f9f0f634732e4abc0409d617cc36e5e993002943ad6a2",
+    "src/lib/manager-workflow.ts": "36fbadb4d41a8ef7550b3251d87eae289cceaaea47056d46f17313a04bd37c6d",
+    "src/lib/my-reports.ts": "a5ccfcb0e595c551182547b4532e5249f60a3db756877772cac9db0cdacbd90c",
+    "src/lib/photo-http.ts": "38a68c4b6de4db4a8be418644d8d85438ed39542720b6e83b975a2ef475c2049",
+    "src/lib/photo-service.ts": "f63a2fb0dcef8b1d9f499253826b5235c4279afb2b1fb7ba9f3c5710a19a770f",
+    "src/lib/photo-storage.ts": "e8ff29db3e072e64d93bf6e6f5541573cf619ff5368d66038f7668eb67de86f0",
+    "src/lib/report-input.ts": "a36b78688969e15ecd1290a40126061e18da267f6fe1f2c1169ad35c0b6c5aa4",
+    "src/lib/reporter-api.ts": "409e9c00337970a33812be23217e50bed6c93cbd04e70680cd55944108e514fc",
+    "src/lib/request-locale.ts": "0381199df469a0269c8c97a42f39d8ea4de007b51b2c0bc0c8638a2f07a8962e",
+    "src/lib/smtp-config.ts": "ac66012034f07319603b779448b8deea9a7f6aaba22bc486823c5ec7610e4644",
+    "src/lib/workflow/actions.ts": "48b536907eda5e365998cddbe07870525c3b4de721d8663dabb9ed3f2a4e39c4",
+    "src/lib/workflow/http.ts": "4463a590df0ed437b756195b939394fce5d9a31e8b703c76fe7e6994a7a2b8d6",
+    "src/lib/workflow/inputs.ts": "ed77039a6e7044c6d98886732aa31937f22306d052f03bc31e3afe5373830db9",
+    "src/lib/workflow/locks.ts": "448785e988cd96293492b75711885f95292b53bf875743c6e72f1698eb6c7c6e",
+    "src/lib/workflow/merges.ts": "0698c20ad9e885581c9e1df2a0773f4ed13bc66116e482005e6cdd5f8767ccef",
+    "src/lib/workflow/photos.ts": "33f4941392959b51e122d769a31105dc7e86be5717bba0f00835a0484bce0130",
+    "src/lib/workflow/queries.ts": "e684e14ae651e303f0ef562237b2f245af8b282a78a90a23d4003cd5c273eea7",
+    "src/proxy.ts": "ef2d9c37c89102bbc71d31c8603dca60ca64443c04ed7671173ac55e8ec285c8"
+  },
+  "evidence_notice": "Synthetic accounts, images and incidents only; real authentication/API/DB/AI/UI operations. No human labels invented.",
+  "limits": [
+    "No independent pilot contributions/labels; fixture AI results are not field accuracy",
+    "Final branch not run on Safari/iOS/real phone or second physical Windows computer",
+    "No large-load or field maintenance validation; host macOS + clean Linux Docker tested",
+    "Final supervisor acceptance pending"
+  ]
+}

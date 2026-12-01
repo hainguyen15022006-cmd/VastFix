@@ -1,0 +1,17 @@
+
+> vastfix@0.1.0 test:ai-integration
+> node ai-service/tests/integration/check-cp2-ai.mjs
+
+PASS manager-only auth, same-origin writes, strict payload, versions and self-merge validation
+PASS one-level star merge returns reloadable merge IDs, logs both sides, hides sources from queues/AI and preserves all Reports
+PASS duplicate, chained, cyclic and assigned-source/target merges are rejected
+PASS reverse after target closure preserves source/target state, retains history, unlocks only after explicit manager review and then permits assignment
+PASS manager/staff detail retains precise indoor location and reopened/returned TRIAGED issues can be re-assessed
+PASS concurrent same-source merges commit once and return 409 for the competing transaction
+PASS concurrent chain merges commit once and return 409 for the competing transaction
+PASS concurrent cycle merges commit once and return 409 for the competing transaction
+PASS merge versus assignment shares Issue locks and a single event-count version
+PASS concurrent reverse/review each apply once and do not duplicate events
+PASS reverse versus close cannot both commit from the same target version
+PASS CP2 web fallback on AI 503 and timeout still permits Report creation
+PASS merge API: 12 groups; active graph remains a one-level star and original Reports are unchanged.

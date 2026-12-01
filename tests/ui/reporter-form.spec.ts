@@ -12,6 +12,36 @@ const catalog = { requestId, buildings: [
 ], categories: [{ code: "ELECTRICAL", nameVi: "Điện", nameEn: "Electrical" }] };
 const receipt = { requestId, report: { id: "77777777-7777-4777-8777-777777777777", submittedAt: "2026-11-21T03:00:00Z" }, issue: { id: "88888888-8888-4888-8888-888888888888", status: "SUBMITTED" } };
 const suggestion = { reportId: receipt.report.id, issueId: receipt.issue.id, score: 0.87, reasonCodes: ["SAME_AREA", "SIMILAR_DESCRIPTION"], summary: "Đèn H2-03 không sáng", locationLabel: "A1 · tầng 2", createdAt: "2026-11-21T02:00:00Z" };
+
+test("CP2 fixture: report photo is uploaded once and retained after rejected submission", async ({ page }) => {
+  let uploads = 0, submissions = 0;
+  await page.route("**/api/uploads", r => {
+    uploads++;
+    expect(r.request().postData()).toContain('name="purpose"\r\n\r\nREPORT');
+    return r.fulfill({ status: 201, json: { photo: { photoId: receipt.report.id }, requestId } });
+  });
+  await page.route("**/api/reports", r => {
+    submissions++;
+    expect(r.request().postDataJSON().photoIds).toEqual([receipt.report.id]);
+    return submissions === 1 ? r.fulfill({ status: 422, json: { error: { code: "VALIDATION_ERROR" }, requestId } })
+      : r.fulfill({ status: 201, json: receipt });
+  });
+  await start(page); await indoor(page);
+  test.skip(await page.getByLabel("Chọn ảnh").count() === 0, "Build with NEXT_PUBLIC_CP2_UPLOADS_ENABLED=true to test CP2 upload contract");
+  await page.getByLabel("Chọn ảnh").setInputFiles({ name: "draft.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64") });
+  await page.getByRole("button", { name: "Gửi báo cáo mới" }).click();
+  await expect(page.locator("main").getByRole("alert")).toContainText("ảnh còn chờ");
+  expect(submissions).toBe(0);
+  await page.getByRole("button", { name: "Tải ảnh lên", exact: true }).click();
+  await expect(page.getByText("Đã tải lên", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Gửi báo cáo mới" }).click();
+  await expect(page.locator("main").getByRole("alert")).toBeVisible();
+  await expect(page.getByText("Đã tải lên", { exact: true })).toBeVisible();
+  await expect(page.locator("#description")).toHaveValue("  Đèn H2-03 bị tắt\nTừ sáng nay  ");
+  await page.getByRole("button", { name: "Gửi báo cáo mới" }).click();
+  await expect(page.getByRole("heading", { name: "Cảm ơn bạn đã lên tiếng." })).toBeVisible();
+  expect(uploads).toBe(1);
+});
 async function start(page: Page, locale = "vi") {
   await page.route("**/api/report-options", route => route.fulfill({ json: catalog }));
   await page.goto(`/${locale}/reports/new`);

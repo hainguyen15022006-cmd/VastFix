@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vastfix.invalid/schemas/cp2-pilot-v1.json",
+  "title": "VastFix CP2 duplicate evaluation pilot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_version", "clusters", "reports", "cases"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
+    "reports": {"type": "array", "items": {"$ref": "#/$defs/report"}},
+    "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cluster_id", "object_or_incident", "location", "data_origin", "author", "source", "verification_status"],
+      "properties": {
+        "cluster_id": {"type": "string", "minLength": 1},
+        "object_or_incident": {"type": "string", "minLength": 1},
+        "location": {"$ref": "#/$defs/location"},
+        "source": {"type": "string", "minLength": 1},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "data_origin": {"enum": ["observed", "scenario", "synthetic"]},
+        "author": {"type": "string", "minLength": 1},
+        "independent_reviewers": {"type": "array", "items": {"type": "string"}, "maxItems": 2},
+        "adjudicator": {"type": ["string", "null"]},
+        "collection_status": {"enum": ["DRAFT", "SUBMITTED", "RECEIVED", "REJECTED"]},
+        "verification_status": {"enum": ["NOT_VERIFIED", "PENDING", "VERIFIED", "NOT_APPLICABLE"]},
+        "source_reference": {"type": "string", "minLength": 1},
+        "difficult_negative_cluster_id": {"type": ["string", "null"]}
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "building", "floor", "area", "detail"],
+      "properties": {
+        "kind": {"enum": ["INDOOR", "OUTDOOR"]},
+        "building": {"type": ["string", "null"]},
+        "floor": {"type": ["string", "null"]},
+        "area": {"type": ["string", "null"]},
+        "detail": {"type": "string", "minLength": 1}
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_id", "cluster_id", "description", "language", "category_code", "description_origin", "source_reference", "author", "created_at"],
+      "properties": {
+        "report_id": {"type": "string", "minLength": 1},
+        "cluster_id": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "language": {"enum": ["vi", "en"]},
+        "category_code": {"type": "string", "minLength": 1},
+        "description_origin": {"enum": ["observed", "scenario", "synthetic"]},
+        "source_reference": {"type": "string", "minLength": 1},
+        "author": {"type": "string", "minLength": 1},
+        "created_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "query_id", "candidate_ids", "label_status"],
+      "properties": {
+        "case_id": {"type": "string", "minLength": 1},
+        "query_id": {"type": "string", "minLength": 1},
+        "candidate_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "label_status": {"enum": ["PENDING", "AI_REVIEWED", "HUMAN_REVIEWED", "UNCERTAIN"]},
+        "expected_relationships": {"type": "array", "items": {"$ref": "#/$defs/relationship"}}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "label", "reason"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "label": {"enum": ["DUPLICATE", "NOT_DUPLICATE", "UNCERTAIN"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

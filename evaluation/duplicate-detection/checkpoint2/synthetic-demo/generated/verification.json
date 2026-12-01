@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    "43 evaluation tests pass",
+    "10 clusters, 50 descriptions (40 vi, 10 en)",
+    "20 ranked cases + 3 uncertain cases",
+    "132 AI-proposed pairs; 264 planned human readings",
+    "7 blank reviewer CSVs, 36-40 pairs each",
+    "Blind ZIP excludes AI references/specifications/benchmark",
+    "Canonical pilot unchanged; no human observations or labels fabricated",
+    "Baseline and real E5 benchmark completed with explicit synthetic-reference limitations",
+    "Returned-review checker reports 0 valid human readings on blank templates and preserves disagreements."
+  ],
+  "package_sha256": "218e21dcec064fbf78167d79f64238aa935e982c4660a099ddab48f7fb84e453",
+  "human_reviewed_cases": 0
+}

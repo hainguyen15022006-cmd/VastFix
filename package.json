@@ -28,7 +28,17 @@
     "auth:setup": "node scripts/setup-auth-env.mjs",
     "test:ui": "playwright test",
     "test:reporter-flow": "node scripts/check-reporter-flow.mjs",
-    "check:stack-browser": "node --env-file=.env scripts/check-stack-browser.mjs --write"
+    "check:stack-browser": "node --env-file=.env scripts/check-stack-browser.mjs --write",
+    "test:photos": "node scripts/check-photo-api.mjs",
+    "test:merges": "node scripts/check-merge-api.mjs",
+    "qa:grant-staff": "tsx scripts/qa-grant-staff.ts",
+    "auth:grant-staff": "tsx scripts/grant-staff.ts",
+    "photos:cleanup": "tsx scripts/cleanup-photo-drafts.ts",
+    "test:cp2": "node scripts/check-cp2-integrated.mjs",
+    "test:workflow": "node scripts/check-workflow-api.mjs",
+    "test:ai-integration": "node ai-service/tests/integration/check-cp2-ai.mjs",
+    "test:smtp": "node --import tsx --test tests/smtp-config.test.ts",
+    "demo:cp2-env": "node scripts/setup-cp2-review.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -41,7 +51,8 @@
     "pg": "^8.16.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

@@ -1,0 +1,16 @@
+
+> vastfix@0.1.0 test:smtp
+> node --import tsx --test tests/smtp-config.test.ts
+
+✔ production SMTP keeps required TLS (1.6505ms)
+✔ explicit internal Mailpit uses plaintext on its fixture port (0.10175ms)
+✔ plaintext fixture flag cannot be used with an external host or credentials (0.159541ms)
+✔ invalid SMTP configuration fails before sending (0.114542ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.730833

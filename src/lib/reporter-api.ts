@@ -5,6 +5,7 @@ export type FloorOption = AreaOption & { areas: AreaOption[] };
 export type BuildingOption = AreaOption & { code: string; floors: FloorOption[] };
 export type ReportOptions = { buildings: BuildingOption[]; categories: (Named & { code: string })[]; requestId: string };
 export type ReportInput = {
+  photoIds?: string[];
   description: string;
   proposedCategoryCode?: string;
   location: { kind: "INDOOR"; buildingId: string; floorId: string; areaId: string; detail: string }

@@ -1,0 +1,21 @@
+# docker compose -f compose.yaml -f compose.cp2.yaml up -d --build --wait
+# Add -f ai-service/compose.e5.yaml for verified E5 weights prepared outside Git.
+services:
+  migrate:
+    image: vastfix-web:cp2
+    build:
+      context: .
+      dockerfile: Dockerfile.cp2
+  web:
+    image: vastfix-web:cp2
+    build:
+      context: .
+      dockerfile: Dockerfile.cp2
+    environment:
+      NODE_ENV: production
+      VASTFIX_DEMO_AUTH: "0"
+      SMTP_ALLOW_INSECURE_LOCAL: "true"
+  ai:
+    image: vastfix-ai:cp2
+    environment:
+      VASTFIX_AI_RUNTIME: baseline

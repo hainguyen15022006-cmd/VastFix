@@ -1,0 +1,12 @@
+PASS Stack real signup, Mailpit verification and audited manager/staff provisioning
+PASS Reporter creates a real report with uploaded photo; my-reports ownership and photo access enforced
+PASS Assigned staff starts and saves progress/materials through UI; reload reads real persisted history
+PASS Two real manager tabs: stale close returns 409, reloads and produces exactly one closure event
+PASS Real upload/submit, manager return, second submission and close preserve both evidence histories
+PASS Reporter sees closed result without internal notes; reopening revokes previous staff access
+PASS Manager UI performs merge, reverse and review on real DB; original Reports preserved
+PASS My-reports pagination, filters, merge/unmerge projection preserve ownership and original descriptions
+PASS Indoor precise location survives reporter/staff views; revoked upload 404 clears protected job
+PASS Full Docker stack stop/up preserves DB, real session and exact stored photo bytes
+PASS Docker E5 health/runtime verified; AI-off fallback accepts Report and AI restarts ready
+CP2 integrated verification PASS

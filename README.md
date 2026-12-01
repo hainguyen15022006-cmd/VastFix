@@ -2,7 +2,17 @@
 
 VastFix is a proposed web application for reporting and resolving campus infrastructure issues. It is the final-year group project of seven Information and Communication Technology students at the University of Science and Technology of Hanoi (USTH) for the 2026–2027 academic year.
 
-**Project status:** Checkpoint 1 reporter and manager interfaces are integrated with the reporting APIs, authentication foundation and FastAPI duplicate-ranking service. The target submission date is **12 January 2027**.
+**Project status:** The CP2 implementation integrates the seven members’ work: reporter/staff/manager workflow, private photos, reversible merges, AI runtime and data/QA tooling. Verified human pilot contributions and labels are still pending; this is not a claim of supervisor acceptance. Target submission: **12 January 2027**.
+
+## Checkpoint 2
+
+- [Run, accounts, owners and demo](docs/Checkpoint2_Final_Handoff.md)
+- [Final technical verification and pending human data](docs/Checkpoint2_Final_Verification.md)
+- [Pre-merge review and fresh verification, 1 December](docs/Checkpoint2_Merge_Review_2026-12-01.md)
+- [Backend contract](docs/Checkpoint2_Backend_Contract.md), [ERD/state](docs/Checkpoint2_ERD_State.md), [photo API](docs/Photo_API_CP2.md)
+- [Complete the independent pilot](evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md)
+
+Use `compose.yaml` + `compose.cp2.yaml` for the production-mode local review stack with real authentication; add `ai-service/compose.e5.yaml` for E5. The original development Compose path remains available. Keep existing volumes; do not reset the group database.
 
 ## Problem
 
@@ -18,7 +28,7 @@ VastFix will support the full workflow from an initial report to a verified reso
 4. The assigned staff member updates progress and submits completion notes and evidence.
 5. The manager closes the issue, and the reporter can confirm the outcome or report that it is unsatisfactory.
 
-AI will assist with duplicate suggestions and, if time permits, category suggestions. It will **not** automatically merge reports, set priorities, assign staff, or close issues. Merge actions must be reversible and recorded in an activity log.
+AI duplicate suggestions are integrated in CP2; category suggestions remain planned for a later checkpoint. AI will **not** automatically merge reports, set priorities, assign staff, or close issues. Merge actions are reversible and recorded in an activity log.
 
 ## Initial scope
 
@@ -71,7 +81,7 @@ The Next.js application runs from the repository root. Follow the [step-by-step 
 
 The existing schema, migrations and seed in `database-starter/` remain the database source of truth. Root package scripts expose these commands for the web application. `database-starter/` can still be run independently with its original instructions and lockfile.
 
-The app includes reporting/manager APIs, duplicate suggestions, and an authentication foundation. Email verification is tested locally with Mailpit; actual external email delivery still needs SMTP configuration. Follow the [authentication walkthrough](docs/Auth_Implementation_Step_by_Step.md) and [verification record](docs/Auth_Verification_2026-11-19.md). Full workflow UI and merge/unmerge operations remain in development.
+The app includes reporting/manager APIs, duplicate suggestions, and an authentication foundation. Email verification is tested locally with Mailpit; actual external email delivery still needs SMTP configuration. Follow the [authentication walkthrough](docs/Auth_Implementation_Step_by_Step.md) and [verification record](docs/Auth_Verification_2026-11-19.md). CP2 includes the reporter/staff/manager workflow UI and reversible merge operations; use the CP2 handoff above for current setup and verification.
 
 ## Reporter frontend and shared interface
 

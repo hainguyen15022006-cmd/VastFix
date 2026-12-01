@@ -1,0 +1,14 @@
+{
+  "scope": "Chrome and real APIs/Better Auth/isolated PostgreSQL, no response fixtures",
+  "location": {
+    "apiPreciseLocation": "Phòng 205, bóng đèn sát cửa thoát hiểm",
+    "staffMissing": false,
+    "reporterMissing": false,
+    "myReportsDtoContainsDetail": true
+  },
+  "revokedUpload": {
+    "httpStatus": 404,
+    "privateDescriptionStillVisible": false,
+    "expected": "Clear job details after upload reports lost assignment"
+  }
+}

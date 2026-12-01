@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/shared/icon";
+import { PhotoUpload, type DraftPhoto } from "./photo-upload";
 import { getReportOptions, getSuggestions, submitReport, ReportApiError,
   type Named, type Receipt, type ReportInput, type ReportOptions, type Suggestions } from "@/lib/reporter-api";
 
@@ -15,6 +16,10 @@ const failure = (error: unknown) => error instanceof ReportApiError ? error : ne
 
 export function ReportForm() {
   const t = useTranslations("Report");
+  const cp2 = useTranslations("CP2");
+  const uploadsEnabled = process.env.NEXT_PUBLIC_CP2_UPLOADS_ENABLED !== "false";
+  const [photos, setPhotos] = useState<DraftPhoto[]>([]);
+  const [uploading, setUploading] = useState(false);
   const common = useTranslations("Common");
   const reasons = useTranslations("DuplicateReasons");
   const locale = useLocale();
@@ -113,9 +118,11 @@ export function ReportForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current || !options) return;
+    if (submitting.current || !options || uploading) return;
     const input = payload();
     if (!input) return;
+    if (photos.some(p => !p.id)) { setValidation(cp2("uploadFirst")); return; }
+    if (photos.length) input.photoIds = photos.map(p => p.id!);
     submitting.current = true;
     setBusy(true); setSubmitError(null);
     generation.current++; hintRequest.current?.abort(); setHints({ kind: "idle" });
@@ -156,7 +163,7 @@ export function ReportForm() {
       <dt>{t("submittedAt")}</dt><dd>{formatter.dateTime(new Date(receipt.report.submittedAt), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" })}</dd>
     </dl>
     <div className="vf-report-actions"><button type="button" className="vf-button vf-primary" onClick={() => {
-      setReceipt(null); setDraft(emptyDraft); setHints({ kind: "idle" }); setSubmitError(null); setValidation("");
+      setReceipt(null); setDraft(emptyDraft); setPhotos([]); setHints({ kind: "idle" }); setSubmitError(null); setValidation("");
     }}>{t("another")}</button><Link className="vf-button" href="/">{common("home")}</Link></div>
   </section>;
 
@@ -205,9 +212,11 @@ export function ReportForm() {
             </div></details>}
           </section>
         </fieldset>
+        {uploadsEnabled ? <PhotoUpload purpose="REPORT" value={photos} onChange={setPhotos} disabled={busy || !options} onBusy={setUploading} />
+          : <p className="vf-report-help">{cp2("uploadsUnavailable")}</p>}
         {validation && <p role="alert" className="vf-report-notice vf-report-error">{validation}</p>}
         {submitError && errorPanel(submitError, true)}
-        <div className="vf-report-submit"><p>{t("submitHelp")}</p><button type="submit" className="vf-button vf-primary" disabled={busy || !options}>{busy ? t("sending") : t("submit")}</button></div>
+        <div className="vf-report-submit"><p>{t("submitHelp")}</p><button type="submit" className="vf-button vf-primary" disabled={busy || uploading || !options}>{busy ? t("sending") : t("submit")}</button></div>
       </form>
       <aside className="vf-report-aside" aria-label={t("suggestionsTitle")}>
         <section className="vf-suggestion-panel">

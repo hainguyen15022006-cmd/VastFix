@@ -1,0 +1,6 @@
+﻿contributor,cluster_id,object_or_incident,category_code,location_kind,building,floor,area,exact_location,source_reference,observed_at,data_origin,report_id,description,language,author,collection_status,verification_status,difficult_negative_cluster_id,notes
+Hải Anh,PENDING-HAI-ANH-01,,,,,,,,,,,293f7eb2-61ab-5676-9202-e207079ac6d1,,vi,Hải Anh,DRAFT,NOT_VERIFIED,,
+Hải Anh,PENDING-HAI-ANH-01,,,,,,,,,,,d85d47de-89aa-5e38-aacd-6f6546892f9b,,vi,Hải Anh,DRAFT,NOT_VERIFIED,,
+Hải Anh,PENDING-HAI-ANH-01,,,,,,,,,,,8c14b41f-3482-5b1e-b242-39cc5afd18c9,,vi,Hải Anh,DRAFT,NOT_VERIFIED,,
+Hải Anh,PENDING-HAI-ANH-01,,,,,,,,,,,938952fc-94a2-5678-8b60-bb65879f1981,,vi,Hải Anh,DRAFT,NOT_VERIFIED,,
+Hải Anh,PENDING-HAI-ANH-01,,,,,,,,,,,70681109-f3b3-5ffb-abf2-d7ac829651d7,,en,Hải Anh,DRAFT,NOT_VERIFIED,,

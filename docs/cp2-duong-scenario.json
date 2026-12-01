@@ -1,0 +1,18 @@
+{
+  "id": "cp2-duong-synthetic-draft-01",
+  "source": "AI-generated synthetic scenario",
+  "observationDate": null,
+  "humanAuthorConfirmed": false,
+  "independentAnnotations": [],
+  "split": "unassigned-synthetic-only",
+  "location": { "building": "A1 (demo)", "floor": "2", "area": "hành lang", "object": "đèn H2-03" },
+  "scenario": "Một lần hỏng giả định của đèn H2-03; không có quan sát hoặc sửa chữa thực tế.",
+  "descriptions": [
+    { "language": "vi", "text": "Đèn H2-03 ở hành lang tầng 2 tòa A1 không sáng khi bật công tắc." },
+    { "language": "vi", "text": "Bóng đèn mã H2-03, hành lang tầng hai A1, vẫn tắt dù công tắc đang bật." },
+    { "language": "vi", "text": "Nhờ kiểm tra đèn H2-03 tại hành lang A1 tầng 2: bật lên nhưng không có ánh sáng." },
+    { "language": "vi", "text": "Hành lang tầng 2 nhà A1 có đèn H2-03 bị tắt, các đèn cạnh bên vẫn hoạt động." },
+    { "language": "en", "text": "Light H2-03 in the second-floor corridor of building A1 does not turn on when its switch is on." }
+  ],
+  "hardNegative": { "object": "đèn H2-04", "text": "Đèn H2-04 cạnh H2-03 ở hành lang tầng 2 A1 không sáng.", "proposedRelation": "different physical object; requires independent human labeling" }
+}

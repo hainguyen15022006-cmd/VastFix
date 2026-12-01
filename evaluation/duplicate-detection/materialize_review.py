@@ -10,7 +10,8 @@ HERE = Path(__file__).resolve().parent
 
 def materialize(raw_source, review):
     assert review["schema_version"] == 1 and review["reviewer_type"] == "AI"
-    assert sha256(raw_source).hexdigest() == review["source_sha256"], "Source fixture changed; review it again"
+    canonical_source = raw_source.replace(b"\r\n", b"\n")
+    assert sha256(canonical_source).hexdigest() == review["source_sha256"], "Source fixture changed; review it again"
     data = deepcopy(json.loads(raw_source))
     reports = {row["report_id"]: row for row in data["reports"]}
     decisions = {row["case_id"]: row for row in review["cases"]}
@@ -57,7 +58,7 @@ def main():
     args = parser.parse_args()
     assert args.output.resolve() != args.source.resolve(), "Keep the generated source fixture intact"
     data = materialize(args.source.read_bytes(), json.loads(args.review.read_text(encoding="utf-8")))
-    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Written AI review copy: {len(data['reports'])} reports, {len(data['cases'])} cases")
 
 
