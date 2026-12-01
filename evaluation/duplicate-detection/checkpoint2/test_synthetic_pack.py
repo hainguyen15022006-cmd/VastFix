@@ -75,3 +75,40 @@ def test_checker_preserves_disagreement_and_rejects_missing_timestamp():
     assert result["disagreements"][0]["raw_labels"]["Reader B"]["label"] == "UNCERTAIN"
     invalid = check([row], plan, [("a.csv", [dict(left, reviewed_at="")])])
     assert invalid["status"] == "INVALID"
+
+
+def test_filled_ai_drafts_cover_all_assignments_without_human_authorship(tmp_path):
+    import hashlib
+    from fill_synthetic_proposals import generate
+    from build_synthetic_pack import PEOPLE
+    from zipfile import ZipFile
+    protected = list((ROOT / "generated/blind-review").glob("*")) + [ROOT.parent / "dataset/pilot.json"]
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in protected}
+    result = generate(ROOT / "generated", tmp_path, "2026-12-01T15:44:59Z")
+    assert [p["recipient"] for p in result["people"]] == PEOPLE
+    assert [len(p["rows"]) for p in result["people"]] == [36, 38, 38, 40, 40, 36, 36]
+    rows = [r for p in result["people"] for r in p["rows"]]
+    assert len(rows) == 264 and len({r["pair_id"] for r in rows}) == 132
+    assert all(r["label"] and r["reason"] and r["reviewer"] == "AI assistant" and not r["reviewed_at"] for r in rows)
+    assert all(r["human_review_status"] == "NOT_REVIEWED" for r in rows)
+    assert all(r["needed_information"] for r in rows if r["label"] == "UNCERTAIN")
+    assert result["manifest"]["unique_pair_label_counts"] == {"DUPLICATE": 40, "NOT_DUPLICATE": 84, "UNCERTAIN": 8}
+    assert result["manifest"]["received_valid_individual_human_readings"] == 0
+    assert before == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in protected}
+    with ZipFile(tmp_path / "VastFix_CP2_7_Ban_nhap_AI_da_dien.zip") as archive:
+        assert archive.testzip() is None
+        assert len([n for n in archive.namelist() if n.endswith("_AI_DRAFT.csv")]) == 7
+
+
+def test_ai_draft_is_not_counted_even_if_reviewer_and_time_are_changed(tmp_path):
+    from fill_synthetic_proposals import generate, read_csv
+    from check_synthetic_reviews import check
+    result = generate(ROOT / "generated", tmp_path, "2026-12-01T15:44:59Z")
+    person = result["people"][0]
+    forged = [dict(r, reviewer=person["recipient"], reviewed_at="2026-12-01T23:00:00+07:00") for r in person["rows"]]
+    _, _, _, rows = exercise()
+    plan = read_csv(ROOT / "generated/review-plan.csv")
+    checked = check(rows, plan, [(person["file"], forged)])
+    assert checked["status"] == "INVALID"
+    assert checked["received_valid_individual_readings"] == 0
+    assert len(checked["errors"]) == len(forged)

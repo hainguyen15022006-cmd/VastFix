@@ -100,3 +100,5 @@ Stack thử ban đầu được dựng từ baseline CP1 (4 migrations) trước
 ## Bổ sung: bộ thực hành đã soạn ngày 01/12
 
 Có [10 tình huống/50 mô tả giả lập, nhãn tham chiếu AI và gói đọc riêng cho 7 người](../evaluation/duplicate-detection/checkpoint2/synthetic-demo/README.md). Đây là bộ mới tách khỏi pilot chính; không thay đổi trạng thái 0 quan sát/0 nhãn người. Gói gửi người đọc không chứa đáp án AI. Sau khi người thật nộp file độc lập, Công Thành mới tổng hợp nhãn và bất đồng thực tế.
+
+Theo yêu cầu điền hộ, có thêm [7 bản nháp AI đã điền](../evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/VastFix_CP2_7_Ban_nhap_AI_da_dien.zip), tách riêng gói trống. Tổng 264 dòng phân công, 132 cặp duy nhất; người điền thực tế ghi AI assistant, tên thành viên chỉ là người nhận. Các bản này không tăng số nhãn người và không hoàn tất D01. Khi đã xem đáp án, đọc lại là kiểm có hỗ trợ AI; muốn đo đồng thuận độc lập cần bộ cặp mới chưa lộ đáp án.

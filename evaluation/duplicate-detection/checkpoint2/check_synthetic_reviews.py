@@ -25,6 +25,8 @@ def check(expected_rows, plan, files):
             label = (row.get("label") or "").strip().upper()
             if not label:  # Planned/blank rows are never completed reviews.
                 continue
+            if (row.get("label_origin") or "").upper().startswith("AI_") or row.get("human_review_status") == "NOT_REVIEWED":
+                errors.append({"file": str(filename), "line": number, "error": "AI-proposed draft is not an independent human reading."}); continue
             original = expected.get(pid)
             if original is None or any(row.get(k) != original[k] for k in FIELDS if k not in {"reviewer", "label", "reason", "needed_information", "reviewed_at"}):
                 errors.append({"file": str(filename), "line": number, "error": "Unknown pair or changed source text/IDs."}); continue

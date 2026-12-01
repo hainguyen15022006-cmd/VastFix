@@ -26,6 +26,16 @@ Toàn bộ tình huống/mô tả do trợ lý AI soạn theo yêu cầu nhóm n
 
 ## Gửi gì cho nhóm
 
+### Bản đã điền theo yêu cầu nhóm
+
+Đã tạo riêng **[7 bản nháp AI đã điền](generated/ai-filled-drafts/VastFix_CP2_7_Ban_nhap_AI_da_dien.zip)**: nhãn, lý do và câu hỏi bổ sung cho toàn bộ 264 dòng phân công (132 cặp duy nhất). Xem [index](generated/ai-filled-drafts/index.csv) để chọn đúng người nhận. [Bản tổng hợp 132 cặp](generated/ai-filled-drafts/132-cap-nhan-de-xuat-AI.csv) dành cho Công Thành, không lặp hai bản phân công.
+
+`planned_recipient` là tên người nhận. `reviewer` ghi AI assistant, `reviewed_at` để trống, `ai_generated_at` chỉ ghi thời gian tạo nháp. Hai bản cùng cặp lấy từ một nguồn AI, nên không phải hai lượt đọc độc lập hoặc bằng chứng đồng thuận giữa người. Số lượt đọc độc lập thực tế vẫn 0. Không dùng các bản này để hoàn tất cổng pilot chính.
+
+Sau khi xem đáp án, kiểm lại chỉ được gọi là kiểm có hỗ trợ AI. Nếu cần đo đồng thuận độc lập, dùng bộ cặp khác chưa lộ đáp án. Công cụ kiểm phiếu từ chối các dòng mang nguồn nhãn AI. Các bản trống bên dưới vẫn được giữ nguyên để tham khảo quy trình.
+
+### Bản trống cho quy trình đọc độc lập
+
 Gửi **[VastFix_CP2_Goi_doc_nhan.zip](generated/VastFix_CP2_Goi_doc_nhan.zip)**. ZIP chỉ có hướng dẫn, index và 7 CSV trống nhãn; không chứa đáp án AI hoặc đặc tả tình huống gợi lộ nhãn.
 
 | Người dự kiến đọc | File | Số cặp |
@@ -69,6 +79,7 @@ Từ repo root, dùng môi trường Python đã có dependencies của AI servi
 
 ```bash
 python evaluation/duplicate-detection/checkpoint2/build_synthetic_pack.py
+python evaluation/duplicate-detection/checkpoint2/fill_synthetic_proposals.py
 python evaluation/duplicate-detection/checkpoint2/benchmark_synthetic.py --e5-url http://127.0.0.1:8000
 python -m pytest -q evaluation/duplicate-detection
 ```
