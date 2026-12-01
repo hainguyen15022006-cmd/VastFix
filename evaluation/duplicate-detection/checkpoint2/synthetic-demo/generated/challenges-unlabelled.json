@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "23e9abd8-6f39-585e-8da9-2dda10e4f89f",
+    "query": {
+      "report_id": "38f6de88-bf70-5f46-b565-db2e50c87601",
+      "description": "Đèn ở hành lang giữa tầng 2 A1 không sáng, nhờ kiểm tra.",
+      "language": "vi",
+      "location": {
+        "kind": "INDOOR",
+        "building": "A1",
+        "floor": "2",
+        "area": "Hành lang giữa",
+        "detail": "Chưa xác định thiết bị/điểm lỗi cụ thể"
+      },
+      "category_code": "ELECTRICAL",
+      "created_at": null
+    },
+    "candidate_ids": [
+      "7ad45ae3-16d2-55c4-8c00-ab3a0c9f6b89",
+      "30fc02fd-138e-59ee-8301-be3c9adad03d",
+      "0e495d30-4b03-5d76-8b0d-d995da51471d",
+      "1d3d0ecb-ad4e-5405-8a76-eedae5f31923"
+    ],
+    "label_status": "PENDING"
+  },
+  {
+    "case_id": "91811d73-a391-5d68-b9a7-03e52efd24fe",
+    "query": {
+      "report_id": "24268730-4524-584e-a562-651a9c59ac69",
+      "description": "Khu lavabo nhà vệ sinh tầng 1 A1 có nước rỉ xuống, chưa rõ từ đâu.",
+      "language": "vi",
+      "location": {
+        "kind": "INDOOR",
+        "building": "A1",
+        "floor": "1",
+        "area": "Nhà vệ sinh",
+        "detail": "Chưa xác định thiết bị/điểm lỗi cụ thể"
+      },
+      "category_code": "PLUMBING",
+      "created_at": null
+    },
+    "candidate_ids": [
+      "1d3d0ecb-ad4e-5405-8a76-eedae5f31923",
+      "b0d885fa-e8ba-51de-b192-b2e57edd0608",
+      "9ba44cfe-cf0a-5291-974c-0d6cf1cf73df",
+      "b439c324-a19b-578c-ac89-34ccaa0f3e41"
+    ],
+    "label_status": "PENDING"
+  },
+  {
+    "case_id": "44bd1bf2-4cc7-55c8-bda6-03fd4f61bf76",
+    "query": {
+      "report_id": "bb6a562d-04e9-52c9-9c70-092801d645c9",
+      "description": "Đèn H2-03 cạnh phòng 205 lại bị tắt.",
+      "language": "vi",
+      "location": {
+        "kind": "INDOOR",
+        "building": "A1",
+        "floor": "2",
+        "area": "Hành lang giữa",
+        "detail": "Đèn H2-03 cạnh cửa phòng 205"
+      },
+      "category_code": "ELECTRICAL",
+      "created_at": null
+    },
+    "candidate_ids": [
+      "7ad45ae3-16d2-55c4-8c00-ab3a0c9f6b89",
+      "0e495d30-4b03-5d76-8b0d-d995da51471d",
+      "30fc02fd-138e-59ee-8301-be3c9adad03d",
+      "81d217ca-36c6-5b81-b63a-8b299dcf5d12"
+    ],
+    "label_status": "PENDING"
+  }
+]

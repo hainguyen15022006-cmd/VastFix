@@ -95,3 +95,8 @@ CP2_RECORD_VIDEO=1 node --env-file=data/private/cp2-review.env scripts/check-cp2
 Script giữ rate limit xác thực và chờ retry khi tạo nhiều tài khoản thử, đăng ký/xác minh qua Mailpit thật, dùng ba UI thật; restart web kiểm checksum ảnh/session và tắt/bật AI kiểm fallback. Tài khoản/report/ảnh trong project này là synthetic fixture. Video cần `npx playwright install ffmpeg`; Chrome dùng `PLAYWRIGHT_CHANNEL=chrome`. Windows đặt biến môi trường bằng PowerShell thay cú pháp POSIX. Kết quả nằm trong `test-results/cp2-stack`; video không chứa thao tác nhập mật khẩu vì đăng nhập qua API session thật. Dùng `CP2_EVIDENCE_DIR` để giữ riêng từng lượt.
 
 Stack thử ban đầu được dựng từ baseline CP1 (4 migrations) trước khi thêm photo migration; checksum của 9 bảng cũ được đối chiếu trước khi tạo tài khoản/phiếu mới. Đây là kiểm thử DB sao chép/baseline riêng, không chứng minh đã chạy migration trên DB cá nhân của từng thành viên.
+
+
+## Bổ sung: bộ thực hành đã soạn ngày 01/12
+
+Có [10 tình huống/50 mô tả giả lập, nhãn tham chiếu AI và gói đọc riêng cho 7 người](../evaluation/duplicate-detection/checkpoint2/synthetic-demo/README.md). Đây là bộ mới tách khỏi pilot chính; không thay đổi trạng thái 0 quan sát/0 nhãn người. Gói gửi người đọc không chứa đáp án AI. Sau khi người thật nộp file độc lập, Công Thành mới tổng hợp nhãn và bất đồng thực tế.

@@ -1,0 +1,51 @@
+﻿report_id,description,language,location,category,origin
+7ad45ae3-16d2-55c4-8c00-ab3a0c9f6b89,"Đèn H2-03 cạnh phòng 205 không sáng từ sáng 24/11, hiện vẫn chưa sửa.",vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+b057d594-88e7-5981-95c0-2c390aa697cd,"Bóng H2-03 ở hành lang giữa tầng 2 đang tắt, đây là đợt hỏng bắt đầu 24/11 trước khi thay bóng.",vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+a91f3cc7-81f2-587c-97be-027dd5337c2f,"Nhờ kiểm tra đèn mang mã H2-03 bên cửa phòng 205: không lên sáng từ hôm 24/11, chưa có lần sửa nào.",vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+353543aa-5846-590b-9e81-a6f6f56d731e,Báo lại lỗi H2-03 mất sáng từ 24/11 tại hành lang tầng hai A1; sự cố cũ vẫn còn.,vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+01fa9b6b-c0b8-523f-a5b4-c6bcb01148d4,Light H2-03 beside room 205 has been out since 24 November and has not been repaired yet.,en,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+30fc02fd-138e-59ee-8301-be3c9adad03d,"Đèn H2-04 gần phòng 207 chớp tắt liên tục, không phải bóng H2-03.",vi,A1 · 2 · Hành lang giữa · Đèn H2-04 gần cửa phòng 207,ELECTRICAL,AI_GENERATED_SYNTHETIC
+097013a3-9817-5168-b95d-b7f95c06b34a,"Bóng mang mã H2-04 ở hành lang tầng 2 lúc sáng lúc tối, cần kiểm tra bộ đèn này.",vi,A1 · 2 · Hành lang giữa · Đèn H2-04 gần cửa phòng 207,ELECTRICAL,AI_GENERATED_SYNTHETIC
+e52e4936-a992-5f82-a2b2-47940c43ccd9,Hành lang giữa A1 tầng hai có đèn H2-04 nhấp nháy ở phía phòng 207.,vi,A1 · 2 · Hành lang giữa · Đèn H2-04 gần cửa phòng 207,ELECTRICAL,AI_GENERATED_SYNTHETIC
+08418308-86ee-56d7-9338-47eef2c6445f,Nhờ xử lý bóng H2-04 cạnh cửa 207 vì ánh sáng cứ chớp liên tục.,vi,A1 · 2 · Hành lang giữa · Đèn H2-04 gần cửa phòng 207,ELECTRICAL,AI_GENERATED_SYNTHETIC
+c16740ef-da10-52c7-acf3-644c42dc2230,Light H2-04 near room 207 keeps flickering; this is a separate fixture from H2-03.,en,A1 · 2 · Hành lang giữa · Đèn H2-04 gần cửa phòng 207,ELECTRICAL,AI_GENERATED_SYNTHETIC
+0e495d30-4b03-5d76-8b0d-d995da51471d,"Đèn H2-03 lại không sáng từ 28/11, sau khi đã thay bóng và nghiệm thu xong ngày 25/11.",vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+6ed2b875-7b58-5aa8-aa47-8cda71d4cbfb,H2-03 cạnh phòng 205 đã sáng bình thường sau lần sửa 25/11 nhưng đến 28/11 lại tắt; xin mở phiếu mới.,vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+b61bc0b5-1074-55ff-8f5e-d0b9e021479b,"Báo lần hỏng mới của bóng H2-03: đã sửa xong 25/11, dùng được vài ngày rồi mất sáng vào 28/11.",vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+2d4957aa-ee7f-58ae-b468-4a57f03ac8b7,Đèn H2-03 hành lang tầng 2 bị tái phát sau lần thay bóng đã đóng ngày 25/11; lỗi mới xuất hiện 28/11.,vi,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+417c71de-1b10-58bb-b537-e5b59e1a03db,H2-03 failed again on 28 November after its repair was completed and verified on 25 November; this is a new occurrence.,en,A1 · 2 · Hành lang giữa · Đèn H2-03 cạnh cửa phòng 205,ELECTRICAL,AI_GENERATED_SYNTHETIC
+1d3d0ecb-ad4e-5405-8a76-eedae5f31923,Vòi TAP-1 của lavabo bên trái vẫn nhỏ nước ở miệng vòi dù đã vặn khóa.,vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-1 của lavabo bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+e05fba4b-cd90-5ecd-ba52-a2e204173e45,Đã khóa vòi TAP-1 trong nhà vệ sinh tầng 1 A1 mà nước vẫn rỉ từng giọt từ đầu vòi.,vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-1 của lavabo bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+bb2da95a-368c-5a30-92dc-d53c6cc21872,Nhờ sửa TAP-1 bên trái: tay vòi đã đóng hết nhưng miệng vòi còn nhỏ giọt.,vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-1 của lavabo bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+3f0981eb-15d4-5684-bfcf-f84681e325be,"Lavabo trái tầng một có vòi TAP-1 đóng không kín, nước chảy giọt ở đầu ra chứ không phải dưới ống.",vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-1 của lavabo bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+13176564-7982-5093-a1f0-61ed253cc2f3,Tap TAP-1 on the left basin keeps dripping from its spout even when fully turned off.,en,A1 · 1 · Nhà vệ sinh · Vòi TAP-1 của lavabo bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+b0d885fa-e8ba-51de-b192-b2e57edd0608,"Khi xả nước ở lavabo TAP-1, khớp ống chữ U bên dưới rò xuống sàn.",vi,A1 · 1 · Nhà vệ sinh · Khớp ống chữ U dưới lavabo trái TAP-1,PLUMBING,AI_GENERATED_SYNTHETIC
+f804303e-ca1f-52d3-9e62-1db8f2ffb84d,"Mối nối ống thoát dưới chậu bên trái tầng 1 A1 bị rỉ nước, thấy nước ra ngay chỗ khớp nối.",vi,A1 · 1 · Nhà vệ sinh · Khớp ống chữ U dưới lavabo trái TAP-1,PLUMBING,AI_GENERATED_SYNTHETIC
+336e4ac8-92d2-5f3c-b389-31a40a6f4ea3,Ống chữ U dưới lavabo có mã TAP-1 bị rò tại vòng nối mỗi lúc dùng chậu.,vi,A1 · 1 · Nhà vệ sinh · Khớp ống chữ U dưới lavabo trái TAP-1,PLUMBING,AI_GENERATED_SYNTHETIC
+46128f69-f045-5b5c-a844-88b2f8bcb8cd,"Nhờ kiểm tra khớp ống thoát dưới TAP-1; nước rơi từ dưới chậu, không từ miệng vòi.",vi,A1 · 1 · Nhà vệ sinh · Khớp ống chữ U dưới lavabo trái TAP-1,PLUMBING,AI_GENERATED_SYNTHETIC
+f6dd3ae3-cfc7-5cc6-ac65-f2808f38ada0,The U-bend joint beneath basin TAP-1 leaks onto the floor whenever the basin drains.,en,A1 · 1 · Nhà vệ sinh · Khớp ống chữ U dưới lavabo trái TAP-1,PLUMBING,AI_GENERATED_SYNTHETIC
+9ba44cfe-cf0a-5291-974c-0d6cf1cf73df,Vòi TAP-2 của lavabo bên phải vẫn nhỏ nước sau khi khóa.,vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-2 của lavabo bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+dd25c467-04ce-53e6-a180-74049d9ffd01,"Đầu vòi bên phải, mã TAP-2, trong nhà vệ sinh tầng 1 A1 đóng không kín.",vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-2 của lavabo bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+10e98414-b7f1-568c-9b47-8ee25b3793c9,TAP-2 ở chậu rửa bên phải nhỏ giọt liên tục dù đã vặn hết tay khóa.,vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-2 của lavabo bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+8eda2246-5892-50db-8a5f-c43c3c325098,"Nhờ sửa vòi lavabo TAP-2; đây là chậu phải, khác chậu TAP-1 bên trái.",vi,A1 · 1 · Nhà vệ sinh · Vòi TAP-2 của lavabo bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+8138d3db-2665-549d-9c7b-ddac48a39e13,Tap TAP-2 on the right-hand basin drips after being shut off; it is a different tap from TAP-1.,en,A1 · 1 · Nhà vệ sinh · Vòi TAP-2 của lavabo bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+b439c324-a19b-578c-ac89-34ccaa0f3e41,Ổ cắm OC-205A sát cửa phòng 205 không có điện.,vi,A1 · 2 · Phòng 205 · Ổ OC-205A sát cửa ra vào,ELECTRICAL,AI_GENERATED_SYNTHETIC
+5a6ce0e8-22fe-57b1-b499-74121397bc34,Điểm điện mang mã OC-205A gần lối vào phòng 205 không cấp nguồn cho thiết bị.,vi,A1 · 2 · Phòng 205 · Ổ OC-205A sát cửa ra vào,ELECTRICAL,AI_GENERATED_SYNTHETIC
+a0f508ce-8244-50e9-9d53-1dba84f9e668,"Nhờ kiểm tra ổ A cạnh cửa ra vào phòng 205, mã OC-205A, vì không hoạt động.",vi,A1 · 2 · Phòng 205 · Ổ OC-205A sát cửa ra vào,ELECTRICAL,AI_GENERATED_SYNTHETIC
+8afa611f-cf0a-5a54-8500-8899d8fa563d,"Ổ OC-205A ở phía cửa phòng 205 bị mất nguồn, không phải ổ cạnh cửa sổ.",vi,A1 · 2 · Phòng 205 · Ổ OC-205A sát cửa ra vào,ELECTRICAL,AI_GENERATED_SYNTHETIC
+3cc44ca4-4d9e-566d-bd5e-286fcdefc28a,Socket OC-205A beside the entrance to room 205 is not supplying power.,en,A1 · 2 · Phòng 205 · Ổ OC-205A sát cửa ra vào,ELECTRICAL,AI_GENERATED_SYNTHETIC
+5d25485c-ecf3-5b50-bcbb-9aa45746fd86,Mặt che ổ OC-205B cạnh cửa sổ phòng 205 bị nứt.,vi,A1 · 2 · Phòng 205 · Ổ OC-205B cạnh cửa sổ phía Tây,ELECTRICAL,AI_GENERATED_SYNTHETIC
+14d4e3de-3470-5c8c-ab07-59a4460c2541,"Ổ điện phía cửa sổ Tây, mã OC-205B, có vỏ che bị vỡ một góc.",vi,A1 · 2 · Phòng 205 · Ổ OC-205B cạnh cửa sổ phía Tây,ELECTRICAL,AI_GENERATED_SYNTHETIC
+eaf30f5c-14d5-5181-9c85-425f72cd0e49,Nhờ thay mặt ổ OC-205B bên cửa sổ phòng 205 vì phần nhựa đã nứt.,vi,A1 · 2 · Phòng 205 · Ổ OC-205B cạnh cửa sổ phía Tây,ELECTRICAL,AI_GENERATED_SYNTHETIC
+62eacd96-503e-59c4-ab33-42a245fa9549,"Phòng 205 có ổ OC-205B hỏng tấm che ở phía cửa sổ, khác ổ OC-205A gần cửa ra vào.",vi,A1 · 2 · Phòng 205 · Ổ OC-205B cạnh cửa sổ phía Tây,ELECTRICAL,AI_GENERATED_SYNTHETIC
+3d317caf-a715-55ae-9e40-611aa64e1f6c,The faceplate of socket OC-205B by the west window of room 205 is cracked.,en,A1 · 2 · Phòng 205 · Ổ OC-205B cạnh cửa sổ phía Tây,ELECTRICAL,AI_GENERATED_SYNTHETIC
+111ab56d-188b-5f9e-9e1e-f9dca20601b2,Két WC-1 ở buồng bên trái cấp nước mãi không ngắt.,vi,A1 · 1 · Nhà vệ sinh · Két nước buồng WC-1 bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+29f8a4b0-f494-55ce-88a1-8418456b4d89,Bồn cầu WC-1 nhà vệ sinh tầng 1 A1 có nước chảy liên tục sau khi xả.,vi,A1 · 1 · Nhà vệ sinh · Két nước buồng WC-1 bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+21033e62-6d72-5553-9276-525100bd03a8,"Nhờ kiểm tra phao két nước WC-1, nước cứ chảy vào bồn không dừng.",vi,A1 · 1 · Nhà vệ sinh · Két nước buồng WC-1 bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+2c8060e4-555b-58df-936a-aab6aff60f16,"Buồng WC-1 bên trái bị lỗi phao ngắt nước, nghe nước cấp liên tục.",vi,A1 · 1 · Nhà vệ sinh · Két nước buồng WC-1 bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+3eb09349-c825-5cf9-b8bc-ade39ccf5de4,"The float valve in toilet WC-1's cistern does not shut off, so water keeps running into the bowl.",en,A1 · 1 · Nhà vệ sinh · Két nước buồng WC-1 bên trái,PLUMBING,AI_GENERATED_SYNTHETIC
+81d217ca-36c6-5b81-b63a-8b299dcf5d12,Tay gạt xả nước của WC-2 bên phải bị gãy.,vi,A1 · 1 · Nhà vệ sinh · Tay gạt két nước buồng WC-2 bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+36fb2711-ea3f-5c1e-9368-899045d5d6dd,Buồng vệ sinh WC-2 tầng một A1 không xả được vì tay gạt két nước đã hỏng.,vi,A1 · 1 · Nhà vệ sinh · Tay gạt két nước buồng WC-2 bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+9f223751-106a-5ed9-8693-9e2e1719eb6a,Nhờ thay tay gạt ở bồn WC-2; bộ phận này gãy nên nhấn không xả.,vi,A1 · 1 · Nhà vệ sinh · Tay gạt két nước buồng WC-2 bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+338f5361-01fb-5995-975c-45170e980fb5,"WC-2 phía bên phải bị gãy cần xả nước, không phải sự cố phao của WC-1 bên trái.",vi,A1 · 1 · Nhà vệ sinh · Tay gạt két nước buồng WC-2 bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
+904e9671-d895-5ed1-a45a-391acd3c3ed0,Toilet WC-2 in the right-hand cubicle cannot flush because its flush handle is broken.,en,A1 · 1 · Nhà vệ sinh · Tay gạt két nước buồng WC-2 bên phải,PLUMBING,AI_GENERATED_SYNTHETIC
