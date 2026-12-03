@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "pairs": 980,
+  "queries": 20,
+  "duplicate_proposals": 80,
+  "not_duplicate_proposals": 900,
+  "special_case_checks": {
+    "recurrence": 20,
+    "different_leak_points": 20,
+    "left_right_taps": 20,
+    "different_sockets": 20
+  },
+  "copied_assignment_rows": 1960,
+  "distinct_proposal_sources": 1,
+  "independent_human_readings": 0,
+  "original_approved_descriptions_preserved": true,
+  "canonical_pilot_preserved": true,
+  "formula_errors": 0,
+  "counter_change_test": "PASS"
+}

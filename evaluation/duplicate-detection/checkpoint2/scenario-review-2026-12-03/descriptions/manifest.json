@@ -1,0 +1,39 @@
+{
+  "prepared_on": "2026-12-03",
+  "cluster_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "role_counts": {
+    "Sinh viên": 5,
+    "Bảo vệ": 2,
+    "Lao công": 3
+  },
+  "draft_clusters": 10,
+  "descriptions": 50,
+  "human_observations": 0,
+  "human_interviews": 0,
+  "independent_human_labels": 0,
+  "human_check_fields_blank": true,
+  "pilot_import_eligible": false,
+  "building_floors_as_stated_by_user": {
+    "A21": 8,
+    "2H": 8
+  },
+  "omitted_review_columns": [
+    "data_origin",
+    "difficult_negative_cluster_id",
+    "source_reference"
+  ],
+  "status": "UNVERIFIED_SCENARIO_DRAFT",
+  "content_origin": "SYNTHETIC_SCENARIOS",
+  "source_notice": "Các tình huống và vai người báo là giả lập, chưa có khảo sát hoặc nhãn độc lập."
+}

@@ -1,0 +1,7 @@
+VastFix - bản rút gọn gửi nhóm
+
+Gồm 10 tình huống C01-C10 và 50 mô tả: 40 câu Việt, 10 câu Anh. Đã lược cột thông tin nguồn, loại nguồn và cụm tham chiếu khỏi bảng đọc.
+Sinh viên, bảo vệ và lao công là vai trong tình huống giả lập, chưa phải người được phỏng vấn. Các vị trí và tình trạng lỗi chưa được khảo sát.
+Theo Hải Anh, A21 và 2H đều có 8 tầng. Thông tin tầng, thiết bị và hiện trạng cụ thể trong bộ này vẫn cần nhóm kiểm.
+Đọc tab 10 su co và 50 mo ta. Khi thực sự kiểm, ghi chỗ cần sửa, người và thời điểm kiểm vào Nhom check. Những ô này chưa được điền thay.
+Việc nhóm đồng ý nội dung tình huống không tự tạo quan sát thực địa hoặc hai lượt đọc độc lập. Chỉ dùng dữ liệu đã kiểm chứng tương ứng cho kết luận đánh giá thực tế.

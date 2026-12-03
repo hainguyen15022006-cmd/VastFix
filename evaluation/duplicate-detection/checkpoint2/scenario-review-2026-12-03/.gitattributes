@@ -1,0 +1,4 @@
+# Keep the recorded snapshot hashes stable on Windows, macOS and Linux.
+* text eol=lf
+*.xlsx binary
+*.zip binary

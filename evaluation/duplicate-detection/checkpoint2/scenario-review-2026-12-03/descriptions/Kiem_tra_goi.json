@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "descriptions_preserved": 50,
+  "clusters_preserved": 10,
+  "personal_files": 7,
+  "source_column_removed": true,
+  "requested_text_cleanup": "PASS",
+  "scenario_notice_preserved": true,
+  "human_check_fields_unchanged": true,
+  "other_fields_and_formulas_preserved": true,
+  "human_observations": 0,
+  "independent_human_labels": 0,
+  "canonical_pilot_preserved": true,
+  "formula_errors": 0
+}

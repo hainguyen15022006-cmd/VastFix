@@ -11,6 +11,7 @@ VastFix is a proposed web application for reporting and resolving campus infrast
 - [Pre-merge review and fresh verification, 1 December](docs/Checkpoint2_Merge_Review_2026-12-01.md)
 - [Backend contract](docs/Checkpoint2_Backend_Contract.md), [ERD/state](docs/Checkpoint2_ERD_State.md), [photo API](docs/Photo_API_CP2.md)
 - [Complete the independent pilot](evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md)
+- [Group-selected C01-C10 scenarios and reference labels, 3 December](evaluation/duplicate-detection/checkpoint2/scenario-review-2026-12-03/README.md) — unverified scenarios; independent human labels still pending.
 
 Use `compose.yaml` + `compose.cp2.yaml` for the production-mode local review stack with real authentication; add `ai-service/compose.e5.yaml` for E5. The original development Compose path remains available. Keep existing volumes; do not reset the group database.
 

@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED_LABELS_NOT_INDEPENDENT_HUMAN_ANNOTATION",
+  "label_origin": "ASSISTANT_PROPOSED_SCENARIO_REFERENCE",
+  "basis": "Derived from the fictional scenario definitions, not field observation or independent reading.",
+  "source_approved_csv_sha256": "4bf3ac84e6ec675ec0e4d4e2b6a994c80bcf810afbe8be579bf907f3887f70bd",
+  "scenario_spec_sha256": "fcb3c730bc771834cf8e874656d6a4ec0c967500303046f70dcae03634fb0a25",
+  "clusters": 10,
+  "descriptions": 50,
+  "queries": 20,
+  "candidate_count_per_query": 49,
+  "directed_query_candidate_pairs": 980,
+  "label_counts": {
+    "DUPLICATE": 80,
+    "NOT_DUPLICATE": 900
+  },
+  "uncertain_proposals": 0,
+  "why_no_uncertain": "All ten fictional incidents are explicitly separated in their scenario specifications. Readers without that context may still need UNCERTAIN.",
+  "assigned_copies_for_group_check": 1960,
+  "distinct_proposal_sources": 1,
+  "human_observations": 0,
+  "independent_human_readings": 0,
+  "human_adjudications": 0,
+  "must_not_compute_inter_human_agreement_from_proposal_copies": true,
+  "canonical_pilot_updated": false,
+  "human_reviewed_cases": 0
+}

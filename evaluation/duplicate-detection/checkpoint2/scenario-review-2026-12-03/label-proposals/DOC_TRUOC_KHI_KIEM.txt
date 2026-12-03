@@ -1,0 +1,10 @@
+VastFix - nhãn tham khảo cho bộ C01-C10
+
+Đã đề xuất nhãn và lý do cho 980 cặp theo 20 truy vấn: một câu Việt và một câu Anh mỗi cụm, đối chiếu toàn bộ 49 mô tả còn lại. Có 80 cặp Trùng và 900 cặp Không trùng. Cặp được đếm theo hướng truy vấn - ứng viên.
+Nhãn được trợ lý suy từ đặc tả các tình huống giả lập. Đây là đáp án tham khảo của một nguồn, chưa phải lượt đọc độc lập của các thành viên. Các bản gửi hai bạn cùng xem mỗi cặp là hai bản sao, không phải hai lần gán nhãn độc lập.
+Không đề xuất UNCERTAIN trong bộ đầy đủ bối cảnh vì các tình huống đã định nghĩa rõ thiết bị và lần hỏng. Nếu chỉ có đoạn mô tả mà thiếu căn cứ, nhóm vẫn có thể chọn Chưa chắc và ghi cần hỏi thêm gì. Không ép đồng ý nhãn tham khảo.
+Mở Excel: Tong hop xem số lượng và phân file; Nhan tham khao đọc hai mô tả, vị trí, nhãn và lý do. Các cột nhóm kiểm để trống, người thật tự ghi khi thực sự kiểm.
+Một cặp có thể xuất hiện theo hai hướng ở các truy vấn khác nhau. Không dùng 980 để tuyên bố có 980 sự cố hoặc 980 quan sát thực tế.
+Trường hợp quan trọng: C01/C03 cùng đèn khác lần hỏng; C01/C02 và C02/C03 khác bóng; C06/C07 cùng chậu khác điểm rò được định nghĩa độc lập; C06/C08 khác vòi; C09/C10 khác ổ cắm.
+Sau khi xem đáp án, lượt kiểm bộ này là kiểm có hỗ trợ. Muốn đo mức đồng thuận độc lập cần một đợt mới chưa xem đáp án. Không đổi người kiểm/thời gian để biến bản tham khảo thành nhãn người.
+Bộ 50 mô tả đã chốt và pilot chính được giữ nguyên. Không cập nhật HUMAN_REVIEWED, không chạy báo cáo pilot có nhãn người từ các bản này.

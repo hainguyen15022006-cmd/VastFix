@@ -1,0 +1,16 @@
+VastFix - kiểm tra lại nhãn tham khảo ngày 03/12/2026
+
+Kết luận: không phát hiện nhãn hoặc liên kết file sai trong phạm vi bộ tình huống giả lập đã chốt.
+Đã đối chiếu ngữ nghĩa 50 mô tả theo thiết bị, vị trí và lần hỏng; kiểm 980 cặp của 20 truy vấn, 49 ứng viên/truy vấn. Có 80 Trùng, 900 Không trùng.
+Các cặp đã kiểm là cặp có hướng truy vấn-ứng viên. Có 790 cặp báo cáo không thứ tự khác nhau; không tuyên bố đã đọc toàn bộ 1.225 cặp không thứ tự của 50 mô tả.
+Đã kiểm từng hàng trong Excel với CSV: 980 hàng khớp; bộ lọc A6:N986 có trong tệp Excel đã lưu; công thức tổng hợp trả 80/900/0.
+Đã kiểm 1.960 dòng trong 7 file: mỗi cặp gửi đúng hai người khác nhau, khớp nội dung master, không thiếu hoặc lặp cùng người. Người nhận là phân công để kiểm, không phải bằng chứng đã đọc.
+Đã kiểm ZIP khớp từng file bên trong và giữ nguyên bộ 50 mô tả đã chốt. Pilot chính không thay đổi.
+
+Các giới hạn cần giữ rõ:
+1. Nhãn suy theo tình huống giả lập. Không xác nhận các lỗi này đã xảy ra tại A21/2H, không phải lượt đọc độc lập của người.
+2. C01/C03 được ghi Không trùng khi có căn cứ lần trước đã sửa và đóng việc. Nếu thiếu lịch sử thì cần hỏi thêm. C06/C07 Không trùng theo giả định hai điểm rò có nguyên nhân độc lập; thực địa phải kiểm lại.
+3. Mỗi cụm mới có một câu Anh, nên chưa có cặp Anh-Anh trùng. Đánh giá riêng nhóm đó phải ghi chưa đủ dữ liệu/N/A; muốn bổ sung cần tối thiểu hai câu Anh/cụm.
+4. Hai bản sao nhãn tham khảo không phải hai lượt gán nhãn người. Chưa dùng để tính đồng thuận hoặc chốt cổng pilot độc lập.
+
+Bản nhãn hiện tại có thể tiếp tục dùng để nhóm kiểm và luyện quy trình. Không cần sửa 50 mô tả hoặc đổi các nhãn tham khảo hiện có theo kết quả kiểm lần này.

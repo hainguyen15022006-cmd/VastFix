@@ -1,0 +1,58 @@
+{
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "audit_date_vietnam": "2026-12-03",
+  "audit_actor": "assistant; not an independent human reviewer",
+  "source_reports_reviewed_for_semantic_consistency": 50,
+  "entity_episode_profiles": 10,
+  "query_candidate_pairs_checked": 980,
+  "unique_undirected_report_pairs": 790,
+  "labels": {
+    "DUPLICATE": 80,
+    "NOT_DUPLICATE": 900
+  },
+  "language_pair_counts": {
+    "vi-vi": {
+      "DUPLICATE": 30,
+      "NOT_DUPLICATE": 360
+    },
+    "vi-en": {
+      "DUPLICATE": 10,
+      "NOT_DUPLICATE": 90
+    },
+    "en-vi": {
+      "DUPLICATE": 40,
+      "NOT_DUPLICATE": 360
+    },
+    "en-en": {
+      "NOT_DUPLICATE": 90
+    }
+  },
+  "sensitive_reason_checks": {
+    "recurrence": 20,
+    "different_leak_points": 20,
+    "different_sockets": 20
+  },
+  "recipient_rows_checked": {
+    "Hải Anh": 294,
+    "Chúc": 294,
+    "Dương": 294,
+    "Sơn": 294,
+    "Thành Lê": 294,
+    "Công Thành": 245,
+    "Hoàng Anh": 245
+  },
+  "saved_workbook_rows_cross_checked_with_csv": 980,
+  "saved_workbook_filter_range": "A6:N986",
+  "archive_matches_current_files": true,
+  "source_sha256": "4bf3ac84e6ec675ec0e4d4e2b6a994c80bcf810afbe8be579bf907f3887f70bd",
+  "xlsx_sha256": "3ad1430f39cdeaeb1cdf29c4e2a6f9ac22d7d818eaf198a788ea8bc9f9543f69",
+  "zip_sha256": "f15afb15290618e2a075345ebce21a2dd3611c1666426371cf4189ab416a5f9b",
+  "canonical_pilot_unchanged": true,
+  "independent_human_readings": 0,
+  "limitations": [
+    "Labels are conditional on fictional entity/episode definitions, not verified campus observations.",
+    "Only one English description per cluster: zero English-English duplicate candidates; do not report English-English Recall@5 as a measured score.",
+    "C01/C03 requires the stated completed-repair history; C06/C07 requires the stated independent leak causes.",
+    "Copies of proposed labels cannot establish inter-human agreement or complete the independent pilot gate."
+  ]
+}
