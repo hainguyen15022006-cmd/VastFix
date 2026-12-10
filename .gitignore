@@ -40,3 +40,6 @@ data/private/
 Thumbs.db
 .idea/
 .vscode/
+
+# QA CP4 (E4) — bản sao lưu cục bộ
+backups/

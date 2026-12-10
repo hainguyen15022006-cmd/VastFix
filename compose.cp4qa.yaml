@@ -1,0 +1,24 @@
+# Môi trường QA CP4 tách riêng (E4) — không đụng project `vastfix` của nhóm.
+#   docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml up -d --build --wait
+# Project name khác => volume riêng (vastfix-cp4_vastfix_stack_pgdata, vastfix-cp4_vastfix_photo_data).
+# Image tag riêng => build nhánh này không ghi đè vastfix-web:local / vastfix-ai:local.
+# Cổng riêng: DB 5444, web 3100, AI 8100, Mailpit UI 8125.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5444:5432"
+  migrate:
+    image: vastfix-web:cp4qa
+  web:
+    image: vastfix-web:cp4qa
+    ports: !override
+      - "127.0.0.1:3100:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3100
+  ai:
+    image: vastfix-ai:cp4qa
+    ports: !override
+      - "127.0.0.1:8100:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8125:8025"
