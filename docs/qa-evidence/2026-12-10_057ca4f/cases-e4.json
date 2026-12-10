@@ -1,0 +1,460 @@
+{
+  "web": "http://127.0.0.1:3100",
+  "project": "vastfix-cp4",
+  "ranAt": "2026-12-10T18:05:54.114Z",
+  "pass": 11,
+  "fail": 0,
+  "results": [
+    {
+      "id": "R01",
+      "layer": "API",
+      "title": "Ma trận 401/403/404 gọi API trực tiếp",
+      "expected": "ẩn danh 401; sai vai 403; đối tượng của người khác 404",
+      "actual": {
+        "checks": 25,
+        "rows": [
+          {
+            "who": "anon",
+            "method": "GET",
+            "path": "/api/manager/issues",
+            "expected": 401,
+            "actual": 401,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/manager/issues",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "GET",
+            "path": "/api/manager/issues",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "manager",
+            "method": "GET",
+            "path": "/api/manager/issues",
+            "expected": 200,
+            "actual": 200,
+            "ok": true
+          },
+          {
+            "who": "anon",
+            "method": "GET",
+            "path": "/api/staff/issues",
+            "expected": 401,
+            "actual": 401,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/staff/issues",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "manager",
+            "method": "GET",
+            "path": "/api/staff/issues",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "GET",
+            "path": "/api/staff/issues",
+            "expected": 200,
+            "actual": 200,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "GET",
+            "path": "/api/staff/issues/c4070000-0000-4000-8000-000000000034",
+            "expected": 404,
+            "actual": 404,
+            "ok": true
+          },
+          {
+            "who": "staff.b",
+            "method": "GET",
+            "path": "/api/staff/issues/c4070000-0000-4000-8000-000000000034",
+            "expected": 200,
+            "actual": 200,
+            "ok": true
+          },
+          {
+            "who": "anon",
+            "method": "GET",
+            "path": "/api/manager/issues/c4070000-0000-4000-8000-000000000001",
+            "expected": 401,
+            "actual": 401,
+            "ok": true
+          },
+          {
+            "who": "staff.b",
+            "method": "GET",
+            "path": "/api/manager/issues/c4070000-0000-4000-8000-000000000001",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/manager/issues/c4070000-0000-4000-8000-000000000001",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "POST",
+            "path": "/api/manager/issues/c4070000-0000-4000-8000-00000000001f/triage",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "POST",
+            "path": "/api/staff/issues/c4070000-0000-4000-8000-000000000034/start",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "POST",
+            "path": "/api/staff/issues/c4070000-0000-4000-8000-000000000034/start",
+            "expected": 404,
+            "actual": 404,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/my/reports/c4060000-0000-4000-8000-000000000002",
+            "expected": 404,
+            "actual": 404,
+            "ok": true
+          },
+          {
+            "who": "reporter.b",
+            "method": "GET",
+            "path": "/api/my/reports/c4060000-0000-4000-8000-000000000002",
+            "expected": 200,
+            "actual": 200,
+            "ok": true
+          },
+          {
+            "who": "anon",
+            "method": "GET",
+            "path": "/api/photos/c4090000-0000-4000-8000-00000000000b",
+            "expected": 401,
+            "actual": 401,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "GET",
+            "path": "/api/photos/c4090000-0000-4000-8000-00000000000b",
+            "expected": 404,
+            "actual": 404,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/photos/c4090000-0000-4000-8000-000000000002",
+            "expected": 404,
+            "actual": 404,
+            "ok": true
+          },
+          {
+            "who": "reporter.b",
+            "method": "GET",
+            "path": "/api/photos/c4090000-0000-4000-8000-000000000002",
+            "expected": 200,
+            "actual": 200,
+            "ok": true
+          },
+          {
+            "who": "reporter.a",
+            "method": "GET",
+            "path": "/api/manager/staff",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "staff.a",
+            "method": "POST",
+            "path": "/api/manager/merges",
+            "expected": 403,
+            "actual": 403,
+            "ok": true
+          },
+          {
+            "who": "anon",
+            "method": "GET",
+            "path": "/api/my/reports",
+            "expected": 401,
+            "actual": 401,
+            "ok": true
+          }
+        ]
+      },
+      "result": "PASS",
+      "ms": 6163
+    },
+    {
+      "id": "R02",
+      "layer": "API",
+      "title": "Không tự nâng vai qua sign-up / update-user",
+      "expected": "vai giữ REPORTER, không có UserRoleEvent mới",
+      "actual": {
+        "signupStatus": 200,
+        "signupRole": "REPORTER",
+        "signupVerified": false,
+        "updateUserStatus": 400,
+        "roleBefore": "REPORTER",
+        "roleAfter": "REPORTER",
+        "roleEvents": 0,
+        "queueAfter": 403
+      },
+      "result": "PASS",
+      "ms": 177
+    },
+    {
+      "id": "R06",
+      "layer": "API+DB",
+      "title": "Quyền đọc lấy từ DB mỗi request",
+      "expected": "đổi vai trong DB → request kế tiếp theo vai mới, không cần đăng nhập lại",
+      "actual": {
+        "before": 200,
+        "afterDbDemotion": 403,
+        "afterRestore": 200,
+        "note": "đổi trực tiếp trong DB của fixture, đã trả lại STAFF; không ghi UserRoleEvent vì đây là thao tác kiểm thử"
+      },
+      "result": "PASS",
+      "ms": 57
+    },
+    {
+      "id": "C01",
+      "layer": "DB",
+      "title": "FK cha-con tòa→tầng→khu (Restrict)",
+      "expected": "xóa tòa/tầng còn con hoặc khu còn Report đều bị chặn",
+      "actual": {
+        "building": "chặn (23503)",
+        "floor": "chặn (23503)",
+        "area": "chặn (23503)",
+        "category": "chặn (23503)",
+        "areasReachableFromBuildings": 18
+      },
+      "result": "PASS",
+      "ms": 11
+    },
+    {
+      "id": "P01",
+      "layer": "API",
+      "title": "Ảnh private sau merge",
+      "expected": "manager 200, chủ ảnh 200, reporter của đích 404, staff không giao 404, ẩn danh 401; ảnh hiện trong chi tiết đích",
+      "actual": {
+        "mergeStatus": 201,
+        "access": {
+          "anon": 401,
+          "manager": 200,
+          "reporter.b (chủ ảnh)": 200,
+          "reporter.a (chủ đích)": 404,
+          "staff.a": 404
+        },
+        "targetDetailHasPhoto11": true
+      },
+      "result": "PASS",
+      "ms": 246
+    },
+    {
+      "id": "P02",
+      "layer": "API",
+      "title": "Ảnh private sau reverse merge",
+      "expected": "quyền trở về như trước; ảnh không còn trong chi tiết đích",
+      "actual": {
+        "reverseStatus": 200,
+        "access": {
+          "anon": 401,
+          "manager": 200,
+          "reporter.b (chủ ảnh)": 200,
+          "reporter.a (chủ đích)": 404,
+          "staff.a": 404
+        },
+        "targetDetailHasPhoto11": false,
+        "sourceDetailHasPhoto11": true,
+        "sourceReviewRequired": true
+      },
+      "result": "PASS",
+      "ms": 1011
+    },
+    {
+      "id": "M01",
+      "layer": "API",
+      "title": "Paging cursor qua toàn bộ 120 Issue fixture",
+      "expected": "mọi trạng thái: không lặp, không sót, thứ tự createdAt desc ổn định",
+      "actual": {
+        "SUBMITTED": {
+          "pages": 2,
+          "items": 35,
+          "duplicates": 0,
+          "fixture": 30
+        },
+        "TRIAGED": {
+          "pages": 1,
+          "items": 20,
+          "duplicates": 0,
+          "fixture": 20
+        },
+        "ASSIGNED": {
+          "pages": 1,
+          "items": 20,
+          "duplicates": 0,
+          "fixture": 20
+        },
+        "IN_PROGRESS": {
+          "pages": 1,
+          "items": 20,
+          "duplicates": 0,
+          "fixture": 20
+        },
+        "AWAITING_REVIEW": {
+          "pages": 1,
+          "items": 15,
+          "duplicates": 0,
+          "fixture": 15
+        },
+        "CLOSED": {
+          "pages": 1,
+          "items": 15,
+          "duplicates": 0,
+          "fixture": 15
+        },
+        "fixtureCovered": 120,
+        "staffA_ASSIGNED": {
+          "pages": 1,
+          "items": 10,
+          "duplicates": 0
+        }
+      },
+      "result": "PASS",
+      "ms": 194
+    },
+    {
+      "id": "M02",
+      "layer": "API+DB",
+      "title": "Tổng theo trạng thái khớp DB",
+      "expected": "số item API = COUNT SQL (Issue không phải nguồn gộp đang hiệu lực)",
+      "actual": {
+        "SUBMITTED": {
+          "api": 35,
+          "sql": 35
+        },
+        "TRIAGED": {
+          "api": 20,
+          "sql": 20
+        },
+        "ASSIGNED": {
+          "api": 20,
+          "sql": 20
+        },
+        "IN_PROGRESS": {
+          "api": 20,
+          "sql": 20
+        },
+        "AWAITING_REVIEW": {
+          "api": 15,
+          "sql": 15
+        },
+        "CLOSED": {
+          "api": 15,
+          "sql": 15
+        },
+        "staffA_IN_PROGRESS": {
+          "api": 10,
+          "sql": 10
+        }
+      },
+      "result": "PASS",
+      "ms": 144
+    },
+    {
+      "id": "A01",
+      "layer": "API+AI",
+      "title": "Gợi ý trùng ≤ 5, không lặp",
+      "expected": "≤ 5 gợi ý, reportId duy nhất, aiStatus ok",
+      "actual": {
+        "status": 200,
+        "aiStatus": "ok",
+        "count": 5,
+        "unique": 5
+      },
+      "result": "PASS",
+      "ms": 271
+    },
+    {
+      "id": "A03",
+      "layer": "API+AI",
+      "title": "Cụm nhiều nguồn được gợi ý",
+      "expected": "cụm 1 (điều hòa phòng 01) và cụm 2 (ổ cắm hành lang tầng 1): các Report cùng cụm có trong top-5",
+      "actual": {
+        "cluster1": {
+          "aiStatus": "ok",
+          "top": [
+            "c4060000-0000-4000-8000-000000000001",
+            "c4060000-0000-4000-8000-000000000003",
+            "c4060000-0000-4000-8000-000000000002",
+            "c4060000-0000-4000-8000-00000000004a",
+            "c4060000-0000-4000-8000-000000000018"
+          ],
+          "hits": 3
+        },
+        "cluster2": {
+          "aiStatus": "ok",
+          "top": [
+            "c4060000-0000-4000-8000-000000000004",
+            "c4060000-0000-4000-8000-000000000005",
+            "c4060000-0000-4000-8000-000000000006",
+            "c4060000-0000-4000-8000-00000000003e",
+            "c4060000-0000-4000-8000-000000000052"
+          ],
+          "hits": 3
+        }
+      },
+      "result": "PASS",
+      "ms": 77
+    },
+    {
+      "id": "A02",
+      "layer": "API+AI",
+      "title": "AI tắt: vẫn gửi được Report",
+      "expected": "aiStatus unavailable; POST /api/reports 201; AI bật lại healthy",
+      "actual": {
+        "suggestStatus": 200,
+        "aiStatus": "unavailable",
+        "suggestions": 0,
+        "reportStatus": 201,
+        "aiHealthyAgain": true
+      },
+      "result": "PASS",
+      "ms": 9645
+    }
+  ]
+}
