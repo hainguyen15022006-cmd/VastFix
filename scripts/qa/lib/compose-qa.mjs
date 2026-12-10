@@ -38,12 +38,12 @@ export function publishedDbUrl(project) {
 // Chạy lệnh docker, đổ stdout nhị phân thẳng vào file.
 export async function dockerToFile(args, file) {
   const out = createWriteStream(file);
+  const finished = once(out, "finish"); // đăng ký trước để không lỡ sự kiện
   const p = spawn("docker", args, { stdio: ["ignore", "pipe", "pipe"] });
   let err = "";
   p.stderr.on("data", c => { err += c; });
   p.stdout.pipe(out);
-  const [code] = await once(p, "close");
-  await once(out, "close").catch(() => {});
+  const [[code]] = await Promise.all([once(p, "close"), finished]);
   if (code !== 0) throw new Error(`docker ${args.join(" ")} thất bại: ${err}`);
 }
 
