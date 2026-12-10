@@ -1,0 +1,8 @@
+           email            | fromRole | toRole  |           actor           |                                      reason                                       
+----------------------------+----------+---------+---------------------------+-----------------------------------------------------------------------------------
+ cp4qa.manager@usth.edu.vn  | REPORTER | MANAGER |                           | Initial manager bootstrap by database operator
+ cp4qa.manager2@usth.edu.vn | REPORTER | MANAGER |                           | [CP4-QA] Chưa có CLI cấp MANAGER thứ hai; cấp trực tiếp có nhật ký cho fixture QA
+ cp4qa.staff.a@usth.edu.vn  | REPORTER | STAFF   | cp4qa.manager@usth.edu.vn | [CP4-QA] cấp STAFF cho fixture QA CP4
+ cp4qa.staff.b@usth.edu.vn  | REPORTER | STAFF   | cp4qa.manager@usth.edu.vn | [CP4-QA] cấp STAFF cho fixture QA CP4
+(4 rows)
+

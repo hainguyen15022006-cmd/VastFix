@@ -24,6 +24,8 @@ function fid(kind: number, n: number) {
 }
 const K = { user: 0x01, building: 0x02, floor: 0x03, area: 0x04, category: 0x05, report: 0x06, issue: 0x07, event: 0x08, photo: 0x09 };
 export const CP4_ID_PREFIX = "c4";
+// Cột UUID không hỗ trợ startsWith → lọc theo khoảng.
+export const CP4_RANGE = { gte: "c4000000-0000-0000-0000-000000000000", lte: "c4ffffff-ffff-ffff-ffff-ffffffffffff" };
 
 export const accounts = [
   { key: "manager", role: "MANAGER" },
@@ -259,18 +261,18 @@ async function seed() {
 
 export async function fixtureCounts() {
   const users = await prisma.user.findMany({ where: { email: { startsWith: "cp4qa." } }, select: { email: true, role: true }, orderBy: { email: "asc" } });
-  const byStatus = await prisma.issue.groupBy({ by: ["status"], where: { id: { startsWith: CP4_ID_PREFIX } }, _count: { _all: true } });
-  const byPriority = await prisma.issue.groupBy({ by: ["priority"], where: { id: { startsWith: CP4_ID_PREFIX } }, _count: { _all: true } });
+  const byStatus = await prisma.issue.groupBy({ by: ["status"], where: { id: CP4_RANGE }, _count: { _all: true } });
+  const byPriority = await prisma.issue.groupBy({ by: ["priority"], where: { id: CP4_RANGE }, _count: { _all: true } });
   return {
-    users, issues: await prisma.issue.count({ where: { id: { startsWith: CP4_ID_PREFIX } } }),
+    users, issues: await prisma.issue.count({ where: { id: CP4_RANGE } }),
     byStatus: Object.fromEntries(byStatus.map(r => [r.status, r._count._all])),
     byPriority: Object.fromEntries(byPriority.map(r => [r.priority ?? "null", r._count._all])),
     buildings: await prisma.building.count({ where: { code: { startsWith: "CP4QA-" } } }),
-    areas: await prisma.area.count({ where: { id: { startsWith: CP4_ID_PREFIX } } }),
+    areas: await prisma.area.count({ where: { id: CP4_RANGE } }),
     photos: {
-      oldDrafts: await prisma.photo.count({ where: { id: { startsWith: CP4_ID_PREFIX }, reportId: null, submissionEventId: null, createdAt: { lt: new Date(Date.now() - 7 * DAY) } } }),
-      newDrafts: await prisma.photo.count({ where: { id: { startsWith: CP4_ID_PREFIX }, reportId: null, submissionEventId: null, createdAt: { gte: new Date(Date.now() - 7 * DAY) } } }),
-      attached: await prisma.photo.count({ where: { id: { startsWith: CP4_ID_PREFIX }, reportId: { not: null } } }),
+      oldDrafts: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: null, submissionEventId: null, createdAt: { lt: new Date(Date.now() - 7 * DAY) } } }),
+      newDrafts: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: null, submissionEventId: null, createdAt: { gte: new Date(Date.now() - 7 * DAY) } } }),
+      attached: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: { not: null } } }),
     },
   };
 }
@@ -280,7 +282,7 @@ async function clean(apply: boolean) {
   const users = await prisma.user.findMany({ where: { email: { startsWith: "cp4qa." }, name: { startsWith: MARK } }, select: { id: true } });
   const userIds = users.map(u => u.id);
   // Issue của fixture (ID c4…) và Issue tạo qua API trong lúc test bởi reporter [CP4-QA].
-  const issues = await prisma.issue.findMany({ where: { OR: [{ id: { startsWith: CP4_ID_PREFIX } }, { originReport: { reporterId: { in: userIds } } }] }, select: { id: true, originReportId: true } });
+  const issues = await prisma.issue.findMany({ where: { OR: [{ id: CP4_RANGE }, { originReport: { reporterId: { in: userIds } } }] }, select: { id: true, originReportId: true } });
   const issueIds = issues.map(i => i.id), reportIds = issues.map(i => i.originReportId);
   const photos = await prisma.photo.findMany({ where: { OR: [{ ownerUserId: { in: userIds } }, { issueId: { in: issueIds } }, { reportId: { in: reportIds } }] }, select: { id: true, storageKey: true } });
   // Tham chiếu từ dữ liệu KHÔNG thuộc fixture tới tài khoản [CP4-QA] → không xóa tài khoản, báo lại.
@@ -296,10 +298,10 @@ async function clean(apply: boolean) {
     await tx.issue.updateMany({ where: { recurrenceOfIssueId: { in: issueIds } }, data: { recurrenceOfIssueId: null } });
     await tx.issue.deleteMany({ where: { id: { in: issueIds } } });
     await tx.report.deleteMany({ where: { id: { in: reportIds } } });
-    await tx.area.deleteMany({ where: { id: { startsWith: CP4_ID_PREFIX } } });
-    await tx.floor.deleteMany({ where: { id: { startsWith: CP4_ID_PREFIX } } });
-    await tx.building.deleteMany({ where: { id: { startsWith: CP4_ID_PREFIX } } });
-    await tx.category.deleteMany({ where: { id: { startsWith: CP4_ID_PREFIX } } });
+    await tx.area.deleteMany({ where: { id: CP4_RANGE } });
+    await tx.floor.deleteMany({ where: { id: CP4_RANGE } });
+    await tx.building.deleteMany({ where: { id: CP4_RANGE } });
+    await tx.category.deleteMany({ where: { id: CP4_RANGE } });
     if (!foreignEvents && !foreignAssign) {
       await tx.userRoleEvent.deleteMany({ where: { OR: [{ subjectUserId: { in: userIds } }, { actorUserId: { in: userIds } }] } });
       await tx.demoSession.deleteMany({ where: { userId: { in: userIds } } });
