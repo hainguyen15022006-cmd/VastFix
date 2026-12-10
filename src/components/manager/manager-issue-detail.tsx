@@ -6,11 +6,12 @@ import { Link } from "@/i18n/navigation";
 import { ProtectedPhotoViewer } from "@/components/shared/protected-photo-viewer";
 import { DetailError, MutationError, fetchManagerDetail, postManagerAction, postMerge, postReverseMerge, postReviewAfterUnmerge, type ManagerAction, type ManagerDetail } from "@/lib/manager-workflow";
 
-type ViewState = { kind: "loading" } | { kind: "error"; error: DetailError } | { kind: "ready"; issue: ManagerDetail };
+type ViewState = { kind: "loading" } | { kind: "error"; error: DetailError } | { kind: "ready"; issue: ManagerDetail; loadedAt: number };
 type Tab = "report" | "handling" | "photos" | "history" | "merges";
 
 export function ManagerIssueDetail({ id }: { id: string }) {
   const t = useTranslations("ManagerDetail");
+  const cp3 = useTranslations("Cp3Manager");
   const statusText = useTranslations("Status");
   const locale = useLocale();
   const format = useFormatter();
@@ -44,7 +45,7 @@ export function ManagerIssueDetail({ id }: { id: string }) {
     setState({ kind: "loading" });
     fetchManagerDetail(id, locale, controller.signal).then(issue => {
       if (controller.signal.aborted) return;
-      setState({ kind: "ready", issue });
+      setState({ kind: "ready", issue, loadedAt: Date.now() });
       setCategoryCode(issue.categoryCode ?? "");
       setPriority(issue.priority ?? "P1");
       setDueAt(issue.dueAt ? new Date(new Date(issue.dueAt).getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 16) : "");
@@ -119,6 +120,8 @@ export function ManagerIssueDetail({ id }: { id: string }) {
 
   const date = (value: string | null) => value ? format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }) : t("none");
   const issue = state.kind === "ready" ? state.issue : null;
+  const overdue = state.kind === "ready" && issue?.dueAt && !issue.mergedIntoIssueId
+    && issue.status !== "CLOSED" && Date.parse(issue.dueAt) < state.loadedAt;
   const tabs: Tab[] = ["report", "handling", "photos", "history", "merges"];
   const action = issue?.mergedIntoIssueId ? "merged" : issue?.reviewRequired ? "review" : issue?.status === "SUBMITTED" ? "triage" : issue?.status === "TRIAGED" ? "assign" : issue?.status === "AWAITING_REVIEW" ? "reviewWork" : issue?.status === "CLOSED" ? "reopen" : "readOnly";
   const locked = busy || !!issue?.mergedIntoIssueId || !!issue?.reviewRequired;
@@ -130,7 +133,7 @@ export function ManagerIssueDetail({ id }: { id: string }) {
     {state.kind === "loading" && <div className="vf-state" aria-busy="true" role="status"><span className="vf-spinner" aria-hidden="true" />{t("loading")}</div>}
     {state.kind === "error" && <div className="vf-state vf-error-state" role="alert"><h2>{t(`error_${state.error.kind}`)}</h2><p>{t("errorHelp")}</p>{state.error.requestId && <code>{state.error.requestId}</code>}<button className="vf-button" type="button" onClick={() => setRevision(n => n + 1)}>{t("retry")}</button></div>}
     {issue && <>
-      <div className="vf-workflow-summary"><span className={`vf-badge vf-badge-${issue.status.toLowerCase()}`}>{statusText(issue.status)}</span><span>{t("version", { version: issue.version })}</span><span>{t("created")}: {date(issue.createdAt)}</span></div>
+      <div className="vf-workflow-summary"><span className={`vf-badge vf-badge-${issue.status.toLowerCase()}`}>{statusText(issue.status)}</span><span>{t("version", { version: issue.version })}</span><span>{t("created")}: {date(issue.createdAt)}</span>{overdue && <span className="vf-badge vf-badge-in_progress">{cp3("manualOverdue")}</span>}</div>
       {issue.reviewRequired && <div className="vf-workflow-alert" role="note"><p>{t("reviewRequired")}</p><div className="vf-workflow-fields"><label>{t("category")}<select value={categoryCode} onChange={e => setCategoryCode(e.target.value)}><option value="">{t("chooseCategory")}</option>{categories.map(category => <option key={category.code} value={category.code}>{category.name}</option>)}</select></label><label>{t("priority")}<select value={priority} onChange={e => setPriority(e.target.value)}>{["P0", "P1", "P2"].map(value => <option key={value}>{value}</option>)}</select></label><label>{t("dueAt")}<input type="datetime-local" value={dueAt} onChange={e => setDueAt(e.target.value)} /></label></div><label>{t("reviewReason")}<textarea value={reason} onChange={e => setReason(e.target.value)} maxLength={5000} /></label><button type="button" className="vf-button" disabled={busy || !reason.trim() || !categoryCode || !dueAt} onClick={() => void mutateMerge(() => postReviewAfterUnmerge(id, { expectedVersion: issue.version, categoryCode, priority, dueAt: new Date(`${dueAt}:00+07:00`).toISOString(), reason: reason.trim() }))}>{t("reviewSubmit")}</button></div>}
       {issue.mergedIntoIssueId && <p className="vf-workflow-alert" role="note">{t("mergedInto")}: <Link href={`/manager/issues/${issue.mergedIntoIssueId}`}>{issue.mergedIntoIssueId}</Link></p>}
       {actionError && <p className="vf-workflow-alert" role="alert">{t(`mutation_${actionError.kind}`)} {actionError.requestId && <code>{actionError.requestId}</code>}</p>}

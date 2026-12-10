@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/shared/icon";
 import { fetchManagerIssues, issueStatuses, normalizeSearch, QueueError, type IssueStatus, type ManagerIssue, type ManagerIssuesResponse } from "@/lib/manager-issues";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,8 @@ export function ManagerQueue() {
   const statuses = useTranslations("Status");
   const format = useFormatter();
   const locale = useLocale();
-  const [status, setStatus] = useState<IssueStatus>("SUBMITTED");
+  const requestedStatus = useSearchParams().get("status");
+  const status = issueStatuses.find(value => value === requestedStatus) ?? "SUBMITTED";
   const [search, setSearch] = useState("");
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<QueueState>({ kind: "loading" });
@@ -25,6 +27,12 @@ export function ManagerQueue() {
   const paging = useRef(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [pageError, setPageError] = useState<QueueError | null>(null);
+
+  function setStatus(value: IssueStatus) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("status", value);
+    window.history.replaceState(null, "", url);
+  }
 
   useEffect(() => {
     const controller = new AbortController();

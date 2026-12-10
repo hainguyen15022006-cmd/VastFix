@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { ManagerQueue } from "@/components/manager/manager-queue";
 
 export default function ManagerIssuesPage() {
-  return <ManagerQueue />;
+  return <Suspense><ManagerQueue /></Suspense>;
 }

@@ -120,6 +120,22 @@ test("all six workflow statuses are offered and locale changes ignore late respo
   await expect(page.getByRole("table").getByText(rows[0].summary, { exact: true })).toHaveCount(0);
 });
 
+test("overview status links apply the queue filter on arrival and reload", async ({ page }) => {
+  await mockQueue(page, body([]));
+  const firstRequest = page.waitForRequest(request =>
+    new URL(request.url()).searchParams.get("status") === "AWAITING_REVIEW"
+    && new URL(request.url()).pathname === "/api/manager/issues");
+  await page.goto("/vi/manager/issues?status=AWAITING_REVIEW");
+  await firstRequest;
+  const filter = page.getByRole("combobox", { name: "Trạng thái", exact: true });
+  await expect(filter).toHaveValue("AWAITING_REVIEW");
+
+  await filter.selectOption("TRIAGED");
+  await expect(page).toHaveURL(/status=TRIAGED$/);
+  await page.reload();
+  await expect(filter).toHaveValue("TRIAGED");
+});
+
 test("mobile queue and accessible detail dialog fit the screen", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockQueue(page);

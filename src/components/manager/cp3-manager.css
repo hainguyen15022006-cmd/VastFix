@@ -1,0 +1,13 @@
+.cp3-layout, .cp3-list { display: grid; gap: 1rem; }
+.cp3-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.cp3-actions select { max-width: 100%; min-height: 2.5rem; }
+.cp3-counts, .cp3-list { list-style: none; padding: 0; }
+.cp3-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-top: 1rem; }
+.cp3-counts a, .cp3-counts li > div { display: grid; gap: .5rem; height: 100%; padding: 1rem; border: 1px solid #dce6df; border-radius: 8px; }
+.cp3-counts strong { font-size: 1.5rem; }
+.cp3-list li { padding-block: .75rem; border-bottom: 1px solid #dce6df; overflow-wrap: anywhere; }
+.cp3-list li > *, .cp3-list details > * { margin-block: .4rem; }
+.cp3-list summary { cursor: pointer; }
+.cp3-notice-dialog { margin: auto; }
+.cp3-notice-dialog .vf-button { white-space: normal; }
+.cp3-notice-dialog [aria-disabled="true"], .cp3-list [aria-disabled="true"] { opacity: .65; }

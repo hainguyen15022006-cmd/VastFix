@@ -1,0 +1,39 @@
+import type { IssueStatus } from "./manager-issues";
+
+export type WorkspaceRole = "REPORTER" | "STAFF" | "MANAGER";
+export type NoticeType = "assigned" | "reportUpdated" | "followedIssueUpdated" | "feedbackReceived";
+
+// View models for the frontend. Map the approved HTTP response into these models.
+export type WorkspaceNotice = {
+  id: string;
+  type: NoticeType;
+  referenceId: string;
+  createdAt: string;
+  read: boolean;
+};
+
+export type ManagerFeedback = {
+  id: string;
+  issueId: string;
+  outcome: "satisfied" | "unsatisfied";
+  note: string | null;
+  closedAt: string;
+  reviewed: boolean;
+};
+
+export type ManagerOverviewSnapshot = {
+  asOf: string;
+  counts: Record<IssueStatus, number>;
+  overdueCount: number;
+};
+
+export type PreviewState = "ready" | "loading" | "empty" | "error";
+
+export function notificationDestination(role: WorkspaceRole, notice: WorkspaceNotice): string | null {
+  const { referenceId, type } = notice;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(referenceId)) return null;
+  if (role === "STAFF" && type === "assigned") return `/staff/issues/${referenceId}`;
+  if (role === "REPORTER" && type === "reportUpdated") return `/my-reports/${referenceId}`;
+  // Follow summaries and manager feedback deep links still need the CP3 route contract.
+  return null;
+}
