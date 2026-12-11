@@ -20,10 +20,11 @@ sys.path.insert(0, str(AI_SERVICE))
 sys.path.insert(0, str(CP1))
 
 from app.ranking import LexicalScorer, location_similarity, score_candidates  # noqa: E402
+from reference_fixture import load_fixture
 from evaluate import request, validate  # noqa: E402
 
-DEFAULT_DATA = CP1 / "dataset.ai-reviewed.json"
-DEFAULT_OUTPUT = HERE / "results" / "baseline-comparison-ai-reviewed.json"
+DEFAULT_DATA = CP1 / "dataset.json"
+DEFAULT_OUTPUT = HERE / "results" / "fixture-comparison.json"
 THRESHOLD = 0.35
 E5_VERSION = "multilingual-e5-small-q8-v1"
 E5_COMMIT = "7e3dbc5e342a8da664e8c64296748f4ff4483959"
@@ -200,9 +201,9 @@ def run(data, data_bytes, run_api=True, e5_url=None):
                 "recall_at_5": round(mean(row[1] for row in values), 3), "mrr": round(mean(row[2] for row in values), 3)}
 
     return {
-        "run_status": "COMPLETED", "dataset": "../dataset.ai-reviewed.json",
+        "run_status": "COMPLETED", "dataset": "../dataset.json",
         "dataset_sha256_lf": sha256(data_bytes.replace(b"\r\n", b"\n")).hexdigest(),
-        "dataset_git_blob": "3210072f29c351c33c24ccf456f044ac0d436abf",
+        "label_overlay": "reference-relations.json",
         "python_version": sys.version.split()[0],
         "evaluator_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "ranking_source_sha256": sha256((AI_SERVICE / "app" / "ranking.py").read_bytes()).hexdigest(),
@@ -215,7 +216,7 @@ def run(data, data_bytes, run_api=True, e5_url=None):
             "api_threshold": THRESHOLD, "candidate_limit": 5,
             "cluster_split_applied_to_full_snapshot_metrics": False,
         },
-        "label_status": {"AI_REVIEWED": 14, "UNCERTAIN": 8, "HUMAN_REVIEWED": 0},
+        "label_status": dict(Counter(case["review_status"] for case in data["cases"])),
         "evaluation_kind": "exploratory development-set comparison; not a cluster-held-out human evaluation",
         "split": "not applied to these legacy CP1 full-snapshot metrics; see splits/cp1-fixture-manifest.json",
         "threshold": THRESHOLD, "threshold_note": "existing API default; not tuned on a human-labeled tuning split",
@@ -247,12 +248,10 @@ def run(data, data_bytes, run_api=True, e5_url=None):
                         "negative_only_cases_with_suggestions": e5_negative_suggestions,
                         "case_outputs": e5_case_outputs, "contract_errors": e5_contract_errors}
                        if e5_url else {"status": "NOT_RUN",
-                        "reason": "No local E5 runtime URL supplied; model weights and embedding dependencies are absent.",
+                        "reason": "No CP2 E5 HTTP runtime URL supplied. Local CP3 E5 evaluation uses the pinned independent adapter.",
                         "expected_model_version": E5_VERSION, "runtime_commit": E5_COMMIT}),
         "precision_at_threshold": {"status": "NOT_REPORTED", "reason": "No independent human-reviewed labels."},
-        "e5_owner_reference": {"status": "OWNER_REPORTED_NOT_RERUN_IN_THIS_WORKSPACE",
-                               "commit": E5_COMMIT,
-                               "result_path": "results/e5-owner-reference.json"},
+
     }
 
 
@@ -266,7 +265,8 @@ def main():
     parser.add_argument("--e5-url", help="Optional URL for the E5 runtime from feat/cp2-ai-runtime, e.g. http://127.0.0.1:8000")
     args = parser.parse_args()
     raw = args.data.read_bytes()
-    data = json.loads(raw.decode("utf-8"))
+    data = load_fixture(args.data) if args.data == DEFAULT_DATA else json.loads(raw.decode("utf-8"))
+    raw = json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")
     result = run(data, raw, not args.skip_api, args.e5_url)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

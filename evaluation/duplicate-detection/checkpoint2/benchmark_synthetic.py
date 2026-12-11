@@ -79,9 +79,10 @@ def run(data, challenges, reference, e5_url=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--e5-url")
-    parser.add_argument("--output", type=Path, default=ROOT / "generated/benchmark-ai-reference.json")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--exercise-dir", type=Path, required=True)
     args = parser.parse_args()
-    out = ROOT / "generated"
+    out = args.exercise_dir
     load = lambda name: json.loads((out / name).read_text(encoding="utf-8"))
     result = run(load("dataset-unlabelled.json"), load("challenges-unlabelled.json"), load("ai-reference-DO-NOT-SEND-BEFORE-REVIEW.json"), args.e5_url)
     write_json(args.output, result)

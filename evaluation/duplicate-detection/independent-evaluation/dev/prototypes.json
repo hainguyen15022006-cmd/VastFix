@@ -1,0 +1,58 @@
+{
+  "ELECTRICAL": [
+    "Đèn hành lang tầng 4 A21, bóng ngay cửa lớp, không sáng từ hôm qua.",
+    "Chỗ cửa lớp ở đầu hành lang tầng 4 A21 bị tối, bóng đèn ở đó chưa sáng lại.",
+    "A21 t4, đèn ngay cửa lớp ko lên, vẫn chưa thấy sửa.",
+    "Nhờ kiểm tra bóng đèn đầu hành lang tầng 4 A21 với, bóng sát cửa lớp ấy, bị tắt từ hôm qua.",
+    "The light right outside the classroom at the start of the fourth-floor corridor in A21 has been out since yesterday. It has not been fixed yet.",
+    "The lamp beside the classroom entrance on A21 floor 4 is still dark; this is the unresolved outage from yesterday.",
+    "Đèn ngay cửa lớp tầng 4 A21 mới sửa xong mấy hôm trước, sáng được một thời gian rồi giờ lại tắt.",
+    "Bóng đầu hành lang tầng 4 A21 đã thay và kiểm tra sáng rồi, hôm nay lại không lên.",
+    "Cái đèn sát cửa lớp t4 A21 lại hỏng. Lần trước sửa xong rồi nhé, không phải lỗi cũ chưa xử lý.",
+    "Báo lần hỏng mới của đèn cửa lớp tầng 4 A21, đợt trước đã sửa xong và dùng bình thường rồi.",
+    "The light outside the classroom on A21’s fourth floor has stopped working again. The previous repair was completed and the light worked normally for a while.",
+    "That same classroom-entrance lamp on A21 floor 4 worked after the repair, but it has now gone out again.",
+    "Ổ cắm cạnh lối vào khu học tập tầng 3 2H không có điện.",
+    "Cắm thiết bị vào ổ sát lối vào khu học tập tầng 3 tòa 2H nhưng thiết bị không nhận nguồn.",
+    "o dien canh loi vao khu hoc tap tang 3 2H ko dung dc",
+    "Nhờ kiểm tra ổ điện ở lối vào khu học tập tầng 3 2H, cắm vào vẫn không lên nguồn.",
+    "The socket next to the study-area entrance on 2H floor 3 supplies no power.",
+    "Devices receive no power from the outlet beside the entrance to the third-floor study area in 2H."
+  ],
+  "PLUMBING": [
+    "Vòi chậu rửa tay bên trái ở tầng 3 tòa 2H khóa hết rồi mà vẫn nhỏ nước.",
+    "2H tầng 3, vòi lavabo bên trái cứ nhỏ giọt ở đầu vòi dù đã vặn chặt.",
+    "Cái vòi bên trái trong wc tầng 3 2H đóng rồi vẫn rỉ nước ở miệng vòi.",
+    "Nhờ xem vòi chậu trái tầng 3 2H với, nước vẫn nhỏ từ đầu vòi sau khi khóa.",
+    "The tap on the left-hand basin in 2H’s third-floor restroom keeps dripping from the spout even when it is turned off.",
+    "Water keeps dripping from the outlet of the left basin tap on the third floor of 2H even with the tap fully shut.",
+    "Ống thoát dưới chậu rửa bên trái wc tầng 3 tòa 2H bị rỉ nước mỗi khi dùng chậu.",
+    "Rửa tay ở chậu trái tầng 3 2H thì nước chảy từ khớp ống bên dưới xuống sàn.",
+    "2H t3, dưới lavabo trái bị rò ở đoạn nối ống, không phải nước nhỏ từ đầu vòi.",
+    "Nhờ kiểm tra ống dưới chậu rửa bên trái tầng 3 2H, dùng chậu là thấy nước rơi ở khớp nối.",
+    "The pipe joint beneath the left-hand basin in 2H’s third-floor restroom leaks onto the floor whenever the basin drains.",
+    "When the left basin on 2H floor 3 drains, water escapes at the pipe connection underneath it.",
+    "Vòi chậu trái tầng 4 2H khóa rồi vẫn nhỏ giọt.",
+    "Ở nhà vệ sinh tầng 4 tòa 2H, nước tiếp tục nhỏ từ đầu vòi chậu rửa bên trái dù đã khóa hết.",
+    "voi ben trai wc tang 4 2H cu ri nuoc du da khoa",
+    "Nhờ xem vòi chậu rửa trái tầng 4 2H, vặn đóng rồi nhưng nước vẫn nhỏ ra.",
+    "The left basin tap on 2H floor 4 drips even when fully closed.",
+    "Water continues to fall from the left-hand tap in the fourth-floor restroom in 2H after it is turned off."
+  ],
+  "HVAC": [
+    "Điều hòa phía lối vào tầng 4 2H rung và kêu to.",
+    "Khi bật máy lạnh gần cửa vào khu học tập tầng 4 tòa 2H, máy rung kèm tiếng kêu lớn.",
+    "dieu hoa gan loi vao 2H tang 4 keu to va rung",
+    "Nhờ kiểm tra điều hòa gần cửa vào tầng 4 2H, lúc chạy máy phát tiếng rung bất thường.",
+    "The entrance-side air conditioner in the 2H fourth-floor study area vibrates and makes a loud noise.",
+    "The cooling unit near the study-area doorway on 2H floor 4 shakes noisily while running."
+  ],
+  "CIVIL": [
+    "Tay nắm cửa khu học tập tầng 8 A21 bị lỏng.",
+    "Cầm tay nắm cửa vào khu học tập tầng 8 A21 thì thấy nó lung lay trên cánh cửa.",
+    "tay nam cua khu hoc tap A21 t8 bi long",
+    "Nhờ siết lại tay nắm cửa vào khu học tập tầng 8 tòa A21, kéo nhẹ cũng thấy lắc.",
+    "The entrance door handle in the A21 eighth-floor study area is loose.",
+    "The handle on the study-area entrance door on A21 floor 8 wobbles when pulled."
+  ]
+}

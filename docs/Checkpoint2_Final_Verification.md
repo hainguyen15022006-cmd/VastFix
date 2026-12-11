@@ -54,11 +54,11 @@ A01/A02: E5 thật báo đúng model, candidates đóng/nguồn gộp bị loạ
 
 I01: DB mới của các suite và DB CP1 nâng cấp trong project Docker riêng đều đạt. Không chạy migration/reset trên DB đang làm việc của nhóm trong tác vụ này.
 
-D01 chưa đạt vì nhóm xác nhận chưa có dữ liệu/nhãn người. [Biểu mẫu 7 người](../evaluation/duplicate-detection/checkpoint2/forms/index.csv) và [quy trình hoàn tất](../evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md) đã sẵn sàng. Không biến việc thiếu cặp/case thành READY; không tự tạo tên người đọc hoặc timestamp.
+D01 CP2 chưa đạt do thiếu đóng góp/nhãn độc lập. [Hướng dẫn CP2](../evaluation/duplicate-detection/checkpoint2/README.md) giữ nguyên cổng dữ liệu và review; CP3 human reference review không tự hoàn thành cổng này.
 
 ## AI/data và giới hạn kết luận
 
-Kết quả [so sánh fixture](../evaluation/duplicate-detection/checkpoint2/results/final-baseline-e5-fixture.json): 41 mô tả tổng hợp CP1, 22 ca (14 AI_REVIEWED, 8 UNCERTAIN), 0 HUMAN_REVIEWED; 9 query dương đủ điều kiện. Baseline và E5 cùng Recall@3/@5 = 1, MRR = 0.889. Đây là bộ nhỏ phục vụ thăm dò, không phải độ chính xác ngoài thực địa/holdout người. Threshold 0.35 chưa được tune trên pilot độc lập.
+Benchmark fixture CP2 lịch sử dùng 41 mô tả tổng hợp, 22 ca, 0 nhãn người độc lập và 9 query dương đủ điều kiện. Output trung gian đã được dọn; Git giữ kết quả và [bằng chứng runtime owner](../ai-service/evaluation/checkpoint2/evaluation.json) vẫn còn. Không xem đó là kết quả CP3 hoặc độ chính xác ngoài thực địa.
 
 Evaluator pilot giữ split theo cụm, loại uncertainty đúng, kiểm raw labels trước đo; sample nhỏ có cảnh báo, không tính query dương mất positive thành âm. Lệnh mặc định hiện trả NOT_RUN và metrics null, đúng trạng thái nhóm.
 

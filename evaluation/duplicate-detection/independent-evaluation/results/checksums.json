@@ -1,0 +1,28 @@
+{
+  "dataset": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+  "split": "580b5318725c834039f482fe51d72b72ab4fcb4324b0b3a53722d5457bf5a96d",
+  "sources": "9a7746a48526d2bf01eb55a592a11b4b64bcd37194d385ee4d6bd87cb0775eb0",
+  "ai_manifest": "94924c9351fda0021afcab57d74ddd1248035073eca67d4282d01392b0e83f13",
+  "frozen_config": "3c6018fc3f7c02047e3709e1c597e7f7a083d18529f7635241110a8d3f49b3e1",
+  "text_normalization": "CRLF to LF; binary unchanged. Raw human submission hashes remain exact originals.",
+  "files": {
+    "annotations/assignments.csv": "98354bddb2d5f792a63a9ebfbdfb0c734d024e1b2155da72cb49814aba7a5523",
+    "annotations/reference-review.json": "707251121fc18f08e7781d836dc4635a02c00679710b6ee99f1caf80ded78299",
+    "dataset.schema.json": "71f2c116b3ec1c94f6ae9a63af89ea7608c8825b79b05c7a42ab51658d800a2c",
+    "dev/classification.json": "4b4b629b8b848811daa899291f185589af7eee745603bbb692c9bef606770d2e",
+    "dev/prototypes.json": "32f15a9eb4bcb3cd1769e49cc5b6e7cf9331242a80d58418d3442a115d25397e",
+    "export_review.mjs": "c968e6711cb9e4c2a016e42ee75c17241c82a2b26ffda1fcdd45d21350e08db9",
+    "README.md": "f02295e5440a62bae1db5b600c31d35bb39eb3515dcbfa7ccc5930300bea8275",
+    "results/error-analysis.md": "490706d126b3912bede920f0bfa8c40473effdcbd3ed108a8ffc03bf71d0643e",
+    "results/frozen-classifier.json": "c5b2300c4f25311ab600e54b540777902f8d140ea00e47e7add4f8cecb5d2dc2",
+    "results/human-annotation-status.json": "73ea46c1b346ee1efbee44f2dc8fe685e22e9c16dae8017322834930045a8e41",
+    "results/metrics.json": "50144ea670d78fd864094271d97a5b92e69437f8c5bd6877ae7b83f039493af8",
+    "results/ranking-metrics.csv": "2cab2b75378b4492b7154098c2d4fefe22fc0271d8c88e605dbfae42a18de9ee",
+    "results/validation.json": "19a81e213c16f89a20efb318de504d5df35a40a8d22a9483ae30a18b8c369148",
+    "run_evaluation.py": "7f2189d427e096fa9e62c0bc3c0e21c84d77b7a89bfca4d61124fb3d5a5d4b0e",
+    "run_regressions.py": "4820fad93fd2ed47a8b4cb7ed36dbb24d9e208e803dd2f77ac2c422393245766",
+    "sources.json": "fea92c1d087964d2ec9780c62781036833217dd8d9743a307f07e416fbc1aede",
+    "test_independent.py": "0d9146a541c0556d14c2f2a376a8f467251007d0384ccabe64a131c4b2c579e0",
+    "workflow.py": "81ed80fe7663787fe14a61b39f0f4f14eb43f9f32c40bfa417ef572b02acee5e"
+  }
+}

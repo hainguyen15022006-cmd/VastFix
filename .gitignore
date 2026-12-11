@@ -40,3 +40,19 @@ data/private/
 Thumbs.db
 .idea/
 .vscode/
+
+# Disposable regression exports and private evaluation answers
+/evaluation/duplicate-detection/checkpoint2/forms/
+/evaluation/duplicate-detection/checkpoint2/results/
+/evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/
+/evaluation/duplicate-detection/checkpoint2/examples/query-candidates.json
+/evaluation/duplicate-detection/checkpoint2/splits/*-manifest.json
+/evaluation/duplicate-detection/independent-evaluation/dataset.json
+/evaluation/duplicate-detection/independent-evaluation/splits.json
+/evaluation/duplicate-detection/independent-evaluation/annotations/private-map.json
+/evaluation/duplicate-detection/independent-evaluation/annotations/blind-*.json
+/evaluation/duplicate-detection/independent-evaluation/annotations/reviewer-*.csv
+/evaluation/duplicate-detection/independent-evaluation/annotations/adjudication.csv
+/evaluation/duplicate-detection/independent-evaluation/annotations/raw/
+/evaluation/duplicate-detection/independent-evaluation/results/classification-predictions.csv
+VastFix_CP3*_Review.xlsx

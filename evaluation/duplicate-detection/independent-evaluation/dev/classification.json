@@ -1,0 +1,1602 @@
+[
+  {
+    "request": {
+      "description": "Đèn hành lang tầng 4 A21, bóng ngay cửa lớp, không sáng từ hôm qua.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "15c354c9-a946-5721-8031-201506858d5f"
+  },
+  {
+    "request": {
+      "description": "Chỗ cửa lớp ở đầu hành lang tầng 4 A21 bị tối, bóng đèn ở đó chưa sáng lại.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "73238c75-5454-5b2f-81da-44b0a5192d05"
+  },
+  {
+    "request": {
+      "description": "A21 t4, đèn ngay cửa lớp ko lên, vẫn chưa thấy sửa.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "34821bdf-0c8f-53e6-98e3-220bb2051064"
+  },
+  {
+    "request": {
+      "description": "Nhờ kiểm tra bóng đèn đầu hành lang tầng 4 A21 với, bóng sát cửa lớp ấy, bị tắt từ hôm qua.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "77a13a5f-c83e-5cf4-b1e1-6d56384303a4"
+  },
+  {
+    "request": {
+      "description": "The light right outside the classroom at the start of the fourth-floor corridor in A21 has been out since yesterday. It has not been fixed yet.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "e14bcc80-9001-593c-93b8-af95ba918232"
+  },
+  {
+    "request": {
+      "description": "The lamp beside the classroom entrance on A21 floor 4 is still dark; this is the unresolved outage from yesterday.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C01",
+    "description_id": "92c57faa-e40e-54c0-a376-8598532430da"
+  },
+  {
+    "request": {
+      "description": "Đèn ngay cửa lớp tầng 4 A21 mới sửa xong mấy hôm trước, sáng được một thời gian rồi giờ lại tắt.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "81021c3d-bbbe-5b10-8ea1-0242800adc8c"
+  },
+  {
+    "request": {
+      "description": "Bóng đầu hành lang tầng 4 A21 đã thay và kiểm tra sáng rồi, hôm nay lại không lên.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "a3c7a91b-8948-53d4-9d62-de528684ee7c"
+  },
+  {
+    "request": {
+      "description": "Cái đèn sát cửa lớp t4 A21 lại hỏng. Lần trước sửa xong rồi nhé, không phải lỗi cũ chưa xử lý.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "6749c78f-d1a3-501e-8237-1237a8ae014c"
+  },
+  {
+    "request": {
+      "description": "Báo lần hỏng mới của đèn cửa lớp tầng 4 A21, đợt trước đã sửa xong và dùng bình thường rồi.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "d9ec0132-531e-53f9-96a4-b5b3f32acb0b"
+  },
+  {
+    "request": {
+      "description": "The light outside the classroom on A21’s fourth floor has stopped working again. The previous repair was completed and the light worked normally for a while.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "b1ef6365-7d20-5479-8c26-7701a1d40a99"
+  },
+  {
+    "request": {
+      "description": "That same classroom-entrance lamp on A21 floor 4 worked after the repair, but it has now gone out again.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C03",
+    "description_id": "5e189ba3-2eb2-555e-9daa-298915e2eabd"
+  },
+  {
+    "request": {
+      "description": "Vòi chậu rửa tay bên trái ở tầng 3 tòa 2H khóa hết rồi mà vẫn nhỏ nước.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "c9ed0a84-43bc-5392-976e-63791c43dfd2"
+  },
+  {
+    "request": {
+      "description": "2H tầng 3, vòi lavabo bên trái cứ nhỏ giọt ở đầu vòi dù đã vặn chặt.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "2012849e-412a-5e0f-b854-662f5bb0429d"
+  },
+  {
+    "request": {
+      "description": "Cái vòi bên trái trong wc tầng 3 2H đóng rồi vẫn rỉ nước ở miệng vòi.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "145b07bb-0eb3-56de-bc5a-e2e1ec90c518"
+  },
+  {
+    "request": {
+      "description": "Nhờ xem vòi chậu trái tầng 3 2H với, nước vẫn nhỏ từ đầu vòi sau khi khóa.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "6803f9ff-220f-5ed5-ab71-16c99dd20d12"
+  },
+  {
+    "request": {
+      "description": "The tap on the left-hand basin in 2H’s third-floor restroom keeps dripping from the spout even when it is turned off.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "b2c21a0f-fb1b-5f03-8c66-3afc7eabf5d3"
+  },
+  {
+    "request": {
+      "description": "Water keeps dripping from the outlet of the left basin tap on the third floor of 2H even with the tap fully shut.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C06",
+    "description_id": "0af34234-90cc-513f-8e05-c48239cf7246"
+  },
+  {
+    "request": {
+      "description": "Ống thoát dưới chậu rửa bên trái wc tầng 3 tòa 2H bị rỉ nước mỗi khi dùng chậu.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "2ec58ab0-d3ca-57fd-b7f8-0c1facfb9a17"
+  },
+  {
+    "request": {
+      "description": "Rửa tay ở chậu trái tầng 3 2H thì nước chảy từ khớp ống bên dưới xuống sàn.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "4ef590db-6f9e-5d37-aaf1-16f55d581126"
+  },
+  {
+    "request": {
+      "description": "2H t3, dưới lavabo trái bị rò ở đoạn nối ống, không phải nước nhỏ từ đầu vòi.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "88b062d7-5287-599c-9462-3fb1dd0d70ff"
+  },
+  {
+    "request": {
+      "description": "Nhờ kiểm tra ống dưới chậu rửa bên trái tầng 3 2H, dùng chậu là thấy nước rơi ở khớp nối.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "113a3afc-7279-59c6-adaf-d6498611ff7d"
+  },
+  {
+    "request": {
+      "description": "The pipe joint beneath the left-hand basin in 2H’s third-floor restroom leaks onto the floor whenever the basin drains.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "e8f800c5-26cb-5b51-aa28-16c6e5bc4df2"
+  },
+  {
+    "request": {
+      "description": "When the left basin on 2H floor 3 drains, water escapes at the pipe connection underneath it.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-DEV-C07",
+    "description_id": "1300a00e-4ff1-5ceb-a046-1529b802232b"
+  },
+  {
+    "request": {
+      "description": "Ổ cắm cạnh lối vào khu học tập tầng 3 2H không có điện.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "22133f19-89cc-5a67-87bf-8f9acd732e24"
+  },
+  {
+    "request": {
+      "description": "Cắm thiết bị vào ổ sát lối vào khu học tập tầng 3 tòa 2H nhưng thiết bị không nhận nguồn.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "1a926b61-c9d4-5c0d-8638-345f2b938fee"
+  },
+  {
+    "request": {
+      "description": "o dien canh loi vao khu hoc tap tang 3 2H ko dung dc",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "9c972d87-430a-5674-987d-12a0a70d516c"
+  },
+  {
+    "request": {
+      "description": "Nhờ kiểm tra ổ điện ở lối vào khu học tập tầng 3 2H, cắm vào vẫn không lên nguồn.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "c133494d-8db9-5e72-8f9e-b753d3d08804"
+  },
+  {
+    "request": {
+      "description": "The socket next to the study-area entrance on 2H floor 3 supplies no power.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "dc812a22-de7a-5c23-b15c-c5bbee46d50d"
+  },
+  {
+    "request": {
+      "description": "Devices receive no power from the outlet beside the entrance to the third-floor study area in 2H.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "ELECTRICAL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N03",
+    "description_id": "f4b79050-c21e-5d80-a8e1-0a9a447b426b"
+  },
+  {
+    "request": {
+      "description": "Vòi chậu trái tầng 4 2H khóa rồi vẫn nhỏ giọt.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "766d5eb4-ba39-5d20-9974-5c5a85d03549"
+  },
+  {
+    "request": {
+      "description": "Ở nhà vệ sinh tầng 4 tòa 2H, nước tiếp tục nhỏ từ đầu vòi chậu rửa bên trái dù đã khóa hết.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "81f23d3f-e5f4-539a-bc8c-22e2a733ad74"
+  },
+  {
+    "request": {
+      "description": "voi ben trai wc tang 4 2H cu ri nuoc du da khoa",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "bc5a3a44-cec2-5bfe-80cf-4def7cf3cda7"
+  },
+  {
+    "request": {
+      "description": "Nhờ xem vòi chậu rửa trái tầng 4 2H, vặn đóng rồi nhưng nước vẫn nhỏ ra.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "3ef84751-bdce-5bf9-b3da-7156d8f9a071"
+  },
+  {
+    "request": {
+      "description": "The left basin tap on 2H floor 4 drips even when fully closed.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "eab8c0a8-482d-5dea-8446-7e26db196eea"
+  },
+  {
+    "request": {
+      "description": "Water continues to fall from the left-hand tap in the fourth-floor restroom in 2H after it is turned off.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "PLUMBING",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N04",
+    "description_id": "6d59124b-dd38-537b-8c4f-cb5ab5acc933"
+  },
+  {
+    "request": {
+      "description": "Điều hòa phía lối vào tầng 4 2H rung và kêu to.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "dfa8c078-8a75-53cd-9c19-822d8023a976"
+  },
+  {
+    "request": {
+      "description": "Khi bật máy lạnh gần cửa vào khu học tập tầng 4 tòa 2H, máy rung kèm tiếng kêu lớn.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "abb19dfe-bcfc-501c-a4da-ce31fb106eca"
+  },
+  {
+    "request": {
+      "description": "dieu hoa gan loi vao 2H tang 4 keu to va rung",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "14aa1867-8a4a-5010-8ea0-40948c05aef4"
+  },
+  {
+    "request": {
+      "description": "Nhờ kiểm tra điều hòa gần cửa vào tầng 4 2H, lúc chạy máy phát tiếng rung bất thường.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "970fba96-cc87-5ed6-82a5-0a6e851649b2"
+  },
+  {
+    "request": {
+      "description": "The entrance-side air conditioner in the 2H fourth-floor study area vibrates and makes a loud noise.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "d0b0fd95-0d7f-5842-a7cd-c9af2819a273"
+  },
+  {
+    "request": {
+      "description": "The cooling unit near the study-area doorway on 2H floor 4 shakes noisily while running.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "HVAC",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N09",
+    "description_id": "e0cb5dcd-fea4-5605-b113-59eb7e646568"
+  },
+  {
+    "request": {
+      "description": "Tay nắm cửa khu học tập tầng 8 A21 bị lỏng.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "d554b94b-5f5e-51e2-b56a-b1c50e94e76f"
+  },
+  {
+    "request": {
+      "description": "Cầm tay nắm cửa vào khu học tập tầng 8 A21 thì thấy nó lung lay trên cánh cửa.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "7c20b83c-ecbc-5c23-95ac-c8e672e6744e"
+  },
+  {
+    "request": {
+      "description": "tay nam cua khu hoc tap A21 t8 bi long",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "6437414c-629c-5e56-9267-f0bbcfccba05"
+  },
+  {
+    "request": {
+      "description": "Nhờ siết lại tay nắm cửa vào khu học tập tầng 8 tòa A21, kéo nhẹ cũng thấy lắc.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "1a62d011-ab22-56cc-a429-9e8b6bd7d476"
+  },
+  {
+    "request": {
+      "description": "The entrance door handle in the A21 eighth-floor study area is loose.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "f0877eb2-63eb-502c-b199-2b00e7e8170f"
+  },
+  {
+    "request": {
+      "description": "The handle on the study-area entrance door on A21 floor 8 wobbles when pulled.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": "CIVIL",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "CP3-N10",
+    "description_id": "88a91d1a-ed20-53eb-bdc1-d411e500b1b1"
+  },
+  {
+    "request": {
+      "description": "Có chỗ bị hỏng ở A21, nhờ kiểm tra giúp.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": null,
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "AMBIGUOUS-3ed34794-a1d6-5375-add0-00195dc60ff1",
+    "description_id": "3ed34794-a1d6-5375-add0-00195dc60ff1"
+  },
+  {
+    "request": {
+      "description": "Something is wrong in 2H.",
+      "allowed_categories": [
+        {
+          "code": "ELECTRICAL",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "PLUMBING",
+          "name_vi": "Cấp thoát nước",
+          "name_en": "Plumbing"
+        },
+        {
+          "code": "HVAC",
+          "name_vi": "Điều hòa và thông gió",
+          "name_en": "Heating, ventilation and air conditioning"
+        },
+        {
+          "code": "CIVIL",
+          "name_vi": "Cơ sở vật chất",
+          "name_en": "Building fabric, doors and furniture"
+        }
+      ]
+    },
+    "expected_category": null,
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "AMBIGUOUS-b49f7e8c-a7b7-55bc-943d-eae2ef7ccd54",
+    "description_id": "b49f7e8c-a7b7-55bc-943d-eae2ef7ccd54"
+  }
+]

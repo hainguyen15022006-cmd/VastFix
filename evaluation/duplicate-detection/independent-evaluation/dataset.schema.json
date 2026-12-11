@@ -1,0 +1,587 @@
+{
+  "$defs": {
+    "Category": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "name_vi": {
+          "title": "Name Vi",
+          "type": "string"
+        },
+        "name_en": {
+          "title": "Name En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name_vi",
+        "name_en"
+      ],
+      "title": "Category",
+      "type": "object"
+    },
+    "Cluster": {
+      "additionalProperties": false,
+      "properties": {
+        "human_status": {
+          "enum": [
+            "PENDING_HUMAN_REVIEW",
+            "ACCEPT_AS_REALISTIC_SCENARIO",
+            "NEEDS_CORRECTION",
+            "REJECT"
+          ],
+          "title": "Human Status",
+          "type": "string"
+        },
+        "occurrence_status": {
+          "enum": [
+            "UNVERIFIED",
+            "VERIFIED_OBSERVATION"
+          ],
+          "title": "Occurrence Status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "title_vi": {
+          "title": "Title Vi",
+          "type": "string"
+        },
+        "title_en": {
+          "title": "Title En",
+          "type": "string"
+        },
+        "category_code": {
+          "title": "Category Code",
+          "type": "string"
+        },
+        "building": {
+          "title": "Building",
+          "type": "string"
+        },
+        "floor": {
+          "title": "Floor",
+          "type": "string"
+        },
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "object_vi": {
+          "title": "Object Vi",
+          "type": "string"
+        },
+        "object_en": {
+          "title": "Object En",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "failure_vi": {
+          "title": "Failure Vi",
+          "type": "string"
+        },
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "episode_note": {
+          "title": "Episode Note",
+          "type": "string"
+        },
+        "simulated_start": {
+          "title": "Simulated Start",
+          "type": "string"
+        },
+        "simulated_repaired_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Simulated Repaired At"
+        },
+        "source_type": {
+          "enum": [
+            "SCENARIO",
+            "SYNTHETIC",
+            "OBSERVED"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Authors",
+          "type": "array"
+        },
+        "exposure": {
+          "enum": [
+            "PREVIOUSLY_EXPOSED_DEV_ONLY",
+            "NEW_SCENARIO"
+          ],
+          "title": "Exposure",
+          "type": "string"
+        },
+        "location_status": {
+          "const": "SCENARIO_LOCATION_NOT_CAMPUS_INVENTORY",
+          "title": "Location Status",
+          "type": "string"
+        },
+        "learning_area": {
+          "default": false,
+          "title": "Learning Area",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "human_status",
+        "occurrence_status",
+        "evidence",
+        "cluster_id",
+        "title_vi",
+        "title_en",
+        "category_code",
+        "building",
+        "floor",
+        "area",
+        "object_vi",
+        "object_en",
+        "asset_id",
+        "failure_vi",
+        "episode_id",
+        "episode_note",
+        "simulated_start",
+        "simulated_repaired_at",
+        "source_type",
+        "source_ids",
+        "authors",
+        "exposure",
+        "location_status"
+      ],
+      "title": "Cluster",
+      "type": "object"
+    },
+    "Description": {
+      "additionalProperties": false,
+      "properties": {
+        "human_status": {
+          "enum": [
+            "PENDING_HUMAN_REVIEW",
+            "ACCEPT_AS_REALISTIC_SCENARIO",
+            "NEEDS_CORRECTION",
+            "REJECT"
+          ],
+          "title": "Human Status",
+          "type": "string"
+        },
+        "occurrence_status": {
+          "enum": [
+            "UNVERIFIED",
+            "VERIFIED_OBSERVATION"
+          ],
+          "title": "Occurrence Status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "description_id": {
+          "title": "Description Id",
+          "type": "string"
+        },
+        "cluster_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cluster Id"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "vi",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "category_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Category Code"
+        },
+        "style": {
+          "title": "Style",
+          "type": "string"
+        },
+        "building": {
+          "title": "Building",
+          "type": "string"
+        },
+        "floor": {
+          "title": "Floor",
+          "type": "string"
+        },
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "object_detail": {
+          "title": "Object Detail",
+          "type": "string"
+        },
+        "simulated_created_at": {
+          "title": "Simulated Created At",
+          "type": "string"
+        },
+        "issue_status": {
+          "enum": [
+            "SUBMITTED",
+            "TRIAGED",
+            "ASSIGNED",
+            "IN_PROGRESS",
+            "AWAITING_REVIEW",
+            "CLOSED"
+          ],
+          "title": "Issue Status",
+          "type": "string"
+        },
+        "merged_source": {
+          "title": "Merged Source",
+          "type": "boolean"
+        },
+        "source_type": {
+          "enum": [
+            "SCENARIO",
+            "SYNTHETIC",
+            "OBSERVED"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Authors",
+          "type": "array"
+        },
+        "source_description_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Description Id"
+        },
+        "fixed_split": {
+          "anyOf": [
+            {
+              "enum": [
+                "dev",
+                "test"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fixed Split"
+        }
+      },
+      "required": [
+        "human_status",
+        "occurrence_status",
+        "evidence",
+        "description_id",
+        "cluster_id",
+        "text",
+        "language",
+        "category_code",
+        "style",
+        "building",
+        "floor",
+        "area",
+        "object_detail",
+        "simulated_created_at",
+        "issue_status",
+        "merged_source",
+        "source_type",
+        "source_ids",
+        "authors",
+        "source_description_id",
+        "fixed_split"
+      ],
+      "title": "Description",
+      "type": "object"
+    },
+    "HumanReferenceReview": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "reviewer_type": {
+          "const": "HUMAN",
+          "title": "Reviewer Type",
+          "type": "string"
+        },
+        "review_date": {
+          "title": "Review Date",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope",
+          "type": "array"
+        },
+        "outcome": {
+          "const": "ACCEPTED_WITH_CORRECTIONS",
+          "title": "Outcome",
+          "type": "string"
+        },
+        "evidence_type": {
+          "const": "DIRECT_USER_ATTESTATION",
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "original_dataset_sha256": {
+          "title": "Original Dataset Sha256",
+          "type": "string"
+        },
+        "independent_double_annotation": {
+          "const": false,
+          "title": "Independent Double Annotation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reviewer",
+        "reviewer_type",
+        "review_date",
+        "scope",
+        "outcome",
+        "evidence_type",
+        "original_dataset_sha256",
+        "independent_double_annotation"
+      ],
+      "title": "HumanReferenceReview",
+      "type": "object"
+    },
+    "ReferencePair": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "left": {
+          "title": "Left",
+          "type": "string"
+        },
+        "right": {
+          "title": "Right",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "DUPLICATE",
+            "NON_DUPLICATE",
+            "UNCERTAIN"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "focus": {
+          "title": "Focus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "left",
+        "right",
+        "label",
+        "reason",
+        "focus"
+      ],
+      "title": "ReferencePair",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "dataset_version": {
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "coordinator": {
+      "title": "Coordinator",
+      "type": "string"
+    },
+    "annotation_type": {
+      "enum": [
+        "SCENARIO_REFERENCE_NOT_HUMAN",
+        "HUMAN_REVIEWED_REFERENCE"
+      ],
+      "title": "Annotation Type",
+      "type": "string"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner"
+    },
+    "reference_review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HumanReferenceReview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "taxonomy_status": {
+      "const": "PROVISIONAL_CP1_CODES_NOT_TEAM_APPROVAL",
+      "title": "Taxonomy Status",
+      "type": "string"
+    },
+    "simulation_notice": {
+      "title": "Simulation Notice",
+      "type": "string"
+    },
+    "categories": {
+      "items": {
+        "$ref": "#/$defs/Category"
+      },
+      "title": "Categories",
+      "type": "array"
+    },
+    "clusters": {
+      "items": {
+        "$ref": "#/$defs/Cluster"
+      },
+      "title": "Clusters",
+      "type": "array"
+    },
+    "descriptions": {
+      "items": {
+        "$ref": "#/$defs/Description"
+      },
+      "title": "Descriptions",
+      "type": "array"
+    },
+    "reference_pairs": {
+      "items": {
+        "$ref": "#/$defs/ReferencePair"
+      },
+      "title": "Reference Pairs",
+      "type": "array"
+    },
+    "revision_history": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Revision History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "coordinator",
+    "annotation_type",
+    "taxonomy_status",
+    "simulation_notice",
+    "categories",
+    "clusters",
+    "descriptions",
+    "reference_pairs",
+    "revision_history"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

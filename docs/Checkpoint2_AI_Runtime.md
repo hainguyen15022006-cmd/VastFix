@@ -47,10 +47,10 @@ Tích hợp với bản QA `a438978` chạy trong checkout thử riêng bằng N
 Chạy evaluator của Công Thành bằng:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 evaluation/duplicate-detection/evaluate.py --data evaluation/duplicate-detection/dataset.ai-reviewed.json --embedding-dir .venv/e5-small --api
+.venv/Scripts/python.exe -B evaluation/duplicate-detection/checkpoint2/compare_methods.py --skip-api --output "$env:TEMP/cp2-fixture-comparison.json"
 ```
 
-[Kết quả](../ai-service/evaluation/checkpoint2/evaluation.json) dùng 41 mô tả tổng hợp, 22 ca gồm 14 AI_REVIEWED và 8 UNCERTAIN. Có 9 ca positive đủ điều kiện để đo thứ hạng. Baseline và E5 cùng Recall@3 = Recall@5 = 1,000, MRR = 0,889. Chế độ `--api` của evaluator hiện kiểm endpoint baseline; benchmark HTTP riêng kiểm E5 thật. Phép lọc `--reviewed-only` trả [0 ca nhãn người](../ai-service/evaluation/checkpoint2/human-reviewed.json).
+[Kết quả](../ai-service/evaluation/checkpoint2/evaluation.json) dùng 41 mô tả tổng hợp, 22 ca gồm 14 reference-labeled và 8 UNCERTAIN. Có 9 ca positive đủ điều kiện để đo thứ hạng. Baseline và E5 cùng Recall@3 = Recall@5 = 1,000, MRR = 0,889. Chế độ `--api` của evaluator hiện kiểm endpoint baseline; benchmark HTTP riêng kiểm E5 thật. Phép lọc `--reviewed-only` trả [0 ca nhãn người](../ai-service/evaluation/checkpoint2/human-reviewed.json).
 
 Đề xuất giữ baseline mặc định, timeout 5 giây và threshold 0,35 cho bản chung trong lúc chờ pilot có nhãn độc lập và kiểm Docker E5. Overlay E5 sẵn sàng để QA thử. Số đo hiện tại hỗ trợ tính khả thi CPU; hai model có cùng MRR trên tập rất nhỏ này. Threshold chưa được chọn trên tuning theo cụm, nên giữ giá trị CP1 và đánh dấu chờ đánh giá. Quyết định chung cần Công Thành, Chúc và Hoàng Anh xác nhận.
 
@@ -87,3 +87,5 @@ Bản nháp dưới đây được AI soạn, nguồn SYNTHETIC, chưa có quan 
 - Negative khó — ổ khóa của cùng cửa bị kẹt, cần xác minh có phải cùng nguyên nhân và lần hỏng hay không.
 
 Công Thành và Hoàng Anh đọc độc lập cụm Thành Lê; Hải Anh hòa giải nếu lệch. Thành Lê có lượt đọc cụm Dương, Sơn và hòa giải cụm Chúc theo trang 21. Các lượt này chờ người thật thực hiện và ghi nhận.
+
+Ghi chú migration CP3: lệnh trên kiểm fixture/lexical local, không tái lập E5 qua HTTP. Các số liệu CP2 liên kết trong tài liệu là bằng chứng lịch sử của runtime owner. Đánh giá E5 CP3 hiện tại dùng adapter đã ghim và dữ liệu reference-reviewed v2; xem [handoff CP3](Checkpoint3_Data_Evaluation.md).

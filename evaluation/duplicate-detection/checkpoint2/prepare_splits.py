@@ -5,10 +5,13 @@ import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from reference_fixture import load_fixture
 
 HERE = Path(__file__).resolve().parent
 CP1 = HERE.parent
-DEFAULT_DATA = CP1 / "dataset.ai-reviewed.json"
+DEFAULT_DATA = CP1 / "dataset.json"
 DEFAULT_OUTPUT = HERE / "splits" / "cp1-fixture-manifest.json"
 SEED = "vastfix-cp2-cluster-split-v1"
 MIN_EVALUATION_QUERIES = 20
@@ -107,7 +110,7 @@ def prepare(data, seed=SEED, minimum_evaluation_queries=MIN_EVALUATION_QUERIES):
         "schema_version": 2, "seed": seed,
         "algorithm": "sha256(seed + cluster_id), first 32 bits modulo 100; 0-59 train, 60-79 tuning, 80-99 evaluation",
         "minimum_evaluation_human_queries": minimum_evaluation_queries,
-        "source_notice": "Split by cluster. CP1 is synthetic/AI-reviewed; a pilot split is valid only with independent HUMAN_REVIEWED cases.",
+        "source_notice": "Split by cluster. CP1 is synthetic reference; a pilot split is valid only with independent HUMAN_REVIEWED cases.",
         "cluster_grouping_field": cluster_key,
         "cluster_assignments": assignments,
         "cluster_counts": {split: len(values) for split, values in assignments.items()},
@@ -128,7 +131,7 @@ def main():
     parser.add_argument("--seed", default=SEED)
     parser.add_argument("--minimum-evaluation-queries", type=int, default=MIN_EVALUATION_QUERIES)
     args = parser.parse_args()
-    data = json.loads(args.data.read_text(encoding="utf-8"))
+    data = load_fixture(args.data) if args.data == DEFAULT_DATA else json.loads(args.data.read_text(encoding="utf-8"))
     result = prepare(data, args.seed, args.minimum_evaluation_queries)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

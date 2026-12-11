@@ -1,0 +1,2485 @@
+{
+  "dataset_version": "vastfix-cp3-reviewed-reference-v2",
+  "dataset_sha256": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+  "split_sha256": "580b5318725c834039f482fe51d72b72ab4fcb4324b0b3a53722d5457bf5a96d",
+  "label_source": "HUMAN_REVIEWED_REFERENCE",
+  "human_agreement": {
+    "status": "NOT_RUN",
+    "reason": "No genuine independent annotations received"
+  },
+  "ai_source_commit": "c3e56e8e57e8e258b57f2e695099d51b706f2e66",
+  "e5_execution": {
+    "status": "RUN",
+    "version": "multilingual-e5-small-q8-v1",
+    "model_manifest": {
+      "repository": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "files": {
+        "tokenizer.json": {
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        "model_quantized.onnx": {
+          "bytes": 118308185,
+          "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+        }
+      },
+      "scorer": "multilingual-e5-small-q8-v1",
+      "dependencies": "ai-service/requirements-embedding.txt"
+    }
+  },
+  "frozen_configuration_sha256": "3c6018fc3f7c02047e3709e1c597e7f7a083d18529f7635241110a8d3f49b3e1",
+  "reference_review": {
+    "reviewer": "Công Thành",
+    "reviewer_type": "HUMAN",
+    "review_date": "2026-12-11",
+    "scope": [
+      "incident plausibility",
+      "description quality",
+      "category consistency",
+      "reference labels",
+      "hard-negative relationships",
+      "source information",
+      "overall dataset consistency"
+    ],
+    "outcome": "ACCEPTED_WITH_CORRECTIONS",
+    "evidence_type": "DIRECT_USER_ATTESTATION",
+    "original_dataset_sha256": "e2ac2ca527452f8f85e0edfa7ddb57dafc0683e84122ef184feea0c1afd24b42",
+    "independent_double_annotation": false
+  },
+  "protocol": "CP3 single report/issue candidate. Same-building scope; self/future/closed/active merged source exclusions. Query category is frozen dev-trained E5 prediction when available (lexical fallback), identical for all methods; never gold query category. Candidate category is backend metadata. Top 5 before threshold; suggestions .35. UNCERTAIN excluded from precision denominator. All event times simulated. Observed preliminary test, not untouched final holdout.",
+  "classification": {
+    "lexical": {
+      "overall": {
+        "n": 50,
+        "accuracy": 0.04,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "accepted_prediction_accuracy": null,
+        "accepted_prediction_count": 0,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "ELECTRICAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "PLUMBING": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "languages": {
+        "vi": {
+          "n": 33,
+          "accuracy": 0.030303030303030304,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "en": {
+          "n": 17,
+          "accuracy": 0.058823529411764705,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 50,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 2
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "BELOW_THRESHOLD": 50
+      },
+      "selected_config": {
+        "threshold": 0.95,
+        "margin": 0.12
+      },
+      "model_version": "baseline-v1:classify-v1:t0.95:m0.12:p85896b428f6ae8d6",
+      "prototypes_sha256": "5e8e1415250ead065da2788eecd7459ba28d561eb39d8a8264a3a431f9dff427",
+      "initial_defaults": {
+        "overall": {
+          "n": 50,
+          "accuracy": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 33,
+            "accuracy": 0.030303030303030304,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "accepted_prediction_accuracy": null,
+            "accepted_prediction_count": 0,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "PLUMBING": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "en": {
+            "n": 17,
+            "accuracy": 0.058823529411764705,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "accepted_prediction_accuracy": null,
+            "accepted_prediction_count": 0,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "PLUMBING": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 50,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "HVAC",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": null,
+              "predicted": null,
+              "count": 2
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "BELOW_THRESHOLD": 50
+        }
+      },
+      "dev_resubstitution": {
+        "overall": {
+          "n": 50,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 0.96,
+          "abstention_rate": 0.04,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 48,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 33,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "coverage": 0.9696969696969697,
+            "abstention_rate": 0.030303030303030304,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 32,
+            "per_category": {
+              "CIVIL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "ELECTRICAL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 12
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 12
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "en": {
+            "n": 17,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "coverage": 0.9411764705882353,
+            "abstention_rate": 0.058823529411764705,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 16,
+            "per_category": {
+              "CIVIL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 2
+              },
+              "ELECTRICAL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 2
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 50,
+          "macro_f1": 1.0,
+          "coverage": 0.96,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": "ELECTRICAL",
+              "count": 18
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": "PLUMBING",
+              "count": 18
+            },
+            {
+              "actual": "HVAC",
+              "predicted": "HVAC",
+              "count": 6
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": "CIVIL",
+              "count": 6
+            },
+            {
+              "actual": null,
+              "predicted": null,
+              "count": 2
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "ACCEPTED": 48,
+          "BELOW_THRESHOLD": 2
+        }
+      },
+      "dev_leave_one_cluster_out": {
+        "n": 50,
+        "accuracy": 0.04,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "accepted_prediction_accuracy": null,
+        "accepted_prediction_count": 0,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "ELECTRICAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "PLUMBING": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "e5": {
+      "overall": {
+        "n": 50,
+        "accuracy": 0.36,
+        "macro_f1": 0.4531746031746032,
+        "coverage": 0.36,
+        "abstention_rate": 0.64,
+        "accepted_prediction_accuracy": 0.9444444444444444,
+        "accepted_prediction_count": 18,
+        "per_category": {
+          "CIVIL": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 12
+          },
+          "ELECTRICAL": {
+            "precision": 0.8333333333333334,
+            "recall": 0.4166666666666667,
+            "f1": 0.5555555555555556,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 12
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "languages": {
+        "vi": {
+          "n": 33,
+          "accuracy": 0.42424242424242425,
+          "macro_f1": 0.5292207792207793,
+          "coverage": 0.45454545454545453,
+          "abstention_rate": 0.5454545454545454,
+          "accepted_prediction_accuracy": 0.9333333333333333,
+          "accepted_prediction_count": 15,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.375,
+              "f1": 0.5454545454545454,
+              "support": 8
+            },
+            "ELECTRICAL": {
+              "precision": 0.8333333333333334,
+              "recall": 0.625,
+              "f1": 0.7142857142857143,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 8
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 17,
+          "accuracy": 0.23529411764705882,
+          "macro_f1": 0.21428571428571427,
+          "coverage": 0.17647058823529413,
+          "abstention_rate": 0.8235294117647058,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 3,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 50,
+        "macro_f1": 0.4531746031746032,
+        "coverage": 0.36,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 7
+          },
+          {
+            "actual": "ELECTRICAL",
+            "predicted": "ELECTRICAL",
+            "count": 5
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": "PLUMBING",
+            "count": 9
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 3
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": "CIVIL",
+            "count": 3
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 9
+          },
+          {
+            "actual": null,
+            "predicted": "ELECTRICAL",
+            "count": 1
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "BELOW_THRESHOLD": 28,
+        "ACCEPTED": 18,
+        "INSUFFICIENT_MARGIN": 4
+      },
+      "selected_config": {
+        "threshold": 0.9,
+        "margin": 0.02
+      },
+      "model_version": "multilingual-e5-small-q8-v1:classify-v1:t0.9:m0.02:p85896b428f6ae8d6",
+      "prototypes_sha256": "5e8e1415250ead065da2788eecd7459ba28d561eb39d8a8264a3a431f9dff427",
+      "initial_defaults": {
+        "overall": {
+          "n": 50,
+          "accuracy": 0.08,
+          "macro_f1": 0.07142857142857142,
+          "coverage": 0.04,
+          "abstention_rate": 0.96,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 2,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "support": 12
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              10
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 33,
+            "accuracy": 0.030303030303030304,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "accepted_prediction_accuracy": null,
+            "accepted_prediction_count": 0,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "PLUMBING": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "en": {
+            "n": 17,
+            "accuracy": 0.17647058823529413,
+            "macro_f1": 0.16666666666666666,
+            "coverage": 0.11764705882352941,
+            "abstention_rate": 0.8823529411764706,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 2,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666,
+                "support": 4
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 50,
+          "macro_f1": 0.07142857142857142,
+          "coverage": 0.04,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": null,
+              "count": 10
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": "PLUMBING",
+              "count": 2
+            },
+            {
+              "actual": "HVAC",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": null,
+              "predicted": null,
+              "count": 2
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "INSUFFICIENT_MARGIN": 46,
+          "ACCEPTED": 2,
+          "BELOW_THRESHOLD": 2
+        }
+      },
+      "dev_resubstitution": {
+        "overall": {
+          "n": 50,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "coverage": 0.96,
+          "abstention_rate": 0.04,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 48,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 33,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "coverage": 0.9696969696969697,
+            "abstention_rate": 0.030303030303030304,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 32,
+            "per_category": {
+              "CIVIL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "ELECTRICAL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 12
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 4
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 12
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "en": {
+            "n": 17,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "coverage": 0.9411764705882353,
+            "abstention_rate": 0.058823529411764705,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 16,
+            "per_category": {
+              "CIVIL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 2
+              },
+              "ELECTRICAL": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 2
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 6
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 50,
+          "macro_f1": 1.0,
+          "coverage": 0.96,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": "ELECTRICAL",
+              "count": 18
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": "PLUMBING",
+              "count": 18
+            },
+            {
+              "actual": "HVAC",
+              "predicted": "HVAC",
+              "count": 6
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": "CIVIL",
+              "count": 6
+            },
+            {
+              "actual": null,
+              "predicted": null,
+              "count": 2
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "ACCEPTED": 48,
+          "BELOW_THRESHOLD": 2
+        }
+      },
+      "dev_leave_one_cluster_out": {
+        "n": 50,
+        "accuracy": 0.5,
+        "macro_f1": 0.3882488479262673,
+        "coverage": 0.46,
+        "abstention_rate": 0.54,
+        "accepted_prediction_accuracy": 1.0,
+        "accepted_prediction_count": 23,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "ELECTRICAL": {
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143,
+            "support": 18
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 0.7222222222222222,
+            "f1": 0.8387096774193549,
+            "support": 18
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "duplicates": {
+    "all": {
+      "location_only": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 50,
+        "eligible_positive_queries": 40,
+        "queries_without_positive_candidates": 10,
+        "negative_only_queries": 8,
+        "unassessable_queries": 2,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 8,
+        "candidate_total": 699,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 50,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 670,
+          "FUTURE_CANDIDATE": 1056,
+          "ACTIVE_MERGED_SOURCE": 25
+        },
+        "recall_at_3": 0.88,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.8676470588235294,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 136,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.8676470588235294
+      },
+      "location_category": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 50,
+        "eligible_positive_queries": 40,
+        "queries_without_positive_candidates": 10,
+        "negative_only_queries": 8,
+        "unassessable_queries": 2,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 6,
+        "candidate_total": 699,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 50,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 670,
+          "FUTURE_CANDIDATE": 1056,
+          "ACTIVE_MERGED_SOURCE": 25
+        },
+        "recall_at_3": 0.88,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.8082191780821918,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 146,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.8082191780821918
+      },
+      "tfidf": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 50,
+        "eligible_positive_queries": 40,
+        "queries_without_positive_candidates": 10,
+        "negative_only_queries": 8,
+        "unassessable_queries": 2,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 20,
+        "candidate_total": 699,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 50,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 670,
+          "FUTURE_CANDIDATE": 1056,
+          "ACTIVE_MERGED_SOURCE": 25
+        },
+        "recall_at_3": 0.42916666666666664,
+        "recall_at_5": 0.5666666666666667,
+        "mrr_at_5": 0.6970833333333333,
+        "reference_precision_at_threshold": 0.7317073170731707,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 41,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.7317073170731707
+      },
+      "e5": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 50,
+        "eligible_positive_queries": 40,
+        "queries_without_positive_candidates": 10,
+        "negative_only_queries": 8,
+        "unassessable_queries": 2,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "candidate_total": 699,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 50,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 670,
+          "FUTURE_CANDIDATE": 1056,
+          "ACTIVE_MERGED_SOURCE": 25
+        },
+        "recall_at_3": 0.88,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.5221238938053098,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 226,
+        "uncertain_selected_excluded_from_precision": 10,
+        "human_reference_precision_at_threshold": 0.5221238938053098
+      }
+    },
+    "VI-VI": {
+      "location_only": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 7,
+        "candidate_total": 318,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 112,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.746031746031746,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 63,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.746031746031746
+      },
+      "location_category": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 5,
+        "candidate_total": 318,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 112,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.6438356164383562,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 73,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.6438356164383562
+      },
+      "tfidf": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 9,
+        "candidate_total": 318,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 112,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 0.9375,
+        "recall_at_5": 0.9652777777777778,
+        "mrr_at_5": 0.9791666666666666,
+        "reference_precision_at_threshold": 0.8529411764705882,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 34,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.8529411764705882
+      },
+      "e5": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "candidate_total": 318,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 112,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.3219178082191781,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 146,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.3219178082191781
+      }
+    },
+    "EN-EN": {
+      "location_only": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 8,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 7,
+        "candidate_total": 92,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 177,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.5714285714285714,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 14,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.5714285714285714
+      },
+      "location_category": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 8,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 7,
+        "candidate_total": 92,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 177,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.5714285714285714,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 14,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.5714285714285714
+      },
+      "tfidf": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 8,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 12,
+        "candidate_total": 92,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 177,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 0.625,
+        "recall_at_5": 0.75,
+        "mrr_at_5": 0.35833333333333334,
+        "reference_precision_at_threshold": 0.2,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 5,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.2
+      },
+      "e5": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 8,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 8,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "candidate_total": 92,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 177,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.12121212121212122,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 66,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.12121212121212122
+      }
+    },
+    "VI-EN": {
+      "location_only": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 0,
+        "unassessable_queries": 9,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "candidate_total": 112,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 318,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.8,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 30,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.8
+      },
+      "location_category": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 0,
+        "unassessable_queries": 9,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "candidate_total": 112,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 318,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.7058823529411765,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 34,
+        "uncertain_selected_excluded_from_precision": 4,
+        "human_reference_precision_at_threshold": 0.7058823529411765
+      },
+      "tfidf": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 0,
+        "unassessable_queries": 9,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 33,
+        "candidate_total": 112,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 318,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 0.8333333333333334,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6951388888888889,
+        "reference_precision_at_threshold": null,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 0,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": null
+      },
+      "e5": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 33,
+        "eligible_positive_queries": 24,
+        "queries_without_positive_candidates": 9,
+        "negative_only_queries": 0,
+        "unassessable_queries": 9,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "candidate_total": 112,
+        "excluded_candidate_reasons": {
+          "FUTURE_CANDIDATE": 768,
+          "SELF_MATCH": 33,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 403,
+          "LANGUAGE_PROTOCOL_FILTER": 318,
+          "ACTIVE_MERGED_SOURCE": 16
+        },
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.23529411764705882,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 102,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.23529411764705882
+      }
+    },
+    "EN-VI": {
+      "location_only": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 16,
+        "queries_without_positive_candidates": 1,
+        "negative_only_queries": 0,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 1,
+        "candidate_total": 177,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 92,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 0.890625,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.9069767441860465,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 43,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.9069767441860465
+      },
+      "location_category": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 16,
+        "queries_without_positive_candidates": 1,
+        "negative_only_queries": 0,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 1,
+        "candidate_total": 177,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 92,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 0.890625,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.9069767441860465,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 43,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": 0.9069767441860465
+      },
+      "tfidf": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 16,
+        "queries_without_positive_candidates": 1,
+        "negative_only_queries": 0,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 17,
+        "candidate_total": 177,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 92,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 0.5729166666666666,
+        "recall_at_5": 0.75,
+        "mrr_at_5": 0.6739583333333333,
+        "reference_precision_at_threshold": null,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 0,
+        "uncertain_selected_excluded_from_precision": 0,
+        "human_reference_precision_at_threshold": null
+      },
+      "e5": {
+        "status": "RUN_HUMAN_REVIEWED_REFERENCE",
+        "queries": 17,
+        "eligible_positive_queries": 16,
+        "queries_without_positive_candidates": 1,
+        "negative_only_queries": 0,
+        "unassessable_queries": 1,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "candidate_total": 177,
+        "excluded_candidate_reasons": {
+          "SELF_MATCH": 17,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 267,
+          "LANGUAGE_PROTOCOL_FILTER": 92,
+          "FUTURE_CANDIDATE": 288,
+          "ACTIVE_MERGED_SOURCE": 9
+        },
+        "recall_at_3": 0.890625,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "reference_precision_at_threshold": 0.527027027027027,
+        "human_precision_at_threshold": null,
+        "threshold": 0.35,
+        "known_selected": 74,
+        "uncertain_selected_excluded_from_precision": 5,
+        "human_reference_precision_at_threshold": 0.527027027027027
+      }
+    }
+  },
+  "duplicate_annotation_source": "HUMAN_REVIEWED_REFERENCE",
+  "python_version": "3.13.15",
+  "dependencies": {
+    "pydantic": "2.14.3",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "ai_source_sha256": {
+    "app/classification.py": "c4972426483305b7bf699ebddab5367a8a9d3d9091fdddc205a28fdd0967aaf4",
+    "app/embedding.py": "5f4d9e9abaa019a961d007bdb3ac2104dcfca8e3a47627a587eb49ad71a85e98",
+    "app/ranking.py": "bd2a9f77decdda1945eea83d90b6ad96828c428a11189261a7aa71b551922918",
+    "app/schemas.py": "dd87ca4471c3eac48f858174546588e98f3bdf7565aedfe6601e50683d92d1c9",
+    "evaluate_classifier.py": "26514bcbcb31886a8a08de0aff4ffd3c633156942de0e6065ff7a0dc66ec1d16",
+    "tune_classifier.py": "e7f6c9e07f535e57f93e9812562cdabeee5f0d24d762b7dcc6ed10bae03cb795"
+  },
+  "evaluation_adapter_sha256": {
+    "workflow.py": "81ed80fe7663787fe14a61b39f0f4f14eb43f9f32c40bfa417ef572b02acee5e",
+    "run_evaluation.py": "7f2189d427e096fa9e62c0bc3c0e21c84d77b7a89bfca4d61124fb3d5a5d4b0e"
+  },
+  "baseline_category_input": {
+    "source": "E5_DEV_TRAINED_PREDICTION",
+    "non_null_queries": 18,
+    "query_count": 50,
+    "gold_query_category_used": false
+  },
+  "privacy": "Aggregate results only. Full data, test answers, raw annotations, mapping, predictions and case analysis are held in the authorized external evaluation package."
+}

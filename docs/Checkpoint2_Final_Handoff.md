@@ -73,11 +73,11 @@ AI unit chạy từ `ai-service`: `python -m pytest -q tests`. Khi E5 thật đ�
 1. Dương REPORTER tạo `[CP2-DEMO]` có ảnh → Sơn MANAGER tiếp nhận/ưu tiên/hạn/giao STAFF → Dương STAFF start, tiến độ/vật tư, upload/nộp → Sơn trả lại → Dương nộp lần hai → Sơn xem minh chứng và đóng → REPORTER xem CLOSED. Reload kiểm dữ liệu/lịch sử/ảnh còn.
 2. Tạo hai Report riêng, cùng thiết bị/lần hỏng, chưa giao → MANAGER so sánh và gộp → xem Report gốc ở đích → hủy đúng mergeId → nguồn reviewRequired → chọn loại/ưu tiên/hạn/lý do để rà → giao việc. Chỉ rõ không đổi Report/ảnh; khác thiết bị hoặc không chắc thì không gộp.
 
-Thành Lê giải thích model đang chạy; Công Thành trình bày fixture và giới hạn. Không gọi ảnh màu synthetic trong video là sửa chữa thực, không gọi dữ liệu AI-reviewed là nhãn người. Hoàng Anh mở kết quả QA; Hải Anh nêu rõ D01 còn chờ dữ liệu/nhãn và ghi nhận ý kiến thầy.
+Thành Lê giải thích model đang chạy; Công Thành trình bày fixture và giới hạn. Không gọi ảnh màu synthetic trong video là sửa chữa thực, không gọi nhãn tham chiếu tự động là nhãn người. Hoàng Anh mở kết quả QA; Hải Anh nêu rõ D01 còn chờ dữ liệu/nhãn và ghi nhận ý kiến thầy.
 
 ## Phần còn cần con người
 
-Nhóm xác nhận chưa có pilot/nhãn người. Xem [FINISH_PILOT](../evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md) và [biểu mẫu](../evaluation/duplicate-detection/checkpoint2/forms/index.csv). Công cụ đã sẵn sàng nhưng D01 và nghiệm thu toàn bộ CP2 vẫn chưa thể ghi đạt khi 0 cụm/0 nhãn. Không đổi HUMAN_REVIEWED hoặc tự đặt người đọc/thời gian đọc để lấp chỗ thiếu.
+CP2 chưa có pilot/nhãn độc lập đủ điều kiện. Công cụ intake và validation vẫn được giữ trong [hướng dẫn CP2](../evaluation/duplicate-detection/checkpoint2/README.md); workflow đang hoạt động và reference review CP3 nằm trong [handoff CP3](Checkpoint3_Data_Evaluation.md).
 
 Xem [kết quả cuối](Checkpoint2_Final_Verification.md). Chạy được trên nhánh và có kết quả kỹ thuật không thay nghiệm thu supervisor.
 
@@ -101,4 +101,4 @@ Stack thử ban đầu được dựng từ baseline CP1 (4 migrations) trước
 
 Có [10 tình huống/50 mô tả giả lập, nhãn tham chiếu AI và gói đọc riêng cho 7 người](../evaluation/duplicate-detection/checkpoint2/synthetic-demo/README.md). Đây là bộ mới tách khỏi pilot chính; không thay đổi trạng thái 0 quan sát/0 nhãn người. Gói gửi người đọc không chứa đáp án AI. Sau khi người thật nộp file độc lập, Công Thành mới tổng hợp nhãn và bất đồng thực tế.
 
-Theo yêu cầu điền hộ, có thêm [7 bản nháp AI đã điền](../evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/VastFix_CP2_7_Ban_nhap_AI_da_dien.zip), tách riêng gói trống. Tổng 264 dòng phân công, 132 cặp duy nhất; người điền thực tế ghi AI assistant, tên thành viên chỉ là người nhận. Các bản này không tăng số nhãn người và không hoàn tất D01. Khi đã xem đáp án, đọc lại là kiểm có hỗ trợ AI; muốn đo đồng thuận độc lập cần bộ cặp mới chưa lộ đáp án.
+Các bản nháp đề xuất và bundle trung gian CP2 đã được dọn; Git giữ lịch sử. Việc đã xem đáp án không đủ điều kiện cho một lượt gán nhãn mù độc lập.

@@ -10,7 +10,7 @@ VastFix is a proposed web application for reporting and resolving campus infrast
 - [Final technical verification and pending human data](docs/Checkpoint2_Final_Verification.md)
 - [Pre-merge review and fresh verification, 1 December](docs/Checkpoint2_Merge_Review_2026-12-01.md)
 - [Backend contract](docs/Checkpoint2_Backend_Contract.md), [ERD/state](docs/Checkpoint2_ERD_State.md), [photo API](docs/Photo_API_CP2.md)
-- [Complete the independent pilot](evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md)
+- [Data intake and regression workflow](evaluation/duplicate-detection/checkpoint2/README.md)
 
 Use `compose.yaml` + `compose.cp2.yaml` for the production-mode local review stack with real authentication; add `ai-service/compose.e5.yaml` for E5. The original development Compose path remains available. Keep existing volumes; do not reset the group database.
 
@@ -101,7 +101,7 @@ Build with `npm run build`; run browser checks with `npm run test:ui` and the is
 
 ## Integrated checkpoint fixes 22 November 2026
 
-The shared branch includes every member's implementation and the independent evaluation dataset. See [the integration verification record](docs/Checkpoint1_Integration_Verification_2026-11-22.txt) for the integration checks. The AI label review and remaining uncertain cases are recorded below.
+The shared branch includes every member's implementation and the independent evaluation dataset. See [the integration verification record](docs/Checkpoint1_Integration_Verification_2026-11-22.txt) for the integration checks. CP1 regression assets and the current CP3 reference-review workflow are described below.
 
 From the repository root with Node 24 and Docker Desktop running:
 
@@ -119,4 +119,4 @@ The Docker development server uses Webpack and explicitly permits the loopback d
 
 The repeatable seed now includes H2-03, the difficult H2-04 negative, and a different-floor plumbing negative TAP-1. A1 and these locations/categories are fictional demo catalogs, not an approved campus inventory.
 
-[Independent evaluation data and instructions](evaluation/duplicate-detection/README.md) include reproducible baseline/E5 outputs and a pinned model manifest. The generated source remains provisional/uncertain. A separate AI label review dated 23 November records 14 AI_REVIEWED cases and eight UNCERTAIN cases; no human approval is inferred. See [the complete label review](evaluation/duplicate-detection/AI_Label_Review_2026-11-23.txt).
+[Independent evaluation](evaluation/duplicate-detection/independent-evaluation/README.md) uses the CP3 scenario reference dataset reviewed by Công Thành. Full data and test answers are held outside the shared repository. Independent double annotation remains pending. CP1/CP2 regression tools are described in the [evaluation guide](evaluation/duplicate-detection/README.md).

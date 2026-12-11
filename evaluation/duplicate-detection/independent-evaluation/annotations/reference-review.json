@@ -1,0 +1,26 @@
+{
+  "dataset_version": "vastfix-cp3-reviewed-reference-v2",
+  "dataset_sha256": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+  "dataset_owner": "Công Thành",
+  "data_coordinator": "Công Thành",
+  "reviewer": "Công Thành",
+  "reviewer_type": "HUMAN",
+  "review_date": "2026-12-11",
+  "scope": [
+    "incident plausibility",
+    "description quality",
+    "category consistency",
+    "reference labels",
+    "hard-negative relationships",
+    "source information",
+    "overall dataset consistency"
+  ],
+  "outcome": "ACCEPTED_WITH_CORRECTIONS",
+  "evidence_type": "DIRECT_USER_ATTESTATION",
+  "original_dataset_sha256": "e2ac2ca527452f8f85e0edfa7ddb57dafc0683e84122ef184feea0c1afd24b42",
+  "independent_double_annotation": false,
+  "clusters": 16,
+  "descriptions": 100,
+  "reference_pairs": 26,
+  "occurrence_verified_records": 0
+}
