@@ -21,9 +21,11 @@ function issueVersion(issue: SelectedIssue, version: unknown) {
   if (!validVersion(version)) throw new ApiError(400, "BAD_REQUEST", "Phiên bản phiếu không hợp lệ");
   if (issue._count.events !== version) conflict("Phiếu đã thay đổi, hãy tải lại chi tiết nguồn và đích");
 }
-function eligible(issue: SelectedIssue) {
-  if (!["SUBMITTED", "TRIAGED"].includes(issue.status) || issue.assigneeId || issue.reviewRequired || issue.outgoingMerges.length) {
-    conflict("Chỉ gộp phiếu mới/đã tiếp nhận, chưa giao việc và không cần rà soát");
+function eligible(issue: SelectedIssue, target = false) {
+  const expanded = target && process.env.VASTFIX_CP4_ACTIVE_TARGET_MERGES === "1" &&
+    ["ASSIGNED", "IN_PROGRESS"].includes(issue.status) && !!issue.assigneeId;
+  if ((!expanded && (!["SUBMITTED", "TRIAGED"].includes(issue.status) || issue.assigneeId)) || issue.reviewRequired || issue.outgoingMerges.length) {
+    conflict("Trạng thái, quan hệ gộp hoặc bước rà soát hiện tại không cho phép gộp");
   }
 }
 async function manager(tx: Prisma.TransactionClient, actor: Actor) {
@@ -54,7 +56,7 @@ export async function mergeIssues(actor: Actor, input: Record<string, unknown>) 
       const source = issues.find(i => i.id === sourceIssueId), target = issues.find(i => i.id === targetIssueId);
       if (!source || !target) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy phiếu nguồn hoặc đích");
       issueVersion(source, input.expectedSourceVersion); issueVersion(target, input.expectedTargetVersion);
-      eligible(source); eligible(target);
+      eligible(source); eligible(target, true);
       if (source.incomingMerges.length) conflict("Phiếu đang làm đích gộp không thể trở thành nguồn; chỉ gộp một tầng");
       await touchIssue(tx, sourceIssueId); await touchIssue(tx, targetIssueId);
       const merge = await tx.issueMerge.create({ data: { sourceIssueId, targetIssueId, mergedByUserId: actor.id, reason } });

@@ -13,7 +13,7 @@ export function POST(request: NextRequest) {
     const { description } = input;
     if (Object.keys(input).some(key => key !== "description") || typeof description !== "string" ||
         !description.trim() || description.length > 5000) throw new ApiError(422, "VALIDATION_ERROR", "Mô tả phải có từ 1–5000 ký tự");
-    const categories = await getDb().category.findMany({ orderBy: { code: "asc" }, select: { code: true, nameVi: true, nameEn: true } });
+    const categories = await getDb().category.findMany({ where: { active: true }, orderBy: { code: "asc" }, select: { code: true, nameVi: true, nameEn: true } });
     const empty = { categoryCode: null, confidence: null, modelVersion: null, requestId };
     if (!categories.length) return json({ ...empty, aiStatus: "ok" });
     try {

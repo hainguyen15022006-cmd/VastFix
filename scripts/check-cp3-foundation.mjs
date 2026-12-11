@@ -99,6 +99,8 @@ try {
   await db.query(await readFile(join(migrations,migration,"migration.sql"),"utf8"));
   assert.deepEqual(await snapshotOld(), before); assert.equal((await db.query('SELECT count(*)::int AS n FROM "ClosureParticipant"')).rows[0].n,0);
   pass("additive CP2 upgrade preserves all old table rows; no invented legacy closure snapshot");
+  // The test remains runnable on later checkpoints while checking CP3 separately.
+  for (const folder of folders.filter(x=>x>migration)) await db.query(await readFile(join(migrations,folder,"migration.sql"),"utf8"));
   assert.equal((await once(run(["--import","tsx","database-starter/prisma/seed.ts"]),"exit"))[0],0,logs);
   assert.equal((await once(run(["--import","tsx","database-starter/prisma/seed.ts"]),"exit"))[0],0,logs);
   assert.deepEqual((await db.query('SELECT code FROM "Category" ORDER BY code')).rows.map(x=>x.code),["CIVIL","ELECTRICAL","HVAC","PLUMBING"]);

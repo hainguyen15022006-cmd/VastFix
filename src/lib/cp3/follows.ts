@@ -5,7 +5,7 @@ import { isWriteConflict, lockIssues, touchIssue } from "@/lib/workflow/locks";
 import { locationLabel } from "@/lib/workflow/queries";
 import type { Prisma, Role } from "../../../database-starter/generated/prisma/client";
 import { closureEligibility, resolveIssueGroup, type IssueGroup } from "./participants";
-import { validFollowToken } from "./follow-token";
+import { followTokenTarget } from "./follow-token";
 
 type Actor = { id: string; role: Role };
 const pageSize = 25;
@@ -50,7 +50,7 @@ export async function changeFollow(actor: Actor, rawId: string, enabled: boolean
       const group = await resolveIssueGroup(tx, id);
       if (!group || group.effective.id !== initial.effective.id) conflict();
       const rights = await access(tx, group, actor);
-      const grant = enabled && validFollowToken(token, actor.id, id);
+      const grant = enabled ? followTokenTarget(token, actor.id, id) : null;
       // DELETE is idempotent and does not reveal whether an unrelated ID exists.
       if (!enabled) {
         if (rights.following) {
@@ -61,7 +61,7 @@ export async function changeFollow(actor: Actor, rawId: string, enabled: boolean
       }
       if (!rights.related && !grant) missing();
       if (rights.following) return { issueId: id, following: true, item: await project(tx, group, actor, locale) };
-      if (group.effective.status === "CLOSED" || (grant && !rights.related && group.effective.id !== id)) conflict();
+      if (group.effective.status === "CLOSED" || (grant && !rights.related && group.effective.id !== grant)) conflict();
       await tx.issueFollow.create({ data: { userId: actor.id, issueId: id } });
       // Closing reads participants while holding this same effective row lock.
       // Touch without creating an event, so stale Serializable snapshots fail.

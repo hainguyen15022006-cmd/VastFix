@@ -1,4 +1,5 @@
 import { ApiError, isRecord, uuid } from "./api";
+import { insideCampus } from "./cp4/campus";
 import type { Prisma } from "../../database-starter/generated/prisma/client";
 
 function badLocation(): never {
@@ -13,7 +14,7 @@ async function resolveLocation(tx: Prisma.TransactionClient, input: unknown) {
     if (!detail?.trim() || buildingId != null || floorId != null || areaId != null) return badLocation();
     if (latitude != null || longitude != null) {
       if (typeof latitude !== "number" || !Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
-          typeof longitude !== "number" || !Number.isFinite(longitude) || Math.abs(longitude) > 180) return badLocation();
+          typeof longitude !== "number" || !Number.isFinite(longitude) || Math.abs(longitude) > 180 || !insideCampus(latitude, longitude)) return badLocation();
     }
     return { locationKind: kind as "OUTDOOR", locationDetail: detail, latitude: latitude ?? null,
       longitude: longitude ?? null, locationSnapshot: { detail } };
@@ -21,7 +22,7 @@ async function resolveLocation(tx: Prisma.TransactionClient, input: unknown) {
   if (kind !== "INDOOR" || !uuid(buildingId) || !uuid(floorId) || !uuid(areaId) ||
       latitude != null || longitude != null) return badLocation();
   const area = await tx.area.findFirst({
-    where: { id: areaId, floorId, floor: { buildingId } }, include: { floor: { include: { building: true } } },
+    where: { id: areaId, floorId, active: true, floor: { buildingId, active: true, building: { active: true } } }, include: { floor: { include: { building: true } } },
   });
   if (!area) return badLocation();
   const { floor } = area;
@@ -43,7 +44,7 @@ export async function validateReportInput(tx: Prisma.TransactionClient, input: R
     let proposedCategoryId: string | null = null;
     if (proposedCategoryCode !== undefined) {
       const category = typeof proposedCategoryCode === "string"
-        ? await tx.category.findUnique({ where: { code: proposedCategoryCode } }) : null;
+        ? await tx.category.findFirst({ where: { code: proposedCategoryCode, active: true } }) : null;
       if (!category) throw new ApiError(422, "INVALID_CATEGORY", "Loại sự cố không hợp lệ");
       proposedCategoryId = category.id;
     }

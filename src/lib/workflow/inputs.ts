@@ -23,7 +23,7 @@ export async function triageFields(tx: Prisma.TransactionClient, input: Record<s
   const { priority } = input;
   if (priority !== "P0" && priority !== "P1" && priority !== "P2") throw new ApiError(400, "BAD_REQUEST", "Mức ưu tiên không hợp lệ");
   const dueAt = parseDueAt(input.dueAt);
-  const category = await tx.category.findUnique({ where: { code: categoryCode }, select: { id: true } });
+  const category = await tx.category.findFirst({ where: { code: categoryCode, active: true }, select: { id: true } });
   if (!category) throw new ApiError(400, "INVALID_CATEGORY", "Loại sự cố không hợp lệ");
   return { data: { confirmedCategoryId: category.id, priority, dueAt } satisfies Prisma.IssueUncheckedUpdateInput,
     details: { categoryCode, priority, dueAt: dueAt.toISOString() } };

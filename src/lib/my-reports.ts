@@ -6,7 +6,7 @@ import { locationLabel, pageSize, queueFilters } from "./workflow/queries";
 import { closureEligibility, resolveIssueGroup } from "./cp3/participants";
 import type { Prisma } from "../../database-starter/generated/prisma/client";
 
-const issueSelect = { id: true, status: true, dueAt: true, reviewRequired: true,
+const issueSelect = { id: true, recurrenceOfIssueId: true, status: true, dueAt: true, reviewRequired: true,
   events: { orderBy: [{ occurredAt: "asc" }, { id: "asc" }], select: { id: true, eventType: true, occurredAt: true } },
 } satisfies Prisma.IssueSelect;
 const reportSelect = { id: true, description: true, submittedAt: true, locationKind: true, locationSnapshot: true, locationDetail: true,
@@ -55,7 +55,7 @@ export async function myReport(id: string, userId: string, locale: "vi" | "en") 
     const group = await resolveIssueGroup(tx, report.issue!.id);
     const closure = group ? await closureEligibility(tx, group, userId) : { closeEventId: null, eligible: false, hasFeedback: false };
     item.evidencePhotos = await tx.photo.findMany({ where: { issueId, purpose: "WORK_EVIDENCE", storedAt: { not: null }, submissionEventId: { not: null } }, select: { id: true } });
-    return { ...item, issueId: report.issue!.id, effectiveIssueId: issueId,
+    return { ...item, issueId: report.issue!.id, effectiveIssueId: issueId, recurrenceOfIssueId: report.issue!.recurrenceOfIssueId,
       closeEventId: closure.eligible ? closure.closeEventId : null, canGiveFeedback: closure.eligible && !closure.hasFeedback, hasFeedback: closure.hasFeedback };
   }, { isolationLevel: "RepeatableRead" });
 }

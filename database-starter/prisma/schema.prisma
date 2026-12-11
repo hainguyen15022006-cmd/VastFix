@@ -58,6 +58,9 @@ model User {
   closureParticipants ClosureParticipant[]
   feedbackReviews OutcomeFeedback[] @relation("FeedbackReviewer")
   notifications Notification[]
+  catalogEvents CatalogEvent[]
+  slaPolicies SlaPolicy[]
+  deadlineChanges SlaDeadlineRevision[]
 }
 
 model Session {
@@ -129,6 +132,11 @@ model Building {
   nameVi String
   nameEn String
   floors Floor[]
+  active Boolean @default(true)
+  sortOrder Int @default(0)
+  version Int @default(0)
+  latitude Float?
+  longitude Float?
 }
 
 model Floor {
@@ -141,6 +149,9 @@ model Floor {
   areas      Area[]
 
   @@unique([buildingId, code])
+  active Boolean @default(true)
+  sortOrder Int @default(0)
+  version Int @default(0)
 }
 
 model Area {
@@ -153,6 +164,9 @@ model Area {
   reports Report[]
 
   @@unique([floorId, code])
+  active Boolean @default(true)
+  sortOrder Int @default(0)
+  version Int @default(0)
 }
 
 model Category {
@@ -162,6 +176,9 @@ model Category {
   nameEn           String
   proposedReports  Report[]
   confirmedIssues  Issue[]
+  active Boolean @default(true)
+  sortOrder Int @default(0)
+  version Int @default(0)
 }
 
 // Original submission. Application code must not overwrite/move it during merges.
@@ -207,6 +224,7 @@ model Issue {
   currentCloseEventId String? @unique @db.Uuid
   currentCloseEvent IssueEvent? @relation("CurrentClosure", fields: [currentCloseEventId], references: [id], onDelete: Restrict)
   follows IssueFollow[]
+  slaCycles IssueSlaCycle[]
   notifications Notification[]
   originReport        Report      @relation(fields: [originReportId], references: [id], onDelete: Restrict)
   confirmedCategory   Category?   @relation(fields: [confirmedCategoryId], references: [id], onDelete: Restrict)
@@ -338,6 +356,8 @@ enum NotificationType {
   ISSUE_ASSIGNED
   ISSUE_STATUS_CHANGED
   OUTCOME_FEEDBACK_UNSATISFACTORY
+  SLA_NEAR_DUE
+  SLA_OVERDUE
 }
 
 // One event OR one feedback is the origin of a notification. Never store photos
@@ -349,6 +369,7 @@ model Notification {
   type NotificationType
   issueEventId String? @db.Uuid
   feedbackId String? @db.Uuid
+  deadlineRevisionId String? @db.Uuid
   payload Json
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   readAt DateTime? @db.Timestamptz(3)
@@ -356,9 +377,81 @@ model Notification {
   issue Issue @relation(fields: [issueId], references: [id], onDelete: Restrict)
   issueEvent IssueEvent? @relation(fields: [issueEventId], references: [id], onDelete: Restrict)
   feedback OutcomeFeedback? @relation(fields: [feedbackId], references: [id], onDelete: Restrict)
+  deadlineRevision SlaDeadlineRevision? @relation(fields: [deadlineRevisionId], references: [id], onDelete: Restrict)
   @@unique([recipientUserId, issueEventId, type])
   @@unique([recipientUserId, feedbackId, type])
+  @@unique([recipientUserId, deadlineRevisionId, type])
   @@index([recipientUserId, createdAt, id])
   @@index([recipientUserId, readAt])
   @@index([issueId])
+}
+
+model CatalogEvent {
+  id String @id @default(uuid()) @db.Uuid
+  actorUserId String @db.Uuid
+  entityType String
+  entityId String @db.Uuid
+  action String
+  before Json?
+  after Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  @@index([entityType, entityId, createdAt])
+}
+
+// Immutable policy revisions. The clock, calculation and scheduler belong to
+// Chúc; CP4 foundation deliberately does not change existing manual dueAt.
+model SlaPolicy {
+  id String @id @default(uuid()) @db.Uuid
+  revision Int @unique
+  timeZone String @default("Asia/Ho_Chi_Minh")
+  p0Minutes Int @default(240)
+  p1Minutes Int @default(480)
+  p2Minutes Int @default(1440)
+  calendar Json
+  nearDueMinutes Int @default(60)
+  provisional Boolean @default(true)
+  reason String
+  createdByUserId String? @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  createdBy User? @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+  deadlines SlaDeadlineRevision[]
+}
+
+model IssueSlaCycle {
+  id String @id @default(uuid()) @db.Uuid
+  issueId String @db.Uuid
+  cycleNo Int
+  startedAt DateTime @db.Timestamptz(3)
+  endedAt DateTime? @db.Timestamptz(3)
+  startReason String
+  issue Issue @relation(fields: [issueId], references: [id], onDelete: Restrict)
+  deadlines SlaDeadlineRevision[]
+  @@unique([issueId, cycleNo])
+  @@index([issueId, endedAt])
+}
+
+enum SlaDeadlineSource {
+  CALCULATED
+  MANUAL_OVERRIDE
+  LEGACY_MANUAL
+}
+
+model SlaDeadlineRevision {
+  id String @id @default(uuid()) @db.Uuid
+  cycleId String @db.Uuid
+  revision Int
+  policyId String? @db.Uuid
+  priority Priority
+  dueAt DateTime @db.Timestamptz(3)
+  source SlaDeadlineSource
+  overrideReason String?
+  changedByUserId String? @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  cycle IssueSlaCycle @relation(fields: [cycleId], references: [id], onDelete: Restrict)
+  policy SlaPolicy? @relation(fields: [policyId], references: [id], onDelete: Restrict)
+  changedBy User? @relation(fields: [changedByUserId], references: [id], onDelete: Restrict)
+  notifications Notification[]
+  @@unique([cycleId, revision])
+  @@index([dueAt])
 }

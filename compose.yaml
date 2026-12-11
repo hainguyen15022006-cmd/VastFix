@@ -63,6 +63,9 @@ services:
       VASTFIX_UPLOAD_DIR: /app/data/private/photos
       FASTAPI_BASE_URL: http://ai:8000
       DUPLICATE_TIMEOUT_MS: "5000"
+      VASTFIX_CP4_ACTIVE_TARGET_MERGES: ${VASTFIX_CP4_ACTIVE_TARGET_MERGES:-0}
+      VASTFIX_DUPLICATE_MODE: ${VASTFIX_DUPLICATE_MODE:-single}
+      VASTFIX_CAMPUS_BOUNDS: ${VASTFIX_CAMPUS_BOUNDS:-}
       # Đăng nhập thật (Better Auth, docs/Auth_Implementation_Step_by_Step.md). Thư xác minh vào Mailpit.
       BETTER_AUTH_URL: http://127.0.0.1:${VASTFIX_WEB_PORT:-3000}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Chạy npm run demo:env trước}

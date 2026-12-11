@@ -58,7 +58,7 @@ export async function staffQueue(request: NextRequest, staffId: string, locale: 
 const publicDetailKeys = [
   "from", "to", "categoryCode", "priority", "dueAt", "assigneeId", "progressNote",
   "materials", "completionNote", "reason", "reportId", "submissionEventId",
-  "mergeId", "sourceIssueId", "targetIssueId", "side",
+  "mergeId", "sourceIssueId", "targetIssueId", "side", "recurrenceOfIssueId", "priorCloseEventId",
 ];
 
 export async function issueDetail(id: string, locale: "vi" | "en", staffId?: string) {
@@ -69,7 +69,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       where: { id, ...(staffId ? { ...activeIssue, assigneeId: staffId } : {}) },
       select: {
         id: true, originReportId: true, status: true, priority: true, dueAt: true, closedAt: true, createdAt: true,
-        reviewRequired: true, assigneeId: true, assignee: { select: { id: true, name: true } },
+        reviewRequired: true, recurrenceOfIssueId: true, assigneeId: true, assignee: { select: { id: true, name: true } },
         confirmedCategory: { select: { code: true } }, originReport: { select: reportFields },
         outgoingMerges: { where: { reversedAt: null }, take: 1,
           select: { id: true, sourceIssueId: true, targetIssueId: true, mergedAt: true, reason: true } },
@@ -113,7 +113,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       id: issue.id, originReportId: issue.originReportId, status: issue.status, priority: issue.priority,
       categoryCode: issue.confirmedCategory?.code ?? null, dueAt: issue.dueAt, closedAt: issue.closedAt,
       createdAt: issue.createdAt, assigneeId: issue.assigneeId, assignee: issue.assignee,
-      reviewRequired: issue.reviewRequired, mergedIntoIssueId: issue.outgoingMerges[0]?.targetIssueId ?? null,
+      reviewRequired: issue.reviewRequired, recurrenceOfIssueId: issue.recurrenceOfIssueId, mergedIntoIssueId: issue.outgoingMerges[0]?.targetIssueId ?? null,
       outgoingMerge: issue.outgoingMerges[0] ? { ...issue.outgoingMerges[0], mergeId: issue.outgoingMerges[0].id } : null,
       activeMerges: issue.incomingMerges.map(({ source: _source, ...merge }) => ({ ...merge, mergeId: merge.id })),
       mergeHistory,
