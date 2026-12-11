@@ -112,6 +112,11 @@ try {
   }
 
   await call(null, "manager/staff", undefined, 401);
+  await call(null, "manager/overview", undefined, 401);
+  await call("reporter", "manager/overview", undefined, 403);
+  await call("staffA", "manager/overview", undefined, 403);
+  await call("manager", "manager/overview?asOf=2026-02-30T07:00:00Z", undefined, 400);
+  await call("manager", "manager/overview?status=UNKNOWN", undefined, 400);
   await call("reporter", "manager/staff", undefined, 403);
   await call("reporter", "staff/issues", undefined, 403);
   assert.deepEqual((await call("manager", "manager/staff")).items.map(u => u.id).sort(), [users.staffA.id, users.staffB.id].sort());
@@ -134,6 +139,21 @@ try {
   version = changed.version;
   assert.equal(changed.status, "TRIAGED");
   assert.equal(changed.dueAt, "2026-11-26T07:00:00.000Z");
+  const exactDue = encodeURIComponent(changed.dueAt);
+  const overdueAt = encodeURIComponent("2026-11-26T07:00:00.001Z");
+  const overdueQueue = async asOf =>
+    (await call("manager", "manager/issues?status=all&overdue=true&asOf=" + asOf)).items;
+  assert.ok(!(await overdueQueue(exactDue)).some(item => item.issueId === id));
+  const late = await overdueQueue(overdueAt);
+  assert.ok(late.some(item => item.issueId === id));
+  assert.ok(!late.some(item => item.status === "CLOSED"));
+  const overviewPath = "manager/overview?asOf=" + overdueAt;
+  const initialOverview = await call("manager", overviewPath);
+  assert.equal(initialOverview.asOf, decodeURIComponent(overdueAt));
+  assert.equal(initialOverview.overdueCount, late.length);
+  assert.equal(Object.values(initialOverview.byStatus).reduce((sum, count) => sum + count, 0), initialOverview.total);
+  const triagedOverview = await call("manager", overviewPath + "&status=TRIAGED");
+  assert.equal(triagedOverview.total, initialOverview.byStatus.TRIAGED);
   await manager("assign", version, { assigneeId: users.reporter.id }, 400);
   const competing = await Promise.all([users.staffA.id, users.staffB.id].map(assigneeId =>
     fetch(base + "/api/" + workflow + id + "/assign", {
@@ -196,6 +216,8 @@ try {
   changed = (await manager("close", version, { evidenceReviewed: true })).issue;
   assert.ok(changed.closedAt);
   assert.equal(changed.status, "CLOSED");
+  assert.ok(!(await overdueQueue(overdueAt)).some(item => item.issueId === id));
+  assert.equal((await call("manager", overviewPath)).overdueCount, initialOverview.overdueCount - 1);
   await manager("close", version, { evidenceReviewed: true }, 409);
   changed = (await manager("reopen", changed.version, { reason: "Cần sửa thêm đầu nối" })).issue;
   assert.equal(changed.status, "TRIAGED");
@@ -210,13 +232,18 @@ try {
 
   const target = await makeIssue("Đích gộp");
   const source = await makeIssue("Nguồn gộp");
+  const beforeMerge = await call("manager", overviewPath);
   await db.query('INSERT INTO "IssueMerge" (id,"sourceIssueId","targetIssueId","mergedByUserId",reason) VALUES ($1,$2,$3,$4,$5)',
     [randomUUID(), source.issue.id, target.issue.id, users.manager.id, "fixture"]);
+  const afterMerge = await call("manager", overviewPath);
+  assert.equal(afterMerge.total, beforeMerge.total - 1);
+  assert.equal(afterMerge.byStatus.SUBMITTED, beforeMerge.byStatus.SUBMITTED - 1);
   assert.equal((await queue("SUBMITTED")).some(item => item.issueId === source.issue.id), false);
   assert.equal((await call("manager", workflow + target.issue.id)).issue.reports[1].reportId, source.report.id);
   await call("manager", workflow + source.issue.id + "/triage", { expectedVersion: 1, ...triage }, 409);
   await db.query('UPDATE "IssueMerge" SET "reversedAt"=now() WHERE "sourceIssueId"=$1', [source.issue.id]);
   await db.query('UPDATE "Issue" SET "reviewRequired"=true WHERE id=$1', [source.issue.id]);
+  assert.equal((await call("manager", overviewPath)).total, beforeMerge.total);
   await call("manager", workflow + source.issue.id + "/triage", { expectedVersion: 1, ...triage }, 409);
 
   for (let i = 0; i < 26; i++) await makeIssue("Phân trang " + i);
@@ -226,6 +253,7 @@ try {
   const next = await call("manager", "manager/issues?cursor=" + first.nextCursor);
   assert.ok(next.items.length > 0 && next.items.every(item => !first.items.some(old => old.issueId === item.issueId)));
 
+  console.log("PASS CP3 manager overview: roles, overdue boundary, agreement with queue, close, merge and reverse.");
   console.log("PASS CP2 workflow: Better Auth, scope, transitions, evidence metadata (production Photo migration), events, concurrent writes, merge guard and pagination.");
 } catch (error) {
   console.error(error);
