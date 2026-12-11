@@ -3,15 +3,15 @@ import { handle, json } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { requestLocale } from "@/lib/request-locale";
 import { requireWorkflowRole } from "@/lib/workflow/http";
-import { activeIssue, locationLabel, pageSize, queueFilters } from "@/lib/workflow/queries";
+import { locationLabel, managerQueue, pageSize } from "@/lib/workflow/queries";
 
 export function GET(request: NextRequest) {
   return handle(async requestId => {
     const user = await requireWorkflowRole(request, "MANAGER");
-    const { status, pagination } = queueFilters(request, "SUBMITTED");
+    const { where, pagination } = managerQueue(request);
     const locale = requestLocale(request, user.locale);
     const issues = await getDb().issue.findMany({
-      where: { ...activeIssue, status },
+      where,
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       ...pagination, take: pageSize + 1, include: { originReport: true },
     });
