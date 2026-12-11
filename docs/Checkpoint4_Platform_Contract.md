@@ -1,6 +1,6 @@
 # CP4 — Nền tảng Hải Anh: catalog, role, map, recurrence, AI nhiều nguồn
 
-Ngày 11/12/2026. Nhánh `feat/cp4-platform-catalog-map` kế thừa CP3 của Hải Anh `6baeb24`. Phương án triển khai để nhóm nối song song; chưa thay thế đặc tả supervisor hoặc xác nhận thầy đã duyệt các quyết định còn mở.
+Ngày 11/12/2026. Nhánh `feat/cp4-platform-catalog-map` kế thừa CP3 của Hải Anh `6baeb24`. Nhánh bàn giao cũng giữ nguyên commit overview đã công bố của Chúc `bf16b75`, kết hợp tại `208490c`. Phương án triển khai để nhóm nối song song; chưa thay thế đặc tả supervisor hoặc xác nhận thầy đã duyệt các quyết định còn mở.
 
 ## 1. Schema chung, nâng cấp an toàn
 
@@ -94,6 +94,6 @@ npm run test:merges
 npm run test:photos
 ```
 
-Script CP4 tự bật hai cờ, dùng PostgreSQL/Better Auth thật, AI fault fixture; tùy chọn `CP4_REAL_AI_URL=http://127.0.0.1:<port>` gọi v2 service Thành Lê thật qua HTTP forwarding, không gửi dữ liệu nhóm thật ra ngoài. Job/feedback notification của Chúc chưa có thì các ca ràng buộc schema dùng SQL fixture, không tuyên bố engine đã xong. Backup DB dev cần giữ trước migration, không reset. Nếu ghép `bf16b75`, file `src/lib/workflow/inputs.ts` cả hai đổi cạnh nhau: giữ `workflowTimestamp(input.dueAt,"dueAt")` của Chúc **và** `tx.category.findFirst({where:{code:categoryCode,active:true},select:{id:true}})` của Hải Anh. Đã thử kết hợp trong bản review riêng. Giữ commit Chúc/Sơn/Thành Lê của họ; không tự ghi đè nhánh người khác.
+Script CP4 tự bật hai cờ, dùng PostgreSQL/Better Auth thật, AI fault fixture; tùy chọn `CP4_REAL_AI_URL=http://127.0.0.1:<port>` gọi v2 service Thành Lê thật qua HTTP forwarding, không gửi dữ liệu nhóm thật ra ngoài. Job/feedback notification của Chúc chưa có thì các ca ràng buộc schema dùng SQL fixture, không tuyên bố engine đã xong. Backup DB dev cần giữ trước migration, không reset. Đã ghép `bf16b75` vào nhánh bàn giao và xử lý phần trùng trong `src/lib/workflow/inputs.ts`. Nếu Chúc có sửa mới tại vùng này thì tiếp tục giữ cả hai điều kiện: giữ `workflowTimestamp(input.dueAt,"dueAt")` của Chúc **và** `tx.category.findFirst({where:{code:categoryCode,active:true},select:{id:true}})` của Hải Anh. Đã kiểm kết hợp trong bản review riêng với cả Sơn và Thành Lê. Nhánh bàn giao không chứa hai nhánh đó. Giữ commit Chúc/Sơn/Thành Lê của họ; không tự ghi đè nhánh người khác.
 
 Chờ nhóm: Chúc SLA/feedback/notification/search/statistics; Sơn/Dương UI thật/map; Hoàng Anh QA G6; Công Thành/Thành Lê đánh giá dữ liệu/model. Hải Anh cần cung cấp danh mục/tọa độ xác thực và đóng góp dữ liệu thực, nhãn độc lập đã phân công. Không gọi seed, fixture, bản kiểm riêng hay code SLA schema là toàn bộ CP4 đạt.
