@@ -100,3 +100,53 @@ class DuplicateResponse(Payload):
 class HealthResponse(Payload):
     status: Literal["ok"] = "ok"
     model_version: str
+
+
+class AllowedCategory(Payload):
+    code: Annotated[Text, Field(max_length=100)]
+    name_vi: Annotated[Text, Field(max_length=500)]
+    name_en: Annotated[Text, Field(max_length=500)]
+
+
+class ClassifyRequest(Payload):
+    description: Annotated[Text, Field(max_length=5000)]
+    allowed_categories: Annotated[list[AllowedCategory], Field(max_length=20)]
+
+    @model_validator(mode="after")
+    def unique_codes(self):
+        codes = [category.code for category in self.allowed_categories]
+        if len(codes) != len(set(codes)):
+            raise ValueError("Category codes must be unique")
+        return self
+
+
+class ClassifyResponse(Payload):
+    category_code: str | None = None
+    confidence: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] | None = None
+    model_version: str
+
+
+class MultiSourceRequest(DuplicateRequest):
+    candidates: Annotated[list[Candidate], Field(max_length=200)]
+
+    @model_validator(mode="after")
+    def validate_sources(self):
+        ids = [candidate.report_id.lower() for candidate in self.candidates]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Each source report must occur once")
+        if len(self.query.description) > 5000:
+            raise ValueError("Query too long")
+        for candidate in self.candidates:
+            if len(candidate.description) > 5000 or candidate.created_at > self.query_time:
+                raise ValueError("Invalid source length or timestamp")
+        return self
+
+
+class IssueSuggestion(Suggestion):
+    issue_id: Identifier
+
+
+class MultiSourceResponse(Payload):
+    request_id: Identifier
+    suggestions: list[IssueSuggestion]
+    model_version: str

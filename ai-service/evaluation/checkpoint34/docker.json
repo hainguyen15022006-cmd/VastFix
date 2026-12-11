@@ -1,0 +1,28 @@
+{
+  "image": "sha256:619d7b9489fa7cee6bd23695f5ecd461464720d13536aac5355187ca24ebb577",
+  "source": "SYNTHETIC_SMOKE_ONLY",
+  "e5": {
+    "health": {
+      "status": "ok",
+      "model_version": "multilingual-e5-small-q8-v1"
+    },
+    "statuses": {
+      "/classify": 200,
+      "/v2/duplicates": 200,
+      "/duplicates": 200
+    },
+    "restart": "PASS"
+  },
+  "missing": {
+    "health": {
+      "status": "unavailable",
+      "model_version": "multilingual-e5-small-q8-v1"
+    },
+    "statuses": {
+      "/classify": 503,
+      "/v2/duplicates": 503,
+      "/duplicates": 503
+    },
+    "restart": "PASS"
+  }
+}

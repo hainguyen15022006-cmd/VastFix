@@ -1,0 +1,78 @@
+AI CP3/CP4 — RUNBOOK VÀ MODEL CARD
+
+Runtime yêu cầu Python 3.13. Từ thư mục ai-service:
+python -m pip install -r requirements-dev.txt -r requirements-embedding.txt
+python prepare_model.py PATH_TO_MODEL
+python -m pytest -q tests
+python verify_cp3_cp4.py --model-dir PATH_TO_MODEL --output evaluation/checkpoint34/e5-runtime.json
+python verify_cp34_docker.py PATH_TO_MODEL
+
+Chạy service: python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Biến môi trường VASTFIX_AI_RUNTIME=baseline|e5 và VASTFIX_EMBEDDING_DIR.
+Model Xenova/multilingual-e5-small ONNX quantized, revision/checksum trong model-manifest.json.
+CPU inference, warmup, checksum bắt buộc. /health và /ready trả model thực.
+AI model thiếu trả 503. /classify và /v2/duplicates trả 503 khi inference lỗi.
+Backend cần timeout và tiếp tục cho chọn tay/gửi báo cáo khi AI lỗi.
+
+PHÂN LOẠI
+POST /classify nhận description và allowed_categories [{code,name_vi,name_en}].
+Trả category_code/confidence/model_version. Abstain trả null/null.
+VASTFIX_CLASSIFY_PROTOTYPES là đường dẫn JSON map code -> list mô tả mẫu.
+Chỉ dùng prototype của code trong allowed_categories. Tối đa 20 loại, 20 prototype/loại.
+Tên VI/EN là prototype mặc định. Prototype file cần được đưa vào volume read-only khi chạy Docker.
+VASTFIX_CLASSIFY_THRESHOLD mặc định 0.85, VASTFIX_CLASSIFY_MARGIN mặc định 0.08.
+Đây là cấu hình khởi đầu cần chọn lại bằng dev thật. Confidence chưa hiệu chuẩn xác suất.
+Version chứa model, threshold, margin và hash prototype bank.
+
+ĐÁNH GIÁ PHÂN LOẠI
+python tune_classifier.py DEV.json --model-dir PATH_TO_MODEL --prototypes PROTOTYPES.json
+Chỉ nhận rows split=dev có cluster_id. Người quản lý dữ liệu chịu trách nhiệm bảo vệ test.
+Grid chọn macro-F1, hòa chọn ngưỡng/margin thận trọng hơn. Lưu output làm config freeze.
+python evaluate_classifier.py TEST.json --model-dir PATH_TO_MODEL --threshold T --margin M --prototypes PROTOTYPES.json
+Rows gồm request, expected_category (null cho ngoài phạm vi), language.
+Macro-F1 trên các loại được phép; abstain trên ca có nhãn tính false negative.
+Coverage là tỷ lệ có gợi ý; confusion gồm null. Output có model/dataset/prototype hash.
+Tuning rows thêm split, cluster_id. Giữ split theo cụm và test chưa đọc trước freeze.
+
+NHIỀU NGUỒN
+POST /v2/duplicates dùng schema v1 nhưng candidates có thể cùng issue_id.
+Mỗi report_id là duy nhất trong request, created_at <= query_time, tối đa 200 nguồn.
+description query/source tối đa 5000 ký tự. Model tokenizer cắt tối đa 512 tokens.
+Backend loại CLOSED, nguồn đã gộp đang hiệu lực và mọi dữ liệu ngoài quyền.
+Backend map report về issue_id hiệu lực từ snapshot mới cho mỗi request.
+AI lấy max điểm nguồn theo Issue rồi top 5; reasons/report_id phản ánh nguồn thắng.
+created_at là thời gian nguồn báo cáo, query_time là mốc đánh giá; Chúc/Hải Anh xác nhận khi nối cycle.
+Điểm kế thừa CP2: semantic .60, location .20, detail .10, category .05, recency .05.
+Recency half-life 7 ngày. Threshold duplicate mặc định .35 cần tune dev thật.
+Cache LRU chỉ lưu vector theo model/version/prefix/text, mặc định 2048 entries.
+VASTFIX_EMBEDDING_CACHE_SIZE=0 tắt cache, tối đa 100000.
+Sửa text/model tạo key mới. Merge/reverse lấy quan hệ từ request, không lưu Issue trong cache.
+Vector không còn tham chiếu không tham gia ranking và được LRU loại dần; restart xóa cache.
+
+ĐÁNH GIÁ RANKING
+python evaluate_multisource.py DATA.json --model-dir PATH_TO_MODEL
+Rows gồm request, positive_issue_ids, language (VI-VI, EN-EN, VI-EN).
+Cho phép query không có positive để đo false suggestions và precision tại threshold .35.
+Recall@3/@5 và MRR@5 chỉ tính query positive hợp lệ; report mẫu số và negative queries.
+So baseline vị trí+loại, TF-IDF, max nhiều nguồn, nguồn đầu tiên theo thời gian,
+ablation bỏ location/detail, bỏ time và centroid nhiều nguồn với E5.
+Centroid là trung bình vector chuẩn hóa từ các text khác nhau trong Issue.
+Centroid thay điểm semantic, giữ cùng location/detail/category/time và lấy max nguồn theo Issue.
+Các ablation bỏ tín hiệu không phân phối lại trọng số.
+Nguồn dữ liệu, uncertain policy, split và snapshot phải giống nhau giữa các phương pháp.
+
+BẰNG CHỨNG
+evaluation/checkpoint34 chứa input smoke tổng hợp, kết quả evaluator, HTTP resource benchmark và Docker.
+Smoke có số mẫu nhỏ, dùng để xác minh đường chạy. Chất lượng trên pilot thật còn cần đo.
+Benchmark 32 requests gồm 20 tuần tự và 12 với 4 workers, fixture 2 candidates.
+startup là process-to-ready với model đã tải. RSS là tổng process tree ở cuối lượt đo.
+CPU seconds là chênh lệch CPU process tree; latency gồm HTTP loopback và cache warm/cold.
+Các file SHA256SUMS.json của gói xác định mã/config/evidence đã bàn giao.
+
+CHỜ NHÓM VÀ DỮ LIỆU
+1. Hải Anh/Công Thành chốt taxonomy 4 loại CP3 và 4-6 loại CP4, duyệt prototype.
+2. Hải Anh chấp nhận contract /v2/duplicates và projection sources/quyền sau merge/reverse.
+3. Chúc xác nhận timestamp/cycle. FE/BE/QA ghép proxy/UI và kiểm fail-open bản chung.
+4. Công Thành cung cấp dev/test người thật; Thành Lê tune/freeze trên dev rồi đo test kín.
+5. Thành Lê thu 1 cụm thực tế CP3, 3 cụm lũy kế CP4 và đọc nhãn dev độc lập được giao.
+Sau khi có các đầu vào này, chạy lại tuning/evaluator và nghiệm thu G3/G6.

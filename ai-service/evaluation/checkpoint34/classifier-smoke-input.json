@@ -1,0 +1,107 @@
+[
+  {
+    "request": {
+      "description": "Điện",
+      "allowed_categories": [
+        {
+          "code": "E",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "W",
+          "name_vi": "Nước",
+          "name_en": "Water"
+        }
+      ]
+    },
+    "expected_category": "E",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "synthetic-0"
+  },
+  {
+    "request": {
+      "description": "Electrical",
+      "allowed_categories": [
+        {
+          "code": "E",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "W",
+          "name_vi": "Nước",
+          "name_en": "Water"
+        }
+      ]
+    },
+    "expected_category": "E",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "synthetic-1"
+  },
+  {
+    "request": {
+      "description": "Nước",
+      "allowed_categories": [
+        {
+          "code": "E",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "W",
+          "name_vi": "Nước",
+          "name_en": "Water"
+        }
+      ]
+    },
+    "expected_category": "W",
+    "language": "vi",
+    "split": "dev",
+    "cluster_id": "synthetic-2"
+  },
+  {
+    "request": {
+      "description": "Water",
+      "allowed_categories": [
+        {
+          "code": "E",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "W",
+          "name_vi": "Nước",
+          "name_en": "Water"
+        }
+      ]
+    },
+    "expected_category": "W",
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "synthetic-3"
+  },
+  {
+    "request": {
+      "description": "hello",
+      "allowed_categories": [
+        {
+          "code": "E",
+          "name_vi": "Điện",
+          "name_en": "Electrical"
+        },
+        {
+          "code": "W",
+          "name_vi": "Nước",
+          "name_en": "Water"
+        }
+      ]
+    },
+    "expected_category": null,
+    "language": "en",
+    "split": "dev",
+    "cluster_id": "synthetic-4"
+  }
+]

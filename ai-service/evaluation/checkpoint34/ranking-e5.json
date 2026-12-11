@@ -1,0 +1,104 @@
+{
+  "dataset_sha256": "8164e98b0033c9dda0878a0e1fb1dc8873e664a24021ccd23b0d82ec24a0ccca",
+  "model_version": "multilingual-e5-small-q8-v1",
+  "overall": {
+    "location_category": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5
+    },
+    "tfidf": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "model_multisource": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "threshold": 0.35,
+      "selected": 2,
+      "precision_at_threshold": 0.5,
+      "negative_queries": 0,
+      "negative_queries_with_suggestions": 0
+    },
+    "model_single_source": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "without_location": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "without_time": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "centroid_multisource": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    }
+  },
+  "languages": {
+    "VI-VI": {
+      "location_category": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5
+      },
+      "tfidf": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      "model_multisource": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "threshold": 0.35,
+        "selected": 2,
+        "precision_at_threshold": 0.5,
+        "negative_queries": 0,
+        "negative_queries_with_suggestions": 0
+      },
+      "model_single_source": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      "without_location": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      "without_time": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0
+      },
+      "centroid_multisource": {
+        "n": 1,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0
+      }
+    }
+  }
+}

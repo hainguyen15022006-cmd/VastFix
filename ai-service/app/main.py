@@ -9,6 +9,9 @@ from fastapi.responses import JSONResponse
 
 from .ranking import DEFAULT_MIN_SCORE, LexicalScorer, rank
 from .schemas import DuplicateRequest, DuplicateResponse, HealthResponse
+from .schemas import ClassifyRequest, ClassifyResponse, MultiSourceRequest, MultiSourceResponse
+from .classification import classify, load_prototypes
+from .multisource import rank_issues
 
 
 @asynccontextmanager
@@ -36,10 +39,44 @@ async def lifespan(app: FastAPI):
     if not 0 <= min_score <= 1:
         raise ValueError("VASTFIX_DUPLICATE_MIN_SCORE must be in [0, 1]")
     app.state.min_score = min_score
+    prototype_path = os.getenv("VASTFIX_CLASSIFY_PROTOTYPES")
+    app.state.prototypes = load_prototypes(Path(prototype_path)) if prototype_path else {}
+    app.state.classify_threshold = float(os.getenv("VASTFIX_CLASSIFY_THRESHOLD", "0.85"))
+    app.state.classify_margin = float(os.getenv("VASTFIX_CLASSIFY_MARGIN", "0.08"))
+    for value in (app.state.classify_threshold, app.state.classify_margin):
+        if not 0 <= value <= 1:
+            raise ValueError("Classifier thresholds must be finite values in [0,1]")
     yield
 
 
 app = FastAPI(title="VastFix AI", version="1.0.0", lifespan=lifespan)
+
+
+@app.post("/classify")
+def classify_route(request: ClassifyRequest) -> ClassifyResponse:
+    if app.state.scorer is None:
+        raise HTTPException(status_code=503, detail="MODEL_UNAVAILABLE")
+    try:
+        return classify(request, app.state.scorer, app.state.classify_threshold, app.state.classify_margin, app.state.prototypes)
+    except Exception:
+        logging.getLogger(__name__).error("Classification inference failed")
+        raise HTTPException(status_code=503, detail="MODEL_UNAVAILABLE") from None
+
+
+@app.post("/v2/duplicates")
+def multisource_route(request: MultiSourceRequest) -> MultiSourceResponse:
+    if app.state.scorer is None:
+        raise HTTPException(status_code=503, detail="MODEL_UNAVAILABLE")
+    try:
+        suggestions = rank_issues(request, app.state.scorer, app.state.min_score)
+    except Exception:
+        logging.getLogger(__name__).error("Multi-source inference failed")
+        raise HTTPException(status_code=503, detail="MODEL_UNAVAILABLE") from None
+    return MultiSourceResponse(
+        request_id=request.request_id,
+        suggestions=suggestions,
+        model_version=f"{app.state.scorer.version}:multisource-max-v1",
+    )
 
 
 @app.exception_handler(RequestValidationError)
