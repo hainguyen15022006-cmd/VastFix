@@ -1,7 +1,4 @@
-"""Run CP3 reference evaluation through the pinned AI owner's CP3 interfaces.
-
-Only /duplicates report ranking and classification are evaluated; no CP4 aggregation.
-"""
+"""Versioned CP3 report and CP4 effective-Issue evaluation via pinned owner code."""
 import argparse
 from copy import deepcopy
 from collections import Counter, defaultdict
@@ -228,6 +225,8 @@ def run(args):
     data, sources, split = load(args.data), load(HERE / "sources.json"), load(args.splits or package / "splits.json")
     validate(data, sources)
     validate_split(data, split)
+    if data.get("evaluation_phase") == "CP4":
+        return run_multisource(args, data, sources, split, package)
     human_relations = None
     if args.annotation_report:
         checked = json.loads(subprocess.check_output([sys.executable, str(HERE / "workflow.py"), "annotations", "--data", str(args.data)], encoding="utf-8"))
@@ -428,6 +427,220 @@ def run(args):
     return result
 
 
+
+def run_multisource(args, data, sources, split, package):
+    """Freeze dev decisions before evaluating the new scenario holdout."""
+    if args.annotation_report:
+        raise ValueError("This frozen CP4 run scores scenario references only. Validate independent raw annotations separately and create a new labelled evaluation version; --annotation-report must not be silently ignored.")
+    from snapshot_protocol import snapshot_cases, evaluate_snapshots, incorrect_merge_rate, ranking_scores
+    api = runtime(args.ai_source)
+    from app.embedding import E5Scorer
+    if not args.model_dir:
+        raise ValueError("CP4 actual model evaluation requires --model-dir; no implicit lexical substitution")
+    scorer = E5Scorer(args.model_dir)  # verifies existing model files against pinned manifest
+    output = require_private(args.output or package / "results")
+    shared = args.shared_output / "multisource"
+    output.mkdir(parents=True, exist_ok=True)
+    shared.mkdir(parents=True, exist_ok=True)
+    events = load(package / "scenario-events.json")
+    groups = [("all", None, None), ("VI-VI", "vi", "vi"), ("EN-EN", "en", "en"), ("VI-EN", "vi", "en"), ("EN-VI", "en", "vi")]
+    # Persist deterministic split + input snapshot before ANY tuning. This private
+    # manifest includes reference relations for the evaluator, never for the model.
+    inputs = {name: snapshot_cases(data, split, events, "test", qlang, clang) for name, qlang, clang in groups}
+    input_fingerprint = digest({name: [c["request"] for c in cases] for name, cases in inputs.items()})
+    path = package / "query-candidates.json"
+    snapshots = {"dataset_sha256": digest(data), "split_sha256": digest(split), "events_sha256": digest(events),
+                 "model_inputs_sha256": input_fingerprint, "groups": inputs}
+    if path.exists() and load(path) != snapshots:
+        raise ValueError("Frozen query/candidate inputs changed; create a new version/output")
+    dump(path, snapshots)
+    excluded_policy = set((data.get("classification_policy") or {}).get("excluded_from_supervised_classification", []))
+    dev = [r for r in classification_rows(data, split, "dev") if r["description_id"] not in excluded_policy]
+    test = [r for r in classification_rows(data, split, "test") if r["description_id"] not in excluded_policy]
+    codes = sorted(c["code"] for c in data["categories"])
+    def bank_for(rows, exclude=None):
+        return {code: [r["request"]["description"] for r in rows if r["expected_category"] == code and r["cluster_id"] != exclude][:20] for code in codes}
+    bank = bank_for(dev)
+    scorers = {"lexical": api["LexicalScorer"](), "e5": scorer}
+    source_names = ("app/classification.py", "app/embedding.py", "app/ranking.py", "app/multisource.py", "app/schemas.py", "evaluate_classifier.py", "tune_classifier.py", "evaluate_multisource.py")
+    source_hashes = {name: artifact_sha256(api["root"] / name) for name in source_names}
+    adapter_hashes = {name: artifact_sha256(HERE / name) for name in ("workflow.py", "run_evaluation.py", "snapshot_protocol.py")}
+    fingerprint = {"dataset_sha256": digest(data), "split_sha256": digest(split), "input_snapshots_sha256": input_fingerprint,
+                   "events_sha256": digest(events), "ai_commit": api["commit"], "source_sha256": source_hashes,
+                   "adapter_sha256": adapter_hashes, "dev_rows_sha256": digest(dev), "prototypes_sha256": digest(bank),
+                   "model_manifest_sha256": digest(load(api["root"] / "model-manifest.json")),
+                   "cache_size": scorer.cache_size}
+    freeze_path = output / "frozen-experiment.json"
+    if freeze_path.exists():
+        frozen = load(freeze_path)
+        core = lambda value: {k:v for k,v in value.items() if k != "adapter_sha256"}
+        if core(frozen["fingerprint"]) != core(fingerprint):
+            raise ValueError("Frozen CP4 experiment changed; version the experiment before rerunning")
+        previous = frozen.get("adapter_revisions", [{}])[-1].get("sha256", frozen["fingerprint"]["adapter_sha256"])
+        if previous != adapter_hashes:
+            if not args.record_adapter_revision:
+                raise ValueError("Adapter changed after first run; supply --record-adapter-revision with the exact correction reason; frozen hyperparameters cannot change")
+            frozen.setdefault("adapter_revisions", []).append({"sha256": adapter_hashes,
+                "reason": args.record_adapter_revision, "holdout_already_observed": True,
+                "unchanged": "dataset, splits, input snapshots, prototypes, thresholds, margins, ranking weights, aggregation selection"})
+            dump(freeze_path, frozen)
+    else:
+        frozen = {"fingerprint": fingerprint, "models": {}, "duplicate_threshold": 0.35,
+                  "weights": {"semantic": 0.60, "location": 0.20, "detail": 0.10, "category": 0.05, "recency": 0.05},
+                  "recency_half_life_days": 7, "ranking_weights_policy": "Owner weights; not tuned on holdout",
+                  "metric_policy": "Macro query recall over all eligible positive Issues; MRR cutoff 5; known top-five precision at .35; uncertainty/missing never negative",
+                  "category_policy": data["classification_policy"], "prototype_limit_per_category": 20,
+                  "classifier_selection": "Owner threshold/margin grid evaluated with leave-one-cluster-out dev prototypes; best macro-F1 then higher threshold/margin. Final prototypes use all exposed dev only.",
+                  "aggregation_selection": "Dev only: highest MRR@5, Recall@3, precision, then single/max/centroid preference. Constant candidates.",
+                  "holdout_status": "NEW_CONSTRUCTED_SCENARIOS_PENDING_HUMAN_REVIEW_NOT_INDEPENDENT_REAL_WORLD"}
+        for name, model in scorers.items():
+            cached = [(row, classifier_scores(row, model, bank_for(dev, row["cluster_id"]))) for row in dev]
+            trials = []
+            for threshold in (0.35, 0.5, 0.65, 0.75, 0.8, 0.85, 0.9, 0.95):
+                for margin in (0.02, 0.04, 0.08, 0.12):
+                    predictions = [scores[0][1] if scores[0][0] >= threshold and scores[0][0]-scores[1][0] >= margin else None for row, scores in cached]
+                    values = classification_metrics([row["expected_category"] for row, scores in cached], predictions, codes)
+                    trials.append({"threshold": threshold, "margin": margin, "macro_f1": values["macro_f1"], "coverage": values["coverage"]})
+            chosen = max(trials, key=lambda r: (r["macro_f1"], r["threshold"], r["margin"]))
+            frozen["models"][name] = {"selected": {k: chosen[k] for k in ("threshold", "margin")}, "dev_loco_trials": trials, "model_version": model.version}
+        dev_cases = snapshot_cases(data, split, events, "dev")
+        predicted_dev = {r["description_id"]: api["classify"](api["ClassifyRequest"].model_validate(r["request"]), scorer,
+            **frozen["models"]["e5"]["selected"], prototypes_by_code=bank).category_code for r in dev}
+        for case in dev_cases:
+            case["request"]["query"]["proposed_category_code"] = predicted_dev.get(case["query_id"])
+        aggregation = {name: evaluate_snapshots(dev_cases, name, scorer, api) for name in ("e5_single", "e5_max", "e5_centroid")}
+        frozen["dev_aggregation_results"] = {name: {k:v for k,v in values.items() if k != "details"} for name, values in aggregation.items()}
+        frozen["selected_aggregation"] = max(aggregation, key=lambda name: (aggregation[name]["mrr_at_5"] or 0, aggregation[name]["recall_at_3"] or 0,
+            aggregation[name]["scenario_precision_at_threshold"] or 0, {"e5_single":2,"e5_max":1,"e5_centroid":0}[name]))
+        dump(freeze_path, frozen)  # No holdout inference/metrics before this point.
+    result = {"dataset_version": data["dataset_version"], "dataset_sha256": digest(data), "split_sha256": digest(split),
+              "source_registry_sha256": digest(sources),
+              "frozen_configuration_sha256": digest(frozen), "ai_source_commit": api["commit"], "e5_execution": {"status":"RUN","version":scorer.version,"manifest":load(api["root"] / "model-manifest.json")},
+              "source_sha256": source_hashes, "adapter_sha256": adapter_hashes, "python_version": sys.version.split()[0],
+              "dependencies": {name: version(name) for name in ("pydantic","numpy","onnxruntime","tokenizers")},
+              "dataset_counts": {"clusters":len(data["clusters"]),"descriptions":len(data["descriptions"]),"test_clusters":len(split["clusters"]["test"]),"test_descriptions":len(test),"dev_classification_rows":len(dev)},
+              "label_source":"CONSTRUCTED_SCENARIO_REFERENCE_PENDING_HUMAN_REVIEW", "human_precision":None,
+              "classification_target_policy": data["classification_policy"], "classification":{}, "duplicates":{},
+              "selected_aggregation":frozen["selected_aggregation"], "operational_merge_trial": incorrect_merge_rate(events["trial_merges"]),
+              "protocol_status":events["production_contract_status"],
+              "limitation":"CP3 all exposed dev. New holdout constructed by evaluator, not independent real-world. New human review and independent annotation pending. No production transaction evidence."}
+    predictions, query_categories = [], {}
+    # Same frozen prototypes and owner classifier, comparing historical and CP4 thresholds
+    # on ONE fixed CP4 set. Neither setting is selected using those outcomes.
+    historical = {"e5":{"threshold":0.90,"margin":0.02},"lexical":{"threshold":0.95,"margin":0.12}}
+    for name, model in scorers.items():
+        config = frozen["models"][name]["selected"]
+        values, predicted = evaluate_classifier(test, model, config, bank, api, codes)
+        values["selected_config"] = config
+        values["same_set_cp3_thresholds"], _ = evaluate_classifier(test, model, historical[name], bank, api, codes)
+        values["historical_comparison_note"] = "Same CP4 inputs and current dev prototypes; threshold policy comparison only, not reproduction of historical CP3 metrics"
+        result["classification"][name] = values
+        for row, category in zip(test, predicted):
+            predictions.append({"method":name,"description_id":row["description_id"],"language":row["language"],"expected":row["expected_category"],"predicted":category})
+        if name == "e5": query_categories = {r["description_id"]:p for r,p in zip(test,predicted)}
+    methods = ["location_only","location_category","tfidf","e5_single","e5_max","e5_centroid","semantic","semantic_location","semantic_time","without_location","without_time"]
+    for group, _, _ in groups:
+        cases = deepcopy(inputs[group])
+        for case in cases:
+            case["request"]["query"]["proposed_category_code"] = query_categories.get(case["query_id"])
+            case["snapshot_sha256"] = digest(case["request"])
+        values = {name:evaluate_snapshots(cases,name,scorer,api,frozen["duplicate_threshold"]) for name in methods}
+        for position in range(len(cases)):
+            candidate_sets = [v["details"][position]["candidate_issue_ids"] for v in values.values()]
+            if any(ids != candidate_sets[0] for ids in candidate_sets):
+                raise ValueError("Inconsistent candidate universe across methods")
+        result["duplicates"][group] = values
+    result["query_category_input"] = {"gold_used":False,"source":"frozen dev-trained owner E5 classifier","nonnull":sum(v is not None for v in query_categories.values()),"queries":len(query_categories)}
+    # Source-count sensitivity: copy identical descriptions under new source IDs.
+    # Max and centroid must not gain just from repeated identical text.
+    sensitivity=[]
+    for case in inputs["all"]:
+        if not case["request"]["candidates"]: continue
+        base=deepcopy(case);base["request"]["query"]["proposed_category_code"]=query_categories.get(case["query_id"])
+        repeated=deepcopy(base)
+        for c in base["request"]["candidates"]:
+            repeated["request"]["candidates"].append({**c,"report_id":uid("replicated/"+c["report_id"])})
+        for method in ("e5_max","e5_centroid"):
+            a,sa=ranking_scores(base,method,scorer,api);b,sb=ranking_scores(repeated,method,scorer,api)
+            if a != b or any(abs(sa[k]-sb[k])>1e-6 for k in a): raise ValueError("Repeated identical sources change aggregation")
+        sensitivity.append(case["query_id"])
+    result["source_count_sensitivity"]={"replicated_text_queries_checked":len(sensitivity),"max_and_centroid_identical_text_invariant":True,"limitation":"Max over varied texts still has multiple-opportunity bias; source-count subgroup is descriptive, not causal"}
+    # Additional controlled replay checks are NEVER extra holdout metric samples.
+    # Reuse the same warmed scorer to catch stale Issue membership across reverse.
+    from datetime import timedelta
+    from app.schemas import MultiSourceRequest
+    from app.multisource import rank_issues
+    boundary_events = []
+    first_merge = next(e for e in events["events"] if e["kind"] == "MERGE" and e.get("reversed_at"))
+    boundary_events += [("MERGE", first_merge["target"], first_merge["at"]),
+                        ("REVERSE", first_merge["target"], first_merge["reversed_at"])]
+    for label, status in (("CLOSE", "CLOSED"), ("REOPEN", "TRIAGED"), ("UNSUCCESSFUL_REPAIR", "IN_PROGRESS")):
+        e = next(e for e in events["events"] if e["kind"] == "STATUS" and e["status"] == status)
+        boundary_events.append((label, e["report"], e["at"]))
+    by_id = {d["description_id"]: d for d in data["descriptions"]}
+    probes = []
+    for label, target, boundary in boundary_events:
+        for offset in (-1, 1):
+            moment = (aware(boundary) + timedelta(seconds=offset)).isoformat()
+            pool = snapshot_cases(data, split, events, "test", as_of=moment)
+            case = next(c for c in pool if by_id[c["query_id"]]["cluster_id"] == by_id[target]["cluster_id"] and c["query_id"] != target)
+            req = api["ClassifyRequest"].model_validate({"description": case["request"]["query"]["description"], "allowed_categories": data["categories"]})
+            config = frozen["models"]["e5"]["selected"]
+            case["request"]["query"]["proposed_category_code"] = api["classify"](req, scorer, config["threshold"], config["margin"], bank).category_code
+            case["snapshot_sha256"] = digest(case["request"])
+            request = MultiSourceRequest.model_validate(case["request"])
+            mapping = {c.report_id: c.issue_id for c in request.candidates}
+            suggestions = rank_issues(request, scorer, 0)
+            assert all(mapping[s.report_id] == s.issue_id for s in suggestions)
+            assert len({s.issue_id for s in suggestions}) == len(suggestions)
+            probes.append({"boundary": label, "side": "BEFORE" if offset < 0 else "AFTER",
+                           "case": case, "suggestions": [s.model_dump(mode="json") for s in suggestions]})
+    dump(output / "controlled-snapshot-probes.json", {"status": "PASS", "not_holdout_metric_samples": True, "probes": probes})
+    result["controlled_snapshot_probes"] = {"status": "PASS", "n": len(probes),
+        "boundaries": sorted({p["boundary"] for p in probes}), "included_in_holdout_metrics": False,
+        "scope": "Actual owner ranker with one warmed E5 scorer; controlled scenario replay, not production transactions"}
+    human=annotation_report(data,package)
+    result["human_annotation"]={k:human[k] for k in ("annotation_type","missing_descriptions","human_agreement","batches")}
+    dump(output/"human-annotation-status.json",human)
+    dump(output/"metrics.json",result)
+    csv_write(output/"classification-predictions.csv",list(predictions[0]),predictions)
+    # Detailed errors remain private: deterministic first examples by method/task.
+    texts={r["description_id"]:r["text"] for r in data["descriptions"]}
+    lines=["# Private CP4 error analysis","",result["limitation"],""]
+    for method,values in result["duplicates"]["all"].items():
+        failures=[r for r in values["details"] if r["positive_count"] and not set(r["ranking"][:1]) & {k for k,v in r["relations"].items() if v=="DUPLICATE"}]
+        false=[r for r in values["details"] if any(r["relations"][k]=="NON_DUPLICATE" for k in r["suggestions"])]
+        lines.extend([f"## {method}",f"Retrieval failures: {len(failures)}; queries with false suggestions: {len(false)}."])
+        for row in (failures[:2]+false[:2]):
+            lines.append(json.dumps({"query_text":texts[row["query_id"]],**row},ensure_ascii=False))
+    lines += ["## Misclassification / abstention"]
+    for row in predictions:
+        if row["predicted"]!=row["expected"] or row["predicted"] is None:
+            lines.append(json.dumps({**row,"text":texts[row["description_id"]]},ensure_ascii=False))
+    lines += ["## Eligibility and lifecycle cases","Semantic matches excluded as CLOSED are not negative targets. Different door components remain separate episodes. Reopen/unsuccessful repair stay same episode; completed repair followed by new failure is recurrence."]
+    for case in inputs["all"]:
+        interesting=[r for r in case["excluded"] if r["reason"]=="CLOSED_EFFECTIVE_ISSUE"]
+        if interesting: lines.append(json.dumps({"query":case["query_id"],"closed":interesting,"active_merges":case["active_merge_ids"]},ensure_ascii=False))
+    (output/"error-analysis.md").write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
+    summary=deepcopy(result)
+    for values in summary["duplicates"].values():
+        for row in values.values(): row.pop("details",None)
+    summary["privacy"]="Aggregate only; complete references, requests, predictions and errors held outside repository"
+    dump(shared/"metrics.json",summary)
+    dump(shared/"frozen-experiment.json",frozen)
+    dump(shared/"human-annotation-status.json",result["human_annotation"])
+    dump(package/"dev/classification.json",dev)
+    dump(package/"dev/prototypes.json",bank)
+    # Only exposed dev data may be shared with model developers.
+    dump(HERE/"dev/classification.json",dev)
+    dump(HERE/"dev/prototypes.json",bank)
+    metric_rows=[{"group":g,"method":m,**{k:v[k] for k in ("queries","eligible_positive_queries","recall_at_3","recall_at_5","mrr_at_5","scenario_precision_at_threshold","known_selected","uncertain_selected","queries_without_suggestions")}} for g,methods in summary["duplicates"].items() for m,v in methods.items()]
+    csv_write(shared/"ranking-metrics.csv",list(metric_rows[0]),metric_rows)
+    dump(shared/"validation.json",{"dataset":validate(data,sources),"candidate_sets_identical":True,"snapshot_input_sha256":input_fingerprint,"freeze_sha256":digest(frozen),"top_five_unique":True,"source_replication_check":result["source_count_sensitivity"]})
+    print(json.dumps({"dataset":data["dataset_version"],"e5":"RUN","counts":result["dataset_counts"],"selected_aggregation":frozen["selected_aggregation"],"classification":{m:v["overall"] for m,v in result["classification"].items()},"ranking":{m:{k:v[k] for k in ("eligible_positive_queries","recall_at_3","recall_at_5","mrr_at_5","scenario_precision_at_threshold")} for m,v in summary["duplicates"]["all"].items()}},ensure_ascii=False,indent=2))
+    return result
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=private_data_path())
@@ -435,6 +648,7 @@ if __name__ == "__main__":
     p.add_argument("--ai-source", type=Path, required=True)
     p.add_argument("--model-dir", type=Path)
     p.add_argument("--annotation-report", type=Path, help="Optional report from workflow.py annotations; always revalidated against raw inputs")
+    p.add_argument("--record-adapter-revision", help="CP4 audit trail for implementation corrections after the first run; never permits config/data changes")
     p.add_argument("--output", type=Path, help="Private full-results directory; defaults beside the private dataset")
     p.add_argument("--shared-output", type=Path, default=HERE / "results", help="Aggregate results without held-out text or answer keys")
     args = p.parse_args()

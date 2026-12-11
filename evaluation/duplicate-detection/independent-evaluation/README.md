@@ -1,5 +1,15 @@
 # Independent data and evaluation
 
+## Current CP4 workflow
+
+CP4 technical implementation extends this package. The private `vastfix-cp4-scenario-reference-v1` has 25 scenario clusters / 158 reports, including 9 new clusters awaiting human review. All CP3 data is exposed dev; the new scenario holdout is preliminary. Independent human labels and physical observations remain pending.
+
+See [CP4 data card, protocol, results and reproduction](../../../docs/Checkpoint4_Data_Evaluation.md). Current safe aggregates: `results/multisource/`. Full data, answer keys, reviewer inputs and workbook remain outside Git. `run_evaluation.py` selects the protocol from the dataset evaluation phase. `workflow.py seal` / `check-artifacts` handle versioned manifests.
+
+The shared dev exports and public assignment matrix now describe CP4. The CP3 sections and aggregate results below are historical; reproduce them from published commit `46bedea` with a copy of the original private package.
+
+## Historical CP3 record
+
 Owner, coordinator and reference reviewer: **Công Thành**. Current dataset: `vastfix-cp3-reviewed-reference-v2`, reviewed on **2026-12-11**, outcome `ACCEPTED_WITH_CORRECTIONS`. The actual review covers plausibility, VI/EN quality, category consistency, reference relationships, hard negatives, sources and dataset consistency. The attestation supplies a date, not a signature timestamp.
 
 ## Data card

@@ -61,109 +61,112 @@ function choices(sheet, columns, values) {for(const c of columns) sheet.getRange
 const plausibility=['PENDING','ACCEPT_AS_REALISTIC_SCENARIO','NEEDS_CORRECTION','REJECT'];
 const occurrence=['PENDING','UNVERIFIED','VERIFIED_OBSERVATION'];
 
+const isCP4=data.evaluation_phase==='CP4';
+const pending=r=>r.review_origin==='CP4_PENDING';
+const reviewed=r=>!pending(r);
+const who=r=>reviewed(r)?reviewer:null;
+const when=r=>reviewed(r)?reviewDateValue:null;
+const decision=r=>pending(r)?null:r.human_status;
+const origin=r=>r.review_origin||'CP3_REVIEWED';
 const incidentRows=data.clusters.map(c=>[
  c.cluster_id,c.title_vi,c.title_en,c.category_code,c.building,c.floor,c.area,c.object_vi,
- data.descriptions.find(d=>d.cluster_id===c.cluster_id&&d.style==='detailed').text,c.failure_vi,
- `${c.episode_note}\nSIMULATED start: ${c.simulated_start}`,c.simulated_repaired_at ? `SIMULATED repaired/closed: ${c.simulated_repaired_at}`:'SIMULATED unresolved',
- c.source_type,c.source_ids.join(', '),c.human_status,'Occurrence unverified. A21 learning floors 4–8 confirmed by Công Thành; incident equipment and event times remain scenario metadata.',c.human_status,c.occurrence_status,null,null,reviewer,reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION']);
+ data.descriptions.find(d=>d.cluster_id===c.cluster_id&&d.style==='detailed')?.text||c.failure_vi,c.failure_vi,
+ `${c.episode_note}\nScenario start: ${c.simulated_start}`,c.simulated_repaired_at?`Scenario repaired/closed: ${c.simulated_repaired_at}`:'Scenario unresolved',
+ c.source_type,c.source_ids.join(', '),c.human_status,'Occurrence UNVERIFIED; equipment, sublocations and event times are scenario metadata.',decision(c),c.occurrence_status,null,null,who(c),when(c),'PENDING_INDEPENDENT_ANNOTATION',origin(c)]);
 const inc=table('Incident_Clusters','Cụm sự cố để rà soát',[
  'Cluster ID','Incident title (Vietnamese)','Incident title (English)','Category code','Building','Floor','Area','Specific object or equipment',
- 'Detailed incident description (Vietnamese)','Underlying failure or problem','Failure episode information','Simulated repair status',
- 'Source type','Source reference','Current verification status','Evidence and limitations','Human plausibility review decision','Actual occurrence verification decision','Reviewer comments','Required corrections','Reference reviewer','Review date','Independent annotation status'],
- incidentRows,[22,44,57,18,12,10,28,44,70,55,76,42,16,57,34,70,35,35,55,55,24,16,42],['R','S','T','U']);
+ 'Detailed incident description (Vietnamese)','Underlying failure or problem','Failure episode information','Scenario repair status',
+ 'Source type','Source reference','Current verification status','Evidence and limitations','Human plausibility review decision','Actual occurrence verification decision','Reviewer comments','Required corrections','Reference reviewer','Review date','Independent annotation status','Record origin'],
+ incidentRows,[22,44,57,18,12,10,28,44,70,55,76,42,16,57,34,70,35,35,55,55,24,16,42,32],['R','S','T','U']);
 choices(inc,['R'],plausibility);choices(inc,['S'],occurrence);
-
-const descriptionRows=data.descriptions.map(d=>[d.description_id,d.cluster_id,d.language,d.text,d.category_code,d.building,d.floor,d.area,d.object_detail,d.source_type,d.cluster_id?`REFERENCE: ${d.cluster_id}`:'UNCERTAIN_UNASSIGNED',d.human_status,d.human_status,null,null,reviewer,reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION']);
+const descriptionRows=data.descriptions.map(d=>[d.description_id,d.cluster_id,d.language,d.text,d.category_code,d.building,d.floor,d.area,d.object_detail,d.source_type,d.cluster_id?`REFERENCE: ${d.cluster_id}`:'UNCERTAIN_UNASSIGNED',d.human_status,decision(d),null,null,who(d),when(d),'PENDING_INDEPENDENT_ANNOTATION',origin(d)]);
 const des=table('Descriptions','Toàn bộ mô tả tiếng Việt và tiếng Anh',[
- 'Description ID','Associated cluster ID','Language','Full original report description','Category code','Building','Floor','Area','Object or equipment','Current source type','Reference label','Current verification status','Human review decision','Reviewer comments','Suggested correction','Reference reviewer','Review date','Independent annotation status'],
- descriptionRows,[43,22,12,86,18,12,13,28,48,18,38,35,35,60,60,24,16,42],['N','O','P']);
+ 'Description ID','Associated cluster ID','Language','Full original report description','Category code','Building','Floor','Area','Object or equipment','Current source type','Reference label','Current verification status','Human review decision','Reviewer comments','Suggested correction','Reference reviewer','Review date','Independent annotation status','Record origin'],
+ descriptionRows,[43,22,12,86,18,12,13,28,48,18,38,35,35,60,60,24,16,42,32],['N','O','P']);
 choices(des,['N'],plausibility);
-for(let i=0;i<data.descriptions.length;i++) des.getRange(`D${i+6}`).format.font={color:data.descriptions[i].language==='vi'?'#233B50':'#176B47'};
-
-const hardRows=data.reference_pairs.map(p=>{
- const a=byId.get(p.left),b=byId.get(p.right);
- return [p.case_id,a.description_id,b.description_id,a.text,b.text,`${a.building} / ${a.floor} / ${a.area}`,`${b.building} / ${b.floor} / ${b.area}`,p.label,p.reason,p.focus,'HUMAN_REVIEWED_REFERENCE','ACCEPT_REFERENCE',null,reviewer,reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION'];
-});
+const pairPending=p=>p.case_id.startsWith('CP4-');
+const hardRows=data.reference_pairs.map(p=>{const a=byId.get(p.left),b=byId.get(p.right),isNew=pairPending(p);return [p.case_id,a.description_id,b.description_id,a.text,b.text,`${a.building} / ${a.floor||'?'} / ${a.area||'?'}`,`${b.building} / ${b.floor||'?'} / ${b.area||'?'}`,p.label,p.reason,p.focus,isNew?'PENDING_HUMAN_REVIEW':'HUMAN_REVIEWED_REFERENCE',isNew?null:'ACCEPT_REFERENCE',null,isNew?null:reviewer,isNew?null:reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION',isNew?'CP4_PENDING':'CP3_REVIEWED'];});
 const hard=table('Hard_Negatives','Cặp khó và đối chiếu đa ngôn ngữ',[
- 'Case ID','First description ID','Second description ID','First description','Second description','First location','Second location','Expected reference relationship','Reference explanation','Case focus','Current verification status','Human review decision','Reviewer comments','Reference reviewer','Review date','Independent annotation status'],
- hardRows,[18,43,43,80,80,46,46,30,76,39,34,35,60,24,16,42],['M','N']);
+ 'Case ID','First description ID','Second description ID','First description','Second description','First location','Second location','Expected reference relationship','Reference explanation','Case focus','Current verification status','Human review decision','Reviewer comments','Reference reviewer','Review date','Independent annotation status','Record origin'],
+ hardRows,[18,43,43,80,80,46,46,30,76,39,34,35,60,24,16,42,32],['M','N']);
 choices(hard,['M'],['PENDING','ACCEPT_REFERENCE','NEEDS_CORRECTION','REJECT','UNCERTAIN']);
-
-const sourceRows=registry.sources.map(s=>[s.source_id,s.source_type,s.scope||s.source_type,s.branch||'',s.commit||'',s.path||'',s.url||'',data.clusters.filter(c=>c.source_ids.includes(s.source_id)).map(c=>c.cluster_id).join(', '),s.confirmed_by?`${s.confirmed_by}, ${s.confirmed_on}`:(s.sha256||'Context only'),'Source context does not establish physical incident occurrence.']);
+const sourceRows=registry.sources.map(s=>[s.source_id,s.source_type,s.scope||s.source_type,s.branch||'',s.commit||'',s.path||'',s.url||'',data.clusters.filter(c=>c.source_ids.includes(s.source_id)).map(c=>c.cluster_id).join(', '),s.confirmed_by?`${s.confirmed_by}, ${s.confirmed_on}`:(s.sha256||'Context only'),s.permission||'Source context does not establish physical incident occurrence.']);
 const src=table('Sources','Nguồn và giới hạn bằng chứng',[
  'Source ID','Source type','Source description','Repository branch','Commit','Repository file path','External URL','Associated cluster IDs','Supporting evidence','Provenance limitations'],
  sourceRows,[29,29,95,46,47,85,65,85,68,85]);
-
-const verificationRows=[...data.clusters.map(c=>[c.cluster_id,'CLUSTER',c.source_type,c.human_status,c.human_status,c.occurrence_status,null,null,null,c.human_status,reviewer,reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION']),
- ...data.descriptions.map(d=>[d.description_id,'DESCRIPTION',d.source_type,d.human_status,d.human_status,d.occurrence_status,null,null,null,d.human_status,reviewer,reviewDateValue,'PENDING_INDEPENDENT_ANNOTATION'])];
+const verificationRows=[...data.clusters.map(c=>[c.cluster_id,'CLUSTER',c.source_type,c.human_status,decision(c),c.occurrence_status,null,null,null,decision(c),who(c),when(c),'PENDING_INDEPENDENT_ANNOTATION',origin(c)]),
+ ...data.descriptions.map(d=>[d.description_id,'DESCRIPTION',d.source_type,d.human_status,decision(d),d.occurrence_status,null,null,null,decision(d),who(d),when(d),'PENDING_INDEPENDENT_ANNOTATION',origin(d)])];
 const ver=table('Verification_Summary','Quyết định xác minh theo ID',[
- 'Item ID','Item type','Current source type','Current verification status','Human plausibility review decision','Actual occurrence verification decision','Evidence/source confirmation','Reviewer comments','Correction required','Final decision','Reference reviewer','Review date','Independent annotation status'],
- verificationRows,[43,20,20,36,38,38,70,70,70,38,24,16,42],['F','G','H','I','J','K']);
+ 'Item ID','Item type','Current source type','Current verification status','Human plausibility review decision','Actual occurrence verification decision','Evidence/source confirmation','Reviewer comments','Correction required','Final decision','Reference reviewer','Review date','Independent annotation status','Record origin'],
+ verificationRows,[43,20,20,36,38,38,70,70,70,38,24,16,42,32],['F','G','H','I','J','K']);
 choices(ver,['F'],plausibility);choices(ver,['G'],occurrence);choices(ver,['K'],[...plausibility,'VERIFIED_OBSERVATION']);
+for(const [sheet,column]of [[inc,'Y'],[des,'T'],[hard,'R'],[ver,'O']])sheet.getRange(`${column}6:${column}${ranges[sheet.name].endRow}`).conditionalFormats.add('containsText',{text:'CP4_PENDING',format:{fill:'#FFF2CC',font:{color:'#7F6000'}}});
 ver.getRange(`F6:K${ranges.Verification_Summary.endRow}`).conditionalFormats.add('containsText',{text:'NEEDS_CORRECTION',format:{fill:'#FCE4D6',font:{color:'#9C0006'}}});
-
+const previousRecords=verificationRows.filter(r=>r[13]!=='CP4_PENDING').length;
 const overviewRows=[
- ['Dataset version',data.dataset_version],
- ['Incident clusters',null],['Descriptions linked to incident clusters',null],['Ambiguous unassigned descriptions',null],['All descriptions',null],
- ['Vietnamese descriptions',null],['English descriptions',null],['Source type','All constructed records are SCENARIO. No verified physical incidents.'],
- ['Human review status','Công Thành đã chấp nhận reference review của 16 cụm, 100 mô tả và 26 cặp, với các hiệu chỉnh đã áp dụng. Double annotation vẫn chờ.'],
- ['Reference relationship cases',data.reference_pairs.length],['Hard negatives and uncertain cases',data.reference_pairs.filter(p=>p.label!=='DUPLICATE').length],
- ['Manual review decisions entered',null],['Occurrence verification entries',null],
- ['Privacy and review purpose','Private complete reference export. Do not distribute as a blind review package or a dev-only tuning dataset.'],
- ['DUPLICATE','Same physical equipment and the same failure episode. VI/EN wording can differ.'],
- ['NON_DUPLICATE','Different equipment or a new failure after a simulated repair. Similar wording/category alone does not establish identity.'],
- ['UNCERTAIN','Insufficient equipment, location or episode information. Do not replace uncertainty with a negative label.'],
- ['How to review','Xem vị trí và mô tả đã sửa. Quyết định reference review hiện tại đã ghi trong Verification_Summary. Nếu cần sửa tiếp, dùng ID và ghi nội dung cụ thể vào Correction required.'],
- ['Scenario plausibility','ACCEPT_AS_REALISTIC_SCENARIO confirms plausibility. Original SCENARIO provenance stays unchanged.'],
- ['Actual occurrence','Use VERIFIED_OBSERVATION only with actual observation or documentary evidence and an evidence reference.'],
- ['Corrections','In Verification_Summary put exact replacement description text in Correction required and explain it in Reviewer comments. Cluster/episode changes need coordinator review.'],
- ['Timing and location','Khu học tập A21 ở tầng 4–8 theo xác nhận của Công Thành. Nhà vệ sinh A21 tầng 3 giữ nguyên. Các vị trí 2H giữ nguyên. Ngày hỏng/sửa và occurrence chưa được xác minh.'],
- ['Independent reviewers','A21: Dương và Sơn, adjudicator Hoàng Anh. 2H: Chúc và Hoàng Anh, adjudicator Dương. Tất cả annotation độc lập còn chờ; không có kappa người.'],
- ...data.categories.map(c=>[`Cluster category: ${c.code}`,null]),
- ...['A21','2H'].map(b=>[`Cluster building: ${b}`,null]),
- ['Cluster source: SCENARIO',null],['Occurrence records: UNVERIFIED',null],
- ['Reference reviewer',reviewer],['Reference review date',reviewDateValue],['Reference review outcome','ACCEPTED_WITH_CORRECTIONS'],
- ['Privacy','Bản review riêng có đáp án tham chiếu. Không gửi cho independent reviewers trước khi họ hoàn tất nhãn, hoặc làm tuning input.'],
- ['Accepted scenario decisions',null],['Items needing correction',null],
- ...['4','5','6','7','8'].map(f=>[`A21 learning-area clusters: floor ${f}`,null]),
- ['A21 non-learning restroom clusters: floor 3',null]
+ ['Dataset version',data.dataset_version],['Incident clusters',null],['Descriptions linked to incident clusters',null],['Ambiguous unassigned descriptions',null],['All descriptions',null],['Vietnamese descriptions',null],['English descriptions',null],
+ ['Source type','Toàn bộ sự cố là SCENARIO; chưa có bằng chứng xác minh xảy ra thực tế.'],
+ ['Human review status',isCP4?'Đã giữ review CP3: 16 cụm, 100 mô tả, 26 cặp. Mới CP4: 9 cụm, 58 mô tả, 19 cặp CHỜ bạn review; không tự ghi nhận chấp thuận.':'CP3 đã được Công Thành reference review; double annotation còn chờ.'],
+ ['Reference relationship cases',data.reference_pairs.length],['Hard negatives and uncertain cases',data.reference_pairs.filter(p=>p.label!=='DUPLICATE').length],['Manual review decisions entered',null],['Occurrence verification entries',null],
+ ['Privacy and review purpose','Workbook riêng có đáp án. Không gửi cho reviewer độc lập hay người phát triển model trước khi hoàn tất thử nghiệm mù.'],
+ ['DUPLICATE','Cùng thiết bị/bộ phận VÀ cùng đợt hỏng. Khác cách diễn đạt hoặc ngôn ngữ vẫn có thể trùng.'],
+ ['NON_DUPLICATE','Có đủ căn cứ là thiết bị/bộ phận khác hoặc hỏng mới sau sửa thành công. Từ ngữ hoặc vị trí giống nhau chưa đủ để gộp.'],
+ ['UNCERTAIN','Thiếu thông tin để xác định thiết bị/đợt hỏng. Không coi nhãn này hay ô trống là NON_DUPLICATE.'],
+ ['How to review','Lọc Record origin = CP4_PENDING để xem mục mới; CP3_METADATA_CORRECTED chỉ sửa object_detail tầng 2 thành tầng 4. Đọc nguyên văn trước khi chọn quyết định.'],
+ ['Scenario plausibility','ACCEPT_AS_REALISTIC_SCENARIO xác nhận hợp lý và nội dung tham chiếu; không đổi SCENARIO thành OBSERVED.'],
+ ['Actual occurrence','Chỉ chọn VERIFIED_OBSERVATION khi có bằng chứng thật và ghi nguồn ở Evidence/source confirmation. Không tự xác nhận firsthand.'],
+ ['Corrections','Verification_Summary là bảng quyết định chính để nhập lại. Ghi chính xác văn bản thay thế ở Correction required, giải thích ở Reviewer comments. Các sheet chi tiết hỗ trợ rà soát.'],
+ ['Timing and location','A21 khu học ở tầng 4–8 theo xác nhận của Công Thành; giữ vị trí 2H đã review. Thiết bị, tiểu vị trí và mốc thời gian mới đều là scenario; chưa đủ 3–5 tòa xác minh.'],
+ ['Independent reviewers','A21: Dương/Sơn, adjudicator Hoàng Anh; 2H: Chúc/Hoàng Anh, adjudicator Dương. Phân công chưa đồng nghĩa đã review; kappa NOT_RUN.'],
+ ...data.categories.map(c=>[`Cluster category: ${c.code}`,null]),...['A21','2H'].map(b=>[`Cluster building: ${b}`,null]),
+ ['Cluster source: SCENARIO',null],['Occurrence records: UNVERIFIED',null],['Reference reviewer',reviewer],['Reference review date',reviewDateValue],['Reference review outcome','CP3 ACCEPTED_WITH_CORRECTIONS; CP4 PENDING'],
+ ['Accepted scenario decisions',null],['Items needing correction',null],['Pending human review records',null],
+ ...['4','5','6','7','8'].map(f=>[`A21 learning-area clusters: floor ${f}`,null]),['A21 non-learning restroom clusters: floor 3',null],
+ ['Category versus duplicate identity','Có thể biết rõ HVAC/PLUMBING nhưng chưa rõ vị trí/thiết bị để đối chiếu duplicate. Review hai mục tiêu riêng.'],
+ ['Pair review','Đọc hai mô tả và Expected reference relationship; mục CP4 là nhãn xây dựng CHƯA được duyệt. Chọn ACCEPT_REFERENCE/NEEDS_CORRECTION/REJECT/UNCERTAIN và ghi lý do.'],
+ ['Saving review','Điền và lưu chính workbook này. Không thay ID. Quyết định, người review và thời điểm chỉ được nhập khi bạn thực hiện review thật.']
 ];
-const ov=table('Overview','VastFix CP3 dataset review', ['Measure / guidance','Value / explanation'], overviewRows,[49,125]);
-ov.getRange(`C6:C${ranges.Overview.endRow}`).format.horizontalAlignment='right';
-for(let i=0;i<overviewRows.length;i++) if(typeof overviewRows[i][1]==='string')ov.getRange(`C${6+i}`).format.horizontalAlignment='left';
-const formulas={7:`=COUNTA(Incident_Clusters!B6:B21)`,8:`=COUNTIFS(Descriptions!C6:C105,"<>")`,9:`=COUNTBLANK(Descriptions!C6:C105)`,10:`=COUNTA(Descriptions!B6:B105)`,11:`=COUNTIFS(Descriptions!D6:D105,"vi")`,12:`=COUNTIFS(Descriptions!D6:D105,"en")`,17:`=COUNTA(Verification_Summary!F6:F121)`,18:`=COUNTIFS(Verification_Summary!G6:G121,"VERIFIED_OBSERVATION")`};
-for(const [row,formula]of Object.entries(formulas))ov.getRange(`C${row}`).formulas=[[formula]];
-data.categories.forEach((c,i)=>ov.getRange(`C${29+i}`).formulas=[[`=COUNTIFS(Incident_Clusters!E6:E21,"${c.code}")`]]);
-['A21','2H'].forEach((b,i)=>ov.getRange(`C${33+i}`).formulas=[[`=COUNTIFS(Incident_Clusters!F6:F21,"${b}")`]]);
-ov.getRange('C35').formulas=[['=COUNTIFS(Incident_Clusters!N6:N21,"SCENARIO")']];
-ov.getRange('C36').formulas=[['=COUNTIFS(Verification_Summary!G6:G121,"UNVERIFIED")']];
-for (const [name,range] of [['Incident_Clusters','W6:W21'],['Descriptions','R6:R105'],['Hard_Negatives','P6:P31'],['Verification_Summary','M6:M121'],['Overview','C38']])book.worksheets.getItem(name).getRange(range).setNumberFormat('yyyy-mm-dd');
-const overviewCell=label=>`C${6+overviewRows.findIndex(r=>r[0]===label)}`;
-ov.getRange(overviewCell('Accepted scenario decisions')).formulas=[['=COUNTIFS(Verification_Summary!F6:F121,"ACCEPT_AS_REALISTIC_SCENARIO")']];
-ov.getRange(overviewCell('Items needing correction')).formulas=[['=COUNTIFS(Verification_Summary!F6:F121,"NEEDS_CORRECTION")']];
-for(const f of ['4','5','6','7','8']) ov.getRange(overviewCell(`A21 learning-area clusters: floor ${f}`)).formulas=[[`=COUNTIFS(Incident_Clusters!F6:F21,"A21",Incident_Clusters!G6:G21,"${f}")`]];
-ov.getRange(overviewCell('A21 non-learning restroom clusters: floor 3')).formulas=[['=COUNTIFS(Incident_Clusters!F6:F21,"A21",Incident_Clusters!G6:G21,"3")']];
-
-// Exercise the review summary in memory, then restore actual completed decisions.
-ver.getRange('F6').values=[['NEEDS_CORRECTION']];book.recalculate();
-if(ov.getRange(overviewCell('Items needing correction')).values[0][0]!==1 || ov.getRange(overviewCell('Accepted scenario decisions')).values[0][0]!==115)throw new Error('Review summary does not recalculate.');
-ver.getRange('F6').values=[['ACCEPT_AS_REALISTIC_SCENARIO']];
-
+const ov=table('Overview',`VastFix ${isCP4?'CP4':'CP3'} dataset review`,['Measure / guidance','Value / explanation'],overviewRows,[49,125]);
+const cell=label=>`C${6+overviewRows.findIndex(r=>r[0]===label)}`;
+const iend=ranges.Incident_Clusters.endRow,dend=ranges.Descriptions.endRow,vend=ranges.Verification_Summary.endRow;
+const set=(label,formula)=>ov.getRange(cell(label)).formulas=[[formula]];
+set('Incident clusters',`=COUNTA(Incident_Clusters!B6:B${iend})`);
+set('Descriptions linked to incident clusters',`=COUNTIFS(Descriptions!C6:C${dend},"<>")`);
+set('Ambiguous unassigned descriptions',`=COUNTBLANK(Descriptions!C6:C${dend})`);
+set('All descriptions',`=COUNTA(Descriptions!B6:B${dend})`);
+set('Vietnamese descriptions',`=COUNTIFS(Descriptions!D6:D${dend},"vi")`);
+set('English descriptions',`=COUNTIFS(Descriptions!D6:D${dend},"en")`);
+// Explicit decision classes keep blank or PENDING entries from counting as a review.
+set('Manual review decisions entered',`=COUNTIFS(Verification_Summary!F6:F${vend},"ACCEPT_AS_REALISTIC_SCENARIO")+COUNTIFS(Verification_Summary!F6:F${vend},"NEEDS_CORRECTION")+COUNTIFS(Verification_Summary!F6:F${vend},"REJECT")`);
+set('Occurrence verification entries',`=COUNTIFS(Verification_Summary!G6:G${vend},"VERIFIED_OBSERVATION")`);
+for(const c of data.categories)set(`Cluster category: ${c.code}`,`=COUNTIFS(Incident_Clusters!E6:E${iend},"${c.code}")`);
+for(const b of ['A21','2H'])set(`Cluster building: ${b}`,`=COUNTIFS(Incident_Clusters!F6:F${iend},"${b}")`);
+set('Cluster source: SCENARIO',`=COUNTIFS(Incident_Clusters!N6:N${iend},"SCENARIO")`);
+set('Occurrence records: UNVERIFIED',`=COUNTIFS(Verification_Summary!G6:G${vend},"UNVERIFIED")`);
+set('Accepted scenario decisions',`=COUNTIFS(Verification_Summary!F6:F${vend},"ACCEPT_AS_REALISTIC_SCENARIO")`);
+set('Items needing correction',`=COUNTIFS(Verification_Summary!F6:F${vend},"NEEDS_CORRECTION")`);
+set('Pending human review records',`=COUNTA(Verification_Summary!B6:B${vend})-${cell('Manual review decisions entered')}`);
+for(const f of ['4','5','6','7','8'])set(`A21 learning-area clusters: floor ${f}`,`=COUNTIFS(Incident_Clusters!F6:F${iend},"A21",Incident_Clusters!G6:G${iend},"${f}")`);
+set('A21 non-learning restroom clusters: floor 3',`=COUNTIFS(Incident_Clusters!F6:F${iend},"A21",Incident_Clusters!G6:G${iend},"3")`);
+for(const [name,range]of [['Incident_Clusters',`W6:W${iend}`],['Descriptions',`R6:R${dend}`],['Hard_Negatives',`P6:P${ranges.Hard_Negatives.endRow}`],['Verification_Summary',`M6:M${vend}`],['Overview',cell('Reference review date')]])book.worksheets.getItem(name).getRange(range).setNumberFormat('yyyy-mm-dd');
+// Exercise a new pending input (if any), trace progress, then restore the blank.
+const newIndex=verificationRows.findIndex(r=>r[13]==='CP4_PENDING');
+if(newIndex>=0){
+ const input=ver.getRange(`F${newIndex+6}`);input.values=[['ACCEPT_AS_REALISTIC_SCENARIO']];book.recalculate();
+ if(ov.getRange(cell('Manual review decisions entered')).values[0][0]!==previousRecords+1)throw new Error('Review progress did not recalculate');
+ input.values=[[null]];
+}
 book.recalculate();
-const overview=ov.getRange('B6:C36').values;
-if(ov.getRange('C7').values[0][0]!==16 || ov.getRange('C10').values[0][0]!==100)throw new Error('Review export count mismatch.');
+if(ov.getRange(cell('Incident clusters')).values[0][0]!==data.clusters.length||ov.getRange(cell('All descriptions')).values[0][0]!==data.descriptions.length||ov.getRange(cell('Manual review decisions entered')).values[0][0]!==previousRecords)throw new Error('Review export count mismatch');
+const errors=await book.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#NUM!|#NULL!|#SPILL!|#CALC!',options:{useRegex:true,maxResults:20}});
 const previews=args.includes('--preview-dir')?path.resolve(args[args.indexOf('--preview-dir')+1]):null;
 if(previews){
  await fs.mkdir(previews,{recursive:true});
- for(const name of names){const r= name==='Overview'?'B2:C26':name==='Sources'?'B2:E14':name==='Verification_Summary'?'B2:G10':name==='Incident_Clusters'?'B2:K10':name==='Descriptions'?'B2:H12':'B2:F12';
- const png=await book.render({sheetName:name,range:r,scale:1,format:'png'});await fs.writeFile(path.join(previews,name+'.png'),new Uint8Array(await png.arrayBuffer()));}
- for(const [sheetName,range,label] of [['Sources','F5:H14','Sources_Details'],['Verification_Summary','L5:N12','Review_Metadata'],['Overview','B35:C48','Review_Summary']]){
- const png=await book.render({sheetName,range,scale:1,format:'png'});await fs.writeFile(path.join(previews,label+'.png'),new Uint8Array(await png.arrayBuffer()));}
+ for(const name of names){const png=await book.render({sheetName:name,range:name==='Overview'?'B2:C18':'B2:F9',scale:1,format:'png'});await fs.writeFile(path.join(previews,name+'.png'),new Uint8Array(await png.arrayBuffer()));}
+ for(const [name,range,label]of [['Incident_Clusters','R5:Y9','Incident_Decisions'],['Descriptions',`M${dend-3}:T${dend}`,'New_Review_Fields'],['Verification_Summary',`D${vend-3}:O${vend}`,'Pending_Verification']]){const png=await book.render({sheetName:name,range,scale:1,format:'png'});await fs.writeFile(path.join(previews,label+'.png'),new Uint8Array(await png.arrayBuffer()));}
 }
-const xlsx=await SpreadsheetFile.exportXlsx(book);
-await xlsx.save(output);
-// Export diagnostics are authoring support, not a second review deliverable.
-await fs.rm(output + '.inspect.ndjson', {force:true});
+const xlsx=await SpreadsheetFile.exportXlsx(book);await xlsx.save(output);
+await fs.rm(output+'.inspect.ndjson',{force:true});
 const reopened=await SpreadsheetFile.importXlsx(await FileBlob.load(output));
-if(reopened.worksheets.items.length!==6)throw new Error('Saved workbook sheet count mismatch.');
-console.log(JSON.stringify({output,sheets:names,clusters:data.clusters.length,descriptions:data.descriptions.length,cases:data.reference_pairs.length,overview},null,2));
+if(reopened.worksheets.items.length!==6)throw new Error('Saved sheet count mismatch');
+console.log(JSON.stringify({output,sheets:names,clusters:data.clusters.length,descriptions:data.descriptions.length,cases:data.reference_pairs.length,reviewedRecords:previousRecords,pendingRecords:verificationRows.length-previousRecords,formulaErrors:errors.ndjson,ranges},null,2));

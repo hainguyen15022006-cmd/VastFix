@@ -52,6 +52,24 @@
           "title": "Evidence",
           "type": "array"
         },
+        "review_origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "CP3_REVIEWED",
+                "CP3_METADATA_CORRECTED",
+                "CP4_PENDING",
+                "CP4_REVIEWED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Origin"
+        },
         "cluster_id": {
           "title": "Cluster Id",
           "type": "string"
@@ -218,6 +236,24 @@
           },
           "title": "Evidence",
           "type": "array"
+        },
+        "review_origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "CP3_REVIEWED",
+                "CP3_METADATA_CORRECTED",
+                "CP4_PENDING",
+                "CP4_REVIEWED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Origin"
         },
         "description_id": {
           "title": "Description Id",
@@ -495,10 +531,46 @@
     "annotation_type": {
       "enum": [
         "SCENARIO_REFERENCE_NOT_HUMAN",
-        "HUMAN_REVIEWED_REFERENCE"
+        "HUMAN_REVIEWED_REFERENCE",
+        "MIXED_REFERENCE_PENDING_REVIEW"
       ],
       "title": "Annotation Type",
       "type": "string"
+    },
+    "evaluation_phase": {
+      "default": "CP3",
+      "enum": [
+        "CP3",
+        "CP4"
+      ],
+      "title": "Evaluation Phase",
+      "type": "string"
+    },
+    "foundation": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Foundation"
+    },
+    "classification_policy": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classification Policy"
     },
     "owner": {
       "anyOf": [

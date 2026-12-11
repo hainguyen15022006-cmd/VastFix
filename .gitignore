@@ -56,3 +56,9 @@ Thumbs.db
 /evaluation/duplicate-detection/independent-evaluation/annotations/raw/
 /evaluation/duplicate-detection/independent-evaluation/results/classification-predictions.csv
 VastFix_CP3*_Review.xlsx
+VastFix_CP4*_Review.xlsx
+VastFix_CP4_Private_Evaluation*/
+VastFix_CP4_Private_Evaluation.zip
+/evaluation/duplicate-detection/independent-evaluation/query-candidates.json
+/evaluation/duplicate-detection/independent-evaluation/scenario-events.json
+/evaluation/duplicate-detection/independent-evaluation/foundation/

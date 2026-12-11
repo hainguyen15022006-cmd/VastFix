@@ -1,6 +1,13 @@
 {
   "sources": [
     {
+      "source_id": "SRC-CP4-CONSTRUCTION",
+      "source_type": "SCENARIO",
+      "branch": "feat/cp4-final-evaluation",
+      "scope": "Nine new constructed incidents, 58 new reports including four incomplete-location reports. Human reference review pending; no physical observation. Private versioned package, not a public answer key.",
+      "permission": "Project evaluation construction; no personal report data or third-party incident text imported"
+    },
+    {
       "source_id": "SRC-CP2-SCENARIOS",
       "source_type": "SCENARIO",
       "branch": "origin/data/cp2-pilot-review",
@@ -58,7 +65,10 @@
     {
       "source_id": "SRC-USTH-PUBLIC",
       "source_type": "PUBLIC_CAMPUS_CONTEXT",
-      "url": "https://usth.edu.vn/en/about-us/campus/"
+      "url": "https://usth.edu.vn/en/about-us/campus/",
+      "retrieved_on": "2026-12-11",
+      "scope": "Public page supports A21 and 2H identifiers; does not prove detailed equipment inventory or incident occurrence. No extra building catalog invented.",
+      "permission": "Factual campus context with attribution; no incident text copied"
     },
     {
       "source_id": "SRC-LOCATION-REVIEW",
@@ -67,5 +77,102 @@
       "confirmed_on": "2026-12-11",
       "scope": "A21 learning areas: floors 4–8; no physical incident occurrence confirmed"
     }
-  ]
+  ],
+  "dependency_audit": {
+    "date": "2026-12-11",
+    "fetch": "SUCCESS",
+    "github_head_verification": "git ls-remote --heads origin, succeeded with authorized network access",
+    "main": "057ca4f3a57c1f2147f04ff31a89b4351b295c88",
+    "published_cp3": "46bedea378d7004b5a3fa92131f956378a2db666",
+    "newer_cp4_team_branches_found": false,
+    "branches": [
+      {
+        "member": "Thành Lê",
+        "branch": "origin/codex/thanh-le-cp3-cp4",
+        "commit": "c3e56e8e57e8e258b57f2e695099d51b706f2e66",
+        "files": [
+          "ai-service/app/multisource.py",
+          "ai-service/app/schemas.py",
+          "ai-service/app/ranking.py",
+          "ai-service/app/classification.py",
+          "ai-service/app/embedding.py",
+          "ai-service/evaluate_multisource.py",
+          "ai-service/evaluate_classifier.py",
+          "ai-service/tune_classifier.py",
+          "ai-service/tests/test_cp3_cp4.py",
+          "ai-service/tests/test_cp3_cp4_metrics.py",
+          "ai-service/tests/test_cp4_cache.py",
+          "docs/Thanh_Le_CP3_CP4_Handoff.txt",
+          "docs/Thanh_Le_CP34_Runbook.txt"
+        ],
+        "reuse": "Pinned owner runtime and interfaces; no owner-reported metrics reused as local evidence"
+      },
+      {
+        "member": "Chúc",
+        "branch": "origin/feat/cp3-feedback-notifications",
+        "commit": "bf16b75dc365c2ce1b80c567d7d467961a728b21",
+        "files": [
+          "docs/Checkpoint3_Chuc_Backend.md",
+          "src/lib/workflow/actions.ts"
+        ],
+        "reuse": "Lifecycle/overview exclusions; historical snapshot replay and repair-cycle confirmation still pending"
+      },
+      {
+        "member": "Sơn",
+        "branch": "origin/feat/cp3-manager-overview",
+        "commit": "3a9d1eaeff1bc39719eb6106538421382774b63a",
+        "files": [
+          "docs/Checkpoint3_Son_Handoff.md"
+        ],
+        "reuse": "Preview is mock UI context; no physical incident imported"
+      },
+      {
+        "member": "Hải Anh",
+        "branch": "origin/data/cp2-pilot-review",
+        "commit": "87a53e6e2f7152d368a6637278cb364ebea94f43",
+        "files": [
+          "evaluation/duplicate-detection/checkpoint2/scenario-review-2026-12-03/descriptions/manifest.json"
+        ],
+        "reuse": "Existing A21/2H scenario context only; integrated CP2 source below supplies merge rules"
+      },
+      {
+        "member": "Dương",
+        "branch": "origin/feat/duong-reporter-frontend",
+        "commit": "e8c4048d602fe54ab2229fe2dda7470a105d2867",
+        "files": [
+          "docs/Duong_Frontend_Handoff.md"
+        ],
+        "reuse": "Existing reporter/location contract, no new annotated data found"
+      },
+      {
+        "member": "Hoàng Anh",
+        "branch": "origin/feat/hoang-anh-integration",
+        "commit": "cb01332c06b7d939c417c519c78628f5877f3b4b",
+        "files": [
+          "docs/Hoang_Anh_Checkpoint1.md"
+        ],
+        "reuse": "Integration history only; no new independent human labels found"
+      }
+    ],
+    "integrated_contracts": {
+      "commit": "057ca4f3a57c1f2147f04ff31a89b4351b295c88",
+      "files": [
+        "docs/Checkpoint2_Backend_Contract.md",
+        "docs/Checkpoint2_Workflow_API.md",
+        "src/lib/duplicate-candidates.ts",
+        "src/lib/workflow/merges.ts",
+        "src/lib/workflow/queries.ts",
+        "database-starter/prisma/seed.ts",
+        "database-starter/prisma/schema.prisma"
+      ],
+      "finding": "Current backend picks non-CLOSED origin Reports only, hides active merge sources; detail includes active source Reports. CP4 multi-source proxy/projection not integrated."
+    },
+    "pending": [
+      "Production CP4 taxonomy acceptance",
+      "Effective Issue multi-source authorization/location/category projection",
+      "Timestamp/cycle and historical replay contract",
+      "Actual team observations and independent blind submissions",
+      "Team QA acceptance"
+    ]
+  }
 }

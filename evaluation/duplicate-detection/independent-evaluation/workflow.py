@@ -15,6 +15,7 @@ import random
 import re
 import posixpath
 import zipfile
+import sys
 from xml.etree import ElementTree as ET
 from typing import Literal
 from uuid import NAMESPACE_URL, uuid5
@@ -48,7 +49,7 @@ def artifact_sha256(path):
     """Hash text consistently across Git's LF and Windows CRLF checkouts."""
     path = Path(path)
     raw = path.read_bytes()
-    if path.suffix in {".json", ".csv", ".py", ".md", ".mjs", ".txt"}:
+    if "raw" not in path.parts and path.suffix in {".json", ".csv", ".py", ".md", ".mjs", ".txt", ".ps1"}:
         raw = raw.replace(b"\r\n", b"\n")
     return sha256(raw).hexdigest()
 
@@ -92,6 +93,7 @@ class Verification(Record):
     human_status: Literal["PENDING_HUMAN_REVIEW", "ACCEPT_AS_REALISTIC_SCENARIO", "NEEDS_CORRECTION", "REJECT"]
     occurrence_status: Literal["UNVERIFIED", "VERIFIED_OBSERVATION"]
     evidence: list[str]
+    review_origin: Literal["CP3_REVIEWED", "CP3_METADATA_CORRECTED", "CP4_PENDING", "CP4_REVIEWED"] | None = None
 
 
 class Cluster(Verification):
@@ -169,7 +171,10 @@ class Dataset(Record):
     schema_version: Literal[1]
     dataset_version: str
     coordinator: str
-    annotation_type: Literal["SCENARIO_REFERENCE_NOT_HUMAN", "HUMAN_REVIEWED_REFERENCE"]
+    annotation_type: Literal["SCENARIO_REFERENCE_NOT_HUMAN", "HUMAN_REVIEWED_REFERENCE", "MIXED_REFERENCE_PENDING_REVIEW"]
+    evaluation_phase: Literal["CP3", "CP4"] = "CP3"
+    foundation: dict | None = None
+    classification_policy: dict | None = None
     owner: str | None = None
     reference_review: HumanReferenceReview | None = None
     taxonomy_status: Literal["PROVISIONAL_CP1_CODES_NOT_TEAM_APPROVAL"]
@@ -243,10 +248,25 @@ def validate(data, sources):
             floors = mentioned_floors(d["text"])
             if floors and floors != {int(d["floor"])}:
                 raise ValueError("VI/EN floor wording disagrees with location metadata")
+            if data.get("evaluation_phase") == "CP4":
+                detail_floors = mentioned_floors(d["object_detail"])
+                if detail_floors and detail_floors != {int(d["floor"])}:
+                    raise ValueError("Object detail floor disagrees with location metadata")
         elif d["fixed_split"] is None:
             raise ValueError("Ambiguous report requires explicit split")
         if data["annotation_type"] == "HUMAN_REVIEWED_REFERENCE" and not all(natural_text(d[k]) for k in ("text", "area", "object_detail")):
             raise ValueError("Artificial wording in report text")
+    if data.get("evaluation_phase") == "CP4":
+        if "No physical observation or human review is claimed" in data["simulation_notice"]:
+            raise ValueError("Outdated human review notice")
+        for record in data["clusters"] + data["descriptions"]:
+            if not record.get("review_origin"):
+                raise ValueError("CP4 requires per-record review origin")
+            if record["review_origin"] == "CP4_PENDING" and record["human_status"] != "PENDING_HUMAN_REVIEW":
+                raise ValueError("New CP4 records require actual human review before acceptance")
+            fields = ("text", "object_detail", "area") if "text" in record else ("title_vi", "title_en", "object_vi", "object_en", "failure_vi", "episode_note", "area")
+            if not all(natural_text(record[k]) for k in fields):
+                raise ValueError("Artificial wording in model/display text")
     pair_ids = set()
     for p in data["reference_pairs"]:
         if p["case_id"] in pair_ids or p["left"] == p["right"] or not {p["left"], p["right"]} <= set(descriptions):
@@ -267,6 +287,16 @@ def reference_relation(left, right):
 
 def make_split(data):
     dev = {c["cluster_id"] for c in data["clusters"] if c["exposure"] == "PREVIOUSLY_EXPOSED_DEV_ONLY"}
+    if data.get("evaluation_phase") == "CP4":
+        result = {"dataset_version": data["dataset_version"], "dataset_sha256": digest(data), "seed": 4012026,
+                  "algorithm": "All previously exposed CP3 clusters dev; all newly constructed CP4 clusters preliminary scenario holdout; sorted stable IDs. No random reassignment.",
+                  "clusters": {"dev": sorted(dev), "test": sorted(c["cluster_id"] for c in data["clusters"] if c["cluster_id"] not in dev)},
+                  "descriptions": {}}
+        for subset in ("dev", "test"):
+            result["descriptions"][subset] = sorted(d["description_id"] for d in data["descriptions"] if
+                (d["cluster_id"] in result["clusters"][subset] if d["cluster_id"] else d["fixed_split"] == subset))
+        validate_split(data, result)
+        return result
     rng = random.Random(SEED)
     for code in sorted(c["code"] for c in data["categories"]):
         fresh = sorted(c["cluster_id"] for c in data["clusters"] if c["category_code"] == code and c["cluster_id"] not in dev)
@@ -298,6 +328,14 @@ def validate_split(data, splits):
             raise ValueError("Paraphrase leakage")
     if any(c["cluster_id"] in test and c["exposure"] == "PREVIOUSLY_EXPOSED_DEV_ONLY" for c in data["clusters"]):
         raise ValueError("Previously exposed data cannot be held out")
+    if data.get("evaluation_phase") == "CP4":
+        # Equipment, recurrence episodes and different component failures stay together.
+        for field in ("asset_id", "episode_id"):
+            memberships = {}
+            for c in data["clusters"]:
+                memberships.setdefault(c[field], set()).add("dev" if c["cluster_id"] in dev else "test")
+            if any(len(parts) > 1 for parts in memberships.values()):
+                raise ValueError("Related equipment/episode split leakage")
 
 
 RAW_FIELDS = ["blind_id", "dataset_sha256", "group_id", "decision", "reason", "reviewer_id", "reviewed_at", "blindness_confirmation"]
@@ -486,6 +524,8 @@ def verification_update(data, decisions, reviewer, reviewed_at, new_version):
         for field in ("human_status", "occurrence_status", "evidence"):
             if field in decision:
                 item[field] = decision[field]
+        if item.get("review_origin") == "CP4_PENDING" and decision.get("human_status") not in (None, "PENDING_HUMAN_REVIEW"):
+            item["review_origin"] = "CP4_REVIEWED"
         if item["occurrence_status"] == "VERIFIED_OBSERVATION" and not item["evidence"]:
             raise ValueError("Verified observation requires evidence")
         if "corrected_text" in decision:
@@ -622,8 +662,10 @@ def workbook_decisions(path):
 
 
 def main():
+    # Machine-readable CLI output must remain UTF-8 under Windows redirected pipes.
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["validate", "prepare", "annotations", "verify-update", "check-artifacts"])
+    parser.add_argument("command", choices=["validate", "prepare", "annotations", "verify-update", "check-artifacts", "seal"])
     parser.add_argument("--data", type=Path, default=private_data_path())
     parser.add_argument("--output", type=Path)
     parser.add_argument("--manifest", type=Path, help="Optional shared artifact manifest; default is the private package manifest")
@@ -638,14 +680,31 @@ def main():
     data = load(args.data)
     sources = load(HERE / "sources.json")
     result = validate(data, sources)
+    if args.command == "seal":
+        target = args.manifest or package / "results/checksums.json"
+        target = target.resolve()
+        root = HERE if target.is_relative_to(HERE) else package
+        if not target.is_relative_to(root):
+            raise ValueError("Checksum manifest must stay within selected private package or shared evaluator")
+        manifest = {"dataset": digest(data), "split": digest(load(package / "splits.json")), "sources": digest(sources),
+                    "root_from_manifest": posixpath.relpath(root.as_posix(), target.parent.as_posix()),
+                    "text_normalization": "CRLF to LF; binary and raw human submissions hashed exactly",
+                    "files": {p.relative_to(root).as_posix(): artifact_sha256(p) for p in sorted(root.rglob("*"))
+                              if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc" and p.name != "checksums.json"}}
+        dump(target, manifest)
+        result = {"status": "SEALED", "checked_files": len(manifest["files"])}
     if args.command == "check-artifacts":
         manifest_path = args.manifest or package / "results/checksums.json"
         manifest_root = manifest_path.resolve().parent.parent
         manifest = load(manifest_path)
+        if manifest.get("root_from_manifest"):
+            manifest_root = (manifest_path.parent / manifest["root_from_manifest"]).resolve()
         if manifest["dataset"] != digest(data):
             raise ValueError("Dataset checksum mismatch")
         for name, expected in manifest["files"].items():
-            path = manifest_root / name
+            path = (manifest_root / name).resolve()
+            if not path.is_relative_to(manifest_root):
+                raise ValueError("Artifact path escapes manifest root")
             if not path.is_file() or artifact_sha256(path) != expected:
                 raise ValueError(f"Artifact checksum mismatch: {name}")
         result = {"status": "VALID", "checked_files": len(manifest["files"])}

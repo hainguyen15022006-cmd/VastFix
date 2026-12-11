@@ -120,3 +120,7 @@ The Docker development server uses Webpack and explicitly permits the loopback d
 The repeatable seed now includes H2-03, the difficult H2-04 negative, and a different-floor plumbing negative TAP-1. A1 and these locations/categories are fictional demo catalogs, not an approved campus inventory.
 
 [Independent evaluation](evaluation/duplicate-detection/independent-evaluation/README.md) uses the CP3 scenario reference dataset reviewed by Công Thành. Full data and test answers are held outside the shared repository. Independent double annotation remains pending. CP1/CP2 regression tools are described in the [evaluation guide](evaluation/duplicate-detection/README.md).
+
+## Checkpoint 4 data and AI evaluation
+
+[CP4 handoff](docs/Checkpoint4_Data_Evaluation.md): 25 scenario clusters / 158 reports, actual pinned E5 and multi-source evaluation, private review workbook and reproducible package. New human review, independent annotations, physical evidence and team integration/QA remain pending. Full test answers stay outside Git.

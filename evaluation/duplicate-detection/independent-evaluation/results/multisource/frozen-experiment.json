@@ -1,0 +1,595 @@
+{
+  "fingerprint": {
+    "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+    "split_sha256": "df3f61d30f002fa64c5f97d14717f36ac95cb3ea56e4ae2a8875cac7ca5e39cc",
+    "input_snapshots_sha256": "819c0664cc648727146286d6a4963af72f0e003982b11a418621889512a9ce45",
+    "events_sha256": "15ecb58fe6642ab20f31961000ae21fa35a61972fdac97199d1473aae52660d1",
+    "ai_commit": "c3e56e8e57e8e258b57f2e695099d51b706f2e66",
+    "source_sha256": {
+      "app/classification.py": "c4972426483305b7bf699ebddab5367a8a9d3d9091fdddc205a28fdd0967aaf4",
+      "app/embedding.py": "5f4d9e9abaa019a961d007bdb3ac2104dcfca8e3a47627a587eb49ad71a85e98",
+      "app/ranking.py": "bd2a9f77decdda1945eea83d90b6ad96828c428a11189261a7aa71b551922918",
+      "app/multisource.py": "cda99f316c1c8a03c9456b28862be50e4b9085a603d1ad9aec3bf235945a3a80",
+      "app/schemas.py": "dd87ca4471c3eac48f858174546588e98f3bdf7565aedfe6601e50683d92d1c9",
+      "evaluate_classifier.py": "26514bcbcb31886a8a08de0aff4ffd3c633156942de0e6065ff7a0dc66ec1d16",
+      "tune_classifier.py": "e7f6c9e07f535e57f93e9812562cdabeee5f0d24d762b7dcc6ed10bae03cb795",
+      "evaluate_multisource.py": "61b753f043a258cd36c06755ce5acb66fb3893510c675d5bdaaeba30a800487f"
+    },
+    "adapter_sha256": {
+      "workflow.py": "3fad374ab8521b344e2625173a9711d8585608b738ff9254c166b2b59a2bc5a5",
+      "run_evaluation.py": "b8c2d9a046c4410e5ad49ca0987aa43ac88f21b6b5cf530051d65bc190fa582e",
+      "snapshot_protocol.py": "ca9dd0af80eda36a800cfa19af0b8a4c348f01278b1de7402540d0eb2f263ec8"
+    },
+    "dev_rows_sha256": "821c8d94f6aca0afe14cff5ae6d0694f82665c33aedef137ed866fc9d2188e77",
+    "prototypes_sha256": "99a4ed0b367920345c12095e0b6106cc64e32ec2db7b7a496fa89b9af42c3e51",
+    "model_manifest_sha256": "94924c9351fda0021afcab57d74ddd1248035073eca67d4282d01392b0e83f13",
+    "cache_size": 2048
+  },
+  "models": {
+    "lexical": {
+      "selected": {
+        "threshold": 0.35,
+        "margin": 0.02
+      },
+      "dev_loco_trials": [
+        {
+          "threshold": 0.35,
+          "margin": 0.02,
+          "macro_f1": 0.8143214509068168,
+          "coverage": 0.9292929292929293
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.04,
+          "macro_f1": 0.7899859943977591,
+          "coverage": 0.8383838383838383
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.08,
+          "macro_f1": 0.7381508205998868,
+          "coverage": 0.7171717171717171
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.12,
+          "macro_f1": 0.6815476190476191,
+          "coverage": 0.6060606060606061
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.02,
+          "macro_f1": 0.6928192474484708,
+          "coverage": 0.6868686868686869
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.04,
+          "macro_f1": 0.6607455329971307,
+          "coverage": 0.6262626262626263
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.08,
+          "macro_f1": 0.6176639621365787,
+          "coverage": 0.5454545454545454
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.12,
+          "macro_f1": 0.5931623931623932,
+          "coverage": 0.47474747474747475
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.02,
+          "macro_f1": 0.2062937062937063,
+          "coverage": 0.1414141414141414
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.04,
+          "macro_f1": 0.2062937062937063,
+          "coverage": 0.1414141414141414
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.08,
+          "macro_f1": 0.2062937062937063,
+          "coverage": 0.1414141414141414
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.12,
+          "macro_f1": 0.19617224880382775,
+          "coverage": 0.12121212121212122
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "model_version": "baseline-v1"
+    },
+    "e5": {
+      "selected": {
+        "threshold": 0.85,
+        "margin": 0.02
+      },
+      "dev_loco_trials": [
+        {
+          "threshold": 0.35,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.35,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.5,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.65,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.75,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.8,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.02,
+          "macro_f1": 0.7433700209643606,
+          "coverage": 0.6565656565656566
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.04,
+          "macro_f1": 0.3892580287929125,
+          "coverage": 0.31313131313131315
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.85,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.02,
+          "macro_f1": 0.5762239678480088,
+          "coverage": 0.46464646464646464
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.04,
+          "macro_f1": 0.3104066985645933,
+          "coverage": 0.25252525252525254
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.08,
+          "macro_f1": 0.016129032258064516,
+          "coverage": 0.010101010101010102
+        },
+        {
+          "threshold": 0.9,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.02,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.04,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.08,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "margin": 0.12,
+          "macro_f1": 0.0,
+          "coverage": 0.0
+        }
+      ],
+      "model_version": "multilingual-e5-small-q8-v1"
+    }
+  },
+  "duplicate_threshold": 0.35,
+  "weights": {
+    "semantic": 0.6,
+    "location": 0.2,
+    "detail": 0.1,
+    "category": 0.05,
+    "recency": 0.05
+  },
+  "recency_half_life_days": 7,
+  "ranking_weights_policy": "Owner weights; not tuned on holdout",
+  "metric_policy": "Macro query recall over all eligible positive Issues; MRR cutoff 5; known top-five precision at .35; uncertainty/missing never negative",
+  "category_policy": {
+    "policy": "Category identity is separate from duplicate/location uncertainty. Score clear category even when equipment identity is uncertain. Preserve inherited CP3 targets; exclude the category-null CP3 light from tuning pending separate human target-policy review.",
+    "excluded_from_supervised_classification": [
+      "b1320350-fd0a-5eea-bdb0-cd78d82cc4da"
+    ],
+    "pending_review": true
+  },
+  "prototype_limit_per_category": 20,
+  "classifier_selection": "Owner threshold/margin grid evaluated with leave-one-cluster-out dev prototypes; best macro-F1 then higher threshold/margin. Final prototypes use all exposed dev only.",
+  "aggregation_selection": "Dev only: highest MRR@5, Recall@3, precision, then single/max/centroid preference. Constant candidates.",
+  "holdout_status": "NEW_CONSTRUCTED_SCENARIOS_PENDING_HUMAN_REVIEW_NOT_INDEPENDENT_REAL_WORLD",
+  "dev_aggregation_results": {
+    "e5_single": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 100,
+      "eligible_positive_queries": 80,
+      "queries_without_eligible_positives": 20,
+      "positive_candidates": 240,
+      "candidate_issues": 2482,
+      "queries_without_candidates": 1,
+      "queries_without_suggestions": 1,
+      "uncertain_candidates": 184,
+      "known_selected": 465,
+      "positive_selected": 240,
+      "uncertain_selected": 20,
+      "queries_with_excluded_semantic_positive": 96,
+      "unassessable_queries": 5,
+      "recall_at_3": 0.87,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "scenario_precision_at_threshold": 0.5161290322580645,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 485
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 100,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 2540,
+        "CLOSED_EFFECTIVE_ISSUE": 564,
+        "FUTURE_CANDIDATE": 4314
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+    },
+    "e5_max": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 100,
+      "eligible_positive_queries": 80,
+      "queries_without_eligible_positives": 20,
+      "positive_candidates": 240,
+      "candidate_issues": 2482,
+      "queries_without_candidates": 1,
+      "queries_without_suggestions": 1,
+      "uncertain_candidates": 184,
+      "known_selected": 465,
+      "positive_selected": 240,
+      "uncertain_selected": 20,
+      "queries_with_excluded_semantic_positive": 96,
+      "unassessable_queries": 5,
+      "recall_at_3": 0.87,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "scenario_precision_at_threshold": 0.5161290322580645,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 485
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 100,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 2540,
+        "CLOSED_EFFECTIVE_ISSUE": 564,
+        "FUTURE_CANDIDATE": 4314
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+    },
+    "e5_centroid": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 100,
+      "eligible_positive_queries": 80,
+      "queries_without_eligible_positives": 20,
+      "positive_candidates": 240,
+      "candidate_issues": 2482,
+      "queries_without_candidates": 1,
+      "queries_without_suggestions": 1,
+      "uncertain_candidates": 184,
+      "known_selected": 465,
+      "positive_selected": 240,
+      "uncertain_selected": 20,
+      "queries_with_excluded_semantic_positive": 96,
+      "unassessable_queries": 5,
+      "recall_at_3": 0.87,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "scenario_precision_at_threshold": 0.5161290322580645,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 485
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 100,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 2540,
+        "CLOSED_EFFECTIVE_ISSUE": 564,
+        "FUTURE_CANDIDATE": 4314
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+    }
+  },
+  "selected_aggregation": "e5_single",
+  "adapter_revisions": [
+    {
+      "sha256": {
+        "workflow.py": "093eb7a342c2726c5a2978d7697f7c91ace08856d0389eacad0cfc4900022369",
+        "run_evaluation.py": "208863636a7183cdccd7e3c57aedb30b5e6482a1c7fd9a00cdd9006586ea0892",
+        "snapshot_protocol.py": "d30733d3e0517108d1779787563b1a5423839aa853a69a20c1d741b4f6623c42"
+      },
+      "reason": "Audit corrections only: UTF-8 CLI output, explicit adapter revision tracking, manifest containment, and reviewed-record origin support; no tuning or candidate/label changes.",
+      "holdout_already_observed": true,
+      "unchanged": "dataset, splits, input snapshots, prototypes, thresholds, margins, ranking weights, aggregation selection"
+    },
+    {
+      "sha256": {
+        "workflow.py": "6f552494fafc5ae61c10b940d1a842f82f7c68896d56ded1487e82480dd5884a",
+        "run_evaluation.py": "afadb7b473c035f617b8f53f54e387dac5603b721b9b1f2115b5c3658d07afa2",
+        "snapshot_protocol.py": "d30733d3e0517108d1779787563b1a5423839aa853a69a20c1d741b4f6623c42"
+      },
+      "reason": "Add reproducible package sealing with exact raw-submission hashes and record final source-registry checksum; no model, dataset, split, query/candidate or threshold changes.",
+      "holdout_already_observed": true,
+      "unchanged": "dataset, splits, input snapshots, prototypes, thresholds, margins, ranking weights, aggregation selection"
+    },
+    {
+      "sha256": {
+        "workflow.py": "6f552494fafc5ae61c10b940d1a842f82f7c68896d56ded1487e82480dd5884a",
+        "run_evaluation.py": "1c5243d7f870a7d79b81f7190ed58e214ec643b075ea5e47c2ebd8c3306a7c94",
+        "snapshot_protocol.py": "1f16aeb885b30cdccb3360efd05b02ae44a623a4e2ac0710e667da4f23c76e56"
+      },
+      "reason": "Exclude SELF_MATCH from excluded-positive diagnostics; add ten separately reported actual-E5 replay probes around merge/reverse/close/reopen/unsuccessful repair boundaries. No changes to holdout samples, candidate requests, reference labels, model or selected configuration.",
+      "holdout_already_observed": true,
+      "unchanged": "dataset, splits, input snapshots, prototypes, thresholds, margins, ranking weights, aggregation selection"
+    },
+    {
+      "sha256": {
+        "workflow.py": "6f552494fafc5ae61c10b940d1a842f82f7c68896d56ded1487e82480dd5884a",
+        "run_evaluation.py": "a86c3a87666b9a15a27d7ac796e0b4cdd76e5d5a752d1bc2108f54e2b0130ffd",
+        "snapshot_protocol.py": "1f16aeb885b30cdccb3360efd05b02ae44a623a4e2ac0710e667da4f23c76e56"
+      },
+      "reason": "Reject an independent-human annotation argument for this frozen scenario-only experiment instead of silently ignoring it; genuine human scoring requires a new labelled evaluation version. Model choices, labels and candidate sets unchanged.",
+      "holdout_already_observed": true,
+      "unchanged": "dataset, splits, input snapshots, prototypes, thresholds, margins, ranking weights, aggregation selection"
+    }
+  ]
+}

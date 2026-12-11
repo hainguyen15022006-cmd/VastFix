@@ -9,8 +9,8 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from workflow import (HERE, Dataset, adjudicate, agreement, annotation_report, artifact_sha256, cluster_pairs, digest,
-                      dump, load, make_split, prepare, validate, validate_annotations,
+from workflow import (aware, HERE, Dataset, adjudicate, agreement, annotation_report, artifact_sha256, cluster_pairs, digest,
+                      dump, load, make_split, prepare, reference_relation, validate, validate_annotations,
                       validate_assignments, validate_split, verification_update, mentioned_floors, natural_text, require_private)
 from run_evaluation import (classification_metrics, classification_rows, duplicate_cases,
                             duplicate_evaluation, eligible, runtime)
@@ -348,11 +348,13 @@ def test_public_results_and_dev_exports_do_not_contain_private_answers():
         return set()
     assert not keys(load(HERE / "results/metrics.json")) & {"details", "query_id", "candidate_ids", "reference_relations", "description_id"}
     dev = load(HERE / "dev/classification.json")
-    assert len(dev) == 50 and all(r["split"] == "dev" for r in dev)
+    # CP4 legitimately moves all previously exposed CP3 data into development.
+    assert len(dev) >= 50 and all(r["split"] == "dev" for r in dev)
     if os.environ.get("VASTFIX_EVAL_DATA"):
         private = load(os.environ["VASTFIX_EVAL_DATA"])
         split = make_split(private)
-        assert {r["description_id"] for r in dev} == set(split["descriptions"]["dev"])
+        excluded = set((private.get("classification_policy") or {}).get("excluded_from_supervised_classification", []))
+        assert {r["description_id"] for r in dev} == set(split["descriptions"]["dev"]) - excluded
         assert not {r["description_id"] for r in dev} & set(split["descriptions"]["test"])
         public_text = (HERE / "README.md").read_text(encoding="utf-8")
         handoff = HERE.parents[2] / "docs/Checkpoint3_Data_Evaluation.md"
@@ -395,3 +397,228 @@ def test_independent_annotation_requires_real_blindness_confirmation(data):
     rows[0]["blindness_confirmation"] = ""
     with pytest.raises(ValueError, match="no-reference-access"):
         validate_annotations(data, mapping, rows)
+
+
+# CP4 regression data are software fixtures, never private holdout examples.
+@pytest.fixture
+def cp4(data):
+    from workflow import uid
+    data["evaluation_phase"] = "CP4"
+    data["dataset_version"] = "unit-cp4"
+    data["annotation_type"] = "SCENARIO_REFERENCE_NOT_HUMAN"
+    data["simulation_notice"] = "Scenario software test; no actual observation"
+    for i,c in enumerate(data["clusters"]):
+        c.update(exposure="PREVIOUSLY_EXPOSED_DEV_ONLY" if i<12 else "NEW_SCENARIO",review_origin="CP4_PENDING",human_status="PENDING_HUMAN_REVIEW")
+    for d in data["descriptions"]:
+        d.update(review_origin="CP4_PENDING",human_status="PENDING_HUMAN_REVIEW",description_id=uid("fixture/"+d["description_id"]))
+        d["object_detail"]="Asset floor "+d["floor"]
+        if d["cluster_id"]:
+            # Exercise queries on both sides of merge/reverse boundaries.
+            number = int(d["simulated_created_at"][14:16])
+            d["simulated_created_at"] = d["simulated_created_at"][:14] + f"{number * 10:02d}" + d["simulated_created_at"][16:]
+    data["reference_pairs"]=[]
+    return data
+
+
+def test_cp4_all_previously_exposed_data_dev_and_new_holdout(cp4):
+    split=make_split(cp4)
+    assert len(split["clusters"]["dev"])==12 and len(split["clusters"]["test"])==4
+    assert split["seed"]==4012026 and split==make_split(cp4)
+    validate(cp4,load(HERE/"sources.json"))
+
+
+def test_cp4_corrected_metadata_guards(cp4):
+    cp4["descriptions"][0]["object_detail"]="Unit lamp floor 2"
+    with pytest.raises(ValueError,match="Object detail floor"):
+        validate(cp4,load(HERE/"sources.json"))
+    cp4["descriptions"][0]["object_detail"]="Unit lamp floor 4"
+    cp4["simulation_notice"]="No physical observation or human review is claimed."
+    with pytest.raises(ValueError,match="Outdated"):
+        validate(cp4,load(HERE/"sources.json"))
+
+
+def test_cp4_does_not_forge_review_or_provenance(cp4):
+    cp4["clusters"][-1]["human_status"]="ACCEPT_AS_REALISTIC_SCENARIO"
+    with pytest.raises(ValueError,match="actual human review"):
+        validate(cp4,load(HERE/"sources.json"))
+
+
+@pytest.mark.parametrize("field",["asset_id","episode_id"])
+def test_cp4_equipment_and_recurrence_stay_in_one_split(cp4,field):
+    cp4["clusters"][-1][field]=cp4["clusters"][0][field]
+    with pytest.raises(ValueError,match="Related equipment"):
+        make_split(cp4)
+
+
+def cp4_events(cp4):
+    from workflow import uid
+    ids=make_split(cp4)["descriptions"]["test"]
+    rows=[r for r in cp4["descriptions"] if r["description_id"] in ids and r["cluster_id"]]
+    a=rows[0];b=next(r for r in rows if r["cluster_id"]==a["cluster_id"] and r["description_id"]!=a["description_id"])
+    return {"events":[dict(event_id=uid("unit-merge"),kind="MERGE",source=b["description_id"],target=a["description_id"],at="2026-12-04T01:10:00Z",reversed_at="2026-12-04T01:20:00Z",evidence_type="SCENARIO")],"trial_merges":[]}
+
+
+def test_snapshot_self_future_and_scope_exclusions(cp4):
+    from snapshot_protocol import snapshot_cases
+    cases=snapshot_cases(cp4,make_split(cp4),{"events":[]})
+    for case in cases:
+        ids={c["report_id"] for c in case["request"]["candidates"]}
+        assert case["query_id"] not in ids
+        assert all(aware(c["created_at"])<=aware(case["request"]["query_time"]) for c in case["request"]["candidates"])
+        assert any(r["reason"]=="SELF_MATCH" for r in case["excluded"])
+    assert any(r["reason"]=="FUTURE_CANDIDATE" for c in cases for r in c["excluded"])
+
+
+def test_snapshot_merge_reverse_preserves_text_and_mapping(cp4):
+    from snapshot_protocol import snapshot_cases
+    from workflow import uid
+    before=deepcopy(cp4)
+    events=cp4_events(cp4);edge=events["events"][0]
+    cases=snapshot_cases(cp4,make_split(cp4),events)
+    active=[c for c in cases if edge["event_id"] in c["active_merge_ids"] and edge["source"] in c["source_mapping"]]
+    after=[c for c in cases if aware(c["request"]["query_time"])>=aware(edge["reversed_at"]) and edge["source"] in c["source_mapping"]]
+    assert active and after
+    assert all(c["source_mapping"][edge["source"]]["effective_issue_id"]==uid("effective-issue/"+edge["target"]) for c in active)
+    assert all(c["source_mapping"][edge["source"]]["effective_issue_id"]==uid("effective-issue/"+edge["source"]) for c in after)
+    assert cp4==before
+
+
+def test_snapshot_closed_semantic_match_is_excluded_not_negative(cp4):
+    from snapshot_protocol import snapshot_cases
+    events=cp4_events(cp4);edge=events["events"][0]
+    events["events"]=[dict(event_id="unit-close",kind="STATUS",report=edge["target"],status="CLOSED",at="2026-12-04T01:10:00Z",evidence_type="SCENARIO")]
+    cases=snapshot_cases(cp4,make_split(cp4),events)
+    closed=[r for c in cases for r in c["excluded"] if r["reason"]=="CLOSED_EFFECTIVE_ISSUE"]
+    assert any(r["semantic_relation"]=="DUPLICATE" for r in closed)
+    assert all(r["report_id"] not in {x["report_id"] for x in c["request"]["candidates"]} for c in cases for r in c["excluded"])
+
+
+def test_snapshot_reopen_restores_same_episode(cp4):
+    from snapshot_protocol import snapshot_cases
+    edge=cp4_events(cp4)["events"][0]
+    events={"events":[dict(event_id="close",kind="STATUS",report=edge["target"],status="CLOSED",at="2026-12-04T01:10:00Z",evidence_type="SCENARIO"),dict(event_id="reopen",kind="STATUS",report=edge["target"],status="TRIAGED",at="2026-12-04T01:20:00Z",evidence_type="SCENARIO")]}
+    cases=snapshot_cases(cp4,make_split(cp4),events)
+    assert any(aware(c["request"]["query_time"])>=aware("2026-12-04T01:20:00Z") and edge["target"] in c["source_mapping"] for c in cases)
+
+
+@pytest.mark.parametrize("mutation,match",[
+    (lambda e:e["events"][0].update(target=e["events"][0]["source"]),"Self merge"),
+    (lambda e:e["events"][0].update(at="2020-01-01T00:00:00Z"),"predates"),
+    (lambda e:e["events"][0].update(reversed_at="2026-12-04T01:00:00Z"),"Reverse"),
+])
+def test_invalid_event_snapshots_rejected(cp4,mutation,match):
+    from snapshot_protocol import validate_events
+    events=cp4_events(cp4);mutation(events)
+    with pytest.raises(ValueError,match=match): validate_events(cp4,make_split(cp4),events)
+
+
+def test_cp4_metric_denominators_and_uncertain(cp4,monkeypatch):
+    import snapshot_protocol as protocol
+    case={"query_id":"unit", "eligible_positive_issue_ids":["a","b"],"relations":{"a":"DUPLICATE","b":"DUPLICATE","c":"NON_DUPLICATE","d":"UNCERTAIN"},"request":{"candidates":[]},"excluded":[],"snapshot_sha256":"unit"}
+    monkeypatch.setattr(protocol,"ranking_scores",lambda *args:(["c","a","d","b"],dict(a=.7,b=.6,c=.8,d=.65)))
+    result=protocol.evaluate_snapshots([case],"unit",None,{})
+    assert result["recall_at_3"]==.5 and result["recall_at_5"]==1 and result["mrr_at_5"]==.5
+    assert result["scenario_precision_at_threshold"]==pytest.approx(2/3) and result["uncertain_selected"]==1
+    assert result["human_precision"] is None
+    case["eligible_positive_issue_ids"]=[];case["relations"]={}
+    monkeypatch.setattr(protocol,"ranking_scores",lambda *args:([],{}))
+    result=protocol.evaluate_snapshots([case],"unit",None,{})
+    assert result["unassessable_queries"]==1 and result["recall_at_5"] is None
+
+
+def test_incorrect_merge_rate_counts_only_confirmed_incorrect_reversals():
+    from snapshot_protocol import incorrect_merge_rate
+    base=dict(merged_at="2026-12-01T00:00:00Z",reversed_at="2026-12-02T00:00:00Z",reversal_reason="unit reason")
+    rows=[dict(base,merge_id="one",confirmed_incorrect=True,confirmed_by="UNIT_REVIEWER",confirmation_evidence="software fixture only"),dict(base,merge_id="two",confirmed_incorrect=False),dict(merge_id="three",merged_at=base["merged_at"],confirmed_incorrect=False)]
+    assert incorrect_merge_rate(rows)["incorrect_merge_rate"]==pytest.approx(1/3)
+    assert incorrect_merge_rate([])["incorrect_merge_rate"] is None
+    with pytest.raises(ValueError,match="confirmation"):
+        incorrect_merge_rate([dict(base,merge_id="unverified",confirmed_incorrect=True)])
+    with pytest.raises(ValueError,match="Duplicate"):
+        incorrect_merge_rate(rows+rows)
+
+
+def test_cp4_public_aggregate_has_no_holdout_answers():
+    path=HERE/"results/multisource/metrics.json"
+    if not path.exists(): pytest.skip("Run CP4 evaluator to publish aggregate")
+    def keys(v):
+        if isinstance(v,dict): return set(v)|set().union(*(keys(x) for x in v.values()))
+        if isinstance(v,list): return set().union(*(keys(x) for x in v)) if v else set()
+        return set()
+    assert not keys(load(path)) & {"query_id","description_id","relations","details","eligible_positive_issue_ids","candidate_issue_ids"}
+
+
+
+def test_cp4_real_owner_multisource_interface_and_top_five(cp4):
+    source=os.environ.get("VASTFIX_AI_SOURCE")
+    if not source: pytest.skip("Set VASTFIX_AI_SOURCE to the pinned owner checkout for interface integration")
+    if os.environ.get("VASTFIX_OWNER_TEST_CHILD") != "1":
+        # Legacy CP1 tests import the main branch's older `app` package. Use an
+        # isolated interpreter, matching the evaluator CLI, for the pinned API.
+        code = "import json,sys; sys.path.insert(0,sys.argv[1]); from test_independent import test_cp4_real_owner_multisource_interface_and_top_five as check; check(json.load(sys.stdin))"
+        subprocess.run([sys.executable, "-B", "-c", code, str(HERE)], input=json.dumps(cp4),
+                       text=True, check=True, env={**os.environ, "VASTFIX_OWNER_TEST_CHILD":"1"})
+        return
+    from snapshot_protocol import snapshot_cases, ranking_scores
+    api=runtime(source)
+    case=max(snapshot_cases(cp4,make_split(cp4),{"events":[]}),key=lambda c:len(c["request"]["candidates"]))
+    assert len(case["request"]["candidates"])>5
+    sources=case["request"]["candidates"]
+    sources[1]["issue_id"]=sources[0]["issue_id"]
+    case["relations"]={c["issue_id"]:"UNCERTAIN" for c in sources}
+    class Scorer:
+        reason_threshold=.8
+        def similarities(self,q,texts): return [.81 if "asset" in t else .7 for t in texts]
+        def centroid_similarities(self,q,groups): return [.81 for g in groups]
+    for method in ("e5_max","e5_single","e5_centroid","semantic","semantic_location","semantic_time","without_location","without_time"):
+        order,scores=ranking_scores(case,method,Scorer(),api)
+        assert len(order)==5 and len(set(order))==5
+        assert set(order)<=case["relations"].keys() and all(0<=scores[k]<=1 for k in order)
+
+
+def test_cp4_annotation_assignments_and_pending_review_can_be_imported(cp4,tmp_path):
+    prepare(cp4,tmp_path)
+    status=annotation_report(cp4,tmp_path)
+    assert status["annotation_type"]=="PENDING_INDEPENDENT_ANNOTATION"
+    assert status["human_agreement"]["status"]=="NOT_RUN"
+    target=cp4["descriptions"][-1]
+    revised=verification_update(cp4,[dict(item_id=target["description_id"],human_status="ACCEPT_AS_REALISTIC_SCENARIO")],"UNIT_COORDINATOR","2026-12-11","unit-cp4-reviewed")
+    item=next(r for r in revised["descriptions"] if r["description_id"]==target["description_id"])
+    assert item["review_origin"]=="CP4_REVIEWED" and target["human_status"]=="PENDING_HUMAN_REVIEW"
+    validate(revised,load(HERE/"sources.json"))
+
+
+def test_cp4_classification_uncertainty_is_separate_from_identity(cp4):
+    target=next(r for r in cp4["descriptions"] if r["cluster_id"] is None)
+    target.update(category_code="ELECTRICAL")
+    assert reference_relation(target,cp4["descriptions"][0])=="UNCERTAIN"
+    rows=classification_rows(cp4,make_split(cp4),target["fixed_split"])
+    assert next(r for r in rows if r["description_id"]==target["description_id"])["expected_category"]=="ELECTRICAL"
+    metrics=classification_metrics(["ELECTRICAL"],[None],["ELECTRICAL","CIVIL","HVAC","PLUMBING"])
+    assert metrics["accuracy"]==0 and metrics["abstention_rate"]==1 and metrics["per_category"]["ELECTRICAL"]["recall"]==0
+
+
+
+def test_cp4_checksum_normalization_preserves_raw_human_bytes(tmp_path):
+    from hashlib import sha256
+    normal=tmp_path/"normal.csv";normal.write_bytes(b"field\r\nvalue\r\n")
+    raw=tmp_path/"raw/submission.csv";raw.parent.mkdir();raw.write_bytes(normal.read_bytes())
+    assert artifact_sha256(normal)==sha256(b"field\nvalue\n").hexdigest()
+    assert artifact_sha256(raw)==sha256(raw.read_bytes()).hexdigest()
+
+
+def test_cp4_does_not_silently_ignore_human_label_argument():
+    from types import SimpleNamespace
+    from run_evaluation import run_multisource
+    with pytest.raises(ValueError, match="new labelled evaluation version"):
+        run_multisource(SimpleNamespace(annotation_report=Path("unit-submission.json")), {}, {}, {}, Path("unit"))
+
+
+def test_cp4_seal_and_tamper_detection(cp4,tmp_path):
+    data_path=tmp_path/"dataset.json";dump(data_path,cp4)
+    prepare(cp4,tmp_path)
+    for command in ("seal","check-artifacts"):
+        subprocess.run([sys.executable,"-B",str(HERE/"workflow.py"),command,"--data",str(data_path)],capture_output=True,check=True)
+    (tmp_path/"annotations/reviewer-A21-1.csv").write_text("tampered",encoding="utf8")
+    result=subprocess.run([sys.executable,"-B",str(HERE/"workflow.py"),"check-artifacts","--data",str(data_path)],capture_output=True,text=True)
+    assert result.returncode!=0 and "checksum mismatch" in result.stderr
