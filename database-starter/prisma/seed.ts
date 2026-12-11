@@ -39,12 +39,18 @@ async function main() {
     await tx.area.upsert({ where: { id: ids.restroom }, update: {}, create: {
       id: ids.restroom, floorId: ids.groundFloor, code: "RESTROOM", nameVi: "Nhà vệ sinh", nameEn: "Restroom",
     } });
-    // Only the demo category, not an approved full list of official categories.
+    // Four provisional demo categories, aligned with the CP3 evaluation codes.
     await tx.category.upsert({ where: { id: ids.category }, update: {}, create: {
       id: ids.category, code: "ELECTRICAL", nameVi: "Điện", nameEn: "Electrical",
     } });
     await tx.category.upsert({ where: { id: ids.plumbing }, update: {}, create: {
       id: ids.plumbing, code: "PLUMBING", nameVi: "Cấp thoát nước", nameEn: "Plumbing",
+    } });
+    await tx.category.upsert({ where: { code: "HVAC" }, update: {}, create: {
+      id: "40000000-0000-4000-8000-000000000003", code: "HVAC", nameVi: "Điều hòa / thông gió", nameEn: "HVAC",
+    } });
+    await tx.category.upsert({ where: { code: "CIVIL" }, update: {}, create: {
+      id: "40000000-0000-4000-8000-000000000004", code: "CIVIL", nameVi: "Cơ sở vật chất", nameEn: "Facilities / civil",
     } });
     const reports = [
       { id: "55555555-5555-4555-8555-555555555555", issueId: "66666666-6666-4666-8666-666666666666", eventId: "90000000-0000-4000-8000-000000000001", device: "H2-03", description: "Bóng đèn H2-03 ở hành lang giữa tầng 2 bị tắt" },
@@ -70,7 +76,7 @@ async function main() {
       } });
     }
   });
-  console.log("Seed xong: 3 user demo, A1 minh họa, 2 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).");
+  console.log("Seed xong: 3 user demo, A1 minh họa, 4 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).");
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; })

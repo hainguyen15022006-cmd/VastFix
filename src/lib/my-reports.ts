@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { ApiError, uuid } from "./api";
 import { getDb } from "./db";
 import { locationLabel, pageSize, queueFilters } from "./workflow/queries";
+import { closureEligibility, resolveIssueGroup } from "./cp3/participants";
 import type { Prisma } from "../../database-starter/generated/prisma/client";
 
 const issueSelect = { id: true, status: true, dueAt: true, reviewRequired: true,
@@ -51,7 +52,10 @@ export async function myReport(id: string, userId: string, locale: "vi" | "en") 
     if (!report) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy báo cáo");
     const item = project(report, locale);
     const issueId = report.issue!.outgoingMerges[0]?.target.id ?? report.issue!.id;
+    const group = await resolveIssueGroup(tx, report.issue!.id);
+    const closure = group ? await closureEligibility(tx, group, userId) : { closeEventId: null, eligible: false, hasFeedback: false };
     item.evidencePhotos = await tx.photo.findMany({ where: { issueId, purpose: "WORK_EVIDENCE", storedAt: { not: null }, submissionEventId: { not: null } }, select: { id: true } });
-    return item;
+    return { ...item, issueId: report.issue!.id, effectiveIssueId: issueId,
+      closeEventId: closure.eligible ? closure.closeEventId : null, canGiveFeedback: closure.eligible && !closure.hasFeedback, hasFeedback: closure.hasFeedback };
   }, { isolationLevel: "RepeatableRead" });
 }

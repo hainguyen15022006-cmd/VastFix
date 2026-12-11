@@ -54,6 +54,10 @@ model User {
   roleChanges UserRoleEvent[] @relation("RoleSubject")
   roleActions UserRoleEvent[] @relation("RoleActor")
   ownedPhotos Photo[]
+  issueFollows IssueFollow[]
+  closureParticipants ClosureParticipant[]
+  feedbackReviews OutcomeFeedback[] @relation("FeedbackReviewer")
+  notifications Notification[]
 }
 
 model Session {
@@ -200,6 +204,10 @@ model Issue {
   recurrenceOfIssueId String?     @db.Uuid
   createdAt           DateTime    @default(now()) @db.Timestamptz(3)
   closedAt            DateTime?   @db.Timestamptz(3)
+  currentCloseEventId String? @unique @db.Uuid
+  currentCloseEvent IssueEvent? @relation("CurrentClosure", fields: [currentCloseEventId], references: [id], onDelete: Restrict)
+  follows IssueFollow[]
+  notifications Notification[]
   originReport        Report      @relation(fields: [originReportId], references: [id], onDelete: Restrict)
   confirmedCategory   Category?   @relation(fields: [confirmedCategoryId], references: [id], onDelete: Restrict)
   assignee            User?       @relation("Assignee", fields: [assigneeId], references: [id], onDelete: Restrict)
@@ -224,6 +232,9 @@ model IssueEvent {
   actor       User     @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
 
   evidencePhotos Photo[]
+  currentClosureOf Issue? @relation("CurrentClosure")
+  closureParticipants ClosureParticipant[]
+  notifications Notification[]
 
   @@index([issueId, occurredAt])
 }
@@ -272,4 +283,82 @@ model Photo {
   @@index([issueId])
   @@index([reportId])
   @@index([submissionEventId])
+}
+
+// A follow stays attached to its original Issue. Resolve active merges at read time.
+model IssueFollow {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  issueId String @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  issue Issue @relation(fields: [issueId], references: [id], onDelete: Restrict)
+  @@unique([userId, issueId])
+  @@index([userId, createdAt, id])
+  @@index([issueId])
+}
+
+// Immutable snapshot of eligible reporters/followers at this specific closure.
+// anchorIssueIds comes from server-side group membership at close, never input.
+model ClosureParticipant {
+  closeEventId String @db.Uuid
+  userId String @db.Uuid
+  anchorIssueIds String[] @db.Uuid
+  closeEvent IssueEvent @relation(fields: [closeEventId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  feedback OutcomeFeedback?
+  @@id([closeEventId, userId])
+  @@index([userId])
+}
+
+enum FeedbackOutcome {
+  SATISFIED
+  UNSATISFACTORY
+}
+
+model OutcomeFeedback {
+  id String @id @default(uuid()) @db.Uuid
+  closeEventId String @db.Uuid
+  userId String @db.Uuid
+  outcome FeedbackOutcome
+  note String? @db.Text
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  reviewedAt DateTime? @db.Timestamptz(3)
+  reviewedByUserId String? @db.Uuid
+  reviewNote String? @db.Text
+  participant ClosureParticipant @relation(fields: [closeEventId, userId], references: [closeEventId, userId], onDelete: Restrict)
+  reviewer User? @relation("FeedbackReviewer", fields: [reviewedByUserId], references: [id], onDelete: Restrict)
+  notifications Notification[]
+  @@unique([closeEventId, userId])
+  @@index([reviewedAt, createdAt])
+  @@index([userId, createdAt])
+}
+
+enum NotificationType {
+  ISSUE_ASSIGNED
+  ISSUE_STATUS_CHANGED
+  OUTCOME_FEEDBACK_UNSATISFACTORY
+}
+
+// One event OR one feedback is the origin of a notification. Never store photos
+// or private notes in payload. Feedback/read/follow do not create IssueEvents.
+model Notification {
+  id String @id @default(uuid()) @db.Uuid
+  recipientUserId String @db.Uuid
+  issueId String @db.Uuid
+  type NotificationType
+  issueEventId String? @db.Uuid
+  feedbackId String? @db.Uuid
+  payload Json
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  readAt DateTime? @db.Timestamptz(3)
+  recipient User @relation(fields: [recipientUserId], references: [id], onDelete: Restrict)
+  issue Issue @relation(fields: [issueId], references: [id], onDelete: Restrict)
+  issueEvent IssueEvent? @relation(fields: [issueEventId], references: [id], onDelete: Restrict)
+  feedback OutcomeFeedback? @relation(fields: [feedbackId], references: [id], onDelete: Restrict)
+  @@unique([recipientUserId, issueEventId, type])
+  @@unique([recipientUserId, feedbackId, type])
+  @@index([recipientUserId, createdAt, id])
+  @@index([recipientUserId, readAt])
+  @@index([issueId])
 }

@@ -35,6 +35,7 @@
     "auth:grant-staff": "tsx scripts/grant-staff.ts",
     "photos:cleanup": "tsx scripts/cleanup-photo-drafts.ts",
     "test:cp2": "node scripts/check-cp2-integrated.mjs",
+    "test:cp3-foundation": "node scripts/check-cp3-foundation.mjs",
     "test:workflow": "node scripts/check-workflow-api.mjs",
     "test:ai-integration": "node ai-service/tests/integration/check-cp2-ai.mjs",
     "test:smtp": "node --import tsx --test tests/smtp-config.test.ts",
