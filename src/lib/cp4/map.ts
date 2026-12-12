@@ -2,7 +2,8 @@ import "server-only";
 import { ApiError } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { issueStatuses } from "@/lib/manager-issues";
-import { locationLabel } from "@/lib/workflow/queries";
+import { locationLabel, pageSize } from "@/lib/workflow/queries";
+import { workflowTimestamp } from "@/lib/workflow/inputs";
 import { issueFollowToken } from "@/lib/cp3/follow-token";
 import { Prisma, type Role, type IssueStatus } from "../../../database-starter/generated/prisma/client";
 import { bad,id } from "./validation";
@@ -38,7 +39,7 @@ function bbox(raw:string|null){
   return {south,west,north,east};
 }
 function optionalId(p:URLSearchParams,key:string){const raw=p.get(key);return raw===null?undefined:id(raw);}
-export async function mapFilters(tx:Prisma.TransactionClient,actor:Actor,p:URLSearchParams){
+export async function mapFilters(tx:Prisma.TransactionClient,actor:Actor,p:URLSearchParams,defaultStatus?:IssueStatus){
   const rawScope=p.get("scope")??(actor.role==="REPORTER"?"related":"work");
   if(rawScope!=="work"&&rawScope!=="related"&&rawScope!=="nearby")bad("scope không hợp lệ");const scope=rawScope;
   const buildingId=optionalId(p,"buildingId"),floorId=optionalId(p,"floorId"),areaId=optionalId(p,"areaId");
@@ -56,7 +57,7 @@ export async function mapFilters(tx:Prisma.TransactionClient,actor:Actor,p:URLSe
   if(bounds){const box={latitude:{gte:bounds.south,lte:bounds.north},longitude:{gte:bounds.west,lte:bounds.east}};
     report.OR=[{locationKind:"OUTDOOR",...box},{locationKind:"INDOOR",area:{floor:{building:box}}}];}
   const where:Prisma.IssueWhereInput={AND:[effectiveIssueScope(actor,scope,report),{originReport:report}]};const clauses=where.AND as Prisma.IssueWhereInput[];
-  const status=p.get("status");if(status!==null&&status!=="all"){if(!issueStatuses.includes(status as IssueStatus))bad("status không hợp lệ");clauses.push({status:status as IssueStatus});}
+  const status=p.get("status")??defaultStatus??null;if(status!==null&&status!=="all"){if(!issueStatuses.includes(status as IssueStatus))bad("status không hợp lệ");clauses.push({status:status as IssueStatus});}
   const priority=p.get("priority");if(priority!==null){if(priority!=="P0"&&priority!=="P1"&&priority!=="P2")bad("priority không hợp lệ");clauses.push({priority});}
   const category=p.get("categoryCode");if(category!==null){if(!category.trim()||category.length>100)bad("categoryCode không hợp lệ");clauses.push({OR:[{confirmedCategory:{code:category}},{confirmedCategoryId:null,originReport:{proposedCategory:{code:category}}}]});}
   const from=timestamp(p.get("from")),to=timestamp(p.get("to"));if(from&&to&&from>=to)bad("Khoảng thời gian không hợp lệ");if(from||to)clauses.push({createdAt:{gte:from,lt:to}});
@@ -67,20 +68,34 @@ export async function mapFilters(tx:Prisma.TransactionClient,actor:Actor,p:URLSe
     const matches=await tx.$queryRaw<{id:string}[]>`SELECT id FROM "Report" WHERE strpos(lower(unaccent(concat_ws(' ', description, "locationDetail", "locationSnapshot"->>'buildingCode', "locationSnapshot"->>'buildingNameVi', "locationSnapshot"->>'buildingNameEn', "locationSnapshot"->>'floorNameVi', "locationSnapshot"->>'floorNameEn', "locationSnapshot"->>'areaNameVi', "locationSnapshot"->>'areaNameEn'))), lower(unaccent(${q}))) > 0`;
     clauses.push({originReportId:{in:matches.map(x=>x.id)}});
   }
-  return {scope,where};
+  const overdueOnly = p.get("overdue");
+  if (overdueOnly !== null && overdueOnly !== "true") bad("Bộ lọc overdue không hợp lệ");
+  const rawAsOf = p.get("asOf");
+  const asOf = rawAsOf === null ? new Date() : workflowTimestamp(rawAsOf, "asOf");
+  const overdue = { status: { not: "CLOSED" }, dueAt: { lt: asOf } } satisfies Prisma.IssueWhereInput;
+  if (overdueOnly) clauses.push(overdue);
+  return { scope, where, asOf, overdue };
 }
 const select={id:true,status:true,priority:true,dueAt:true,createdAt:true,closedAt:true,reviewRequired:true,
   confirmedCategory:{select:{code:true}},originReport:{select:{description:true,locationKind:true,locationDetail:true,locationSnapshot:true,latitude:true,longitude:true,
     proposedCategory:{select:{code:true}},area:{select:{id:true,floor:{select:{id:true,building:{select:{id:true,code:true,latitude:true,longitude:true}}}}}}}}} satisfies Prisma.IssueSelect;
+export async function issuePageWhere(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, query: URLSearchParams) {
+  const cursor = optionalId(query, "cursor");
+  if (!cursor) return where;
+  const pivot = await tx.issue.findFirst({ where: { AND: [where, { id: cursor }] }, select: { id: true, createdAt: true } });
+  if (!pivot) bad("Con trỏ không hợp lệ trong bộ lọc hiện tại");
+  return { AND: [where, { OR: [
+    { createdAt: { lt: pivot.createdAt } },
+    { createdAt: pivot.createdAt, id: { lt: pivot.id } },
+  ] }] } satisfies Prisma.IssueWhereInput;
+}
+
 export async function issueMap(actor:Actor,p:URLSearchParams,locale:"vi"|"en"){
-  const cursor=optionalId(p,"cursor");
   return getDb().$transaction(async tx=>{
-    const {scope,where}=await mapFilters(tx,actor,p);
-    const pivot=cursor?await tx.issue.findFirst({where:{AND:[where,{id:cursor}]},select:{id:true,createdAt:true}}):null;
-    if(cursor&&!pivot)bad("Con trỏ không hợp lệ trong bộ lọc hiện tại");
-    const pageWhere:Prisma.IssueWhereInput=pivot?{AND:[where,{OR:[{createdAt:{lt:pivot.createdAt}},{createdAt:pivot.createdAt,id:{lt:pivot.id}}]}]}:where;
+    const {scope,where,asOf}=await mapFilters(tx,actor,p);
+    const pageWhere=await issuePageWhere(tx,where,p);
     const [rows,total,areas,outdoorCount,unpinnedCount]=await Promise.all([
-      tx.issue.findMany({where:pageWhere,select,orderBy:[{createdAt:"desc"},{id:"desc"}],take:26}),tx.issue.count({where}),
+      tx.issue.findMany({where:pageWhere,select,orderBy:[{createdAt:"desc"},{id:"desc"}],take:pageSize+1}),tx.issue.count({where}),
       tx.report.groupBy({by:["areaId"],where:{locationKind:"INDOOR",issue:{is:where}},_count:{_all:true}}),
       tx.report.count({where:{locationKind:"OUTDOOR",issue:{is:where}}}),
       tx.report.count({where:{locationKind:"OUTDOOR",OR:[{latitude:null},{longitude:null}],issue:{is:where}}}),
@@ -92,13 +107,13 @@ export async function issueMap(actor:Actor,p:URLSearchParams,locale:"vi"|"en"){
       const g=groups.get(b.id)??{buildingId:b.id,code:b.code,name:b[name],latitude:b.latitude,longitude:b.longitude,count:0,floors:[]};
       g.count+=item._count._all;const f=g.floors.find(f=>f.floorId===floor.id);if(f)f.count+=item._count._all;else g.floors.push({floorId:floor.id,name:floor[name],count:item._count._all});groups.set(b.id,g);}
     const follows=new Set((await tx.issueFollow.findMany({where:{userId:actor.id,issueId:{in:rows.map(r=>r.id)}},select:{issueId:true}})).map(f=>f.issueId));
-    const items=rows.slice(0,25).map(row=>{const r=row.originReport,b=r.area?.floor.building;
+    const items=rows.slice(0,pageSize).map(row=>{const r=row.originReport,b=r.area?.floor.building;
       return {issueId:row.id,status:row.status,priority:row.priority,categoryCode:row.confirmedCategory?.code??r.proposedCategory?.code??null,summary:r.description,
         locationLabel:locationLabel(r,locale),kind:r.locationKind,buildingId:b?.id??null,floorId:r.area?.floor.id??null,areaId:r.area?.id??null,
         latitude:r.locationKind==="INDOOR"?b?.latitude??null:r.latitude,longitude:r.locationKind==="INDOOR"?b?.longitude??null:r.longitude,
         coordinateKind:r.locationKind==="INDOOR"?(b?.latitude!=null?"BUILDING":"NONE"):(r.latitude!=null?"OUTDOOR_PIN":"NONE"),
         createdAt:row.createdAt,dueAt:row.dueAt,closedAt:row.closedAt,reviewRequired:row.reviewRequired,following:follows.has(row.id),
         ...(scope==="nearby"?{followToken:issueFollowToken(actor.id,row.id)}:{})};});
-    return {scope,items,total,nextCursor:rows.length>25?rows[24].id:null,buildings:[...groups.values()].sort((a,b)=>a.code.localeCompare(b.code)),outdoorCount,unpinnedCount,asOf:new Date()};
+    return {scope,items,total,nextCursor:rows.length>pageSize?items.at(-1)!.issueId:null,buildings:[...groups.values()].sort((a,b)=>a.code.localeCompare(b.code)),outdoorCount,unpinnedCount,asOf};
   },{isolationLevel:"RepeatableRead"});
 }

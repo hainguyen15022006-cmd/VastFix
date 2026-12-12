@@ -167,7 +167,50 @@ try {
   await call("outsider",`issues/${target}/summary`,undefined,404);assert.equal((await summary("manager",target)).canGiveFeedback,false);
   await call("outsider",path(target),{},404);await call("owner",path(target),{},409);
   pass("real workflow close snapshots deduplicated reporters/followers, no staff/manager entitlement by role");
-  // Schema constraints using synthetic direct writes (not claimed feedback endpoints).
+  const noticesPath = "my/notifications";
+  await call(null, noticesPath, undefined, 401);
+  const staffNotices = await call("staff", noticesPath);
+  const assignment = staffNotices.items.find(item => item.issueId === target && item.type === "ISSUE_ASSIGNED");
+  assert.ok(assignment);
+  assert.equal(assignment.readAt, null);
+  assert.equal((await call("outsider", noticesPath)).unreadCount, 0);
+  const readPath = noticesPath + "/" + assignment.id + "/read";
+  await call("owner", readPath, undefined, 404, "PATCH");
+  await call("staff", readPath, undefined, 403, "PATCH", "https://other.invalid");
+  const read = await call("staff", readPath, undefined, 200, "PATCH");
+  assert.ok(read.readAt);
+  assert.equal((await call("staff", readPath, undefined, 200, "PATCH")).readAt, read.readAt);
+  assert.equal((await call("staff", noticesPath)).unreadCount, staffNotices.unreadCount - 1);
+
+  const feedbackPath = "issues/" + target + "/outcome-feedback";
+  const managerFeedback = "manager/outcome-feedback";
+  const closureVersion = await version(target);
+  const answer = { closeEventId: closure, outcome: "UNSATISFACTORY", note: "Vẫn chập chờn" };
+  await call("outsider", feedbackPath, answer, 404);
+  await call("owner", feedbackPath, { ...answer, note: " " }, 400);
+  await call("owner", feedbackPath, answer, 403, "POST", "https://other.invalid");
+  const submitted = await call("owner", feedbackPath, answer, 201);
+  const outcomeId = submitted.item.id;
+  assert.equal((await call("owner", feedbackPath, answer)).item.id, outcomeId);
+  await call("owner", feedbackPath, { ...answer, note: "Khác nội dung" }, 409);
+  assert.equal((await call("owner", feedbackPath + "?closeEventId=" + closure)).item.id, outcomeId);
+  await call("follower", feedbackPath + "?closeEventId=" + closure, undefined, 404);
+  await call("owner", managerFeedback, undefined, 403);
+  assert.ok((await call("manager", managerFeedback + "?reviewed=false")).items.some(item => item.id === outcomeId));
+  assert.equal((await call("manager", managerFeedback + "/" + outcomeId)).item.closeEventId, closure);
+  const reviewPath = managerFeedback + "/" + outcomeId + "/review";
+  const reviewInput = { reviewNote: "Sẽ gọi lại người báo" };
+  const review = await call("manager", reviewPath, reviewInput, 200, "PATCH");
+  assert.ok(review.item.reviewedAt);
+  assert.equal((await call("manager", reviewPath, reviewInput, 200, "PATCH")).item.reviewedAt, review.item.reviewedAt);
+  assert.ok((await call("manager", managerFeedback + "?reviewed=true")).items.some(item => item.id === outcomeId));
+  assert.equal((await call("manager", noticesPath)).items.filter(item =>
+    item.type === "OUTCOME_FEEDBACK_UNSATISFACTORY" && item.payload.feedbackId === outcomeId).length, 1);
+  assert.equal((await summary("owner", target)).status, "CLOSED");
+  assert.equal(await version(target), closureVersion);
+  pass("CP3 collaboration API: owner-only notices, idempotent read, feedback, manager review, authorization and no workflow mutation");
+
+  // Check schema constraints independently from the HTTP handlers.
   const feedbackId=randomUUID();
   await assert.rejects(db.query('INSERT INTO "OutcomeFeedback" (id,"closeEventId","userId",outcome) VALUES ($1,$2,$3,\'SATISFIED\')',[randomUUID(),closure,users.outsider.id]),e=>e.code==="23503");
   await assert.rejects(db.query('INSERT INTO "OutcomeFeedback" (id,"closeEventId","userId",outcome) VALUES ($1,$2,$3,\'UNSATISFACTORY\')',[randomUUID(),closure,users.follower.id]),e=>e.code==="23514");
@@ -175,7 +218,16 @@ try {
   await assert.rejects(db.query('INSERT INTO "OutcomeFeedback" (id,"closeEventId","userId",outcome) VALUES ($1,$2,$3,\'SATISFIED\')',[randomUUID(),closure,users.follower.id]),e=>e.code==="23505");
   assert.equal((await summary("follower",target)).hasFeedback,true);assert.equal((await summary("follower",target)).canGiveFeedback,false);
   const nsql='INSERT INTO "Notification" (id,"recipientUserId","issueId",type,"issueEventId","feedbackId",payload) VALUES ($1,$2,$3,$4,$5,$6,$7)';
-  await db.query(nsql,[randomUUID(),users.follower.id,target,"ISSUE_STATUS_CHANGED",closure,null,{}]);
+  const closureNotices = (await db.query(
+    'SELECT "recipientUserId", payload FROM "Notification" WHERE "issueEventId"=$1 AND type=$2',
+    [closure, "ISSUE_STATUS_CHANGED"],
+  )).rows;
+  assert.equal(closureNotices.length, 3);
+  const ownedNotice = closureNotices.find(item => item.recipientUserId === users.owner.id);
+  const followerNotice = closureNotices.find(item => item.recipientUserId === users.follower.id);
+  assert.equal(ownedNotice.payload.reportId, targetReport.report.id);
+  assert.equal(followerNotice.payload.anchorIssueId, target);
+  assert.ok(!("reportId" in followerNotice.payload));
   await assert.rejects(db.query(nsql,[randomUUID(),users.follower.id,target,"ISSUE_STATUS_CHANGED",closure,null,{}]),e=>e.code==="23505");
   await assert.rejects(db.query(nsql,[randomUUID(),users.follower.id,target,"ISSUE_STATUS_CHANGED",closure,feedbackId,{}]),e=>e.code==="23514");
   await db.query(nsql,[randomUUID(),users.manager.id,target,"OUTCOME_FEEDBACK_UNSATISFACTORY",null,feedbackId,{}]);
@@ -184,6 +236,7 @@ try {
   await reverse(source,target,m.merge.mergeId);
   assert.equal((await summary("sourceOwner",source)).effectiveIssueId,source);assert.equal((await summary("sourceOwner",source)).canGiveFeedback,false);
   await call("sourceOwner",`issues/${target}/summary`,undefined,404);
+  await call("sourceOwner", feedbackPath, { closeEventId: closure, outcome: "SATISFIED" }, 404);
   assert.equal((await summary("follower",source)).reviewRequired,true);assert.equal((await summary("follower",source)).status,"SUBMITTED");
   assert.equal((await db.query('SELECT count(*)::int AS n FROM "ClosureParticipant" WHERE "closeEventId"=$1',[closure])).rows[0].n,3);
   await call("follower",path(target),undefined,200,"DELETE");await call("follower",path(target),undefined,200,"DELETE");
@@ -195,6 +248,9 @@ try {
   assert.equal((await summary("owner",target)).closeEventId,second);assert.equal((await summary("owner",target)).canGiveFeedback,true);
   assert.equal((await db.query('SELECT count(*)::int AS n FROM "OutcomeFeedback" WHERE id=$1',[feedbackId])).rows[0].n,1);
   await call("follower",`issues/${target}/summary`,undefined,404);
+  await call("owner", feedbackPath, answer, 409);
+  assert.equal((await call("owner", feedbackPath, { closeEventId: second, outcome: "SATISFIED" }, 201)).item.closeEventId, second);
+  assert.equal((await call("owner", feedbackPath + "?closeEventId=" + closure)).item.id, outcomeId);
   pass("reverse restores original follow/Report, detaches target rights, old closure preserved; reopen and reclose create independent snapshot");
   const raceReport=await make("owner","Đèn race test"),race=raceReport.issue.id,raceToken=await grant("follower",race);
   const raceResults=await Promise.all([raw("follower",path(race),{followToken:raceToken}),raw("follower",path(race),{followToken:raceToken})]);
@@ -209,12 +265,51 @@ try {
   const joined=(await db.query('SELECT count(*)::int AS n FROM "IssueFollow" WHERE "issueId"=$1 AND "userId"=$2',[race,users.outsider.id])).rows[0].n;
   const captured=(await db.query('SELECT count(*)::int AS n FROM "ClosureParticipant" WHERE "closeEventId"=$1 AND "userId"=$2',[rc,users.outsider.id])).rows[0].n;
   assert.equal(joined,captured);pass("concurrent follow and close: one edge, consistent closure snapshot");
+  const rollbackIssue = (await make("owner", "Notification rollback fixture")).issue.id;
+  const triageInput = { categoryCode: "ELECTRICAL", priority: "P1", dueAt: "2026-12-12T10:00:00+07:00" };
+  await act("manager", rollbackIssue, "triage", triageInput);
+  const beforeAssign = await version(rollbackIssue);
+  await db.query(`
+    CREATE FUNCTION reject_test_assignment_notice() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+      IF NEW.type = 'ISSUE_ASSIGNED' THEN RAISE EXCEPTION 'Test notice write failure'; END IF;
+      RETURN NEW;
+    END $$;
+    CREATE TRIGGER reject_test_assignment_notice BEFORE INSERT ON "Notification" FOR EACH ROW
+      EXECUTE FUNCTION reject_test_assignment_notice();
+  `);
+  try {
+    await act("manager", rollbackIssue, "assign", { assigneeId: users.staff.id }, 500);
+  } finally {
+    await db.query('DROP TRIGGER reject_test_assignment_notice ON "Notification"');
+    await db.query("DROP FUNCTION reject_test_assignment_notice()");
+  }
+  assert.equal(await version(rollbackIssue), beforeAssign);
+  assert.equal((await summary("owner", rollbackIssue)).status, "TRIAGED");
+  assert.ok(!(await call("staff", noticesPath)).items.some(item => item.issueId === rollbackIssue));
+  await act("manager", rollbackIssue, "assign", { assigneeId: users.staff.id });
+  assert.ok((await call("staff", noticesPath)).items.some(item => item.issueId === rollbackIssue));
+  pass("failed notification insert rolls back assignment and event before successful retry");
+
   // Own reports: direct relation allows follow without a capability, sufficient for paging.
-  for(let i=0;i<27;i++){const item=await make("owner",`Paging ${i}`);await call("owner",path(item.issue.id),{});}
+  for (let i = 0; i < 27; i++) {
+    const item = await make("owner", `Paging ${i}`);
+    await call("owner", path(item.issue.id), {});
+    await act("manager", item.issue.id, "triage", triageInput);
+  }
   const first=await call("owner","my/followed-issues"), last=await call("owner",`my/followed-issues?cursor=${first.nextCursor}`);
   assert.equal(first.items.length,25);assert.equal(last.items.length,2);assert.equal(new Set([...first.items,...last.items].map(i=>i.issueId)).size,27);
   await call("outsider",`my/followed-issues?cursor=${first.nextCursor}`,undefined,400);await call("owner","my/followed-issues?cursor=invalid",undefined,400);
-  pass("owner-scoped pagination: 27 records, no duplicates, foreign/invalid cursor rejected");
+  const noticesFirst = await call("owner", noticesPath);
+  assert.equal(noticesFirst.items.length, 25);
+  assert.ok(noticesFirst.nextCursor);
+  const noticesNext = await call("owner", noticesPath + "?cursor=" + noticesFirst.nextCursor);
+  assert.ok(noticesNext.items.length > 0);
+  assert.equal(noticesFirst.unreadCount, noticesNext.unreadCount);
+  const firstNoticeIds = new Set(noticesFirst.items.map(item => item.id));
+  assert.ok(noticesNext.items.every(item => !firstNoticeIds.has(item.id)));
+  await call("outsider", noticesPath + "?cursor=" + noticesFirst.nextCursor, undefined, 400);
+  pass("owner-scoped follow and notification pagination, no duplicates and foreign cursor rejected");
   const classify="category-suggestions";
   await call(null,classify,{description:"Điện"},401);await call("owner",classify,{description:" "},422);await call("owner",classify,{description:"Điện",allowed_categories:[]},422);
   for(const description of ["Đèn hành lang hỏng","Broken corridor light"]){const result=await call("owner",classify,{description});assert.equal(result.categoryCode,"ELECTRICAL");assert.equal(result.confidence,.91);assert.equal(upstream.description,description);assert.deepEqual(upstream.allowed_categories.map(c=>c.code),["CIVIL","ELECTRICAL","HVAC","PLUMBING"]);assert.deepEqual(Object.keys(upstream).sort(),["allowed_categories","description"]);}

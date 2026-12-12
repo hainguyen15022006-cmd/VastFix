@@ -28,15 +28,41 @@
 
 Chạy `npm run build` rồi `npm run test:workflow`. Bài test dùng PostgreSQL riêng và kiểm tra quyền, biên đúng hạn, phiếu đã đóng, số liệu khớp danh sách và ảnh hưởng của gộp/hủy gộp.
 
-## CP3 — Điểm nối và quyết định cho 3-C1 đến 3-C5
+### Nối vào giao diện tổng quan của Sơn
 
-| Sự kiện | Người nhận theo phân công | Điểm nối CP2 |
-|---|---|---|
-| Giao phiếu | Nhân viên được giao | `ISSUE_ASSIGNED` |
-| Đổi trạng thái, đóng, mở lại | Người báo và người theo dõi có quyền | Các transition đổi trạng thái, gồm `ISSUE_CLOSED` và `ISSUE_REOPENED` |
-| Phản hồi chưa hài lòng | Quản lý theo phạm vi quyền đã chốt | Khi ghi phản hồi thành công |
+- Đọc `GET /api/manager/overview` bằng phiên quản lý. Ánh xạ `byStatus` từ API sang `snapshot.counts` của `Cp3Overview`, giữ `asOf` và `overdueCount`. Khi `total=0`, dùng trạng thái rỗng của component.
+- Ô quá hạn trỏ đến `/manager/issues?status=all&overdue=true&asOf=<mốc từ API>`. Màn danh sách chuyển cả ba tham số xuống API khi tải trang đầu và các trang tiếp theo. URL của ô trạng thái chỉ cần `status=<mã trạng thái>`.
+- Khi phiên hết hạn hoặc mất quyền, bỏ snapshot cũ. Khi tải lại, lấy snapshot mới và dùng `asOf` mới cho liên kết quá hạn.
 
-Cần nhóm xác nhận resolver người theo dõi khi gộp/hủy gộp, cách lưu danh sách đủ quyền tại lần đóng, quyền đối với phiếu đã đóng trước CP3, và schema/API do Hải Anh bàn giao. Ràng buộc cần có là một phản hồi cho mỗi cặp người dùng/lần đóng và một thông báo cho mỗi bộ người nhận/sự kiện/loại. Phản hồi giữ liên kết lần đóng cũ khi phiếu mở lại. Thao tác đánh dấu đã đọc và theo dõi không đi vào lịch sử dùng để tính version của phiếu.
+## CP3 — Thông báo và phản hồi (3-C1 đến 3-C5)
+
+Backend dùng schema và quy tắc closure snapshot của [Hải Anh](Checkpoint3_Foundation_Contract.md). Khi status đổi, thông báo được ghi trong cùng transaction với IssueEvent. Người vừa báo vừa theo dõi nhận một thông báo trạng thái cho event. Lần phản hồi chưa hài lòng thông báo cho các quản lý đã xác minh vì hệ thống hiện dùng hàng đợi quản lý chung.
+
+| API | Hợp đồng |
+|---|---|
+| `GET /api/my/notifications?cursor=<cursor>` | `{ items, unreadCount, nextCursor, requestId }`. Mỗi mục có `id, issueId, type, payload, createdAt, readAt`. Danh sách và số chưa đọc chỉ thuộc người đang đăng nhập. |
+| `PATCH /api/my/notifications/:id/read` | Không cần body. Trả `{ id, readAt, requestId }`. Gọi lại giữ nguyên thời điểm đã đọc. |
+| `POST /api/issues/:id/outcome-feedback` | `id` là Issue hiệu lực. Body `{ closeEventId, outcome, note? }` với `SATISFIED` hoặc `UNSATISFACTORY`. Chưa hài lòng cần lý do. Trả `{ item, requestId }` với 201 khi tạo, 200 khi lặp nguyên nội dung của lần đóng hiện tại. |
+| `GET /api/issues/:id/outcome-feedback?closeEventId=<UUID>` | Trả phản hồi đã gửi của chính người dùng cho đúng Issue và lần đóng, kể cả sau khi phiếu đã mở lại. |
+| `GET /api/manager/outcome-feedback?reviewed=false&cursor=<cursor>` | `{ items, nextCursor, requestId }`. `reviewed=true` xem đã ghi nhận. Bỏ filter để xem tất cả. |
+| `GET /api/manager/outcome-feedback/:id` | `{ item, requestId }`. Chi tiết gồm `issueId, closeEventId, closedAt, outcome, note, createdAt, reviewedAt, reviewedByUserId, reviewNote`. |
+| `PATCH /api/manager/outcome-feedback/:id/review` | Body `{ reviewNote }`. Trả `{ item, requestId }`. Lặp lại cùng quản lý và ghi chú giữ ngày ghi nhận. Quyết định mở lại dùng endpoint workflow CP2. |
+
+Các payload cho chuông:
+
+- `ISSUE_ASSIGNED` có `payload.issueId` để mở màn công việc nhân viên.
+- `ISSUE_STATUS_CHANGED` có `payload.anchorIssueId` và `payload.status`. Nếu người nhận sở hữu Report, có thêm `payload.reportId` của chính người đó. Màn đích kiểm quyền lại theo trạng thái gộp/hủy gộp hiện hành.
+- `OUTCOME_FEEDBACK_UNSATISFACTORY` có `payload.feedbackId` để mở phản hồi trong màn quản lý. Nội dung ghi chú lấy từ API quản lý.
+
+Thiếu phiên trả 401. Sai vai quản lý hoặc origin trả 403. Thông báo người khác, phản hồi của người khác hoặc thiếu quyền ở lần đóng trả 404. Cùng lần đóng nhưng đổi nội dung, gửi vào lần đóng đã cũ hoặc review xung đột trả 409. Phiếu đóng trước CP3 chưa có snapshot phản hồi. `npm run test:cp3-foundation` kiểm API thật và các ca nâng cấp, gộp/hủy gộp, mở lại.
+
+## CP4 — Tìm kiếm, thống kê và xem trước SLA
+
+- `GET /api/manager/issues`, `GET /api/manager/overview`, `GET /api/manager/metrics` và `GET /api/issue-map` chia sẻ bộ lọc: `scope, status, priority, categoryCode, buildingId, floorId, areaId, kind, bounds, outdoorDetail, q, from, to, overdue, asOf`. `q` tìm văn bản không dấu trong mô tả/vị trí. `from/to` lọc `createdAt` theo khoảng [from, to). Queue mặc định `SUBMITTED` theo CP2. Truyền `status=all` rõ ràng khi so với bản đồ/overview toàn bộ. Khi phân trang, gửi lại cùng bộ lọc và `asOf`.
+- `GET /api/manager/metrics` trả `total, byStatus, overdueCount, byCategory, byBuilding, withoutBuilding, recurrenceCount, scope, asOf, requestId`. Chỉ đếm Issue hiệu lực. Nhóm loại lấy loại đã xác nhận, sau đó lấy loại đề xuất nếu chưa xác nhận. Nhóm tòa lấy vị trí Report gốc của Issue hiệu lực. `recurrenceCount` đếm phiếu hiệu lực có liên kết sự cố cũ qua `recurrenceOfIssueId`.
+- `GET /api/manager/sla/policy` trả phiên bản mới nhất hoặc `policy: null`. `POST` nhận `expectedRevision, timeZone, p0Minutes, p1Minutes, p2Minutes, nearDueMinutes, calendar, reason`. Dùng `expectedRevision: 0` cho bản đầu tiên. API tạo một revision mới ở chế độ `provisional`; lịch mẫu dùng `Asia/Ho_Chi_Minh`. Lịch nhận ngày ISO 1–7, các khung trong ngày, ngày nghỉ và ngoại lệ. Ngoại lệ được ưu tiên hơn mặc định và ngày nghỉ. Ngoại lệ có danh sách khung rỗng là ngày nghỉ.
+- `POST /api/manager/sla/preview` nhận `{ startedAt, priority, policyRevision? }`, trả thời hạn UTC, revision, múi giờ và `provisional`. Bỏ revision để xem theo bản mới nhất. API chỉ xem trước. Hạn đang lưu trên phiếu vẫn theo workflow nhập tay.
+- `npm run test:cp4-platform` kiểm lọc/phân trang, số đếm, quyền, tái phát và tám ca tính hạn. Việc ghi hạn tự động vào workflow, override theo SLA và gửi nhắc tự động chờ lịch và quy tắc chính thức.
 
 ## CP4 — Ca kiểm SLA để Hải Anh và QA đối chiếu
 

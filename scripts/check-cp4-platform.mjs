@@ -126,6 +126,25 @@ try{
   const page1=await map("owner",{buildingId:b.id,q:"Paging scope"}),page2=await map("owner",{buildingId:b.id,q:"Paging scope",cursor:page1.nextCursor});assert.equal(page1.total,26);assert.equal(page1.items.length,25);assert.equal(page2.items.length,1);assert.equal(page2.total,26);assert.equal(page2.buildings[0].count,26);assert.equal(new Set([...page1.items,...page2.items].map(x=>x.issueId)).size,26);
   await call("outsider",`issue-map?cursor=${page1.nextCursor}`,undefined,400);
   pass("map/list uses role scope, bounded nearby, unaccent literal search, filters, no-pin fallback, aggregate counts and scoped cursor pagination");
+  const shared = new URLSearchParams({ status: "all", buildingId: b.id, q: "Paging scope" });
+  const overview = await call("manager", "manager/overview?" + shared);
+  const metrics = await call("manager", "manager/metrics?" + shared);
+  const queuePage1 = await call("manager", "manager/issues?" + shared);
+  const queuePage2 = await call("manager", "manager/issues?" + new URLSearchParams({
+    ...Object.fromEntries(shared), cursor: queuePage1.nextCursor,
+  }));
+  assert.deepEqual(queuePage1.items.map(item => item.issueId), page1.items.map(item => item.issueId));
+  assert.deepEqual(queuePage2.items.map(item => item.issueId), page2.items.map(item => item.issueId));
+  assert.equal(overview.total, 26);
+  assert.equal(metrics.total, overview.total);
+  assert.deepEqual(metrics.byStatus, overview.byStatus);
+  assert.equal(metrics.byBuilding[0].buildingId, b.id);
+  assert.equal(metrics.byBuilding[0].count, overview.total);
+  assert.equal(metrics.byCategory.reduce((count, item) => count + item.count, 0), overview.total);
+  await call("owner", "manager/metrics", undefined, 403);
+  await call("manager", "manager/issues?status=CLOSED&cursor=" + queuePage1.nextCursor, undefined, 400);
+  pass("CP4 metrics, manager queue, overview and map share filters, counts and scoped pagination");
+
   // Expanded merge: source report lives in B, target in another building.
   const sourcePhoto=await upload("sourceOwner");const source=await make("sourceOwner","Đèn CP4 nguồn riêng",location,{photoIds:[sourcePhoto]}),target=await make("owner","Target outside nearby area",location2);
   await act("manager",target.issue.id,"triage",triage);await act("manager",target.issue.id,"assign",{assigneeId:users.staff.id});
@@ -157,7 +176,50 @@ try{
   await call("owner","reports",{description:"Wrong close cycle",location,recurrenceOfIssueId:oldIssue,recurrenceOfCloseEventId:randomUUID()},409);
   const recurrence=await make("owner","Hỏng lại sau đã sửa",location,{recurrenceOfIssueId:oldIssue,recurrenceOfCloseEventId:oldEvent});assert.equal(recurrence.issue.recurrenceOfIssueId,oldIssue);assert.notEqual(recurrence.issue.id,oldIssue);assert.equal(recurrence.issue.status,"SUBMITTED");assert.deepEqual((await db.query('SELECT * FROM "Issue" WHERE id=$1',[oldIssue])).rows[0],oldIssueBefore);
   await call("outsider","reports",{description:"Invalid recurrence",location,recurrenceOfIssueId:oldIssue},404);await call("owner","reports",{description:"Invalid open recurrence",location,recurrenceOfIssueId:first.issue.id},409);assert.equal((await call("owner",`my/reports/${recurrence.report.id}`)).item.recurrenceOfIssueId,oldIssue);
+  const recurrenceMetrics = await call("manager", "manager/metrics?" + new URLSearchParams({ q: "Hong lai sau da sua" }));
+  assert.equal(recurrenceMetrics.total, 1);
+  assert.equal(recurrenceMetrics.recurrenceCount, 1);
   pass("recurrence requires authorized closed ancestor; new Report/Issue independent; no mutation of prior repair/closure");
+
+  const policyPath = "manager/sla/policy";
+  const previewPath = "manager/sla/preview";
+  await call("owner", policyPath, undefined, 403);
+  const { policy: sample } = await call("manager", policyPath);
+  assert.equal(sample.revision, 1);
+  assert.equal(sample.provisional, true);
+  const draft = {
+    expectedRevision: 1, timeZone: sample.timeZone, p0Minutes: 240, p1Minutes: 480, p2Minutes: 1440,
+    nearDueMinutes: 60, reason: "Ngày nghỉ giả lập", calendar: { ...sample.calendar, holidays: ["2026-12-21"],
+      exceptions: [{ date: "2026-12-21", intervals: [] }] },
+  };
+  await call("manager", policyPath, { ...draft, calendar: { ...draft.calendar, holidays: ["2026-02-30"] } }, 400);
+  await call("manager", policyPath, draft, 403, "POST", "https://other.invalid");
+  const { policy: sampleWithHoliday } = await call("manager", policyPath, draft, 201);
+  assert.equal(sampleWithHoliday.revision, 2);
+  assert.equal(sampleWithHoliday.provisional, true);
+  await call("manager", policyPath, draft, 409);
+
+  const beforePreview = await detail(recurrence.issue.id);
+  const slaExamples = [
+    ["P1", "2026-12-14T08:00:00+07:00", "2026-12-14T17:00:00+07:00", 1],
+    ["P1", "2026-12-14T11:00:00+07:00", "2026-12-15T11:00:00+07:00", 1],
+    ["P2", "2026-12-14T16:00:00+07:00", "2026-12-17T16:00:00+07:00", 1],
+    ["P1", "2026-12-18T16:00:00+07:00", "2026-12-21T16:00:00+07:00", 1],
+    ["P1", "2026-12-18T16:00:00+07:00", "2026-12-22T16:00:00+07:00", 2],
+    ["P0", "2026-12-18T16:00:00+07:00", "2026-12-18T20:00:00+07:00", 1],
+    ["P2", "2026-12-14T14:00:00+07:00", "2026-12-17T14:00:00+07:00", 1],
+    ["P1", "2026-12-17T10:00:00+07:00", "2026-12-18T10:00:00+07:00", 1],
+  ];
+  for (const [priority, startedAt, dueAt, policyRevision] of slaExamples) {
+    const result = await call("manager", previewPath, { startedAt, priority, policyRevision });
+    assert.equal(result.dueAt, new Date(dueAt).toISOString());
+    assert.equal(result.policyRevision, policyRevision);
+    assert.equal(result.provisional, true);
+  }
+  assert.equal((await call("manager", previewPath, { startedAt: slaExamples[0][1], priority: "P1" })).policyRevision, 2);
+  assert.equal((await detail(recurrence.issue.id)).dueAt, beforePreview.dueAt);
+  assert.equal((await detail(recurrence.issue.id)).version, beforePreview.version);
+  pass("eight SLA previews, policy revision history and permissions, no change to issue deadlines");
   const policy=(await db.query('SELECT id FROM "SlaPolicy" WHERE revision=1')).rows[0].id,cycle=randomUUID(),deadline=randomUUID();
   const issue=recurrence.issue.id;await db.query('INSERT INTO "IssueSlaCycle" (id,"issueId","cycleNo","startedAt","startReason") VALUES ($1,$2,1,now(),\'Fixture accepted\')',[cycle,issue]);
   await assert.rejects(db.query('INSERT INTO "IssueSlaCycle" (id,"issueId","cycleNo","startedAt","startReason") VALUES ($1,$2,2,now(),\'Invalid second open\')',[randomUUID(),issue]),e=>e.code==="23505");

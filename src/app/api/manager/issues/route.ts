@@ -3,18 +3,22 @@ import { handle, json } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { requestLocale } from "@/lib/request-locale";
 import { requireWorkflowRole } from "@/lib/workflow/http";
-import { locationLabel, managerQueue, pageSize } from "@/lib/workflow/queries";
+import { locationLabel, pageSize } from "@/lib/workflow/queries";
+import { issuePageWhere, mapFilters } from "@/lib/cp4/map";
 
 export function GET(request: NextRequest) {
   return handle(async requestId => {
     const user = await requireWorkflowRole(request, "MANAGER");
-    const { where, pagination } = managerQueue(request);
     const locale = requestLocale(request, user.locale);
-    const issues = await getDb().issue.findMany({
-      where,
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      ...pagination, take: pageSize + 1, include: { originReport: true },
-    });
+    const query = request.nextUrl.searchParams;
+    const issues = await getDb().$transaction(async tx => {
+      const { where } = await mapFilters(tx, user, query, "SUBMITTED");
+      return tx.issue.findMany({
+        where: await issuePageWhere(tx, where, query),
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: pageSize + 1, include: { originReport: true },
+      });
+    }, { isolationLevel: "RepeatableRead" });
     const items = issues.slice(0, pageSize).map(issue => ({
       issueId: issue.id, originReportId: issue.originReportId, summary: issue.originReport.description,
       locationLabel: locationLabel(issue.originReport, locale), status: issue.status, createdAt: issue.createdAt,

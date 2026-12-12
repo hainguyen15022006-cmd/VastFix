@@ -1,9 +1,8 @@
 import type { NextRequest } from "next/server";
 import { ApiError, isRecord, uuid } from "@/lib/api";
 import { getDb } from "@/lib/db";
-import { issueStatuses, type IssueStatus } from "@/lib/manager-issues";
+import { issueStatuses } from "@/lib/manager-issues";
 import type { Prisma } from "../../../database-starter/generated/prisma/client";
-import { workflowTimestamp } from "./inputs";
 import { readPhotoLinks } from "./photos";
 
 export const pageSize = 25;
@@ -22,28 +21,9 @@ function queuePagination(request: NextRequest) {
   return { cursor: cursor ? { id: cursor } : undefined, skip: cursor ? 1 : 0 };
 }
 
-export function managerIssueFilters(request: NextRequest, defaultStatus?: IssueStatus) {
-  const query = request.nextUrl.searchParams;
-  const rawStatus = query.get("status");
-  const status = rawStatus === "all" ? undefined : issueStatusFilter(rawStatus ?? defaultStatus);
-  const overdueOnly = query.get("overdue");
-  if (overdueOnly !== null && overdueOnly !== "true") throw new ApiError(400, "BAD_REQUEST", "Bộ lọc overdue không hợp lệ");
-  const requestedAsOf = query.get("asOf");
-  const asOf = requestedAsOf === null ? new Date() : workflowTimestamp(requestedAsOf, "asOf");
-  const overdue = { status: { not: "CLOSED" }, dueAt: { lt: asOf } } satisfies Prisma.IssueWhereInput;
-  return { where: { ...activeIssue, status, AND: overdueOnly ? [overdue] : undefined }, overdue, asOf };
-}
-
 export function queueFilters(request: NextRequest) {
   return {
     status: issueStatusFilter(request.nextUrl.searchParams.get("status") ?? undefined),
-    pagination: queuePagination(request),
-  };
-}
-
-export function managerQueue(request: NextRequest) {
-  return {
-    ...managerIssueFilters(request, "SUBMITTED"),
     pagination: queuePagination(request),
   };
 }

@@ -1,4 +1,5 @@
 import { ApiError, uuid } from "@/lib/api";
+import { publishWorkflowNotices } from "@/lib/cp3/notifications";
 import { getDb } from "@/lib/db";
 import { Prisma, type Role } from "../../../database-starter/generated/prisma/client";
 import { requiredText, triageFields, validVersion } from "./inputs";
@@ -118,6 +119,7 @@ export async function reviewAfterUnmerge(actor: Actor, issueId: string, input: R
         select: { id: true, status: true, reviewRequired: true, priority: true, dueAt: true, assigneeId: true } });
       const event = await tx.issueEvent.create({ data: { issueId, actorUserId: actor.id, eventType: "ISSUE_REVIEWED_AFTER_UNMERGE",
         details: { from: issue.status, to: "TRIAGED", ...triage.details, reason, mergeId: reversed.id } }, select: { id: true, eventType: true, occurredAt: true } });
+      await publishWorkflowNotices(tx, saved, event, issue.status);
       return { issue: { ...saved, version: issue._count.events + 1 }, event };
     }, { isolationLevel: "Serializable" });
   } catch (error) { return mergeError(error); }

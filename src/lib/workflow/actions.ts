@@ -1,6 +1,7 @@
 import { ApiError, uuid } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import type { IssueStatus, Prisma, Role } from "../../../database-starter/generated/prisma/client";
+import { publishWorkflowNotices } from "@/lib/cp3/notifications";
 import { captureClosureParticipants } from "@/lib/cp3/participants";
 import { attachEvidence, hasEvidence } from "./photos";
 import { requiredText, triageFields } from "./inputs";
@@ -131,6 +132,7 @@ export async function applyWorkflow(
         await captureClosureParticipants(tx, issueId, event.id);
       }
       if (action === "submit") await attachEvidence(tx, issueId, actor.id, event.id, evidence);
+      await publishWorkflowNotices(tx, saved, event, issue.status);
       return { issue: { ...saved, version: version + 1 }, event };
     }, { isolationLevel: "Serializable" });
   } catch (error) {
