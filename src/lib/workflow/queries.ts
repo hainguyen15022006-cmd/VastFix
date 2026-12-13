@@ -1,23 +1,30 @@
 import type { NextRequest } from "next/server";
 import { ApiError, isRecord, uuid } from "@/lib/api";
 import { getDb } from "@/lib/db";
-import { issueStatuses, type IssueStatus } from "@/lib/manager-issues";
+import { issueStatuses } from "@/lib/manager-issues";
 import type { Prisma } from "../../../database-starter/generated/prisma/client";
 import { readPhotoLinks } from "./photos";
 
 export const pageSize = 25;
 export const activeIssue = { outgoingMerges: { none: { reversedAt: null } } } satisfies Prisma.IssueWhereInput;
 
-export function queueFilters(request: NextRequest, defaultStatus?: IssueStatus) {
-  const query = request.nextUrl.searchParams;
-  const cursor = query.get("cursor");
-  const status = query.get("status") ?? defaultStatus;
-  if ((status !== undefined && !issueStatuses.includes(status as IssueStatus)) || (cursor !== null && !uuid(cursor))) {
-    throw new ApiError(400, "BAD_REQUEST", "Bộ lọc hoặc con trỏ không hợp lệ");
-  }
+function issueStatusFilter(status: string | undefined) {
+  if (status === undefined) return undefined;
+  const match = issueStatuses.find(value => value === status);
+  if (!match) throw new ApiError(400, "BAD_REQUEST", "Trạng thái phiếu không hợp lệ");
+  return match;
+}
+
+function queuePagination(request: NextRequest) {
+  const cursor = request.nextUrl.searchParams.get("cursor");
+  if (cursor !== null && !uuid(cursor)) throw new ApiError(400, "BAD_REQUEST", "Con trỏ không hợp lệ");
+  return { cursor: cursor ? { id: cursor } : undefined, skip: cursor ? 1 : 0 };
+}
+
+export function queueFilters(request: NextRequest) {
   return {
-    status: status as IssueStatus | undefined,
-    pagination: { cursor: cursor ? { id: cursor } : undefined, skip: cursor ? 1 : 0 },
+    status: issueStatusFilter(request.nextUrl.searchParams.get("status") ?? undefined),
+    pagination: queuePagination(request),
   };
 }
 
@@ -58,7 +65,7 @@ export async function staffQueue(request: NextRequest, staffId: string, locale: 
 const publicDetailKeys = [
   "from", "to", "categoryCode", "priority", "dueAt", "assigneeId", "progressNote",
   "materials", "completionNote", "reason", "reportId", "submissionEventId",
-  "mergeId", "sourceIssueId", "targetIssueId", "side",
+  "mergeId", "sourceIssueId", "targetIssueId", "side", "recurrenceOfIssueId", "priorCloseEventId",
 ];
 
 export async function issueDetail(id: string, locale: "vi" | "en", staffId?: string) {
@@ -69,7 +76,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       where: { id, ...(staffId ? { ...activeIssue, assigneeId: staffId } : {}) },
       select: {
         id: true, originReportId: true, status: true, priority: true, dueAt: true, closedAt: true, createdAt: true,
-        reviewRequired: true, assigneeId: true, assignee: { select: { id: true, name: true } },
+        reviewRequired: true, recurrenceOfIssueId: true, assigneeId: true, assignee: { select: { id: true, name: true } },
         confirmedCategory: { select: { code: true } }, originReport: { select: reportFields },
         outgoingMerges: { where: { reversedAt: null }, take: 1,
           select: { id: true, sourceIssueId: true, targetIssueId: true, mergedAt: true, reason: true } },
@@ -113,7 +120,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       id: issue.id, originReportId: issue.originReportId, status: issue.status, priority: issue.priority,
       categoryCode: issue.confirmedCategory?.code ?? null, dueAt: issue.dueAt, closedAt: issue.closedAt,
       createdAt: issue.createdAt, assigneeId: issue.assigneeId, assignee: issue.assignee,
-      reviewRequired: issue.reviewRequired, mergedIntoIssueId: issue.outgoingMerges[0]?.targetIssueId ?? null,
+      reviewRequired: issue.reviewRequired, recurrenceOfIssueId: issue.recurrenceOfIssueId, mergedIntoIssueId: issue.outgoingMerges[0]?.targetIssueId ?? null,
       outgoingMerge: issue.outgoingMerges[0] ? { ...issue.outgoingMerges[0], mergeId: issue.outgoingMerges[0].id } : null,
       activeMerges: issue.incomingMerges.map(({ source: _source, ...merge }) => ({ ...merge, mergeId: merge.id })),
       mergeHistory,

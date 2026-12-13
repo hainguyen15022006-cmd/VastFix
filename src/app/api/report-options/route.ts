@@ -9,14 +9,14 @@ export function GET(request: NextRequest) {
     await currentUser(request);
     const [buildings, categories] = await getDb().$transaction([
       getDb().building.findMany({
-        orderBy: { code: "asc" },
+        where: { active: true }, orderBy: [{ sortOrder: "asc" }, { code: "asc" }],
         select: { id: true, code: true, nameVi: true, nameEn: true, floors: {
-          orderBy: { code: "asc" }, select: { id: true, nameVi: true, nameEn: true, areas: {
-            orderBy: { code: "asc" }, select: { id: true, nameVi: true, nameEn: true },
+          where: { active: true }, orderBy: [{ sortOrder: "asc" }, { code: "asc" }], select: { id: true, nameVi: true, nameEn: true, areas: {
+            where: { active: true }, orderBy: [{ sortOrder: "asc" }, { code: "asc" }], select: { id: true, nameVi: true, nameEn: true },
           } },
         } },
       }),
-      getDb().category.findMany({ orderBy: { code: "asc" }, select: { code: true, nameVi: true, nameEn: true } }),
+      getDb().category.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { code: "asc" }], select: { code: true, nameVi: true, nameEn: true } }),
     ]);
     return json({ buildings, categories, requestId });
   });
