@@ -6,6 +6,7 @@ import { AppShell } from "@/components/shared/app-shell";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import "@/components/reporter/cp2.css";
+import "@/components/manager/cp3-manager.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

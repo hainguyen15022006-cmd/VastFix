@@ -33,7 +33,8 @@ export function notificationDestination(role: WorkspaceRole, notice: WorkspaceNo
   const { referenceId, type } = notice;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(referenceId)) return null;
   if (role === "STAFF" && type === "assigned") return `/staff/issues/${referenceId}`;
-  if (role === "REPORTER" && type === "reportUpdated") return `/my-reports/${referenceId}`;
-  // Follow summaries and manager feedback deep links still need the CP3 route contract.
+  if (type === "reportUpdated") return `/my-reports/${referenceId}`;
+  if (type === "followedIssueUpdated") return `/issues/${referenceId}/summary`;
+  if (role === "MANAGER" && type === "feedbackReceived") return `/manager/feedback/${referenceId}`;
   return null;
 }

@@ -7,7 +7,7 @@ import type { ManagerOverviewSnapshot, PreviewState } from "@/lib/manager-cp3";
 
 export function Cp3Overview({ state, snapshot, onRefresh, overdueHref }: {
   state: PreviewState;
-  snapshot: ManagerOverviewSnapshot;
+  snapshot: ManagerOverviewSnapshot | null;
   onRefresh: () => void;
   overdueHref?: string;
 }) {
@@ -15,7 +15,7 @@ export function Cp3Overview({ state, snapshot, onRefresh, overdueHref }: {
   const status = useTranslations("Status");
   const format = useFormatter();
 
-  const overdue = <><span>{t("overdue")}</span><strong>{format.number(snapshot.overdueCount)}</strong></>;
+  const overdue = snapshot && <><span>{t("overdue")}</span><strong>{format.number(snapshot.overdueCount)}</strong></>;
   return <section className="vf-workflow-panel">
     <div className="cp3-actions">
       <h2>{t("overview")}</h2>
@@ -24,7 +24,7 @@ export function Cp3Overview({ state, snapshot, onRefresh, overdueHref }: {
     {state === "loading" && <p role="status">{t("loading")}</p>}
     {state === "error" && <p role="alert">{t("loadError")}</p>}
     {state === "empty" && <p role="status">{t("overviewEmpty")}</p>}
-    {state === "ready" && <>
+    {state === "ready" && snapshot && <>
       <p>{t("asOf", { time: format.dateTime(new Date(snapshot.asOf), {
         dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh",
       }) })}</p>

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon } from "./icon";
+import { Cp3Notifications } from "./cp3-notifications";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Common");
@@ -19,7 +20,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/reports/new" aria-current={pathname.startsWith("/reports") ? "page" : undefined}><Icon name="pin" />{t("report")}</Link>
           <Link href="/my-reports" aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}><Icon name="inbox" />{t("myReports")}</Link>
           <Link href="/staff/issues" aria-current={pathname.startsWith("/staff") ? "page" : undefined}><Icon name="shield" />{t("staffJobs")}</Link>
-          <Link href="/manager/issues" aria-current={pathname.startsWith("/manager") ? "page" : undefined}><Icon name="inbox" />{t("queue")}</Link>
+          <Link href="/manager/issues" aria-current={pathname.startsWith("/manager/issues") ? "page" : undefined}><Icon name="inbox" />{t("queue")}</Link>
           <a href="/account"><Icon name="shield" />{t("account")}</a>
         </nav>
         <p className="vf-sidebar-note">{t("footer")}</p>
@@ -27,9 +28,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="vf-workspace">
         <header className="vf-topbar">
           <span className="vf-context"><span className="vf-context-dot" />{pathname.startsWith("/manager") ? t("managerArea") : t("campus")}</span>
+          <div className="cp3-top-actions">
+          {pathname !== "/manager/cp3-preview" && <Cp3Notifications pathname={pathname} />}
           <nav className="vf-languages" aria-label={t("language")}>
             {(["vi", "en"] as const).map((value) => <Link key={value} href={pathname} locale={value} lang={value} hrefLang={value} aria-current={locale === value ? "true" : undefined} aria-label={value === "vi" ? "Tiếng Việt" : "English"}>{value.toUpperCase()}</Link>)}
           </nav>
+          </div>
         </header>
         <main id="main-content" tabIndex={-1} className="vf-main">{children}</main>
         <footer className="vf-footer"><span>{t("brand")} · {t("campus")}</span><span>{t("footer")}</span></footer>

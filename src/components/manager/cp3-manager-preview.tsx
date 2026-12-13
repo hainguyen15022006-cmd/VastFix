@@ -7,7 +7,6 @@ import { notificationDestination, type ManagerFeedback, type ManagerOverviewSnap
   type PreviewState, type WorkspaceNotice, type WorkspaceRole } from "@/lib/manager-cp3";
 import { Cp3Feedback } from "./cp3-feedback";
 import { Cp3Overview } from "./cp3-overview";
-import "./cp3-manager.css";
 
 const demoTime = "2026-12-10T03:00:00Z";
 const demoId = "11111111-1111-4111-8111-111111111111";

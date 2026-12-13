@@ -10,21 +10,25 @@ type Props = {
   unreadCount: number;
   items: WorkspaceNotice[];
   hasMore: boolean;
+  busy?: boolean;
+  error?: string;
+  onOpen?: () => void;
   onRefresh: () => void;
   onRead: (id: string) => void;
   onLoadMore: () => void;
-  renderDestination: (item: WorkspaceNotice) => React.ReactNode;
+  renderDestination: (item: WorkspaceNotice, close: () => void) => React.ReactNode;
 };
 
-export function NotificationBell({ state, unreadCount, items, hasMore, onRefresh, onRead, onLoadMore, renderDestination }: Props) {
+export function NotificationBell({ state, unreadCount, items, hasMore, busy, error, onOpen, onRefresh, onRead, onLoadMore, renderDestination }: Props) {
   const t = useTranslations("Cp3Manager");
   const format = useFormatter();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const headingId = useId();
+  const close = () => dialog.current?.close();
 
   return <>
-    <button ref={trigger} className="vf-button" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+    <button ref={trigger} className="vf-button" type="button" aria-haspopup="dialog" onClick={() => { dialog.current?.showModal(); onOpen?.(); }}>
       <Icon name="bell" />
       {t("notifications")}
       {state === "ready" && <span className="vf-badge" aria-live="polite">{t("unreadCount", { count: unreadCount })}</span>}
@@ -32,11 +36,12 @@ export function NotificationBell({ state, unreadCount, items, hasMore, onRefresh
     <dialog ref={dialog} className="vf-dialog cp3-notice-dialog" aria-labelledby={headingId} onClose={() => trigger.current?.focus()}>
       <header className="vf-dialog-header">
         <h2 id={headingId}>{t("notifications")}</h2>
-        <button className="vf-button" type="button" onClick={() => dialog.current?.close()}>{t("close")}</button>
+        <button className="vf-button" type="button" onClick={close}>{t("close")}</button>
       </header>
-      <button className="vf-button" type="button" disabled={state === "loading"} onClick={onRefresh}>{t("refresh")}</button>
+      <button className="vf-button" type="button" disabled={busy || state === "loading"} onClick={onRefresh}>{t("refresh")}</button>
       {state === "loading" && <p role="status">{t("loading")}</p>}
       {state === "error" && <p role="alert">{t("loadError")}</p>}
+      {error && <p role="alert">{error}</p>}
       {state === "empty" && <p role="status">{t("notificationsEmpty")}</p>}
       {state === "ready" && <ul className="cp3-list">
         {items.map(item => <li key={item.id}>
@@ -48,14 +53,14 @@ export function NotificationBell({ state, unreadCount, items, hasMore, onRefresh
             dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh",
           })}</time>
           <div className="cp3-actions">
-            {renderDestination(item)}
-            <button className="vf-button" type="button" aria-disabled={item.read} onClick={() => { if (!item.read) onRead(item.id); }}>
+            {renderDestination(item, close)}
+            <button className="vf-button" type="button" aria-disabled={item.read || busy} onClick={() => { if (!item.read && !busy) onRead(item.id); }}>
               {t(item.read ? "read" : "markRead")}
             </button>
           </div>
         </li>)}
       </ul>}
-      {state === "ready" && hasMore && <button className="vf-button" type="button" onClick={onLoadMore}>{t("loadMore")}</button>}
+      {state === "ready" && hasMore && <button className="vf-button" type="button" disabled={busy} onClick={onLoadMore}>{t("loadMore")}</button>}
     </dialog>
   </>;
 }

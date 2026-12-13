@@ -1,5 +1,9 @@
 .cp3-layout, .cp3-list { display: grid; gap: 1rem; }
 .cp3-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.cp3-top-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.cp3-top-actions .vf-button { white-space: normal; }
+.cp3-manager-nav { margin-bottom: 1rem; }
+.cp3-review textarea { display: block; width: min(100%, 36rem); margin: .5rem 0; }
 .cp3-actions select { max-width: 100%; min-height: 2.5rem; }
 .cp3-counts, .cp3-list { list-style: none; padding: 0; }
 .cp3-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-top: 1rem; }

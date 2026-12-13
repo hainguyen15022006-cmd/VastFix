@@ -4,21 +4,22 @@ import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ManagerFeedback, PreviewState } from "@/lib/manager-cp3";
 
-export function Cp3Feedback({ state, items, onReview, renderIssueAction }: {
+export function Cp3Feedback({ state, items, onReview, renderIssueAction, filter }: {
   state: PreviewState;
   items: ManagerFeedback[];
-  onReview: (id: string) => void;
+  onReview?: (id: string) => void;
   renderIssueAction: (item: ManagerFeedback) => React.ReactNode;
+  filter?: { onlyUnreviewed: boolean; onChange: (value: boolean) => void };
 }) {
   const t = useTranslations("Cp3Manager");
   const format = useFormatter();
   const [onlyUnread, setOnlyUnread] = useState(false);
-  const visible = onlyUnread ? items.filter(item => !item.reviewed) : items;
+  const visible = !filter && onlyUnread ? items.filter(item => !item.reviewed) : items;
 
   return <section className="vf-workflow-panel">
     <h2>{t("feedback")}</h2>
     <label className="cp3-actions">
-      <input type="checkbox" checked={onlyUnread} onChange={event => setOnlyUnread(event.target.checked)} />
+      <input type="checkbox" checked={filter?.onlyUnreviewed ?? onlyUnread} onChange={event => (filter?.onChange ?? setOnlyUnread)(event.target.checked)} />
       {t("unreviewedOnly")}
     </label>
     {state === "loading" && <p role="status">{t("loading")}</p>}
@@ -38,9 +39,9 @@ export function Cp3Feedback({ state, items, onReview, renderIssueAction }: {
           }) })}</p>
           {item.note && <p>{item.note}</p>}
           <div className="cp3-actions">
-            <button className="vf-button" type="button" aria-disabled={item.reviewed} onClick={() => { if (!item.reviewed) onReview(item.id); }}>
+            {onReview && <button className="vf-button" type="button" aria-disabled={item.reviewed} onClick={() => { if (!item.reviewed) onReview(item.id); }}>
               {t(item.reviewed ? "reviewed" : "recordReview")}
-            </button>
+            </button>}
             {renderIssueAction(item)}
           </div>
         </details>
