@@ -23,8 +23,10 @@ Các thẻ trạng thái mở hàng đợi hiện có với `?status=`. Số tr�
 
 ## Dữ liệu và nghiệm thu
 
+Chạy lại bài kiểm tích hợp bằng `npm run build` rồi `npm run test:cp3-foundation -- --manager-browser`. Cần Chrome local. Bài kiểm tạo PostgreSQL, tài khoản và dữ liệu thử riêng. Trên Windows, nếu đường dẫn Unicode ngăn PostgreSQL nhúng khởi động, mở repo qua một đường dẫn ASCII như `C:\Users\Asus\VastFix` rồi chạy `node --preserve-symlinks --preserve-symlinks-main scripts/check-cp3-foundation.mjs --manager-browser` từ đó.
+
 - Build production và TypeScript đạt. Playwright Chrome đạt 41/41 ở các bộ queue, workflow và CP3 với API fixture, gồm lưu dấu đã đọc, ghi nhận feedback, mất quyền xem tóm tắt và giữ `asOf` khi phân trang quá hạn.
 - Lượt kiểm trên PostgreSQL tạm và Better Auth đạt 11 nhóm khi bổ sung ca Chrome vào bài kiểm backend CP3. Đã kiểm số liệu quá hạn mở đúng danh sách, dấu đã đọc lưu trên server, ghi chú xử lý lưu qua UI quản lý, thông báo phân công mở công việc STAFF và thông báo follow mở đúng tóm tắt. Phản hồi đầu vào được tạo qua API bằng tài khoản người báo vì UI gửi phản hồi của Dương chưa có trên repo chung.
 - Kiểm trực tiếp preview dev trên Chrome ở viewport 390 px: VI/EN, mở chuông bằng Enter, đóng bằng Escape và trả focus, tải thêm, đánh dấu đọc, lọc và ghi nhận feedback mẫu, đổi vai mô phỏng, trạng thái rỗng/lỗi và điều hướng overview. Đây là kiểm tra giao diện với dữ liệu mẫu.
-- Nguồn thực tế của Sơn là một cụm mới cho CP3. Cần ghi nguồn, vị trí, thời điểm, quyền sử dụng và trạng thái trước/sau sửa rồi bàn giao Công Thành. Dữ liệu mô phỏng của màn preview không tính vào chỉ tiêu này.
+- Sơn còn thiếu một cụm sự cố mới có nguồn xác minh, gồm vị trí, thời điểm, trạng thái trước/sau sửa và quyền sử dụng. Nhánh đánh giá của Công Thành `46bedea` ghi dữ liệu hiện có là kịch bản chưa xác minh và phần đọc nhãn A21 của Sơn đang chờ. Công Thành cần bàn giao gói A21 mù nhãn và xác nhận Sơn đủ điều kiện trước khi Sơn đọc nhãn độc lập.
 - Kiểm chứng bản tích hợp gồm assign → thông báo staff, mark-read còn đúng sau reload, feedback đúng lần đóng và reopen có lý do, overview khớp danh sách sau merge/reverse, đổi tài khoản và VI/EN trên màn hẹp.

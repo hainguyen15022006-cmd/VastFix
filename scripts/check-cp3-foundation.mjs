@@ -200,6 +200,11 @@ try {
   assert.equal((await call("manager", managerFeedback + "/" + outcomeId)).item.closeEventId, closure);
   const reviewPath = managerFeedback + "/" + outcomeId + "/review";
   const reviewInput = { reviewNote: "Sẽ gọi lại người báo" };
+  if (process.argv.includes("--manager-browser")) {
+    const { checkCp3ManagerBrowser } = await import("./check-cp3-manager-browser.mjs");
+    await checkCp3ManagerBrowser({ base, users, call, target, outcomeId, answer, reviewInput });
+    pass("Chrome and PostgreSQL: overdue queue, persisted read and review, staff assignment, follower summary");
+  }
   const review = await call("manager", reviewPath, reviewInput, 200, "PATCH");
   assert.ok(review.item.reviewedAt);
   assert.equal((await call("manager", reviewPath, reviewInput, 200, "PATCH")).item.reviewedAt, review.item.reviewedAt);
