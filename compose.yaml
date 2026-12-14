@@ -62,6 +62,7 @@ services:
       # Tên biến theo docs/Chuc_Checkpoint1.md. Next.js gọi AI qua mạng nội bộ Compose.
       VASTFIX_UPLOAD_DIR: /app/data/private/photos
       FASTAPI_BASE_URL: http://ai:8000
+      VASTFIX_DUPLICATE_MODE: ${VASTFIX_DUPLICATE_MODE:-single}
       DUPLICATE_TIMEOUT_MS: "5000"
       VASTFIX_CP4_ACTIVE_TARGET_MERGES: ${VASTFIX_CP4_ACTIVE_TARGET_MERGES:-0}
       VASTFIX_DUPLICATE_MODE: ${VASTFIX_DUPLICATE_MODE:-single}

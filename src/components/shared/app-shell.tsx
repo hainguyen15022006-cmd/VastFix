@@ -8,6 +8,7 @@ import { Cp3Notifications } from "./cp3-notifications";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Common");
   const locale = useLocale();
+  const duong = useTranslations("Duong");
   const pathname = usePathname();
   return (
     <div className="vf-app">
@@ -19,6 +20,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined}><Icon name="home" />{t("home")}</Link>
           <Link href="/reports/new" aria-current={pathname.startsWith("/reports") ? "page" : undefined}><Icon name="pin" />{t("report")}</Link>
           <Link href="/my-reports" aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}><Icon name="inbox" />{t("myReports")}</Link>
+          <Link href="/followed-issues" prefetch={false}><Icon name="inbox" />{duong("followed")}</Link>
+          <Link href="/issues/map" prefetch={false}><Icon name="pin" />{duong("mapSearch")}</Link>
           <Link href="/staff/issues" aria-current={pathname.startsWith("/staff") ? "page" : undefined}><Icon name="shield" />{t("staffJobs")}</Link>
           <Link href="/manager/issues" aria-current={pathname.startsWith("/manager/issues") ? "page" : undefined}><Icon name="inbox" />{t("queue")}</Link>
           <a href="/account"><Icon name="shield" />{t("account")}</a>

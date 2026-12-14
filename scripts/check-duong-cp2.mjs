@@ -15,14 +15,15 @@ const baseURL = `http://127.0.0.1:${port}`;
 const password = randomBytes(24).toString("hex"), dbPassword = randomBytes(24).toString("hex");
 await mkdir("data/private", { recursive: true });
 const root = await mkdtemp(resolve("data/private/duong-cp2-"));
-const evidence = resolve("test-results/duong-cp2-real"); await mkdir(evidence, { recursive: true });
+const cp34 = process.argv.includes("--cp34");
+const evidence = resolve(cp34 ? "test-results/duong-cp34-real" : "test-results/duong-cp2-real"); await mkdir(evidence, { recursive: true });
 let dbLogs = "", webLogs = "", db, web, browser, started = false;
 const pg = new EmbeddedPostgres({ databaseDir: join(root, "postgres"), user: "postgres", password: dbPassword, port: dbPort,
   persistent: true, initdbFlags: ["--encoding=UTF8", "--locale=C"], postgresFlags: ["-h", "127.0.0.1"],
   onLog: s => { dbLogs += s; }, onError: s => { dbLogs += String(s); } });
 const env = { ...process.env, DATABASE_URL: `postgresql://postgres:${dbPassword}@127.0.0.1:${dbPort}/postgres?schema=public`,
   BETTER_AUTH_URL: baseURL, BETTER_AUTH_SECRET: randomBytes(48).toString("hex"), VASTFIX_DEMO_AUTH: "0",
-  VASTFIX_UPLOAD_DIR: join(root, "photos"), FASTAPI_BASE_URL: "http://127.0.0.1:1", DUPLICATE_TIMEOUT_MS: "100", NEXT_TELEMETRY_DISABLED: "1" };
+  VASTFIX_UPLOAD_DIR: join(root, "photos"), FASTAPI_BASE_URL: process.env.DUONG_TEST_AI_URL || "http://127.0.0.1:1", DUPLICATE_TIMEOUT_MS: "100", NEXT_TELEMETRY_DISABLED: "1" };
 const checks = [];
 function pass(s) { checks.push(s); console.log("PASS " + s); }
 function child(args) { const p = spawn(process.execPath, args, { env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -54,7 +55,8 @@ try {
   assert.ok(ready, "web not ready");
   browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome" });
   for (const user of Object.values(users)) {
-    user.context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } });
+    user.context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 },
+      ...(cp34 && user === users.reporter && process.env.DUONG_RECORD_VIDEO === "1" ? { recordVideo: { dir: evidence } } : {}) });
     // Real Better Auth sessions; seeded test accounts are not an authorization bypass.
     const signIn = () => user.context.request.post("/api/auth/sign-in/email", { data: { email: user.email, password }, headers: { Origin: baseURL } });
     let r = await signIn();
@@ -85,6 +87,19 @@ try {
   assert.equal((await call(users.other.context, "/api/my/reports")).items.length, 0);
   assert.equal((await call(reporter, "/api/my/reports?status=CLOSED")).items.length, 0);
   pass("Reporter creates a real report with uploaded photo; my-reports ownership and photo access enforced");
+  if (cp34) {
+    await p.goto("/vi/issues/" + id + "/summary");
+    await p.getByRole("button", {name:"Theo dõi",exact:true}).click();
+    await p.goto("/vi/followed-issues");
+    await expect(p.locator("main").getByRole("link", {name:"[CP2-DEMO] Đèn H2-03",exact:false})).toBeVisible();
+    await p.reload();
+    await p.getByRole("button", {name:"Bỏ theo dõi",exact:true}).click();
+    await expect(p.locator("main").getByText("Chưa có kết quả.")).toBeVisible();
+    const count = await db.query('SELECT count(*)::int AS n FROM "Report" WHERE "reporterId"=$1', [users.reporter.id]);
+    assert.equal(count.rows[0].n, 1);
+    pass("CP3 follow persists across reload, unfollow removes it, and neither action creates a Report");
+    await p.goto("/vi/my-reports/" + reportId);
+  }
   const detail = async () => (await call(manager, `/api/manager/issues/${id}`)).issue;
   const action = async (slug, fields = {}) => call(manager, `/api/manager/issues/${id}/${slug}`, { expectedVersion: (await detail()).version, ...fields });
   await action("triage", { categoryCode: "ELECTRICAL", priority: "P1", dueAt: new Date(Date.now() + 86400000).toISOString() });
@@ -130,6 +145,47 @@ try {
   assert.equal(after.evidencePhotos.length, 2); assert.ok(after.events.every(e => e.note === null));
   assert.equal(JSON.stringify(after).includes(users.staff.id), false);
   await p.screenshot({ path: join(evidence, "reporter-closed-desktop.png"), fullPage: true });
+  if (cp34) {
+    await p.getByRole("radio", { name: "Chưa hài lòng" }).check();
+    await expect(p.getByRole("button", {name:"Gửi phản hồi"})).toBeDisabled();
+    await p.getByLabel("Ghi chú hoặc lý do").fill("Đèn vẫn nhấp nháy trong ca kiểm thử");
+    await p.getByRole("button", {name:"Gửi phản hồi"}).click();
+    await expect(p.getByText("Bạn đã gửi phản hồi cho lần đóng này.")).toBeVisible();
+    await p.reload();
+    await expect(p.getByText("Bạn đã gửi phản hồi cho lần đóng này.")).toBeVisible();
+    await p.screenshot({ path: join(evidence, "cp3-feedback.png"), fullPage: true });
+    await p.getByRole("link", {name:"Báo hỏng lại"}).click();
+    await p.locator("#description").fill("[CP4] Đèn tái phát");
+    await p.getByRole("radio", {name:"Ngoài trời"}).check();
+    await p.locator("#location-detail").fill("Khu diễn tập");
+    await p.getByText("Thêm tọa độ (không bắt buộc)", {exact:true}).click();
+    await p.getByLabel("Vĩ độ", {exact:true}).fill("21.04");
+    await p.getByLabel("Kinh độ", {exact:true}).fill("105.8");
+    await p.getByRole("button", {name:"Gợi ý loại sự cố"}).click();
+    if (process.env.DUONG_TEST_AI_URL) {
+      await expect(p.getByText(/Loại được gợi ý:|Chưa có gợi ý đủ chắc chắn/)).toBeVisible();
+    } else await expect(p.getByText("Gợi ý loại hiện không khả dụng.", {exact:false})).toBeVisible();
+    const recurrence = p.waitForResponse(r => r.url().endsWith("/api/reports") && r.request().method() === "POST");
+    await p.getByRole("button", {name:"Gửi báo cáo mới"}).click();
+    const response = await recurrence; assert.equal(response.status(), 201);
+    assert.equal((await response.json()).issue.recurrenceOfIssueId, id);
+    await p.goto("/en/issues/map?q=tai%20phat&sort=oldest");
+    await expect(p.locator("main").getByRole("link", {name:"[CP4] Đèn tái phát"})).toBeVisible();
+    await expect(p.getByText("1 results", {exact:false})).toBeVisible();
+    await p.reload();
+    await expect(p.getByLabel("Search issues")).toHaveValue("tai phat");
+    await p.setViewportSize({width:390,height:844});
+    await expect(p.locator("main").getByRole("link", {name:"[CP4] Đèn tái phát"})).toBeVisible();
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const filtered = await call(reporter, "/api/issue-map?scope=related&q=tai%20phat");
+    assert.equal(filtered.items[0].coordinateKind, "OUTDOOR_PIN");
+    assert.equal(filtered.items[0].latitude, 21.04);
+    assert.equal(filtered.items[0].longitude, 105.8);
+    await p.screenshot({ path: join(evidence, "cp4-map-list-mobile.png"), fullPage: true });
+    const otherResults = await call(users.other.context, "/api/issue-map?scope=related&q=tai%20phat");
+    assert.equal(otherResults.total, 0);
+    pass("CP3 feedback survives reload; CP4 recurrence links the old issue; category proxy and scoped accentless search work");
+  }
   await action("reopen", { reason: "Diễn tập mở lại" });
   await call(staff, `/api/staff/issues/${id}`, undefined, 404);
   assert.equal((await staff.request.get(`/api/photos/${originalPhoto}`)).status(), 404);
@@ -151,14 +207,14 @@ try {
   for (let i = 0; i < 25; i++) await create(reporter, `[CP2-PAGE] ${i}`);
   const first = await call(reporter, "/api/my/reports?locale=en"), second = await call(reporter, `/api/my/reports?cursor=${first.nextCursor}&locale=en`);
   assert.equal(first.items.length, 25); assert.ok(first.nextCursor); assert.ok(second.items.length > 0);
-  assert.equal(new Set([...first.items, ...second.items].map(r => r.id)).size, 27);
+  assert.equal(new Set([...first.items, ...second.items].map(r => r.id)).size, cp34 ? 28 : 27);
   assert.ok([...first.items, ...second.items].every(r => r.description !== "PRIVATE OTHER REPORT TEXT"));
   await call(reporter, "/api/my/reports?status=INVALID", undefined, 400);
   pass("My-reports pagination, filters, merge/unmerge projection preserve ownership and original descriptions");
   const rows = await db.query('SELECT count(*)::int AS n FROM "Report" WHERE id=$1 AND description=$2', [reportId, own.item.description]);
   assert.equal(rows.rows[0].n, 1);
-  await writeFile(join(evidence, "results.json"), JSON.stringify({ result: "PASS", checks, database: "isolated PostgreSQL 17", auth: "real Better Auth sessions from verified test accounts", photos: "real generated synthetic PNG bytes; not repair evidence", managerActions: "real API", reporterStaff: "real browser UI", ai: "off", timestamp: new Date().toISOString() }, null, 2));
-  console.log("CP2 Dương integration PASS");
+  await writeFile(join(evidence, "results.json"), JSON.stringify({ result: "PASS", checks, database: "isolated PostgreSQL 17", auth: "real Better Auth sessions from verified test accounts", photos: "real generated synthetic PNG bytes; not repair evidence", managerActions: "real API", reporterStaff: "real browser UI", ai: process.env.DUONG_TEST_AI_URL ? "live HTTP service" : "off", timestamp: new Date().toISOString() }, null, 2));
+  console.log(cp34 ? "CP3/CP4 Dương integration PASS" : "CP2 Dương integration PASS");
 } catch (error) {
   console.error("CP2 integration failed:", error instanceof Error ? error.message : String(error));
   console.error(dbLogs.slice(-4000));

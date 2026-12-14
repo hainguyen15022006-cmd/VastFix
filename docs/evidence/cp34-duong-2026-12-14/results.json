@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Reporter creates a real report with uploaded photo; my-reports ownership and photo access enforced",
+    "CP3 follow persists across reload, unfollow removes it, and neither action creates a Report",
+    "Assigned staff starts and saves progress/materials through UI; reload reads real persisted history",
+    "Real upload/submit, manager return, second submission and close preserve both evidence histories",
+    "CP3 feedback survives reload; CP4 recurrence links the old issue; category proxy and scoped accentless search work",
+    "Reporter sees closed result without internal notes; reopening revokes previous staff access",
+    "My-reports pagination, filters, merge/unmerge projection preserve ownership and original descriptions"
+  ],
+  "database": "isolated PostgreSQL 17",
+  "auth": "real Better Auth sessions from verified test accounts",
+  "photos": "real generated synthetic PNG bytes; not repair evidence",
+  "managerActions": "real API",
+  "reporterStaff": "real browser UI",
+  "ai": "off",
+  "timestamp": "2026-12-14T07:05:16.900Z"
+}

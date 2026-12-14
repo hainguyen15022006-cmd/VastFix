@@ -76,26 +76,29 @@ export async function mapFilters(tx:Prisma.TransactionClient,actor:Actor,p:URLSe
   if (overdueOnly) clauses.push(overdue);
   return { scope, where, asOf, overdue };
 }
-const select={id:true,status:true,priority:true,dueAt:true,createdAt:true,closedAt:true,reviewRequired:true,
+const select={slaCycles:{orderBy:{cycleNo:"desc"},take:1,select:{startedAt:true}},id:true,status:true,priority:true,dueAt:true,createdAt:true,closedAt:true,reviewRequired:true,
   confirmedCategory:{select:{code:true}},originReport:{select:{description:true,locationKind:true,locationDetail:true,locationSnapshot:true,latitude:true,longitude:true,
     proposedCategory:{select:{code:true}},area:{select:{id:true,floor:{select:{id:true,building:{select:{id:true,code:true,latitude:true,longitude:true}}}}}}}}} satisfies Prisma.IssueSelect;
-export async function issuePageWhere(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, query: URLSearchParams) {
+export async function issuePageWhere(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, query: URLSearchParams, ascending = false) {
   const cursor = optionalId(query, "cursor");
   if (!cursor) return where;
   const pivot = await tx.issue.findFirst({ where: { AND: [where, { id: cursor }] }, select: { id: true, createdAt: true } });
   if (!pivot) bad("Con trỏ không hợp lệ trong bộ lọc hiện tại");
   return { AND: [where, { OR: [
-    { createdAt: { lt: pivot.createdAt } },
-    { createdAt: pivot.createdAt, id: { lt: pivot.id } },
+    { createdAt: ascending ? { gt: pivot.createdAt } : { lt: pivot.createdAt } },
+    { createdAt: pivot.createdAt, id: ascending ? { gt: pivot.id } : { lt: pivot.id } },
   ] }] } satisfies Prisma.IssueWhereInput;
 }
 
 export async function issueMap(actor:Actor,p:URLSearchParams,locale:"vi"|"en"){
   return getDb().$transaction(async tx=>{
     const {scope,where,asOf}=await mapFilters(tx,actor,p);
-    const pageWhere=await issuePageWhere(tx,where,p);
+    const sort = p.get("sort") ?? "newest";
+    if (sort !== "newest" && sort !== "oldest") bad("Thứ tự sắp xếp không hợp lệ");
+    const ascending = sort === "oldest", order = ascending ? "asc" : "desc";
+    const pageWhere=await issuePageWhere(tx,where,p,ascending);
     const [rows,total,areas,outdoorCount,unpinnedCount]=await Promise.all([
-      tx.issue.findMany({where:pageWhere,select,orderBy:[{createdAt:"desc"},{id:"desc"}],take:pageSize+1}),tx.issue.count({where}),
+      tx.issue.findMany({where:pageWhere,select,orderBy:[{createdAt:order},{id:order}],take:pageSize+1}),tx.issue.count({where}),
       tx.report.groupBy({by:["areaId"],where:{locationKind:"INDOOR",issue:{is:where}},_count:{_all:true}}),
       tx.report.count({where:{locationKind:"OUTDOOR",issue:{is:where}}}),
       tx.report.count({where:{locationKind:"OUTDOOR",OR:[{latitude:null},{longitude:null}],issue:{is:where}}}),
@@ -112,7 +115,7 @@ export async function issueMap(actor:Actor,p:URLSearchParams,locale:"vi"|"en"){
         locationLabel:locationLabel(r,locale),kind:r.locationKind,buildingId:b?.id??null,floorId:r.area?.floor.id??null,areaId:r.area?.id??null,
         latitude:r.locationKind==="INDOOR"?b?.latitude??null:r.latitude,longitude:r.locationKind==="INDOOR"?b?.longitude??null:r.longitude,
         coordinateKind:r.locationKind==="INDOOR"?(b?.latitude!=null?"BUILDING":"NONE"):(r.latitude!=null?"OUTDOOR_PIN":"NONE"),
-        createdAt:row.createdAt,dueAt:row.dueAt,closedAt:row.closedAt,reviewRequired:row.reviewRequired,following:follows.has(row.id),
+        createdAt:row.createdAt,cycleStartedAt:row.slaCycles[0]?.startedAt??null,dueAt:row.dueAt,closedAt:row.closedAt,reviewRequired:row.reviewRequired,following:follows.has(row.id),
         ...(scope==="nearby"?{followToken:issueFollowToken(actor.id,row.id)}:{})};});
     return {scope,items,total,nextCursor:rows.length>pageSize?items.at(-1)!.issueId:null,buildings:[...groups.values()].sort((a,b)=>a.code.localeCompare(b.code)),outdoorCount,unpinnedCount,asOf};
   },{isolationLevel:"RepeatableRead"});

@@ -4,11 +4,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { act, getDetail, cp2Failure, uuid, Cp2Error, type Detail } from "@/lib/cp2-api";
 import { Failure, PhotoGallery, Timestamp } from "./cp2-common";
+import { OutcomeControls } from "./outcome-controls";
+import { useSessionRefresh } from "./session-refresh";
 import { PhotoUpload, type DraftPhoto } from "./photo-upload";
 
 export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }) {
   const t = useTranslations("CP2");
   const locale = useLocale();
+  const duong = useTranslations("Duong");
   const [item, setItem] = useState<Detail | null>(null), [error, setError] = useState<Cp2Error | null>(null);
   const [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [stale, setStale] = useState(false);
   const [note, setNote] = useState(""), [materials, setMaterials] = useState(""), [completion, setCompletion] = useState("");
@@ -36,6 +39,8 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
     finally { clearTimeout(timer); if (run === generation.current) setLoading(false); }
   }, [base, id, locale]);
   useEffect(() => { void load(); return () => { generation.current++; controller.current?.abort(); }; }, [load]);
+  const refresh = useCallback(() => { if (!lock.current && !uploading) void load(); }, [load, uploading]);
+  useSessionRefresh(refresh);
   async function action(kind: "start" | "progress" | "submit") {
     if (!item || lock.current || stale || uploading) return;
     if (kind === "progress" && !note.trim()) { setNotice(t("noteRequired")); return; }
@@ -88,6 +93,11 @@ export function Cp2Detail({ id, staff = false }: { id: string; staff?: boolean }
       </div>}
       {staff && item.status === "AWAITING_REVIEW" && <p className="vf-report-notice">{t("awaiting")}</p>}
       {item.status === "CLOSED" && <p className="vf-report-notice">{t("closed")}</p>}
+      {!staff && uuid(item.recurrenceOfIssueId) && <Link prefetch={false} href={"/issues/" + item.recurrenceOfIssueId + "/summary"}>{duong("previousIssue")}</Link>}
+      {!staff && item.status === "CLOSED" && uuid(item.issueId) && <OutcomeControls key={item.closeEventId}
+        id={item.issueId} effectiveId={uuid(item.effectiveIssueId) ? item.effectiveIssueId : undefined}
+        closeEventId={uuid(item.closeEventId) ? item.closeEventId : null}
+        eligible={!!item.canGiveFeedback} alreadySent={!!item.hasFeedback} refresh={refresh} />}
       <section className="vf-cp2-card"><h2>{t("history")}</h2><ol className="vf-cp2-history">{item.events.map(event => <li key={event.id}>
         <strong>{t.has(`events.${event.type}`) ? t(`events.${event.type}`) : t("event")}</strong><Timestamp value={event.createdAt} />
         {event.note && <p className="vf-cp2-description">{event.note}</p>}</li>)}</ol></section>

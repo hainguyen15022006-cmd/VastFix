@@ -6,6 +6,8 @@ export type BuildingOption = AreaOption & { code: string; floors: FloorOption[] 
 export type ReportOptions = { buildings: BuildingOption[]; categories: (Named & { code: string })[]; requestId: string };
 export type ReportInput = {
   photoIds?: string[];
+  recurrenceOfIssueId?: string;
+  recurrenceOfCloseEventId?: string;
   description: string;
   proposedCategoryCode?: string;
   location: { kind: "INDOOR"; buildingId: string; floorId: string; areaId: string; detail: string }
@@ -13,7 +15,7 @@ export type ReportInput = {
 };
 export const reasonCodes = ["SAME_BUILDING", "SAME_FLOOR", "SAME_AREA", "SIMILAR_DESCRIPTION", "SAME_CATEGORY", "RECENT_REPORT"] as const;
 export type ReasonCode = typeof reasonCodes[number];
-export type Suggestion = { reportId: string; issueId: string; score: number; reasonCodes: ReasonCode[]; summary: string; locationLabel: string; createdAt: string };
+export type Suggestion = { reportId: string; issueId: string; following?: boolean; followToken?: string; score: number; reasonCodes: ReasonCode[]; summary: string; locationLabel: string; createdAt: string };
 export type Suggestions = { aiStatus: "ok" | "unavailable"; suggestions: Suggestion[]; requestId: string };
 export type Receipt = { report: { id: string; submittedAt: string }; issue: { id: string; status: "SUBMITTED" }; requestId: string };
 

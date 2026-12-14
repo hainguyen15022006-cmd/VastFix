@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components/shared/icon";
+import { CampusMap } from "@/components/shared/campus-map";
+import { FollowControl } from "./follow-control";
+import { workspaceJson, issuePath, type IssueSummary } from "@/lib/reporter-workspace";
+import { useSessionRefresh } from "./session-refresh";
 import { PhotoUpload, type DraftPhoto } from "./photo-upload";
 import { getReportOptions, getSuggestions, submitReport, ReportApiError,
   type Named, type Receipt, type ReportInput, type ReportOptions, type Suggestions } from "@/lib/reporter-api";
@@ -14,7 +18,14 @@ const emptyDraft: Draft = { description: "", kind: "INDOOR", buildingId: "", flo
 type HintState = { kind: "idle" | "loading" } | { kind: "ready"; data: Suggestions } | { kind: "error"; error: ReportApiError };
 const failure = (error: unknown) => error instanceof ReportApiError ? error : new ReportApiError("NETWORK_ERROR");
 
-export function ReportForm() {
+export function ReportForm({ recurrence }: { recurrence?: { id: string; closeEventId: string } }) {
+  const duong = useTranslations("Duong");
+  const [recurrenceState, setRecurrenceState] = useState<"pending" | "ready" | "stale">(recurrence ? "pending" : "ready");
+  const [viewer, setViewer] = useState<string>();
+  const lastViewer = useRef<string | undefined>(undefined);
+  const [classification, setClassification] = useState<{ state: "idle" | "working" | "none" | "failed" | "ready"; code?: string }>({state:"idle"});
+  const classify = useRef<AbortController | null>(null);
+  const [showMap, setShowMap] = useState(false);
   const t = useTranslations("Report");
   const cp2 = useTranslations("CP2");
   const uploadsEnabled = process.env.NEXT_PUBLIC_CP2_UPLOADS_ENABLED !== "false";
@@ -43,6 +54,60 @@ export function ReportForm() {
   const floors = options?.buildings.find(b => b.id === draft.buildingId)?.floors ?? [];
   const areas = floors.find(f => f.id === draft.floorId)?.areas ?? [];
 
+  const points = useMemo(() => draft.latitude.trim() && draft.longitude.trim() &&
+    Number.isFinite(Number(draft.latitude)) && Number.isFinite(Number(draft.longitude)) &&
+    Math.abs(Number(draft.latitude)) <= 90 && Math.abs(Number(draft.longitude)) <= 180
+    ? [{ latitude: Number(draft.latitude), longitude: Number(draft.longitude), label: duong("pin") }] : [],
+    [draft.latitude, draft.longitude, duong]);
+  const [accountCheck, setAccountCheck] = useState(0);
+  const checkAccount = useCallback(() => { setAccountCheck(n => n + 1); }, []);
+  useSessionRefresh(checkAccount);
+  useEffect(() => {
+    const controller = new AbortController();
+    workspaceJson<{user:{id:string;role:string}}>("/api/me", controller.signal)
+      .then(({user}) => {
+        if (controller.signal.aborted) return;
+        const key = user.id + ":" + user.role;
+        if (lastViewer.current && lastViewer.current !== key) {
+          hintRequest.current?.abort(); classify.current?.abort(); submitRequest.current?.abort();
+          generation.current++; setHints({kind:"idle"}); setClassification({state:"idle"});
+          setDraft(emptyDraft); setPhotos([]); setReceipt(null); setSubmitError(null); setValidation("");
+          setReload(n => n + 1);
+        }
+        lastViewer.current = key;
+        setViewer(user.id);
+      }).catch(() => {
+        if (controller.signal.aborted || !lastViewer.current) return;
+        hintRequest.current?.abort(); classify.current?.abort(); submitRequest.current?.abort();
+        generation.current++; setHints({kind:"idle"}); setClassification({state:"idle"}); setDraft(emptyDraft);
+        setPhotos([]); setReceipt(null); setViewer(undefined); setOptions(null); setReload(n => n + 1);
+        lastViewer.current = undefined;
+      });
+    return () => controller.abort();
+  }, [accountCheck]);
+
+  useEffect(() => {
+    if (!recurrence) return;
+    const controller = new AbortController();
+    setRecurrenceState("pending");
+    workspaceJson<{item:IssueSummary}>(issuePath(recurrence.id) + "/summary", AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]))
+      .then(({item}) => { if (!controller.signal.aborted) setRecurrenceState(item.status === "CLOSED" && item.closeEventId === recurrence.closeEventId ? "ready" : "stale"); })
+      .catch(() => { if (!controller.signal.aborted) setRecurrenceState("stale"); });
+    return () => controller.abort();
+  }, [recurrence, accountCheck]);
+
+  useEffect(() => {
+    if (!viewer || !options) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem("vastfix:catalog:" + viewer) ?? "{}");
+      const building = options.buildings.find(b => b.id === saved.buildingId);
+      const floor = building?.floors.find(f => f.id === saved.floorId);
+      const area = floor?.areas.find(a => a.id === saved.areaId);
+      const category = options.categories.find(c => c.code === saved.category)?.code ?? "";
+      setDraft(old => old.buildingId || old.description ? old : {...old, buildingId: building?.id ?? "", floorId: floor?.id ?? "", areaId: area?.id ?? "", category});
+    } catch { /* Storage may be disabled. */ }
+  }, [viewer, options]);
+
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
@@ -54,10 +119,11 @@ export function ReportForm() {
     return () => { active = false; controller.abort(); clearTimeout(timeout); };
   }, [reload]);
 
-  useEffect(() => () => { hintRequest.current?.abort(); submitRequest.current?.abort(); }, []);
+  useEffect(() => () => { hintRequest.current?.abort(); submitRequest.current?.abort(); classify.current?.abort(); }, []);
   useEffect(() => { if (receipt) successHeading.current?.focus(); }, [receipt]);
 
   function change(patch: Partial<Draft>) {
+    if (patch.description !== undefined) { classify.current?.abort(); setClassification({state:"idle"}); }
     generation.current++;
     hintRequest.current?.abort();
     setHints({ kind: "idle" });
@@ -99,6 +165,19 @@ export function ReportForm() {
     };
   }
 
+  async function suggestCategory() {
+    classify.current?.abort();
+    const c = new AbortController(); classify.current = c;
+    setClassification({state:"working"});
+    try {
+      const result = await workspaceJson<{aiStatus:string; categoryCode:string|null}>("/api/category-suggestions",
+        AbortSignal.any([c.signal, AbortSignal.timeout(12000)]), "POST", {description:draft.description});
+      if (c.signal.aborted) return;
+      const code = options?.categories.find(item => item.code === result.categoryCode)?.code;
+      setClassification(result.aiStatus !== "ok" ? {state:"failed"} : code ? {state:"ready",code} : {state:"none"});
+    } catch { if (!c.signal.aborted) setClassification({state:"failed"}); }
+  }
+
   async function suggest() {
     const input = payload();
     if (!input || submitting.current || !options) return;
@@ -118,19 +197,39 @@ export function ReportForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current || !options || uploading) return;
+    if (submitting.current || !options || uploading || recurrenceState !== "ready") return;
     const input = payload();
     if (!input) return;
     if (photos.some(p => !p.id)) { setValidation(cp2("uploadFirst")); return; }
     if (photos.length) input.photoIds = photos.map(p => p.id!);
+    if (recurrence) {
+      input.recurrenceOfIssueId = recurrence.id;
+      input.recurrenceOfCloseEventId = recurrence.closeEventId;
+    }
     submitting.current = true;
     setBusy(true); setSubmitError(null);
     generation.current++; hintRequest.current?.abort(); setHints({ kind: "idle" });
     const controller = new AbortController();
     submitRequest.current = controller;
     const timeout = setTimeout(() => controller.abort(), 20_000);
-    try { setReceipt(await submitReport(input, controller.signal)); }
-    catch (error) { setSubmitError(failure(error)); }
+    try {
+      const result = await submitReport(input, controller.signal);
+      if (controller.signal.aborted) return;
+      setReceipt(result);
+      if (viewer) {
+        try { localStorage.setItem("vastfix:catalog:" + viewer, JSON.stringify({
+          buildingId:draft.buildingId, floorId:draft.floorId, areaId:draft.areaId, category:draft.category,
+        })); } catch { /* Storage may be disabled. */ }
+      }
+    } catch (error) {
+      if (submitRequest.current !== controller) return;
+      const apiError = failure(error);
+      if (recurrence && ["WORKFLOW_CONFLICT","INVALID_RECURRENCE","NOT_FOUND"].includes(apiError.code)) setRecurrenceState("stale");
+      if (["INVALID_LOCATION","INVALID_CATEGORY"].includes(apiError.code)) {
+        setDraft(old => ({...old, buildingId:"", floorId:"", areaId:"", category:""})); setReload(n => n + 1);
+      }
+      setSubmitError(apiError);
+    }
     finally { clearTimeout(timeout); submitting.current = false; setBusy(false); }
   }
 
@@ -173,6 +272,10 @@ export function ReportForm() {
     {catalogError && <div className="vf-report-catalog-error">{errorPanel(catalogError)}<button className="vf-button" type="button" onClick={() => setReload(n => n + 1)}>{t("reloadOptions")}</button></div>}
     <div className="vf-report-grid">
       <form ref={form} className="vf-report-form" noValidate onSubmit={submit}>
+        {recurrence && <p role={recurrenceState === "stale" ? "alert" : "status"}>
+          {duong(recurrenceState === "ready" ? "recurrenceReady" : recurrenceState === "stale" ? "recurrenceStale" : "working")}{" "}
+          <Link href={"/issues/" + recurrence.id + "/summary"}>{duong("previousIssue")}</Link>
+        </p>}
         <fieldset disabled={busy || !options} className="vf-report-fields">
           <section className="vf-report-section">
             <h2>{t("whatTitle")}</h2><p className="vf-report-help">{t("whatHelp")}</p>
@@ -183,6 +286,11 @@ export function ReportForm() {
             <label className="vf-field"><span>{t("category")}</span><select value={draft.category} onChange={e => change({ category: e.target.value })}>
               <option value="">{t("categoryUnknown")}</option>{options?.categories.map(c => <option key={c.code} value={c.code}>{name(c)}</option>)}
             </select></label>
+            <button type="button" className="vf-button" disabled={!draft.description.trim() || classification.state === "working"} onClick={() => void suggestCategory()}>{duong("classify")}</button>
+            {classification.state !== "idle" && <p role="status">{classification.state === "ready"
+              ? duong("suggested", {name:name(options!.categories.find(c => c.code === classification.code) ?? {nameVi:"",nameEn:""})})
+              : duong(classification.state === "working" ? "working" : classification.state === "none" ? "abstain" : "aiFailed")}</p>}
+            {classification.code && <button type="button" className="vf-button" onClick={() => change({category:classification.code})}>{duong("useCategory")}</button>}
           </section>
           <section className="vf-report-section">
             <h2>{t("whereTitle")}</h2><p className="vf-report-help">{t("whereHelp")}</p>
@@ -206,6 +314,11 @@ export function ReportForm() {
               </div>
             </>}
             <label className="vf-field"><span>{t(draft.kind === "INDOOR" ? "indoorDetail" : "outdoorDetail")}</span><input id="location-detail" value={draft.detail} required={draft.kind === "OUTDOOR"} placeholder={t(draft.kind === "INDOOR" ? "indoorPlaceholder" : "outdoorPlaceholder")} onChange={e => change({ detail: e.target.value })} /></label>
+            {draft.kind === "OUTDOOR" && <div className="vf-cp2-toolbar">
+              <button type="button" className="vf-button" aria-expanded={showMap} onClick={() => setShowMap(!showMap)}>{duong(showMap ? "hideMap" : "pickPin")}</button>
+              {!!(draft.latitude || draft.longitude) && <button type="button" className="vf-button" onClick={() => change({latitude:"",longitude:""})}>{duong("clearPin")}</button>}
+              {showMap && <CampusMap points={points} onPick={(lat,lng) => change({latitude:String(+lat.toFixed(6)),longitude:String(+lng.toFixed(6))})} />}
+            </div>}
             {draft.kind === "OUTDOOR" && <details className="vf-coordinate-details"><summary>{t("coordinates")}</summary><p className="vf-report-help">{t("coordinateHelp")}</p><div className="vf-coordinate-grid">
               <label className="vf-field"><span>{t("latitude")}</span><input id="latitude" type="number" min={-90} max={90} step="any" value={draft.latitude} onChange={e => change({ latitude: e.target.value })} /></label>
               <label className="vf-field"><span>{t("longitude")}</span><input id="longitude" type="number" min={-180} max={180} step="any" value={draft.longitude} onChange={e => change({ longitude: e.target.value })} /></label>
@@ -216,7 +329,7 @@ export function ReportForm() {
           : <p className="vf-report-help">{cp2("uploadsUnavailable")}</p>}
         {validation && <p role="alert" className="vf-report-notice vf-report-error">{validation}</p>}
         {submitError && errorPanel(submitError, true)}
-        <div className="vf-report-submit"><p>{t("submitHelp")}</p><button type="submit" className="vf-button vf-primary" disabled={busy || uploading || !options}>{busy ? t("sending") : t("submit")}</button></div>
+        <div className="vf-report-submit"><p>{t("submitHelp")}</p><button type="submit" className="vf-button vf-primary" disabled={busy || uploading || !options || recurrenceState !== "ready"}>{busy ? t("sending") : t("submit")}</button></div>
       </form>
       <aside className="vf-report-aside" aria-label={t("suggestionsTitle")}>
         <section className="vf-suggestion-panel">
@@ -232,6 +345,7 @@ export function ReportForm() {
               : <><p className="vf-suggestion-count">{t("suggestionCount", { count: hints.data.suggestions.length })}</p><ul className="vf-suggestion-list">{hints.data.suggestions.map(item => <li key={item.reportId}>
                 <h3>{item.summary}</h3><p className="vf-suggestion-location"><Icon name="pin" />{item.locationLabel}</p>
                 <time dateTime={item.createdAt}>{formatter.dateTime(new Date(item.createdAt), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" })}</time>
+                {typeof item.following === "boolean" && <FollowControl id={item.issueId} initial={item.following} token={item.followToken} />}
                 <ul className="vf-reason-list">{[...new Set(item.reasonCodes)].map(code => <li key={code}>{reasons(code)}</li>)}</ul>
               </li>)}</ul><p className="vf-report-help">{t("suggestionNote")}</p></>)}
           </div>
