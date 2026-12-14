@@ -1,0 +1,910 @@
+{
+  "source": "SYNTHETIC_SMOKE_ONLY",
+  "ranking": {
+    "location_category": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5
+    },
+    "tfidf": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "model_multisource": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "threshold": 0.35,
+      "selected": 2,
+      "precision_at_threshold": 0.5,
+      "negative_queries": 0,
+      "negative_queries_with_suggestions": 0
+    },
+    "model_single_source": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "without_location": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "without_time": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "centroid_multisource": {
+      "n": 1,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    }
+  },
+  "classification": {
+    "n": 5,
+    "macro_f1": 0.8333333333333333,
+    "coverage": 0.6,
+    "confusion": [
+      {
+        "actual": "E",
+        "predicted": null,
+        "count": 1
+      },
+      {
+        "actual": "E",
+        "predicted": "E",
+        "count": 1
+      },
+      {
+        "actual": "W",
+        "predicted": "W",
+        "count": 2
+      },
+      {
+        "actual": null,
+        "predicted": null,
+        "count": 1
+      }
+    ]
+  },
+  "tuning": {
+    "selected": {
+      "threshold": 0.9,
+      "margin": 0.04,
+      "n": 5,
+      "macro_f1": 1.0,
+      "coverage": 0.8,
+      "confusion": [
+        {
+          "actual": "E",
+          "predicted": "E",
+          "count": 2
+        },
+        {
+          "actual": "W",
+          "predicted": "W",
+          "count": 2
+        },
+        {
+          "actual": null,
+          "predicted": null,
+          "count": 1
+        }
+      ]
+    },
+    "trials": [
+      {
+        "threshold": 0.35,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.35,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.35,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.35,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.85,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.85,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.85,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.85,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 1.0,
+        "coverage": 0.8,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.8333333333333333,
+        "coverage": 0.6,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "E",
+            "predicted": "E",
+            "count": 1
+          },
+          {
+            "actual": "W",
+            "predicted": "W",
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "margin": 0.02,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "margin": 0.04,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "margin": 0.08,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "margin": 0.12,
+        "n": 5,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "E",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "W",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": null,
+            "predicted": null,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+}

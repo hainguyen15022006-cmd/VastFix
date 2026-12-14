@@ -77,7 +77,7 @@ def rank(request: DuplicateRequest, scorer: TextScorer, min_score: float = DEFAU
     return score_candidates(request, scorer, min_score)[:limit]
 
 
-def score_candidates(request: DuplicateRequest, scorer: TextScorer, min_score: float) -> list[Suggestion]:
+def score_candidates(request: DuplicateRequest, scorer: TextScorer, min_score: float, *, use_location=True, use_time=True) -> list[Suggestion]:
     if not request.candidates:
         return []
     query = request.query
@@ -97,6 +97,10 @@ def score_candidates(request: DuplicateRequest, scorer: TextScorer, min_score: f
         )
         age_days = (request.query_time - candidate.created_at).total_seconds() / 86_400
         recency = 2 ** (-age_days / RECENT_DAYS) if age_days >= 0 else 0.0
+        if not use_location:
+            location_score, location_reason, same_detail = 0.0, None, False
+        if not use_time:
+            recency = 0.0
         score = (
             0.60 * text_score
             + 0.20 * location_score
@@ -115,7 +119,7 @@ def score_candidates(request: DuplicateRequest, scorer: TextScorer, min_score: f
             reasons.append("SIMILAR_DESCRIPTION")
         if same_category:
             reasons.append("SAME_CATEGORY")
-        if 0 <= age_days <= RECENT_DAYS:
+        if use_time and 0 <= age_days <= RECENT_DAYS:
             reasons.append("RECENT_REPORT")
 
         identifier = candidate.report_id.lower()

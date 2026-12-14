@@ -1,0 +1,48 @@
+THÀNH LÊ — BÀN GIAO AI CP3/CP4 — 11/12/2026
+
+Nền main 057ca4f; nhánh codex/thanh-le-cp3-cp4.
+Phần dịch vụ AI và công cụ đánh giá đã triển khai, kiểm thử cục bộ.
+Nghiệm thu G3/G6 còn cần dữ liệu người thật và bản web tích hợp của nhóm.
+
+ĐÃ THỰC HIỆN
+CP3: /classify VI/EN, allowed categories, prototype tùy cấu hình, abstain,
+ngưỡng/margin, checksum prototype, baseline/E5, bộ tune chỉ nhận dev,
+macro-F1 có tính abstain, coverage/confusion và thống kê ngôn ngữ.
+CP4: /v2/duplicates nhiều nguồn, max theo Issue, top 5 khác nhau, validation,
+cache LRU vector có khóa content/model/prefix, snapshot không lưu quan hệ Issue.
+Đánh giá cùng protocol với location+category, TF-IDF, single/max/centroid,
+ablation location/time, Recall@3/@5, MRR@5 và precision tại threshold.
+Runtime có giới hạn nguồn/text/cache, checksum model, readiness, lỗi inference 503.
+
+KIỂM TRA
+31/31 tests PASS với Python 3.13.2 trên Windows; git diff --check PASS.
+Có một cảnh báo deprecation từ OpenTelemetry của thư viện.
+E5 model thật đã tải và kiểm checksum theo model-manifest.json.
+HTTP thật baseline/E5: 32 requests mỗi chế độ, 4 workers ở phần concurrent.
+Docker Linux E5: /classify, /duplicates, /v2/duplicates đều 200; restart PASS.
+Docker thiếu model: readiness và cả ba endpoint 503; restart PASS.
+Container thử nghiệm được dọn sau kiểm tra.
+E5 Windows lần đo lưu: startup 23.81s, p50 3.10ms, p95 18.51ms,
+max concurrent 13.48ms, RSS process tree cuối lượt 489676800 bytes.
+Fixture nhỏ 2 candidates; thời gian gồm cache và HTTP loopback. Đây là kiểm runtime.
+Kết quả smoke tổng hợp kiểm công cụ, chưa xác định chất lượng AI thực tế.
+
+CẤU HÌNH DO NGƯỜI TRIỂN KHAI CHỌN
+Ngưỡng classify .85, margin .08, max-source aggregator, cache 2048 entries,
+endpoint v2 và giới hạn 200 sources là lựa chọn kỹ thuật hiện tại.
+Nhóm xác nhận contract; ngưỡng/aggregator cuối cần chọn từ dev thật.
+Prototype mặc định dùng tên loại VI/EN; file prototype có thể bổ sung mô tả dev đã duyệt.
+
+CHỈ CÒN CÁC ĐẦU VÀO/NGHIỆM THU PHỐI HỢP
+Hải Anh/Công Thành chốt taxonomy 4 loại CP3, 4-6 loại CP4 và prototype.
+Hải Anh xác nhận contract v2 và projection quyền/Issue hiệu lực sau merge/reverse.
+Chúc xác nhận ý nghĩa timestamp/cycle khi nối backend.
+Hải Anh/Dương/QA nối proxy/UI, kiểm chọn tay, timeout, response cũ trên bản chung.
+Công Thành cung cấp dev/test người thật theo cụm để tune/freeze và đo độc lập.
+Thành Lê cung cấp 1 cụm thật CP3 và 3 cụm lũy kế CP4, đọc nhãn dev được giao.
+Các thao tác cần người thật và quyết định nhóm được ghi chờ.
+
+TÀI LIỆU
+Xem docs/Thanh_Le_CP34_Runbook.txt để chạy API, model, tuning, evaluator và Docker.
+Evidence nằm trong ai-service/evaluation/checkpoint34.
+Gói ZIP có ai-service và thư mục evaluator phụ thuộc, cùng checksum từng file.
