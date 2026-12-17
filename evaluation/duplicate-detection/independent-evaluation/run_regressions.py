@@ -28,6 +28,12 @@ def main():
         for relative in ("evaluation/duplicate-detection", "ai-service/app", "ai-service/tests"):
             shutil.copytree(REPO / relative, target / relative, ignore=ignore)
         shutil.copy2(REPO / "ai-service/model-manifest.json", target / "ai-service/model-manifest.json")
+        # The integrated AI tests import these entry points from the service root.
+        # They were not present in the original data-only checkout.
+        for filename in ("evaluate_classifier.py", "evaluate_multisource.py", "tune_classifier.py"):
+            source = REPO / "ai-service" / filename
+            if source.is_file():
+                shutil.copy2(source, target / "ai-service" / filename)
         shutil.copytree(REPO / "ai-service/demo", target / "ai-service/demo")
         (target / "docs").mkdir()
         shutil.copy2(REPO / "docs/Checkpoint3_Data_Evaluation.md", target / "docs/Checkpoint3_Data_Evaluation.md")
