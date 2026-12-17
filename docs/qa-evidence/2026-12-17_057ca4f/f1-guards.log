@@ -1,0 +1,9 @@
+## (a) WEB_URL=3100, không có project → phải từ chối
+    throw new Error("--fallback với WEB_URL khác mặc định cần --project <tên> hoặc COMPOSE_PROJECT_NAME (không tự nhắm project vastfix).");
+Error: --fallback với WEB_URL khác mặc định cần --project <tên> hoặc COMPOSE_PROJECT_NAME (không tự nhắm project vastfix).
+## (b) --project vastfix nhưng AI_URL là của E4 → phải từ chối
+  if (!aiId) throw new Error(`Không thấy service ai đang chạy của project ${PROJECT}`);
+Error: Không thấy service ai đang chạy của project vastfix
+## (c) COMPOSE_PROJECT_NAME=vastfix-cp4 → chạy đủ
+## (d) --project vastfix-cp4 nhưng AI_URL=8000 → phải từ chối
+Error: AI_URL (http://127.0.0.1:8000) không khớp cổng 8100 của project vastfix-cp4

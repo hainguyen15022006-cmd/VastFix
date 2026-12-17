@@ -1,0 +1,35 @@
+ Container vastfix-upg-db-1 Running 
+ Container vastfix-upg-mailpit-1 Running 
+ Container vastfix-upg-ai-1 Recreate 
+ Container vastfix-upg-migrate-1 Recreate 
+ Container vastfix-upg-migrate-1 Recreated 
+ Container vastfix-upg-ai-1 Recreated 
+ Container vastfix-upg-web-1 Recreate 
+ Container vastfix-upg-web-1 Recreated 
+ Container vastfix-upg-ai-1 Starting 
+ Container vastfix-upg-db-1 Waiting 
+ Container vastfix-upg-db-1 Healthy 
+ Container vastfix-upg-migrate-1 Starting 
+ Container vastfix-upg-ai-1 Started 
+ Container vastfix-upg-migrate-1 Started 
+ Container vastfix-upg-migrate-1 Waiting 
+ Container vastfix-upg-migrate-1 Exited 
+ Container vastfix-upg-web-1 Starting 
+ Container vastfix-upg-web-1 Started 
+ Container vastfix-upg-migrate-1 Waiting 
+ Container vastfix-upg-mailpit-1 Waiting 
+ Container vastfix-upg-ai-1 Waiting 
+ Container vastfix-upg-web-1 Waiting 
+ Container vastfix-upg-db-1 Waiting 
+ Container vastfix-upg-migrate-1 Exited 
+ Container vastfix-upg-db-1 Healthy 
+ Container vastfix-upg-mailpit-1 Healthy 
+ Container vastfix-upg-ai-1 Healthy 
+ Container vastfix-upg-web-1 Healthy 
+ai vastfix-ai:cp4qa Up 10 seconds (healthy)
+db postgres:17 Up 45 seconds (healthy)
+mailpit axllent/mailpit:v1.27.4 Up 45 seconds (healthy)
+web vastfix-web:cp4qa Up 7 seconds (healthy)
+5 migrations found in prisma/migrations
+No pending migrations to apply.
+ĐẠT: 3 Report demo giữ quan hệ với 3 Issue SUBMITTED và nhật ký tạo phiếu.

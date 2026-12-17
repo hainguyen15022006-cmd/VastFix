@@ -43,3 +43,5 @@ Thumbs.db
 
 # QA CP4 (E4) — bản sao lưu cục bộ
 backups/
+# Log bằng chứng QA được đưa lên Git (đã rà secret)
+!docs/qa-evidence/**/*.log

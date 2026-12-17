@@ -1,0 +1,202 @@
+ Image vastfix-web:cp4e5base Building 
+ Image vastfix-ai:cp4e5base Building 
+ Image vastfix-web:cp4e5base Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.70kB done
+#1 DONE 0.0s
+
+#2 [ai internal] load build definition from Dockerfile
+#2 transferring dockerfile: 410B 0.0s done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.12kB done
+#3 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 1.2s
+
+#5 [ai internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 1.3s
+
+#6 [ai internal] load .dockerignore
+#6 transferring context: 78B done
+#6 DONE 0.0s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 281B 0.0s done
+#7 DONE 0.1s
+
+#8 [web internal] load build context
+#8 DONE 0.0s
+
+#9 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#9 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#9 DONE 0.0s
+
+#10 [ai internal] load build context
+#10 transferring context: 14.71kB 0.0s done
+#10 DONE 0.0s
+
+#11 [ai 2/6] WORKDIR /service
+#11 CACHED
+
+#12 [ai 5/6] COPY app ./app
+#12 CACHED
+
+#13 [ai 3/6] COPY requirements*.txt ./
+#13 CACHED
+
+#14 [ai 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#14 CACHED
+
+#15 [ai 6/6] COPY model-manifest.json .
+#15 CACHED
+
+#16 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#16 resolve docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#16 resolve docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.0s done
+#16 DONE 0.1s
+
+#8 [migrate internal] load build context
+#8 ...
+
+#17 [ai] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:1ed73d11ab11e6f8f318615c53a1a21abc595bbd34e6fa8d65b2abe66061d3ee 0.0s done
+#17 exporting config sha256:f598e2b9756db1a56a49919b3285392bd65791491d1ea7a94cf02b0443b0a917 0.0s done
+#17 exporting attestation manifest sha256:754eca923a75fa3990cd00418c38a90e4da0a06ba3f24bca857271bbe43752be 0.0s done
+#17 exporting manifest list sha256:1268b5fbc45bc118e557f2bfed911b553f7c9358d78181dc12caee8a70154b54 0.0s done
+#17 naming to docker.io/library/vastfix-ai:cp4e5base done
+#17 unpacking to docker.io/library/vastfix-ai:cp4e5base done
+#17 DONE 0.2s
+
+#8 [migrate internal] load build context
+#8 ...
+
+#18 [ai] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#8 [migrate internal] load build context
+#8 transferring context: 8.22MB 0.8s done
+#8 DONE 0.9s
+
+#19 [web 2/9] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#19 CACHED
+
+#20 [web 3/9] RUN mkdir /app && chown node:node /app
+#20 CACHED
+
+#21 [web 4/9] WORKDIR /app
+#21 CACHED
+
+#22 [web 5/9] COPY --chown=node:node package.json package-lock.json ./
+#22 DONE 0.1s
+
+#22 [migrate 5/9] COPY --chown=node:node package.json package-lock.json ./
+#22 DONE 0.1s
+
+#23 [web 6/9] RUN npm ci
+#23 20.31 
+#23 20.31 added 234 packages, and audited 235 packages in 20s
+#23 20.31 
+#23 20.31 38 packages are looking for funding
+#23 20.31   run `npm fund` for details
+#23 20.36 
+#23 20.36 4 vulnerabilities (3 high, 1 critical)
+#23 20.36 
+#23 20.36 To address issues that do not require attention, run:
+#23 20.36   npm audit fix
+#23 20.36 
+#23 20.36 To address all issues (including breaking changes), run:
+#23 20.36   npm audit fix --force
+#23 20.36 
+#23 20.36 Run `npm audit` for details.
+#23 20.36 npm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:
+#23 20.36 npm warn install-scripts   @embedded-postgres/linux-x64@17.12.0-beta.19 (postinstall: node scripts/hydrate-symlinks.js)
+#23 20.36 npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+#23 20.36 npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+#23 20.36 npm warn install-scripts   @swc/core@1.16.22 (postinstall: node postinstall.js)
+#23 20.36 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#23 20.36 npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+#23 20.36 npm warn install-scripts
+#23 20.36 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#23 20.36 npm notice
+#23 20.36 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#23 20.36 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#23 20.36 npm notice To update run: npm install -g npm@12.2.3
+#23 20.36 npm notice
+#23 DONE 20.6s
+
+#23 [web 6/9] RUN npm ci
+#23 DONE 20.6s
+
+#24 [web 7/9] COPY --chown=node:node . .
+#24 DONE 0.4s
+
+#24 [migrate 7/9] COPY --chown=node:node . .
+#24 DONE 0.4s
+
+#25 [migrate 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.3s
+
+#25 [web 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.3s
+
+#26 [migrate 9/9] RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm run db:generate
+#26 0.480 
+#26 0.480 > vastfix@0.1.0 db:generate
+#26 0.480 > prisma generate --config database-starter/prisma7.config.ts
+#26 0.480 
+#26 1.087 Loaded Prisma config from database-starter/prisma7.config.ts.
+#26 1.087 
+#26 1.201 Prisma schema loaded from database-starter/prisma/schema.prisma.
+#26 1.375 
+#26 1.375 ✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 117ms
+#26 1.375 
+#26 DONE 1.5s
+
+#27 [web] exporting to image
+#27 exporting layers
+#27 ...
+
+#28 [migrate] exporting to image
+#28 exporting layers 25.2s done
+#28 exporting manifest sha256:d30f7640bf1ed6cdf5d989a6578df70aa8963f751aea6235f874cfba1110b81c 0.0s done
+#28 exporting config sha256:0d2f5d075377d9ec9644325219f45fbb70f3799f6c6c7023103464d1e29704c9 0.1s done
+#28 ...
+
+#27 [web] exporting to image
+#27 exporting layers 25.2s done
+#27 exporting manifest sha256:dde3b578e490cb4945ba0a8b587cd259a88c9007ab6689ffb97767fbd85140f5 0.1s done
+#27 exporting config sha256:fc139751daf87f1512d61ac589e1096c8e165ec0ea00e1d7c8f94a3b30d7d7ce
+#27 exporting config sha256:fc139751daf87f1512d61ac589e1096c8e165ec0ea00e1d7c8f94a3b30d7d7ce 0.1s done
+#27 exporting attestation manifest sha256:d5f4fa5a8aee0987d4869a40fdab7d1f5532db3ad7d9ba2dcee039a9629eab06
+#27 exporting attestation manifest sha256:d5f4fa5a8aee0987d4869a40fdab7d1f5532db3ad7d9ba2dcee039a9629eab06 0.1s done
+#27 exporting manifest list sha256:29211e54e277b926496a6f9b9ffe1865316bb5baea9d7040463845ac2f4c5c80 0.0s done
+#27 naming to docker.io/library/vastfix-web:cp4e5base 0.0s done
+#27 unpacking to docker.io/library/vastfix-web:cp4e5base
+#27 ...
+
+#28 [migrate] exporting to image
+#28 exporting attestation manifest sha256:76c77ec6cf6442e1d007fbb8321e40235d01964ec07ce82a5ffadbb0d902d093 0.1s done
+#28 exporting manifest list sha256:bfd7cd6cdf9335e87afce378e5102f7fbc283f00f924d2ca1d73af8408c58e7c 0.1s done
+#28 naming to docker.io/library/vastfix-web:cp4e5base 0.0s done
+#28 ...
+
+#27 [web] exporting to image
+#27 unpacking to docker.io/library/vastfix-web:cp4e5base 12.5s done
+#27 DONE 38.1s
+
+#28 [migrate] exporting to image
+#28 unpacking to docker.io/library/vastfix-web:cp4e5base 12.5s done
+#28 DONE 38.0s
+
+#29 [migrate] resolving provenance for metadata file
+#29 DONE 0.1s
+
+#30 [web] resolving provenance for metadata file
+#30 DONE 0.0s
+ Image vastfix-web:cp4e5base Built 
+ Image vastfix-web:cp4e5base Built 
+ Image vastfix-ai:cp4e5base Built 
