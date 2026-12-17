@@ -1,4 +1,5 @@
 import "server-only";
+import { ApiError } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { workflowTimestamp } from "@/lib/workflow/inputs";
 import { calculateSlaDeadline, parseSlaCalendar, SLA_TIME_ZONE } from "./sla-calendar";
@@ -19,7 +20,7 @@ export async function saveProvisionalSlaPolicy(managerId: string, input: Record<
     p0Minutes: integer(input.p0Minutes, "p0Minutes", 1),
     p1Minutes: integer(input.p1Minutes, "p1Minutes", 1),
     p2Minutes: integer(input.p2Minutes, "p2Minutes", 1),
-    nearDueMinutes: integer(input.nearDueMinutes, "nearDueMinutes", 0),
+    nearDueMinutes: integer(input.nearDueMinutes, "nearDueMinutes", 1),
     reason: text(input.reason, "reason", 5000),
     provisional: true,
     createdByUserId: managerId,
@@ -27,6 +28,8 @@ export async function saveProvisionalSlaPolicy(managerId: string, input: Record<
   };
   try {
     return await getDb().$transaction(async tx => {
+      const manager = await tx.user.findFirst({ where: { id: managerId, role: "MANAGER", emailVerified: true }, select: { id: true } });
+      if (!manager) throw new ApiError(403, "FORBIDDEN", "Cần quản lý đã xác minh");
       const latest = await tx.slaPolicy.findFirst({ orderBy: { revision: "desc" }, select: { revision: true } });
       if ((latest?.revision ?? 0) !== revision) conflict("Lịch vừa thay đổi, hãy tải lại");
       return tx.slaPolicy.create({ data });

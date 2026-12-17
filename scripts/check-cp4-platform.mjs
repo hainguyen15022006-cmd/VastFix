@@ -9,12 +9,16 @@ import { resolve,join } from "node:path";
 import EmbeddedPostgres from "embedded-postgres";
 import { hashPassword } from "better-auth/crypto";
 import sharp from "sharp";
+import { checkSlaWorkflow } from "./check-cp4-sla-workflow.mjs";
+import { checkCp4ManagerBrowser } from "./check-cp4-manager-browser.mjs";
+
+const activeSla = process.argv.includes("--sla");
 
 const port=Number(process.env.CP4_TEST_PORT||3144),dbPort=Number(process.env.CP4_TEST_DB_PORT||55494),base=`http://127.0.0.1:${port}`;
 const password=randomBytes(24).toString("hex"),dbPassword=randomBytes(24).toString("hex");
 await mkdir("data/private",{recursive:true});const root=await mkdtemp(resolve("data/private/cp4-platform-"));
 const postgres=new EmbeddedPostgres({databaseDir:join(root,"db"),user:"postgres",password:dbPassword,port:dbPort,persistent:false,initdbFlags:["--encoding=UTF8","--locale=C"],postgresFlags:["-h","127.0.0.1"],onLog:()=>{},onError:console.error});
-const env={...process.env,DATABASE_URL:`postgresql://postgres:${dbPassword}@127.0.0.1:${dbPort}/postgres?schema=public`,BETTER_AUTH_URL:base,BETTER_AUTH_SECRET:randomBytes(48).toString("hex"),VASTFIX_DEMO_AUTH:"0",VASTFIX_UPLOAD_DIR:join(root,"photos"),VASTFIX_CP4_ACTIVE_TARGET_MERGES:"1",VASTFIX_DUPLICATE_MODE:"multisource",VASTFIX_CAMPUS_BOUNDS:"20.9,104.9,21.1,105.1",NEXT_TELEMETRY_DISABLED:"1"};
+const env={...process.env,DATABASE_URL:`postgresql://postgres:${dbPassword}@127.0.0.1:${dbPort}/postgres?schema=public`,BETTER_AUTH_URL:base,BETTER_AUTH_SECRET:randomBytes(48).toString("hex"),VASTFIX_DEMO_AUTH:"0",VASTFIX_UPLOAD_DIR:join(root,"photos"),VASTFIX_CP4_ACTIVE_TARGET_MERGES:"1",VASTFIX_CP4_SLA:activeSla?"1":"0",VASTFIX_DUPLICATE_MODE:"multisource",VASTFIX_CAMPUS_BOUNDS:"20.9,104.9,21.1,105.1",NEXT_TELEMETRY_DISABLED:"1"};
 let db,web,ai,started=false,logs="",mode="normal",lastPayload,chosenReport,releaseAI,receivedAI;
 const users={},checks=[];const pass=s=>{checks.push(s);console.log("PASS "+s);};
 function run(args){const p=spawn(process.execPath,args,{env,stdio:["ignore","pipe","pipe"]});p.stdout.on("data",c=>logs+=c);p.stderr.on("data",c=>logs+=c);return p;}
@@ -27,13 +31,13 @@ const map=async(user,params={})=>call(user,"issue-map?"+new URLSearchParams(para
 const detail=async id=>(await call("manager",`manager/issues/${id}`)).issue;
 const version=async id=>(await detail(id)).version;
 const act=async(user,id,action,extra={},expected=200)=>call(user,`${user==="manager"?"manager":"staff"}/issues/${id}/${action}`,{expectedVersion:await version(id),...extra},expected);
-const triage={categoryCode:"ELECTRICAL",priority:"P1",dueAt:"2026-12-14T17:00:00+07:00"};
+const triage={categoryCode:"ELECTRICAL",priority:"P1",dueAt:"2026-12-14T17:00:00+07:00", ...(activeSla ? { overrideReason: "Existing fixed-date fixture" } : {})};
 async function merge(source,target,expected=201){return call("manager","manager/merges",{sourceIssueId:source,targetIssueId:target,expectedSourceVersion:await version(source),expectedTargetVersion:await version(target),reason:"Fixture merge"},expected);}
 async function reverse(source,target,m){return call("manager",`manager/merges/${m.merge.mergeId}/reverse`,{expectedSourceVersion:await version(source),expectedTargetVersion:await version(target),reason:"Fixture reverse"});}
 const outdoor=(detail="Sân thử riêng",latitude=null,longitude=null)=>({kind:"OUTDOOR",detail,...(latitude===null?{}:{latitude,longitude})});
 const make=(user,description,location,extra={})=>call(user,"reports",{description,location,...extra},201);
 async function roleVersion(user){const result=await call("manager",`manager/users?q=${encodeURIComponent(users[user].email)}`);return result.items.find(x=>x.id===users[user].id).version;}
-async function upload(user){const form=new FormData();form.append("purpose","REPORT");form.append("file",new Blob([await sharp({create:{width:16,height:16,channels:3,background:"#224466"}}).png().toBuffer()],{type:"image/png"}),"fixture.png");const res=await fetch(base+"/api/uploads",{method:"POST",headers:{cookie:users[user].cookie,origin:base},body:form});const result=await res.json();assert.equal(res.status,201,JSON.stringify(result));return result.photo.photoId;}
+async function upload(user,purpose="REPORT",issueId){const form=new FormData();form.append("purpose",purpose);if(issueId)form.append("issueId",issueId);form.append("file",new Blob([await sharp({create:{width:16,height:16,channels:3,background:"#224466"}}).png().toBuffer()],{type:"image/png"}),"fixture.png");const res=await fetch(base+"/api/uploads",{method:"POST",headers:{cookie:users[user].cookie,origin:base},body:form});const result=await res.json();assert.equal(res.status,201,JSON.stringify(result));return result.photo.photoId;}
 async function photoStatus(user,id){return (await fetch(base+`/api/photos/${id}`,{headers:{cookie:users[user].cookie}})).status;}
 async function rows(table){return (await db.query(`SELECT to_jsonb(t) AS row FROM "${table}" t ORDER BY to_jsonb(t)::text`)).rows.map(x=>x.row);}
 function oldProjection(table,values){return values.map(row=>{const copy={...row};if(["Building","Floor","Area","Category"].includes(table)){delete copy.active;delete copy.sortOrder;delete copy.version;}if(table==="Building"){delete copy.latitude;delete copy.longitude;}if(table==="Notification")delete copy.deadlineRevisionId;return copy;});}
@@ -228,6 +232,10 @@ try{
   const notice='INSERT INTO "Notification" (id,"recipientUserId","issueId",type,"deadlineRevisionId",payload) VALUES ($1,$2,$3,\'SLA_NEAR_DUE\',$4,\'{}\')';await db.query(notice,[randomUUID(),users.manager.id,issue,deadline]);await assert.rejects(db.query(notice,[randomUUID(),users.manager.id,issue,deadline]),e=>e.code==="23505");
   assert.equal((await db.query('SELECT "dueAt" FROM "Issue" WHERE id=$1',[issue])).rows[0].dueAt,null);
   pass("SLA schema only: unique active cycle, policy/revision rules, notice dedupe, no automatic mutation of existing dueAt");
+  if (activeSla) {
+    const testedIssue = await checkSlaWorkflow({ call, detail, act, make, outdoor, users, db, policyInput: draft, pass, run, merge, reverse, upload });
+    if (process.argv.includes("--manager-browser")) await checkCp4ManagerBrowser({ base, users, ...testedIssue, pass });
+  }
   await call("manager",rolePath("managerB"),{role:"MANAGER",expectedVersion:0,reason:"Fixture second manager"},200,"PATCH");
   const changes=await Promise.all([raw("manager",rolePath("manager"),{role:"REPORTER",expectedVersion:0,reason:"Concurrent demotion"},"PATCH"),raw("managerB",rolePath("managerB"),{role:"REPORTER",expectedVersion:1,reason:"Concurrent demotion"},"PATCH")]);assert.ok(changes.every(r=>[200,409,403].includes(r.status)));assert.ok((await db.query('SELECT count(*)::int AS n FROM "User" WHERE role=\'MANAGER\' AND "emailVerified"')).rows[0].n>=1);
   pass("concurrent manager demotion cannot remove last verified manager");

@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { handle, json } from "@/lib/api";
+import { ApiError, handle, json } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import { requestLocale } from "@/lib/request-locale";
 import { requireWorkflowRole } from "@/lib/workflow/http";
@@ -11,11 +11,14 @@ export function GET(request: NextRequest) {
     const user = await requireWorkflowRole(request, "MANAGER");
     const locale = requestLocale(request, user.locale);
     const query = request.nextUrl.searchParams;
+    const sort = query.get("sort") ?? "newest";
+    if (sort !== "newest" && sort !== "oldest") throw new ApiError(400, "BAD_REQUEST", "Thứ tự sắp xếp không hợp lệ");
+    const order = sort === "oldest" ? "asc" : "desc";
     const issues = await getDb().$transaction(async tx => {
       const { where } = await mapFilters(tx, user, query, "SUBMITTED");
       return tx.issue.findMany({
-        where: await issuePageWhere(tx, where, query),
-        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        where: await issuePageWhere(tx, where, query, sort === "oldest"),
+        orderBy: [{ createdAt: order }, { id: order }],
         take: pageSize + 1, include: { originReport: true },
       });
     }, { isolationLevel: "RepeatableRead" });

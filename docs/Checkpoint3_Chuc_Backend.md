@@ -56,13 +56,21 @@ Các payload cho chuông:
 
 Thiếu phiên trả 401. Sai vai quản lý hoặc origin trả 403. Thông báo người khác, phản hồi của người khác hoặc thiếu quyền ở lần đóng trả 404. Cùng lần đóng nhưng đổi nội dung, gửi vào lần đóng đã cũ hoặc review xung đột trả 409. Phiếu đóng trước CP3 chưa có snapshot phản hồi. `npm run test:cp3-foundation` kiểm API thật và các ca nâng cấp, gộp/hủy gộp, mở lại.
 
-## CP4 — Tìm kiếm, thống kê và xem trước SLA
+## CP4 — Tìm kiếm, thống kê và SLA
 
 - `GET /api/manager/issues`, `GET /api/manager/overview`, `GET /api/manager/metrics` và `GET /api/issue-map` chia sẻ bộ lọc: `scope, status, priority, categoryCode, buildingId, floorId, areaId, kind, bounds, outdoorDetail, q, from, to, overdue, asOf`. `q` tìm văn bản không dấu trong mô tả/vị trí. `from/to` lọc `createdAt` theo khoảng [from, to). Queue mặc định `SUBMITTED` theo CP2. Truyền `status=all` rõ ràng khi so với bản đồ/overview toàn bộ. Khi phân trang, gửi lại cùng bộ lọc và `asOf`.
 - `GET /api/manager/metrics` trả `total, byStatus, overdueCount, byCategory, byBuilding, withoutBuilding, recurrenceCount, scope, asOf, requestId`. Chỉ đếm Issue hiệu lực. Nhóm loại lấy loại đã xác nhận, sau đó lấy loại đề xuất nếu chưa xác nhận. Nhóm tòa lấy vị trí Report gốc của Issue hiệu lực. `recurrenceCount` đếm phiếu hiệu lực có liên kết sự cố cũ qua `recurrenceOfIssueId`.
 - `GET /api/manager/sla/policy` trả phiên bản mới nhất hoặc `policy: null`. `POST` nhận `expectedRevision, timeZone, p0Minutes, p1Minutes, p2Minutes, nearDueMinutes, calendar, reason`. Dùng `expectedRevision: 0` cho bản đầu tiên. API tạo một revision mới ở chế độ `provisional`; lịch mẫu dùng `Asia/Ho_Chi_Minh`. Lịch nhận ngày ISO 1–7, các khung trong ngày, ngày nghỉ và ngoại lệ. Ngoại lệ được ưu tiên hơn mặc định và ngày nghỉ. Ngoại lệ có danh sách khung rỗng là ngày nghỉ.
-- `POST /api/manager/sla/preview` nhận `{ startedAt, priority, policyRevision? }`, trả thời hạn UTC, revision, múi giờ và `provisional`. Bỏ revision để xem theo bản mới nhất. API chỉ xem trước. Hạn đang lưu trên phiếu vẫn theo workflow nhập tay.
-- `npm run test:cp4-platform` kiểm lọc/phân trang, số đếm, quyền, tái phát và tám ca tính hạn. Việc ghi hạn tự động vào workflow, override theo SLA và gửi nhắc tự động chờ lịch và quy tắc chính thức.
+- `POST /api/manager/sla/preview` nhận `{ startedAt, priority, policyRevision? }`, trả thời hạn UTC, revision, múi giờ và `provisional`. Bỏ revision để xem theo bản mới nhất. Xem trước không sửa hạn của phiếu.
+- Khi bật `VASTFIX_CP4_SLA=1` và đã lưu lịch, `triage` và `review-after-unmerge` có thể bỏ `dueAt` để máy tính tự đặt hạn. Nếu gửi `dueAt` trong chế độ SLA thì cần `overrideReason`. Phân công và bắt đầu xử lý giữ mốc chu kỳ. Đóng kết thúc chu kỳ, mở lại bắt đầu chu kỳ với phiên bản lịch mới nhất. Gộp dừng chu kỳ nguồn, hủy gộp chờ quản lý rà và xác nhận trước khi đặt hạn mới.
+- `POST /api/manager/issues/:id/priority` nhận `{ expectedVersion, priority, reason }` và tính lại từ mốc của chu kỳ hiện tại theo lịch đã ghim. `POST /api/manager/issues/:id/override-deadline` nhận `{ expectedVersion, dueAt, reason }`. Chi tiết quản lý trả lịch sử chu kỳ và các phiên bản hạn. Các phiếu cũ giữ hạn đã lưu khi nâng cấp.
+- `processing` trong metrics trả `completedCycles` và `averageMinutes`. Mẫu số là các chu kỳ SLA của phiếu thỏa bộ lọc, có lần đóng tương ứng trước hoặc tại `asOf`. Trị số đo phút thực tế từ bắt đầu đến đóng. Chu kỳ ngừng do gộp không được tính vào mẫu số.
+- `npm run sla:reminders -- --once` quét một lượt. `--watch` chạy lặp, mặc định mỗi 60 giây theo `VASTFIX_SLA_POLL_SECONDS`. Chuông nhận thông báo cho quản lý và nhân viên đang được giao. Phiếu đã đóng, nguồn gộp và nguồn chờ rà sau hủy gộp được bỏ qua. Khóa phiếu và chỉ mục duy nhất ngăn hai lượt quét gửi trùng cho cùng người, phiên bản hạn và loại nhắc.
+- Màn `/vi/manager/sla` quản lý lịch và xem trước, `/vi/manager/map` dùng cùng bộ lọc cho thống kê và hàng đợi, `/vi/manager/catalog` và `/vi/manager/users` quản trị danh mục/vai trò. Sửa hạn theo phiếu ở thẻ Xử lý.
+
+### Chạy thử tích hợp
+
+Chạy `npm run demo:env`, rồi trên macOS/Linux dùng `VASTFIX_CP4_SLA=1 VASTFIX_DUPLICATE_MODE=multisource docker compose --profile sla up -d --build --wait`. Lưu lịch từ màn quản lý hoặc chạy `docker compose exec web npm run db:seed:cp4-demo` trên cơ sở dữ liệu demo để dùng lịch minh họa. Nhóm và giảng viên xác nhận lịch chính thức trước khi dùng vận hành. Chạy `npm run build` và `npm run test:cp4-platform -- --sla --manager-browser` với Chrome để kiểm quy trình trên cơ sở dữ liệu thử tách biệt.
 
 ## CP4 — Ca kiểm SLA để Hải Anh và QA đối chiếu
 

@@ -23,7 +23,7 @@ const pg = new EmbeddedPostgres({ databaseDir: join(root, "postgres"), user: "po
   onLog: s => { dbLogs += s; }, onError: s => { dbLogs += String(s); } });
 const env = { ...process.env, DATABASE_URL: `postgresql://postgres:${dbPassword}@127.0.0.1:${dbPort}/postgres?schema=public`,
   BETTER_AUTH_URL: baseURL, BETTER_AUTH_SECRET: randomBytes(48).toString("hex"), VASTFIX_DEMO_AUTH: "0",
-  VASTFIX_UPLOAD_DIR: join(root, "photos"), FASTAPI_BASE_URL: process.env.DUONG_TEST_AI_URL || "http://127.0.0.1:1", DUPLICATE_TIMEOUT_MS: "100", NEXT_TELEMETRY_DISABLED: "1" };
+  VASTFIX_UPLOAD_DIR: join(root, "photos"), FASTAPI_BASE_URL: process.env.DUONG_TEST_AI_URL || "http://127.0.0.1:1", DUPLICATE_TIMEOUT_MS: process.env.DUONG_TEST_AI_URL ? "2500" : "100", NEXT_TELEMETRY_DISABLED: "1" };
 const checks = [];
 function pass(s) { checks.push(s); console.log("PASS " + s); }
 function child(args) { const p = spawn(process.execPath, args, { env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -90,6 +90,7 @@ try {
   if (cp34) {
     await p.goto("/vi/issues/" + id + "/summary");
     await p.getByRole("button", {name:"Theo dõi",exact:true}).click();
+    await expect(p.getByRole("button", {name:"Bỏ theo dõi",exact:true})).toBeVisible();
     await p.goto("/vi/followed-issues");
     await expect(p.locator("main").getByRole("link", {name:"[CP2-DEMO] Đèn H2-03",exact:false})).toBeVisible();
     await p.reload();

@@ -9,6 +9,7 @@ import { Cp3Overview } from "./cp3-overview";
 
 export function Cp3ManagerNav() {
   const t = useTranslations("Cp3Manager");
+  const cp4 = useTranslations("Cp4");
   const pathname = usePathname();
   const links = [
     ["/manager/issues", "openQueue"],
@@ -19,6 +20,8 @@ export function Cp3ManagerNav() {
     {links.map(([href, label]) => <Link key={href} href={href} className="vf-button" aria-current={pathname.startsWith(href) ? "page" : undefined}>
       {t(label)}
     </Link>)}
+    {([["/manager/map", "map"], ["/manager/catalog", "catalog"], ["/manager/users", "roles"], ["/manager/sla", "sla"]] as const).map(([href, label]) =>
+      <Link key={href} href={href} className="vf-button" aria-current={pathname.startsWith(href) ? "page" : undefined}>{cp4(label)}</Link>)}
   </nav>;
 }
 

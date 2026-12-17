@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { Cp4Metrics } from "@/components/manager/cp4-metrics";
 import { CampusMap } from "@/components/shared/campus-map";
 import { cp2Failure, statuses, type Status } from "@/lib/cp2-api";
 import { getReportOptions, type ReportOptions } from "@/lib/reporter-api";
@@ -15,15 +16,16 @@ type Result = {
   buildings: { buildingId: string; name: string; count: number; floors: { floorId: string; name: string; count: number }[] }[];
   total: number; nextCursor: string | null; asOf: string; unpinnedCount: number;
 };
-const keys = ["q","status","categoryCode","kind","buildingId","floorId","areaId","fromDate","toDate","overdue","sort"] as const;
+const keys = ["q","status","categoryCode","kind","buildingId","floorId","areaId","fromDate","toDate","overdue","priority","sort"] as const;
 export type Filters = Partial<Record<typeof keys[number], string>>;
 function startDay(date: string) { return new Date(date + "T00:00:00+07:00"); }
-export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Filters }) {
+export function ScopedIssues({ staff, manager, filters }: { staff?: boolean; manager?: boolean; filters: Filters }) {
   const t = useTranslations("Duong");
+  const cp4 = useTranslations("Cp4");
   const cp2 = useTranslations("CP2");
   const locale = useLocale();
   const router = useRouter();
-  const route = staff ? "/staff/issues" : "/issues/map";
+  const route = manager ? "/manager/map" : staff ? "/staff/issues" : "/issues/map";
   const [draft, setDraft] = useState(filters);
   const [catalog, setCatalog] = useState<ReportOptions>();
   const [catalogError, setCatalogError] = useState(false);
@@ -33,7 +35,7 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
   const [map, setMap] = useState(false);
   const request = useRef<AbortController | null>(null);
   const query = useMemo(() => {
-    const q = new URLSearchParams({ locale, scope: staff ? "work" : "related" });
+    const q = new URLSearchParams({ locale, scope: manager || staff ? "work" : "related" });
     for (const key of keys) {
       const value = filters[key];
       if (!value) continue;
@@ -44,12 +46,15 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
       } else q.set(key, value);
     }
     return q.toString();
-  }, [filters, locale, staff]);
-  const load = useCallback(async (cursor?: string) => {
+  }, [filters, locale, staff, manager]);
+  const load = useCallback(async (cursor?: string, asOf?: string) => {
     request.current?.abort();
     const c = new AbortController(); request.current = c;
     const q = new URLSearchParams(query);
-    if (cursor) q.set("cursor", cursor); else setResult(undefined);
+    if (cursor) {
+      q.set("cursor", cursor);
+      if (asOf) q.set("asOf", asOf);
+    } else setResult(undefined);
     setBusy(true); setError(undefined);
     try {
       const data = await workspaceJson<Result>("/api/issue-map?" + q, AbortSignal.any([c.signal, AbortSignal.timeout(15000)]));
@@ -81,7 +86,7 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
     for (const key of keys) if (value[key]?.trim()) q.set(key, value[key]!.trim());
     router.push(q.size ? route + "?" + q : route);
   }
-  return <section className="vf-cp2"><h1>{staff ? cp2("jobs") : t("mapSearch")}</h1>
+  return <section className="vf-cp2"><h1>{manager ? cp4("map") : staff ? cp2("jobs") : t("mapSearch")}</h1>
     <form className="vf-cp2-toolbar" onSubmit={e => { e.preventDefault(); apply(draft); }}>
       <label className="vf-field">{t("search")}<input maxLength={200} value={draft.q ?? ""} onChange={e => setDraft({...draft,q:e.target.value})} /></label>
       <label className="vf-field">{cp2("status")}<select value={draft.status ?? ""} onChange={e => setDraft({...draft,status:e.target.value})}>
@@ -109,7 +114,10 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
       <label className="vf-field">{t("sort")}<select value={draft.sort ?? "newest"} onChange={e => setDraft({...draft,sort:e.target.value})}>
         <option value="newest">{t("newest")}</option><option value="oldest">{t("oldest")}</option>
       </select></label>
-      {staff && <label><input type="checkbox" checked={draft.overdue==="true"} onChange={e => setDraft({...draft,overdue:e.target.checked?"true":""})} /> {t("overdue")}</label>}
+      {manager && <label className="vf-field">{cp4("priority")}<select value={draft.priority ?? ""} onChange={e => setDraft({ ...draft, priority: e.target.value })}>
+        <option value="">{t("all")}</option><option>P0</option><option>P1</option><option>P2</option>
+      </select></label>}
+      {(staff || manager) && <label><input type="checkbox" checked={draft.overdue==="true"} onChange={e => setDraft({...draft,overdue:e.target.checked?"true":""})} /> {t("overdue")}</label>}
       <button className="vf-button vf-primary">{t("apply")}</button>
       <Link href={route}>{t("clear")}</Link>
     </form>
@@ -117,6 +125,7 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
     {busy && <p role="status">{t("working")}</p>}
     {error && <><Failure error={error} /><button className="vf-button" onClick={refresh}>{t("refresh")}</button></>}
     {result && <>
+      {manager && <Cp4Metrics query={`${query}&asOf=${encodeURIComponent(result.asOf)}`} expectedTotal={result.total} />}
       <p role="status">{t("total", { count: result.total })} · {t(filters.sort === "oldest" ? "oldest" : "newest")}</p>
       <button type="button" className="vf-button" aria-expanded={map} onClick={() => setMap(!map)}>{t(map ? "hideMap" : "map")}</button>
       {map && (points.length ? <CampusMap points={points} /> : <p>{t("noPins")}</p>)}
@@ -126,15 +135,15 @@ export function ScopedIssues({ staff, filters }: { staff?: boolean; filters: Fil
       </li>)}</ul>}
       {!result.items.length && <p>{t("empty")}</p>}
       <ul className="vf-cp2-cards">{result.items.map(item => <li key={item.issueId}>
-        <Link prefetch={false} href={staff ? "/staff/issues/" + item.issueId : "/issues/" + item.issueId + "/summary"}>{item.summary}</Link>
+        <Link prefetch={false} href={manager ? "/manager/issues/" + item.issueId : staff ? "/staff/issues/" + item.issueId : "/issues/" + item.issueId + "/summary"}>{item.summary}</Link>
         <p>{item.locationLabel} · {cp2("statuses."+item.status)}</p>
         <p><Timestamp value={item.createdAt} /></p>
-        {staff && <>
+        {(staff || manager) && <>
           {item.cycleStartedAt && <p>{t("cycle")} <Timestamp value={item.cycleStartedAt} /></p>}
           {item.dueAt && <p>{cp2("due")} <Timestamp value={item.dueAt} /> {item.status !== "CLOSED" && Date.parse(item.dueAt) < Date.parse(result.asOf) && <strong>{t("overdue")}</strong>}</p>}
         </>}
       </li>)}</ul>
-      {!!result.nextCursor && <button type="button" className="vf-button" disabled={busy} onClick={() => void load(result.nextCursor!)}>{t("more")}</button>}
+      {!!result.nextCursor && <button type="button" className="vf-button" disabled={busy} onClick={() => void load(result.nextCursor!, result.asOf)}>{t("more")}</button>}
     </>}
   </section>;
 }

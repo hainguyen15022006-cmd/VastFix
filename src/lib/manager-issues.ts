@@ -28,8 +28,10 @@ function isIssue(value: unknown): value is ManagerIssue {
     && Number.isFinite(Date.parse(value.createdAt as string));
 }
 
-export async function fetchManagerIssues(status: QueueStatus, signal: AbortSignal, options: { locale: string; cursor?: string; overdue?: boolean; asOf?: string } = { locale: "vi" }): Promise<ManagerIssuesResponse> {
-  const query = new URLSearchParams({ status, locale: options.locale });
+export async function fetchManagerIssues(status: QueueStatus, signal: AbortSignal, options: { locale: string; cursor?: string; overdue?: boolean; asOf?: string; filters?: string } = { locale: "vi" }): Promise<ManagerIssuesResponse> {
+  const query = new URLSearchParams(options.filters);
+  query.set("status", status);
+  query.set("locale", options.locale);
   if (options.cursor) query.set("cursor", options.cursor);
   if (options.overdue) query.set("overdue", "true");
   if (options.asOf) query.set("asOf", options.asOf);

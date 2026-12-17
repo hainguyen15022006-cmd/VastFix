@@ -9,6 +9,11 @@ export type ManagerDetail = {
   priority: "P0" | "P1" | "P2" | null; dueAt: string | null; createdAt: string;
   closedAt: string | null; assigneeId: string | null; assignee: { id: string; name: string } | null;
   version: number; reviewRequired: boolean; mergedIntoIssueId: string | null;
+  recurrenceOfIssueId?: string | null; recurrences?: { id: string; createdAt: string }[];
+  automaticDeadline?: boolean; activeTargetMerge?: boolean;
+  sla?: { cycleNo: number; startedAt: string; endedAt: string | null; startReason: string;
+    deadlines: { revision: number; dueAt: string; priority: string; source: "CALCULATED" | "MANUAL_OVERRIDE" | "LEGACY_MANUAL";
+      overrideReason: string | null; policy: { revision: number; provisional: boolean } | null }[] }[];
   outgoingMerge?: ActiveMerge | null; activeMerges?: ActiveMerge[];
   reports: WorkflowReport[]; history: WorkflowEvent[];
 };
@@ -53,7 +58,7 @@ export async function fetchManagerDetail(id: string, locale: string, signal: Abo
   return body.issue;
 }
 
-export type ManagerAction = "triage" | "assign" | "return-work" | "close" | "reopen" | "return-to-triage";
+export type ManagerAction = "triage" | "assign" | "return-work" | "close" | "reopen" | "return-to-triage" | "priority" | "override-deadline";
 export class MutationError extends Error {
   constructor(public kind: "invalid" | "conflict" | "auth" | "forbidden" | "missing" | "unavailable", public requestId?: string) { super(kind); }
 }

@@ -1,3 +1,4 @@
+import { activeSlaPolicy } from "@/lib/cp4/sla-workflow";
 import type { NextRequest } from "next/server";
 import { ApiError, isRecord, uuid } from "@/lib/api";
 import { getDb } from "@/lib/db";
@@ -65,7 +66,7 @@ export async function staffQueue(request: NextRequest, staffId: string, locale: 
 const publicDetailKeys = [
   "from", "to", "categoryCode", "priority", "dueAt", "assigneeId", "progressNote",
   "materials", "completionNote", "reason", "reportId", "submissionEventId",
-  "mergeId", "sourceIssueId", "targetIssueId", "side", "recurrenceOfIssueId", "priorCloseEventId",
+  "overrideReason", "mergeId", "sourceIssueId", "targetIssueId", "side", "recurrenceOfIssueId", "priorCloseEventId",
 ];
 
 export async function issueDetail(id: string, locale: "vi" | "en", staffId?: string) {
@@ -77,6 +78,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       select: {
         id: true, originReportId: true, status: true, priority: true, dueAt: true, closedAt: true, createdAt: true,
         reviewRequired: true, recurrenceOfIssueId: true, assigneeId: true, assignee: { select: { id: true, name: true } },
+        ...(!staffId && { recurrences: { orderBy: [{ createdAt: "asc" }, { id: "asc" }], select: { id: true, createdAt: true } } }),
         confirmedCategory: { select: { code: true } }, originReport: { select: reportFields },
         outgoingMerges: { where: { reversedAt: null }, take: 1,
           select: { id: true, sourceIssueId: true, targetIssueId: true, mergedAt: true, reason: true } },
@@ -92,6 +94,14 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       where: { OR: [{ sourceIssueId: id }, { targetIssueId: id }] },
       orderBy: [{ mergedAt: "asc" }, { id: "asc" }],
     }) : undefined;
+
+    const sla = !staffId ? await tx.issueSlaCycle.findMany({ where: { issueId: id }, orderBy: { cycleNo: "desc" }, select: {
+      cycleNo: true, startedAt: true, endedAt: true, startReason: true,
+      deadlines: { orderBy: { revision: "desc" }, select: { revision: true, dueAt: true, priority: true, source: true,
+        overrideReason: true, policy: { select: { revision: true, provisional: true } } } },
+    } }) : undefined;
+    const automaticDeadline = !staffId && (!!await activeSlaPolicy(tx) || !!sla?.some(cycle => !cycle.endedAt && cycle.deadlines[0]?.policy));
+    const activeTargetMerge = !staffId && process.env.VASTFIX_CP4_ACTIVE_TARGET_MERGES === "1";
 
     const related = [{ id: issue.id, originReport: issue.originReport }, ...issue.incomingMerges.map(merge => merge.source)];
     const photos = await readPhotoLinks(tx, issue.id, related.map(item => item.originReport.id));
@@ -123,7 +133,7 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
       reviewRequired: issue.reviewRequired, recurrenceOfIssueId: issue.recurrenceOfIssueId, mergedIntoIssueId: issue.outgoingMerges[0]?.targetIssueId ?? null,
       outgoingMerge: issue.outgoingMerges[0] ? { ...issue.outgoingMerges[0], mergeId: issue.outgoingMerges[0].id } : null,
       activeMerges: issue.incomingMerges.map(({ source: _source, ...merge }) => ({ ...merge, mergeId: merge.id })),
-      mergeHistory,
+      mergeHistory, sla, automaticDeadline, activeTargetMerge, recurrences: issue.recurrences,
       version: issue.events.length,
       reports: related.map(({ id: sourceIssueId, originReport }) => ({
         reportId: originReport.id, issueId: sourceIssueId, description: originReport.description,

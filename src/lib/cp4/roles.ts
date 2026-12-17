@@ -31,9 +31,9 @@ export async function changeRole(actor:Actor,subjectRaw:string,input:Record<stri
     if(subject._count.roleChanges!==expected)conflict();if(subject.role===role)return dto(subject);
     if(subject.role==="MANAGER"&&role!=="MANAGER"){
       const others=await tx.user.count({where:{id:{not:subject.id},role:"MANAGER",emailVerified:true,...usth}});
-      if(!others)conflict("Không thể thu hồi vai quản lý cuối cùng");
+      if(!others)throw new ApiError(409,"LAST_MANAGER","Không thể thu hồi vai quản lý cuối cùng");
     }
-    if(subject.role==="STAFF"&&role!=="STAFF"&&await tx.issue.count({where:{assigneeId:subject.id,status:{not:"CLOSED"},outgoingMerges:{none:{reversedAt:null}}}}))conflict("Cần bàn giao công việc đang mở trước khi đổi vai nhân viên");
+    if(subject.role==="STAFF"&&role!=="STAFF"&&await tx.issue.count({where:{assigneeId:subject.id,status:{not:"CLOSED"},outgoingMerges:{none:{reversedAt:null}}}}))throw new ApiError(409,"STAFF_OPEN_WORK","Cần bàn giao công việc đang mở trước khi đổi vai nhân viên");
     await tx.user.update({where:{id:subject.id},data:{role}});
     await tx.userRoleEvent.create({data:{subjectUserId:subject.id,actorUserId:actor.id,fromRole:subject.role,toRole:role,reason}});
     return dto(await tx.user.findUniqueOrThrow({where:{id:subject.id},select:accountSelect}));

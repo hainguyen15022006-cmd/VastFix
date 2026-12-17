@@ -48,6 +48,9 @@ export function noticeModel(dto: NoticeDto): WorkspaceNotice | null {
         : { ...base, type: "followedIssueUpdated", referenceId: dto.payload.anchorIssueId ?? "" };
     case "OUTCOME_FEEDBACK_UNSATISFACTORY":
       return { ...base, type: "feedbackReceived", referenceId: dto.payload.feedbackId ?? "" };
+    case "SLA_NEAR_DUE":
+    case "SLA_OVERDUE":
+      return { ...base, type: dto.type === "SLA_NEAR_DUE" ? "slaNearDue" : "slaOverdue", referenceId: dto.payload.issueId ?? "" };
     default:
       return null;
   }

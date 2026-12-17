@@ -34,6 +34,7 @@
     "test:merges": "node scripts/check-merge-api.mjs",
     "qa:grant-staff": "tsx scripts/qa-grant-staff.ts",
     "auth:grant-staff": "tsx scripts/grant-staff.ts",
+    "sla:reminders": "tsx scripts/sla-reminders.ts",
     "photos:cleanup": "tsx scripts/cleanup-photo-drafts.ts",
     "test:cp2": "node scripts/check-cp2-integrated.mjs",
     "test:cp4-platform": "node scripts/check-cp4-platform.mjs",

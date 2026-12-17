@@ -17,7 +17,7 @@ export async function issueCounts(tx: Prisma.TransactionClient, where: Prisma.Is
   };
 }
 
-export async function issueStatistics(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, overdue: Prisma.IssueWhereInput) {
+export async function issueStatistics(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, overdue: Prisma.IssueWhereInput, asOf: Date) {
   const confirmedQuery = tx.issue.groupBy({
     by: ["confirmedCategoryId"], orderBy: { confirmedCategoryId: "asc" },
     where: { AND: [where, { confirmedCategoryId: { not: null } }] }, _count: { _all: true },
@@ -30,9 +30,10 @@ export async function issueStatistics(tx: Prisma.TransactionClient, where: Prism
     by: ["areaId"], orderBy: { areaId: "asc" },
     where: { issue: { is: where } }, _count: { _all: true },
   });
-  const [counts, confirmed, proposed, areaCounts, recurrenceCount] = await Promise.all([
+  const [counts, confirmed, proposed, areaCounts, recurrenceCount, processing] = await Promise.all([
     issueCounts(tx, where, overdue), confirmedQuery, proposedQuery, areaQuery,
     tx.issue.count({ where: { AND: [where, { recurrenceOfIssueId: { not: null } }] } }),
+    processingStatistics(tx, where, asOf),
   ]);
   const categoryCounts = new Map<string | null, number>();
   for (const row of confirmed) categoryCounts.set(row.confirmedCategoryId, row._count._all);
@@ -63,5 +64,24 @@ export async function issueStatistics(tx: Prisma.TransactionClient, where: Prism
     buildingCounts.set(building.id, { buildingId: building.id, buildingCode: building.code, count });
   }
   const byBuilding = [...buildingCounts.values()].sort((a, b) => a.buildingCode.localeCompare(b.buildingCode));
-  return { ...counts, byCategory, byBuilding, withoutBuilding, recurrenceCount };
+  return { ...counts, byCategory, byBuilding, withoutBuilding, recurrenceCount, processing };
+}
+
+async function processingStatistics(tx: Prisma.TransactionClient, where: Prisma.IssueWhereInput, asOf: Date) {
+  const closed = { endedAt: { lte: asOf } };
+  const issues = await tx.issue.findMany({ where: { AND: [where, { slaCycles: { some: closed } }] }, select: {
+    slaCycles: { where: closed, select: { startedAt: true, endedAt: true } },
+    events: { where: { eventType: "ISSUE_CLOSED", occurredAt: { lte: asOf } }, select: { occurredAt: true } },
+  } });
+  let completedCycles = 0;
+  let duration = 0;
+  for (const issue of issues) {
+    const closureTimes = new Set(issue.events.map(event => event.occurredAt.getTime()));
+    for (const cycle of issue.slaCycles) {
+      if (!cycle.endedAt || !closureTimes.has(cycle.endedAt.getTime())) continue;
+      duration += cycle.endedAt.getTime() - cycle.startedAt.getTime();
+      completedCycles++;
+    }
+  }
+  return { completedCycles, averageMinutes: completedCycles ? duration / (completedCycles * 60_000) : null };
 }

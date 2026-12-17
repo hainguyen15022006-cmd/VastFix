@@ -10,7 +10,7 @@ export function GET(request: NextRequest) {
     const manager = await requireWorkflowRole(request, "MANAGER");
     const result = await getDb().$transaction(async tx => {
       const { scope, where, overdue, asOf } = await mapFilters(tx, manager, request.nextUrl.searchParams);
-      return { scope, asOf, ...await issueStatistics(tx, where, overdue) };
+      return { scope, asOf, ...await issueStatistics(tx, where, overdue, asOf) };
     }, { isolationLevel: "RepeatableRead" });
     return json({ ...result, requestId });
   });

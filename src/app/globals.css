@@ -296,3 +296,9 @@ button:disabled { opacity: .65; cursor: wait; }
 .auth-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 dt { font-weight: 700; margin-top: 16px; }
 dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+
+.vf-cp4-group { margin: 18px 0; padding: 14px; border: 1px solid #dbe3e5; border-radius: 8px; min-width: 0; }
+.vf-cp4-group > legend { padding: 0 6px; font-weight: 700; }
+.vf-cp4-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.vf-cp4-results meter { width: 100%; }
+.vf-cp4-break { overflow-wrap: anywhere; }

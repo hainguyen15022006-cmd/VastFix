@@ -20,7 +20,8 @@ export function ManagerQueue() {
   const requestedStatus = params.get("status");
   const status = requestedStatus === "all" ? "all" : issueStatuses.find(value => value === requestedStatus) ?? "SUBMITTED";
   const overdue = params.get("overdue") === "true";
-  const asOf = overdue ? params.get("asOf") ?? undefined : undefined;
+  const asOf = params.get("asOf") ?? undefined;
+  const filters = new URLSearchParams([...params.entries()].filter(([key]) => ["scope", "q", "kind", "buildingId", "floorId", "areaId", "categoryCode", "priority", "from", "to", "sort"].includes(key))).toString();
   const [search, setSearch] = useState("");
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<QueueState>({ kind: "loading" });
@@ -59,13 +60,13 @@ export function ManagerQueue() {
     }, 15_000);
     setState({ kind: "loading" });
     setSelected(null);
-    fetchManagerIssues(status, controller.signal, { locale, overdue, asOf }).then((data) => {
+    fetchManagerIssues(status, controller.signal, { locale, overdue, asOf, filters }).then((data) => {
       if (active) setState({ kind: "ready", data });
     }).catch((error: unknown) => {
       if (active) setState({ kind: "error", error: error instanceof QueueError ? error : new QueueError("unavailable") });
     }).finally(() => clearTimeout(timeout));
     return () => { active = false; generation.current++; clearTimeout(timeout); controller.abort(); pageRequest.current?.abort(); };
-  }, [status, locale, revision, overdue, asOf]);
+  }, [status, locale, revision, overdue, asOf, filters]);
 
   async function loadMore() {
     if (state.kind !== "ready" || !state.data.nextCursor || paging.current) return;
@@ -77,7 +78,7 @@ export function ManagerQueue() {
     setLoadingMore(true); setPageError(null);
     const timeout = setTimeout(() => controller.abort(), 15_000);
     try {
-      const page = await fetchManagerIssues(status, controller.signal, { locale, cursor, overdue, asOf });
+      const page = await fetchManagerIssues(status, controller.signal, { locale, cursor, overdue, asOf, filters });
       if (current !== generation.current) return;
       if (page.nextCursor === cursor) throw new QueueError("unavailable", page.requestId);
       setState(previous => {

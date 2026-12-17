@@ -62,10 +62,10 @@ services:
       # Tên biến theo docs/Chuc_Checkpoint1.md. Next.js gọi AI qua mạng nội bộ Compose.
       VASTFIX_UPLOAD_DIR: /app/data/private/photos
       FASTAPI_BASE_URL: http://ai:8000
-      VASTFIX_DUPLICATE_MODE: ${VASTFIX_DUPLICATE_MODE:-single}
       DUPLICATE_TIMEOUT_MS: "5000"
       VASTFIX_CP4_ACTIVE_TARGET_MERGES: ${VASTFIX_CP4_ACTIVE_TARGET_MERGES:-0}
       VASTFIX_DUPLICATE_MODE: ${VASTFIX_DUPLICATE_MODE:-single}
+      VASTFIX_CP4_SLA: ${VASTFIX_CP4_SLA:-0}
       VASTFIX_CAMPUS_BOUNDS: ${VASTFIX_CAMPUS_BOUNDS:-}
       # Đăng nhập thật (Better Auth, docs/Auth_Implementation_Step_by_Step.md). Thư xác minh vào Mailpit.
       BETTER_AUTH_URL: http://127.0.0.1:${VASTFIX_WEB_PORT:-3000}
@@ -97,6 +97,19 @@ services:
       timeout: 5s
       retries: 30
       start_period: 20s
+
+  sla-reminders:
+    profiles: ["sla"]
+    image: vastfix-web:local
+    command: ["npm", "run", "sla:reminders", "--", "--watch"]
+    environment:
+      DATABASE_URL: *db_url
+      VASTFIX_CP4_SLA: ${VASTFIX_CP4_SLA:-0}
+      VASTFIX_SLA_POLL_SECONDS: ${VASTFIX_SLA_POLL_SECONDS:-60}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: on-failure
 
 volumes:
   vastfix_stack_pgdata:
