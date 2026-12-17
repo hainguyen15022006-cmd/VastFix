@@ -1,0 +1,16 @@
+
+> vastfix@0.1.0 typecheck
+> npm run db:generate && next typegen && tsc --noEmit
+
+
+> vastfix@0.1.0 db:generate
+> prisma generate --config database-starter/prisma7.config.ts
+
+Loaded Prisma config from database-starter/prisma7.config.ts.
+
+Prisma schema loaded from database-starter/prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 371ms
+
+Generating route types...
+✓ Types generated successfully

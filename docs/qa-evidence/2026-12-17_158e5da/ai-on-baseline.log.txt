@@ -1,0 +1,6 @@
+## AI baseline uvicorn 2026-12-17T15:58:28Z, commit 158e5da
+{"status":"ok","model_version":"baseline-v1"}
+ready 200
+duplicates 200
+invalid 422
+{"category_code":null,"confidence":null,"model_version":"baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"} classify 200

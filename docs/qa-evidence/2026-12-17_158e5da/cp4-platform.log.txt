@@ -1,0 +1,17 @@
+
+> vastfix@0.1.0 test:cp4-platform
+> node scripts/check-cp4-platform.mjs
+
+PASS CP3 upgrade preserves catalog, reports, closure, follow, feedback, notification and manual deadlines; extensions applied
+PASS explicit demo seed idempotent; eight illustrative floors, no invented coordinates, provisional SLA
+PASS catalog role checks, parent/create/deactivate race, coordinate bounds, immutable parent+code, version and original location snapshot preserved
+PASS role manager-only, last manager protected, audited optimistic changes, assignment/demotion race, open work blocks demotion, revoked session
+PASS map/list uses role scope, bounded nearby, unaccent literal search, filters, no-pin fallback, aggregate counts and scoped cursor pagination
+PASS CP4 metrics, manager queue, overview and map share filters, counts and scoped pagination
+PASS expanded assigned/in-progress merge preserves target work; reverse restores source and photo rights; AI source-anchored follow survives reverse, stale response rejected
+PASS multisource v2 authorized candidate snapshot, top-5 unique issues, mismatched upstream/AI off fallback and optional real AI HTTP
+PASS recurrence requires authorized closed ancestor; new Report/Issue independent; no mutation of prior repair/closure
+PASS eight SLA previews, policy revision history and permissions, no change to issue deadlines
+PASS SLA schema only: unique active cycle, policy/revision rules, notice dedupe, no automatic mutation of existing dueAt
+PASS concurrent manager demotion cannot remove last verified manager
+PASS 12 CP4 platform groups

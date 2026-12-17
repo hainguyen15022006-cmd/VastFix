@@ -1,0 +1,16 @@
+{
+  "commit": "3a9d1eaeff1bc39719eb6106538421382774b63a",
+  "base_main": "057ca4f3a57c1f2147f04ff31a89b4351b295c88",
+  "branch": "test/cp3-integration",
+  "run_at_utc": "2026-12-10T17:46Z/17:55Z",
+  "environment": "E1: Linux x86_64 cloud (Ubuntu 24.04), Node 24.24.0, npm 11.21.3, embedded PostgreSQL 17, Google Chrome for Testing 158, Python 3.13.18, non-root user",
+  "results": {
+    "typecheck": "PASS", "build": "PASS", "test:smtp": "PASS 4/4", "test:workflow": "PASS",
+    "test:photos": "PASS 9/9", "test:merges": "PASS 12/12", "test:reporter-flow": "PASS 7/7",
+    "test:ui": "PASS 70/70", "test:cp2": "PASS 9/9", "ai pytest": "PASS 18/18", "evaluation pytest": "PASS 45/45",
+    "ai on (baseline uvicorn)": "PASS", "ai e5": "NOT RUN (model download blocked)",
+    "prepare_pilot": "INVALID as expected (0/10 clusters)", "scenario C01-C10 verify": "PASS (0 independent human readings)",
+    "cp3-preview in production": "PASS (404)", "docker clean install/restart": "NOT RUN (Docker Hub 429, build without network)",
+    "CP3 G1/G2/hard cases": "WAITING-API"
+  }
+}

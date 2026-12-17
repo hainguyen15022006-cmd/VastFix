@@ -1,0 +1,15 @@
+PASS F06/F09 chưa đăng nhập 401; RB chưa có quan hệ không follow/xem summary được bằng UUID
+PASS F01/F02 follow từ gợi ý không tạo Report/Issue; lặp và song song vẫn đúng 1 quan hệ
+PASS F05/F07 summary của follower không có ảnh/danh tính người báo; follow không mở quyền ảnh
+PASS F03/F04 danh sách đang theo dõi đúng; bỏ theo dõi lặp an toàn; theo dõi lại được
+PASS N01/N03 assign tạo đúng 1 thông báo cho SA; assign version cũ 409 không để lại thông báo cho SB
+PASS N04/N05 SB/RB không mark-read được thông báo của SA; mark-read lặp giữ nguyên readAt; unreadCount giảm đúng 1
+PASS FB01 đóng: RA và RB mỗi người đúng 1 thông báo; SA/SB/MG không nhận theo vai
+PASS FB02-FB05 chưa đạt bắt buộc lý do; staff/người ngoài bị chặn; lặp y nguyên trả bản cũ, khác nội dung 409; không tự reopen
+PASS FB06/FB07 chưa đạt → quản lý nhận 1 thông báo; follower gửi được phản hồi hài lòng, không tạo thông báo quản lý
+PASS FB08 chỉ quản lý xem/ghi nhận phản hồi; ghi nhận lặp giữ nguyên thời điểm; ghi nhận không đổi trạng thái phiếu
+PASS FB09-FB11 reopen: màn cũ gửi closeEventId cũ bị chặn; đóng lần hai có cycle mới, phản hồi lần một giữ nguyên
+PASS OV01/OV02/OV04 overview chỉ quản lý; tổng = tổng theo trạng thái; nguồn đang gộp không bị đếm đôi
+PASS H01/H03 RA vừa báo đích vừa follow nguồn chỉ nhận 1 thông báo; chủ nguồn RB nhận cập nhật của đích; ảnh vẫn giữ quyền
+PASS H02/OV02 reverse: nguồn trở về, không chép kết quả đóng, chủ nguồn mất quyền phản hồi đích, nguồn reviewRequired; overview đếm lại đúng
+PASS 14 nhóm QA CP3 G1/G2
