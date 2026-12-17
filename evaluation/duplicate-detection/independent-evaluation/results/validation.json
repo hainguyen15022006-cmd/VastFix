@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "validated_at": "2026-12-11T10:13:07.224528+00:00",
+  "previous_commit": "46a67b96913ab9eb0d78b71fba97a31c53f868c8",
+  "branch": "feat/cp3-independent-evaluation",
+  "dataset_version": "vastfix-cp3-reviewed-reference-v2",
+  "dataset_sha256": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+  "reference_review": {
+    "reviewer": "Công Thành",
+    "reviewer_type": "HUMAN",
+    "review_date": "2026-12-11",
+    "scope": [
+      "incident plausibility",
+      "description quality",
+      "category consistency",
+      "reference labels",
+      "hard-negative relationships",
+      "source information",
+      "overall dataset consistency"
+    ],
+    "outcome": "ACCEPTED_WITH_CORRECTIONS",
+    "evidence_type": "DIRECT_USER_ATTESTATION",
+    "original_dataset_sha256": "e2ac2ca527452f8f85e0edfa7ddb57dafc0683e84122ef184feea0c1afd24b42",
+    "independent_double_annotation": false
+  },
+  "source_registry": {
+    "accessible_git_sources": 7,
+    "source_hashes_verified": 6
+  },
+  "dataset_integrity": {
+    "clusters": 16,
+    "descriptions": 100,
+    "languages": {
+      "vi": 66,
+      "en": 34
+    },
+    "reference_pairs": 26,
+    "stable_ids_assets_and_labels_preserved": true,
+    "split_membership_preserved": true,
+    "a21_learning_floor_cluster_counts": {
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 2
+    },
+    "a21_nonlearning_floor_3_preserved": true,
+    "two_h_floors_preserved": true
+  },
+  "independent_annotation": {
+    "status": "PENDING_INDEPENDENT_ANNOTATION",
+    "completed_decisions": 0,
+    "missing_per_slot": [
+      100,
+      100
+    ],
+    "human_kappa": "NOT_RUN",
+    "raw_identity_time_decision_and_blindness_fields_blank": true,
+    "raw_version_binding": "dataset_sha256"
+  },
+  "tests": [
+    {
+      "command": "python -B evaluation/duplicate-detection/independent-evaluation/run_regressions.py",
+      "scope": "45 CP1/CP2 regression + 42 CP3 tests in isolated LF copy",
+      "passed": 87,
+      "failed": 0,
+      "with_private_v2": true,
+      "without_private_data_in_memory_fixture": true
+    },
+    {
+      "scope": "main ai-service tests, correct cwd via isolated runner",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_cp3_cp4.py tests/test_cp3_cp4_metrics.py",
+      "scope": "existing pinned AI source interface/metrics tests; no CP4 implementation added",
+      "passed": 11,
+      "failed": 0
+    }
+  ],
+  "migrated_cli_smokes": {
+    "prepare_splits": "PASS",
+    "build_examples": "PASS",
+    "compare_methods_skip_api": "PASS"
+  },
+  "reproducibility": {
+    "actual_e5_frozen_runs": 2,
+    "identical_private_result_bytes": true,
+    "frozen_configuration_unchanged": true,
+    "sha256": {
+      "metrics.json": "a80b6d09685a8910acc45c0e99760107d7c3a4ea56cc992792fd7fd95e0d42ca",
+      "classification-predictions.csv": "cf9157fd27e0e7bd588c6b52d1f26b7b1b06fd9853164f98f13e484e4328ff7e",
+      "ranking-metrics.csv": "2cab2b75378b4492b7154098c2d4fefe22fc0271d8c88e605dbfae42a18de9ee",
+      "frozen-classifier.json": "c5b2300c4f25311ab600e54b540777902f8d140ea00e47e7add4f8cecb5d2dc2",
+      "error-analysis.md": "37c200df1e77040cb431106ced9b868333d9819971b095ae9756f1246f8651e4"
+    },
+    "equal_candidate_ids_verified_for_all_methods_and_language_protocols": true,
+    "model_file_hashes_verified": true,
+    "duplicate_model_manifest_consolidated": true
+  },
+  "workbook": {
+    "status": "PASS",
+    "dataset_version": "vastfix-cp3-reviewed-reference-v2",
+    "dataset_sha256": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+    "workbook_sha256": "10e165b800470561cbd9a2441d59b39c4026644bba0e8e4d93eb5c29aa2b11fe",
+    "outside_repository": true,
+    "original_workbook_unchanged": true,
+    "clusters": 16,
+    "descriptions": 100,
+    "reference_pairs": 26,
+    "all_original_report_texts_match_updated_canonical_data": true,
+    "reference_review_completed_by": "Công Thành",
+    "review_date": "2026-12-11",
+    "independent_annotation": "PENDING",
+    "occurrence_verified_records": 0,
+    "sheets": [
+      {
+        "sheet": "Overview",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 0
+      },
+      {
+        "sheet": "Incident_Clusters",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 2
+      },
+      {
+        "sheet": "Descriptions",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 1
+      },
+      {
+        "sheet": "Hard_Negatives",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 1
+      },
+      {
+        "sheet": "Sources",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 0
+      },
+      {
+        "sheet": "Verification_Summary",
+        "frozen_header_rows": 5,
+        "tables": 1,
+        "dropdowns": 3
+      }
+    ],
+    "review_summary_recalculation_test": "PASS (116 accepted to 115 accepted/1 needs correction, restored before export)",
+    "saved_and_reopened": true,
+    "native_source_hyperlink": "H13: https://usth.edu.vn/en/about-us/campus/",
+    "native_excel_ui_tested": false,
+    "style_formula_and_worksheet_order_checks": "PASS",
+    "all_six_sheets_visually_inspected": true
+  },
+  "cleanup": {
+    "deleted_files": [
+      "evaluation/duplicate-detection/AI_Label_Review_2026-11-23.txt",
+      "evaluation/duplicate-detection/checkpoint2/FINISH_PILOT.md",
+      "evaluation/duplicate-detection/checkpoint2/examples/query-candidates.json",
+      "evaluation/duplicate-detection/checkpoint2/fill_synthetic_proposals.py",
+      "evaluation/duplicate-detection/checkpoint2/forms/3bea881e.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/5ab71434.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/7a59f4a6.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/README.txt",
+      "evaluation/duplicate-detection/checkpoint2/forms/e0a2b808.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/e4428d37.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/fe5ae0cb.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/fe637e29.csv",
+      "evaluation/duplicate-detection/checkpoint2/forms/index.csv",
+      "evaluation/duplicate-detection/checkpoint2/results/baseline-comparison-ai-reviewed.json",
+      "evaluation/duplicate-detection/checkpoint2/results/e5-owner-reference.json",
+      "evaluation/duplicate-detection/checkpoint2/results/final-baseline-e5-fixture.json",
+      "evaluation/duplicate-detection/checkpoint2/results/pilot-evaluation.json",
+      "evaluation/duplicate-detection/checkpoint2/splits/cp1-fixture-manifest.json",
+      "evaluation/duplicate-detection/checkpoint2/splits/pilot-empty-manifest.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/50-descriptions.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/VastFix_CP2_Goi_doc_nhan.zip",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/01_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/02_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/03_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/04_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/05_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/06_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/07_AI_DRAFT.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/132-cap-nhan-de-xuat-AI.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/README.txt",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/VastFix_CP2_7_Ban_nhap_AI_da_dien.zip",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/index.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/manifest.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-filled-drafts/proposals.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/ai-reference-DO-NOT-SEND-BEFORE-REVIEW.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/benchmark-ai-reference.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/01.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/02.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/03.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/04.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/05.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/06.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/07.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/README.txt",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/blind-review/index.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/challenges-unlabelled.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/dataset-unlabelled.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/human-review-status.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/provenance.json",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/review-plan.csv",
+      "evaluation/duplicate-detection/checkpoint2/synthetic-demo/generated/verification.json",
+      "evaluation/duplicate-detection/dataset.ai-reviewed.json",
+      "evaluation/duplicate-detection/evaluation-report.md",
+      "evaluation/duplicate-detection/independent-evaluation/annotations/adjudication.csv",
+      "evaluation/duplicate-detection/independent-evaluation/annotations/blind-package.json",
+      "evaluation/duplicate-detection/independent-evaluation/annotations/private-map.json",
+      "evaluation/duplicate-detection/independent-evaluation/annotations/reviewer-1.csv",
+      "evaluation/duplicate-detection/independent-evaluation/annotations/reviewer-2.csv",
+      "evaluation/duplicate-detection/independent-evaluation/dataset.json",
+      "evaluation/duplicate-detection/independent-evaluation/results/classification-predictions.csv",
+      "evaluation/duplicate-detection/independent-evaluation/results/workbook-validation.json",
+      "evaluation/duplicate-detection/independent-evaluation/splits.json",
+      "evaluation/duplicate-detection/label-review-2026-11-23.json",
+      "evaluation/duplicate-detection/materialize_review.py",
+      "evaluation/duplicate-detection/model-manifest-2026-11-22.json",
+      "evaluation/duplicate-detection/results-2026-11-22.json",
+      "evaluation/duplicate-detection/results-ai-reviewed-2026-11-23.json",
+      "evaluation/duplicate-detection/test_ai_review.py"
+    ],
+    "broken_local_markdown_links": [],
+    "cp1_original_fixture_unchanged": true,
+    "new_private_answer_files_in_shared_tree": false,
+    "scope": "evaluation data/tools/tests and directly affected documentation only"
+  },
+  "retained_assets": {
+    "original_cp1_fixture_and_generator": "Original source/IDs/provenance and schema/API regressions",
+    "historical_reference_overlay": "22 cases/61 relations; automated origin preserved without duplicate dataset or human reassignment",
+    "cp2_intake_pilot_annotation_validators_and_small_exercise_spec": "Meaningful regression and genuine human contribution gates",
+    "ai_service_model_manifest": "Single model identifier/revision/configuration/file-checksum source",
+    "other_member_integration_evidence_and_historical_branch_names": "QA evidence and exact Git provenance, outside unrelated cleanup scope"
+  },
+  "initial_findings_resolved": [
+    "Legacy tests assumed revision history had only one record; updated assertion to the appended revision, preserving previous history.",
+    "EN floor test now changes an existing EN row so language-count validation does not mask the intended location error.",
+    "Workbook render exposed four verbose inherited failure fields; naturalized only display fields and preserved model inputs/reference labels.",
+    "Initial saved print-name order normalized by formatter; final style/formula/XML checks pass.",
+    "Typed ISO dates from exporter are validated as dates; no exact human signature time is fabricated.",
+    "One stale root README link detected by active-document audit and migrated."
+  ],
+  "limitations": [
+    "Single completed human reference review; independent double annotation and occurrence evidence are unavailable.",
+    "Previously exposed scenario test is preliminary, not an untouched final holdout; v1 answers remain in Git history.",
+    "Provisional production taxonomy and category-null policy for incomplete reports need team confirmation.",
+    "High location-control retrieval scores do not establish model superiority or campus field accuracy.",
+    "Classifier prototype generalization/abstention and HVAC recall remain weak.",
+    "Native Excel application opening and integrated team/supervisor acceptance were not automated or claimed."
+  ],
+  "git_diff_check": "PASS (working and staged diff)",
+  "no_push_or_main_merge": true,
+  "staged_scope_review": {
+    "status": "PASS",
+    "paths": 111,
+    "private_workbook_weights_and_answers_excluded": true,
+    "original_cp1_source_unchanged": true,
+    "cleanup_authorization": "Latest revision request explicitly resolves the pre-existing deletion and authorizes dependency-migrated legacy cleanup; all deleted blobs remain in 46a67b9."
+  }
+}

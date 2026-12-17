@@ -3,9 +3,12 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from reference_fixture import load_fixture
 
 HERE = Path(__file__).resolve().parent
-CP1_DATA = HERE.parent / "dataset.ai-reviewed.json"
+CP1_DATA = HERE.parent / "dataset.json"
 DEFAULT_OUTPUT = HERE / "examples" / "query-candidates.json"
 CASE_IDS = ("C03", "C05", "C10", "C16")
 
@@ -34,7 +37,7 @@ def main():
     parser.add_argument("--data", type=Path, default=CP1_DATA)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    result = build(json.loads(args.data.read_text(encoding="utf-8")))
+    result = build(load_fixture(args.data) if args.data == CP1_DATA else json.loads(args.data.read_text(encoding="utf-8")))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(result['examples'])} unlabeled synthetic examples")

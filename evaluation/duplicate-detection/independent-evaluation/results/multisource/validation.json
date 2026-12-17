@@ -1,0 +1,133 @@
+{
+  "dataset": {
+    "status": "VALID",
+    "clusters": 25,
+    "descriptions": 158,
+    "human_reference_review": {
+      "reviewer": "Công Thành",
+      "reviewer_type": "HUMAN",
+      "review_date": "2026-12-11",
+      "scope": [
+        "incident plausibility",
+        "description quality",
+        "category consistency",
+        "reference labels",
+        "hard-negative relationships",
+        "source information",
+        "overall dataset consistency"
+      ],
+      "outcome": "ACCEPTED_WITH_CORRECTIONS",
+      "evidence_type": "DIRECT_USER_ATTESTATION",
+      "original_dataset_sha256": "e2ac2ca527452f8f85e0edfa7ddb57dafc0683e84122ef184feea0c1afd24b42",
+      "independent_double_annotation": false
+    },
+    "independent_annotations": 0,
+    "notice": "Reference review and independent double annotation are separate; occurrence requires evidence"
+  },
+  "candidate_sets_identical": true,
+  "snapshot_input_sha256": "819c0664cc648727146286d6a4963af72f0e003982b11a418621889512a9ce45",
+  "freeze_sha256": "ef47ec6e6dc60b1707125ae18eff281067ed7ea0b3ea3e7e6f863505a3531dc3",
+  "top_five_unique": true,
+  "source_replication_check": {
+    "replicated_text_queries_checked": 58,
+    "max_and_centroid_identical_text_invariant": true,
+    "limitation": "Max over varied texts still has multiple-opportunity bias; source-count subgroup is descriptive, not causal"
+  },
+  "software_regressions": {
+    "evaluation": {
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0
+    },
+    "main_ai_service": {
+      "passed": 18,
+      "failed": 0
+    },
+    "pinned_ai_service": {
+      "passed": 31,
+      "failed": 0
+    }
+  },
+  "verification_source_sha256": {
+    "test_independent.py": "3cee38eac726637e793e3206c2f3e9ebe4927ecb1f32607a0b2e66523b36dc61",
+    "run_regressions.py": "e371fbe0ef55630353179652dd262819973d4e7ee0aa226f4e7cd82da684319b",
+    "export_review.mjs": "555e1deac1d02397e97bffac3173ac1cd16899cee3ab4b257a8e4fa6d3fc579b"
+  },
+  "actual_e5_reproduction": {
+    "status": "PASS",
+    "exact_bytes_identical_files": [
+      "results/metrics.json",
+      "results/classification-predictions.csv",
+      "results/error-analysis.md",
+      "results/frozen-experiment.json",
+      "results/controlled-snapshot-probes.json",
+      "query-candidates.json"
+    ],
+    "file_sha256": {
+      "results/metrics.json": "b4c5b6f814e37f7803ff990c297cceaa7bf834a3cc7e8a979c0c0fe2b5c8964f",
+      "results/classification-predictions.csv": "50bcc692c4a80538d12a202810dbb1069fc225e7b07664525a81564461e05afd",
+      "results/error-analysis.md": "890b4257ad28fc8bd677a89222bc92d56c630b28d79094a675e83c6b61c8f67b",
+      "results/frozen-experiment.json": "9534f22d9373196632d9e63a4d62cc90372e4f2556b5ae99ad8f77828e581131",
+      "results/controlled-snapshot-probes.json": "b92635f37298c7d7b8a8a9dc9de5c9c46cf415c7742a6e89eff7fecfa9fcef18",
+      "query-candidates.json": "7c8aac0ddba984a78ea4d7db6bd6700b88af129ff8eef9c67052c8fca28cc8fa"
+    },
+    "frozen_config_unchanged": true
+  },
+  "privacy_audit": {
+    "status": "PASS",
+    "original_cp3_dataset_and_both_workbooks_unchanged": true,
+    "stable_cp3_ids_texts_and_reference_labels_preserved": true,
+    "metadata_details_corrected": 12,
+    "cp4_new_records": 58,
+    "all_reachable_text_blobs_audited": 648,
+    "new_holdout_exact_id_or_text_hits": 0,
+    "shared_current_holdout_hits": 0,
+    "backup_history_not_ancestor": true,
+    "human_decisions_missing": [
+      158,
+      158
+    ],
+    "effective_issue_candidate_count": {
+      "min": 2,
+      "median": 12.5,
+      "max": 26
+    },
+    "queries_with_multisource_issue": 34
+  },
+  "workbook": {
+    "status": "PASS",
+    "sha256": "bece4677aefd07e39d68bf2ad843eefdd272adb85a02979bb4c78f8300643e9e",
+    "bytes": 75017,
+    "six_sheets": true,
+    "all_dataset_records_compared": true,
+    "new_review_fields_blank": true,
+    "reviewed_records": 116,
+    "pending_records": 67,
+    "pairs": 45,
+    "validation_ranges": 7,
+    "native_source_links": 1,
+    "formula_input_change_restore_test": "PASS in artifact-tool before export",
+    "native_excel_application": "NOT_RUN",
+    "style_and_formula_checks": "run separately"
+  },
+  "workbook_style": true,
+  "workbook_formula_check": "PASS",
+  "workbook_xml_order": "PASS",
+  "controlled_snapshot_probes": {
+    "status": "PASS",
+    "n": 10,
+    "boundaries": [
+      "CLOSE",
+      "MERGE",
+      "REOPEN",
+      "REVERSE",
+      "UNSUCCESSFUL_REPAIR"
+    ],
+    "included_in_holdout_metrics": false,
+    "scope": "Actual owner ranker with one warmed E5 scorer; controlled scenario replay, not production transactions"
+  },
+  "original_cp3_package_manifest": "VALID before CP4 expansion; original files not modified",
+  "pending_actual_observations": 25,
+  "pending_independent_annotation_decisions": 316,
+  "windows_reproduction_correction": "Global pytest temp-root ACL denied access across accounts. Separate verified unique roots now isolate checkout and external private test inputs. No ACL changes."
+}

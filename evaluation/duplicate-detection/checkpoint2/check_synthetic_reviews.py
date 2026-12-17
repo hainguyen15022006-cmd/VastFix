@@ -61,12 +61,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reviews-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     if not args.reviews_dir.is_dir():
         parser.error("Create a folder containing only the returned individual CSV files.")
     spec = json.loads((ROOT / "scenarios.json").read_text(encoding="utf-8"))
     _, _, _, rows = build(spec)
-    with (ROOT / "generated/review-plan.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with args.plan.open(encoding="utf-8-sig", newline="") as stream:
         plan = list(csv.DictReader(stream))
     files = []
     for path in sorted(args.reviews_dir.glob("*.csv")):

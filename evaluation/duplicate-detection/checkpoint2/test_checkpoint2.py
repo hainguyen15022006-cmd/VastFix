@@ -7,11 +7,12 @@ from agreement import calculate
 from build_examples import CASE_IDS, build
 from compare_methods import run, tfidf_scores
 from prepare_splits import DEFAULT_DATA, SEED, prepare
+from reference_fixture import load_fixture
 
 
 @pytest.fixture
 def cp1_data():
-    return json.loads(DEFAULT_DATA.read_text(encoding="utf-8"))
+    return load_fixture(DEFAULT_DATA)
 
 
 def test_cluster_split_is_deterministic_and_leak_free(cp1_data):
