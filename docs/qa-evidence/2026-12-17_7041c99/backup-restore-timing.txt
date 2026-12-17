@@ -1,0 +1,1 @@
+backup: 4 s; restore (DB + ảnh + up + so checksum): 20 s

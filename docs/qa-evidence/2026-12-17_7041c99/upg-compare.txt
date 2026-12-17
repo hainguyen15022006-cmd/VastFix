@@ -1,0 +1,21 @@
+{
+  "digest": "16612ab352ae772e0682f2147d5f55f33fce6acdb19aa13da663ff048f39e254",
+  "migrations": 7,
+  "counts": {
+    "Report": 123,
+    "Issue": 123,
+    "IssueEvent": 378,
+    "IssueMerge": 0,
+    "Photo": 12,
+    "User": 9,
+    "UserRoleEvent": 4,
+    "Catalog": 42
+  },
+  "photoFiles": 12,
+  "compareWith": "docs/qa-evidence/2026-12-17_7041c99/upg-before.json",
+  "differences": 2,
+  "sample": [
+    "Catalog:C:40000000-0000-4000-8000-000000000003:chỉ có ở sau",
+    "Catalog:C:40000000-0000-4000-8000-000000000004:chỉ có ở sau"
+  ]
+}

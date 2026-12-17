@@ -1,0 +1,6 @@
+SERVICE   STATUS                      PORTS
+ai        Up 52 seconds (healthy)     127.0.0.1:8170->8000/tcp
+db        Up 49 seconds (healthy)     127.0.0.1:5474->5432/tcp
+mailpit   Up 50 seconds (healthy)     127.0.0.1:8175->8025/tcp
+migrate   Exited (0) 41 seconds ago   
+web       Up 41 seconds (healthy)     127.0.0.1:3170->3000/tcp

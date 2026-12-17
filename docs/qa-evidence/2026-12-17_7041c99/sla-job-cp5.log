@@ -1,0 +1,11 @@
+# cờ mặc định (VASTFIX_CP4_SLA=0)
+ Container vastfix-cp5-migrate-run-d735e7cf857e Creating 
+ Container vastfix-cp5-migrate-run-d735e7cf857e Created 
+{"job":"sla-reminders","status":"disabled"}
+# bật cờ, chạy 2 lần liên tiếp (kiểm không nhân đôi)
+ Container vastfix-cp5-migrate-run-6a6da67a90bf Creating 
+ Container vastfix-cp5-migrate-run-6a6da67a90bf Created 
+{"job":"sla-reminders","status":"ok","at":"2026-12-17T16:18:09.374Z","checked":0,"created":0,"conflicts":0}
+ Container vastfix-cp5-migrate-run-02565e7bb503 Creating 
+ Container vastfix-cp5-migrate-run-02565e7bb503 Created 
+{"job":"sla-reminders","status":"ok","at":"2026-12-17T16:18:11.128Z","checked":0,"created":0,"conflicts":0}

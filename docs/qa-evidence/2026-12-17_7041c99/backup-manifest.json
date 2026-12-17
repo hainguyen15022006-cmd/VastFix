@@ -1,0 +1,44 @@
+{
+  "kind": "vastfix-qa-backup",
+  "version": 1,
+  "project": "vastfix-cp5",
+  "startedAt": "2026-12-17T16:15:29.057Z",
+  "finishedAt": "2026-12-17T16:15:32.410Z",
+  "gitCommit": "7041c99",
+  "postgresImage": "postgres:17",
+  "migrations": [
+    "20261117000000_init_checkpoint1",
+    "20261118000000_demo_sessions",
+    "20261118010000_issue_merge",
+    "20261119000000_better_auth",
+    "20261126000000_photo_storage",
+    "20261211000000_cp3_foundation",
+    "20261211010000_cp4_platform"
+  ],
+  "snapshotDigest": "fe34734b1c15b2b41b20fd88fa67b5d97f05ced64d8a408ea6e900e2cb887a97",
+  "counts": {
+    "Report": 125,
+    "Issue": 125,
+    "IssueEvent": 380,
+    "IssueMerge": 0,
+    "Photo": 12,
+    "User": 10,
+    "UserRoleEvent": 4,
+    "Catalog": 42
+  },
+  "photoFiles": 12,
+  "files": {
+    "db.dump": {
+      "sha256": "3df074ff21202c36ced3e1fef60bd831f92849bdecd4f3e414931077dc94312a",
+      "bytes": 84570
+    },
+    "photos.tar": {
+      "sha256": "f705d7e222d73cf68d4a1e31057f89a69e4f9bd367d9d8ccbbb5f4ba079b2b19",
+      "bytes": 20480
+    },
+    "snapshot.json": {
+      "sha256": "a515f7731ff90029aab865af8d1782f6a18a2a90f80738f0d55d96b121065fb0",
+      "bytes": 84271
+    }
+  }
+}

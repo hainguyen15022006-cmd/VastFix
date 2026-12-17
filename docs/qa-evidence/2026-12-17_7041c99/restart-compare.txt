@@ -1,0 +1,8 @@
+    "UserRoleEvent": 4,
+    "Catalog": 42
+  },
+  "photoFiles": 12,
+  "compareWith": "docs/qa-evidence/2026-12-17_7041c99/restart-before.json",
+  "differences": 0,
+  "sample": []
+}

@@ -1,0 +1,7 @@
+
+> vastfix@0.1.0 test:merges
+> node scripts/check-merge-api.mjs
+
+undefined
+
+exit=1

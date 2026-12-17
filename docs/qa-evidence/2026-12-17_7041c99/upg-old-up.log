@@ -1,0 +1,201 @@
+ Image vastfix-web:cp5upgbase Building 
+ Image vastfix-web:cp5upgbase Building 
+ Image vastfix-ai:cp5upgbase Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.77kB done
+#1 DONE 0.0s
+
+#2 [ai internal] load build definition from Dockerfile
+#2 transferring dockerfile: 410B 0.0s done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.12kB 0.0s done
+#3 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 ...
+
+#5 [ai internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 1.3s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 1.3s
+
+#6 [ai internal] load .dockerignore
+#6 transferring context: 78B done
+#6 DONE 0.0s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 281B done
+#7 DONE 0.1s
+
+#8 [ai internal] load build context
+#8 transferring context: 14.71kB 0.0s done
+#8 DONE 0.1s
+
+#9 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#9 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.1s done
+#9 DONE 0.1s
+
+#10 [ai 3/6] COPY requirements*.txt ./
+#10 CACHED
+
+#11 [ai 2/6] WORKDIR /service
+#11 CACHED
+
+#12 [ai 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [ai 5/6] COPY app ./app
+#13 CACHED
+
+#14 [ai 6/6] COPY model-manifest.json .
+#14 CACHED
+
+#15 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#15 resolve docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.0s done
+#15 DONE 0.1s
+
+#16 [ai] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:20bf46dfd28304fa31fcb439f82631b12a1813bd3e8f50a1e0ad32a63c19c4ef 0.0s done
+#16 exporting config sha256:2d40ff88d20ed35e4f5c3e3babba09a5cfac56bc84d027f9cffd9db36d46447e 0.0s done
+#16 exporting attestation manifest sha256:6c796ef3a5116df8324a5ecee2ac0196075cabefdf2ff5c84fd7c73c6dff491a 0.0s done
+#16 exporting manifest list sha256:4835042d41be06b2b095c5cf07af136e9f101b4f8ac2c6273651013b5cfc06ab 0.0s done
+#16 naming to docker.io/library/vastfix-ai:cp5upgbase done
+#16 unpacking to docker.io/library/vastfix-ai:cp5upgbase
+#16 unpacking to docker.io/library/vastfix-ai:cp5upgbase done
+#16 DONE 0.2s
+
+#17 [web internal] load build context
+#17 ...
+
+#18 [ai] resolving provenance for metadata file
+#18 DONE 0.1s
+
+#17 [web internal] load build context
+#17 transferring context: 8.30MB 0.8s done
+#17 DONE 0.9s
+
+#17 [migrate internal] load build context
+#17 DONE 0.9s
+
+#19 [migrate 4/9] WORKDIR /app
+#19 CACHED
+
+#20 [migrate 2/9] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#20 CACHED
+
+#21 [migrate 3/9] RUN mkdir /app && chown node:node /app
+#21 CACHED
+
+#22 [migrate 5/9] COPY --chown=node:node package.json package-lock.json ./
+#22 CACHED
+
+#23 [migrate 6/9] RUN npm ci
+#23 CACHED
+
+#24 [migrate 7/9] COPY --chown=node:node . .
+#24 DONE 0.2s
+
+#24 [migrate 7/9] COPY --chown=node:node . .
+#24 DONE 0.2s
+
+#25 [web 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.5s
+
+#25 [migrate 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.5s
+
+#26 [migrate 9/9] RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm run db:generate
+#26 0.522 
+#26 0.522 > vastfix@0.1.0 db:generate
+#26 0.522 > prisma generate --config database-starter/prisma7.config.ts
+#26 0.522 
+#26 1.524 Loaded Prisma config from database-starter/prisma7.config.ts.
+#26 1.524 
+#26 2.035 Prisma schema loaded from database-starter/prisma/schema.prisma.
+#26 2.488 
+#26 2.488 ✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 297ms
+#26 2.488 
+#26 DONE 2.6s
+
+#27 [migrate] exporting to image
+#27 exporting layers 0.4s done
+#27 exporting manifest sha256:f451d66cc4ba094cb2bec135e60db78c5431663949ab398fbccf06c65e12dac4 0.1s done
+#27 exporting config sha256:5247391cbb4c555e256e3b14da27a5fb6dc4236a7c240d6f308ba1f7b3f8fbb4
+#27 exporting config sha256:5247391cbb4c555e256e3b14da27a5fb6dc4236a7c240d6f308ba1f7b3f8fbb4 0.0s done
+#27 exporting attestation manifest sha256:f8c04443190f02e6c54b917b41766f642508672e66a72f8472ca774390ce3416
+#27 exporting attestation manifest sha256:f8c04443190f02e6c54b917b41766f642508672e66a72f8472ca774390ce3416 0.1s done
+#27 exporting manifest list sha256:624275a08b968abafe6dd11f201c0d8a950dd6e82c4a2dfc1812d2b2008a90e1 0.0s done
+#27 naming to docker.io/library/vastfix-web:cp5upgbase done
+#27 unpacking to docker.io/library/vastfix-web:cp5upgbase
+#27 unpacking to docker.io/library/vastfix-web:cp5upgbase 0.3s done
+#27 DONE 1.0s
+
+#28 [web] exporting to image
+#28 exporting layers 0.4s done
+#28 exporting manifest sha256:685253bdfa7296854ed7e0efeacdcd81abc7d292a94d008e4f9d0546742635dc 0.0s done
+#28 exporting config sha256:0ef2926a290faf8bf9959382d56e7bfb167b8c973a85d132f665271bc98ba7b6 0.1s done
+#28 exporting attestation manifest sha256:a42756655649740fa3cec157a68f9e7ec53a1be7f2ca76e5a3400f1f7e677eb1 0.1s done
+#28 exporting manifest list sha256:104495215447967d0172a99275e31877a9f59be1afdadf8c697d681a2ee96ed9 0.1s done
+#28 naming to docker.io/library/vastfix-web:cp5upgbase 0.0s done
+#28 unpacking to docker.io/library/vastfix-web:cp5upgbase 0.3s done
+#28 DONE 1.0s
+
+#29 [web] resolving provenance for metadata file
+#29 DONE 0.1s
+
+#30 [migrate] resolving provenance for metadata file
+#30 DONE 0.0s
+ Image vastfix-web:cp5upgbase Built 
+ Image vastfix-ai:cp5upgbase Built 
+ Image vastfix-web:cp5upgbase Built 
+ Volume vastfix-cp5-upg_vastfix_photo_data Creating 
+ Volume vastfix-cp5-upg_vastfix_stack_pgdata Creating 
+ Network vastfix-cp5-upg_default Creating 
+ Volume vastfix-cp5-upg_vastfix_photo_data Creating 
+ Volume vastfix-cp5-upg_vastfix_stack_pgdata Creating 
+ Network vastfix-cp5-upg_default Creating 
+ Volume vastfix-cp5-upg_vastfix_photo_data Created 
+ Volume vastfix-cp5-upg_vastfix_photo_data Created 
+ Volume vastfix-cp5-upg_vastfix_stack_pgdata Created 
+ Volume vastfix-cp5-upg_vastfix_stack_pgdata Created 
+ Network vastfix-cp5-upg_default Created 
+ Network vastfix-cp5-upg_default Created 
+ Container vastfix-cp5-upg-ai-1 Creating 
+ Container vastfix-cp5-upg-db-1 Creating 
+ Container vastfix-cp5-upg-mailpit-1 Creating 
+ Container vastfix-cp5-upg-ai-1 Created 
+ Container vastfix-cp5-upg-db-1 Created 
+ Container vastfix-cp5-upg-migrate-1 Creating 
+ Container vastfix-cp5-upg-mailpit-1 Created 
+ Container vastfix-cp5-upg-migrate-1 Created 
+ Container vastfix-cp5-upg-web-1 Creating 
+ Container vastfix-cp5-upg-web-1 Created 
+ Container vastfix-cp5-upg-ai-1 Starting 
+ Container vastfix-cp5-upg-db-1 Starting 
+ Container vastfix-cp5-upg-mailpit-1 Starting 
+ Container vastfix-cp5-upg-ai-1 Started 
+ Container vastfix-cp5-upg-db-1 Started 
+ Container vastfix-cp5-upg-db-1 Waiting 
+ Container vastfix-cp5-upg-mailpit-1 Started 
+ Container vastfix-cp5-upg-db-1 Healthy 
+ Container vastfix-cp5-upg-migrate-1 Starting 
+ Container vastfix-cp5-upg-migrate-1 Started 
+ Container vastfix-cp5-upg-migrate-1 Waiting 
+ Container vastfix-cp5-upg-migrate-1 Exited 
+ Container vastfix-cp5-upg-web-1 Starting 
+ Container vastfix-cp5-upg-web-1 Started 
+ Container vastfix-cp5-upg-web-1 Waiting 
+ Container vastfix-cp5-upg-db-1 Waiting 
+ Container vastfix-cp5-upg-migrate-1 Waiting 
+ Container vastfix-cp5-upg-mailpit-1 Waiting 
+ Container vastfix-cp5-upg-ai-1 Waiting 
+ Container vastfix-cp5-upg-migrate-1 Exited 
+ Container vastfix-cp5-upg-mailpit-1 Healthy 
+ Container vastfix-cp5-upg-ai-1 Healthy 
+ Container vastfix-cp5-upg-db-1 Healthy 
+ Container vastfix-cp5-upg-web-1 Healthy 
+exit=0

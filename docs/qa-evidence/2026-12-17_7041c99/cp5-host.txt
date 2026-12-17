@@ -1,0 +1,1 @@
+CPUs=32 Mem=7948333056 OS=Docker Desktop Server=29.9.3

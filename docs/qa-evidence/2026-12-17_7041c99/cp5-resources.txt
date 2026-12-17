@@ -1,0 +1,5 @@
+NAME                    CPU %     MEM USAGE / LIMIT
+vastfix-cp5-web-1       0.04%     463.9MiB / 7.402GiB
+vastfix-cp5-db-1        0.09%     44.24MiB / 7.402GiB
+vastfix-cp5-ai-1        0.14%     34.56MiB / 7.402GiB
+vastfix-cp5-mailpit-1   0.00%     6.496MiB / 7.402GiB

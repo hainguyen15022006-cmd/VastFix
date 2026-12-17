@@ -1,0 +1,15 @@
+> tsx database-starter/prisma/seed.ts
+
+Seed xong: 3 user demo, A1 minh họa, 4 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).
+
+> vastfix@0.1.0 db:verify
+> tsx database-starter/scripts/verify.ts
+
+┌─────────┬────────────┬───────┐
+│ (index) │ role       │ count │
+├─────────┼────────────┼───────┤
+│ 0       │ 'REPORTER' │ 1     │
+│ 1       │ 'STAFF'    │ 1     │
+│ 2       │ 'MANAGER'  │ 1     │
+└─────────┴────────────┴───────┘
+ĐẠT: 3 Report demo giữ quan hệ với 3 Issue SUBMITTED và nhật ký tạo phiếu.

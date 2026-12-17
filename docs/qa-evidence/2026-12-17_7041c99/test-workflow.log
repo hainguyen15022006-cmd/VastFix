@@ -1,0 +1,7 @@
+
+> vastfix@0.1.0 test:workflow
+> node scripts/check-workflow-api.mjs
+
+PASS CP3 manager overview: roles, overdue boundary, agreement with queue, close, merge and reverse.
+PASS CP2 workflow: Better Auth, scope, transitions, evidence metadata (production Photo migration), events, concurrent writes, merge guard and pagination.
+exit=0

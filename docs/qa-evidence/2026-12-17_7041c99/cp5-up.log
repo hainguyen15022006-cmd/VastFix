@@ -1,0 +1,316 @@
+2026-12-17T23:07:47+07:00
+ Image vastfix-web:cp5qa Building 
+ Image vastfix-ai:cp5qa Building 
+ Image vastfix-web:cp5qa Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.42kB done
+#1 DONE 0.0s
+
+#2 [ai internal] load build definition from Dockerfile
+#2 transferring dockerfile: 410B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.12kB done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 1.6s
+
+#5 [ai internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 1.7s
+
+#6 [web internal] load .dockerignore
+#6 transferring context: 281B done
+#6 DONE 0.0s
+
+#7 [ai internal] load .dockerignore
+#7 transferring context: 78B done
+#7 DONE 0.0s
+
+#8 [web internal] load build context
+#8 DONE 0.0s
+
+#9 [ai internal] load build context
+#9 transferring context: 21.76kB 0.0s done
+#9 DONE 0.1s
+
+#10 [migrate 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.1s done
+#10 DONE 0.1s
+
+#11 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#11 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.1s done
+#11 DONE 0.1s
+
+#12 [ai 2/6] WORKDIR /service
+#12 CACHED
+
+#13 [ai 3/6] COPY requirements*.txt ./
+#13 DONE 0.1s
+
+#8 [migrate internal] load build context
+#8 transferring context: 2.72MB 0.5s done
+#8 DONE 0.5s
+
+#14 [migrate 2/9] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [migrate 3/9] RUN mkdir /app && chown node:node /app
+#15 CACHED
+
+#16 [web 4/9] WORKDIR /app
+#16 CACHED
+
+#17 [web 5/9] COPY --chown=node:node package.json package-lock.json ./
+#17 DONE 0.2s
+
+#18 [ai 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#18 ...
+
+#17 [migrate 5/9] COPY --chown=node:node package.json package-lock.json ./
+#17 DONE 0.2s
+
+#19 [web 6/9] RUN npm ci
+#19 ...
+
+#18 [ai 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#18 2.420 Collecting fastapi==0.164.0 (from -r requirements.txt (line 1))
+#18 2.612   Downloading fastapi-0.164.0-py3-none-any.whl.metadata (27 kB)
+#18 2.991 Collecting pydantic==2.14.3 (from -r requirements.txt (line 2))
+#18 3.033   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#18 3.220 Collecting uvicorn==0.54.0 (from -r requirements.txt (line 3))
+#18 3.248   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#18 3.334 Collecting starlette>=1.6.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 3.362   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#18 3.437 Collecting anyio>=4.1.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 3.474   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#18 3.551 Collecting typing-extensions>=4.8.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 3.588   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#18 3.658 Collecting typing-inspection>=0.4.2 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 3.696   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#18 3.765 Collecting annotated-doc>=0.0.2 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 3.798   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#18 3.875 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#18 4.013   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+#18 4.333 Collecting annotated-types>=0.6.0 (from pydantic==2.14.3->-r requirements.txt (line 2))
+#18 4.370   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#18 5.627 Collecting pydantic-core==2.50.4 (from pydantic==2.14.3->-r requirements.txt (line 2))
+#18 5.657   Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#18 5.736 Collecting click>=7.0 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#18 5.765   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#18 5.830 Collecting h11>=0.8 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#18 5.859   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#18 5.936 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.164.0->-r requirements.txt (line 1))
+#18 5.965   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#18 6.016 Downloading fastapi-0.164.0-py3-none-any.whl (157 kB)
+#18 6.185 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#18 6.593 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#18 6.681 Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#18 7.794    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 2.2 MB/s  0:00:01
+#18 7.824 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#18 7.853 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#18 7.883 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#18 7.956 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#18 8.024 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#18 8.060 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#18 8.107 Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+#18 8.151 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#18 8.205 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#18 8.245 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#18 8.351 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#18 9.375 
+#18 9.376 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.164.0 h11-0.16.0 idna-3.22 opentelemetry-api-1.46.2 pydantic-2.14.3 pydantic-core-2.50.4 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#18 9.377 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#18 9.378 
+#18 9.378 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#18 9.378 [notice] To update, run: pip install --upgrade pip
+#18 DONE 10.1s
+
+#19 [web 6/9] RUN npm ci
+#19 ...
+
+#20 [ai 5/6] COPY app ./app
+#20 DONE 0.1s
+
+#21 [ai 6/6] COPY model-manifest.json .
+#21 DONE 0.1s
+
+#19 [web 6/9] RUN npm ci
+#19 ...
+
+#22 [ai] exporting to image
+#22 exporting layers
+#22 exporting layers 0.7s done
+#22 exporting manifest sha256:8302132ff7ace68072f39a1c1cc23d7937caea4ea97240c6acec10420e32d907 0.0s done
+#22 exporting config sha256:fdd7b9749136391c2568f0190e3edf70b8491011c66922d762619b74388bee7c 0.0s done
+#22 exporting attestation manifest sha256:608a80e3c2ff96b0b3904a4fbf8a1871b13c58d7658eb8322d9f2d32b00d1e04 0.0s done
+#22 exporting manifest list sha256:0d39e597cb6d0047e93a7b5d43e6c5b31e9f8340623a3cc1264963f469c0de2f
+#22 exporting manifest list sha256:0d39e597cb6d0047e93a7b5d43e6c5b31e9f8340623a3cc1264963f469c0de2f 0.0s done
+#22 naming to docker.io/library/vastfix-ai:cp5qa done
+#22 unpacking to docker.io/library/vastfix-ai:cp5qa
+#22 unpacking to docker.io/library/vastfix-ai:cp5qa 0.4s done
+#22 DONE 1.4s
+
+#19 [web 6/9] RUN npm ci
+#19 ...
+
+#23 [ai] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#19 [web 6/9] RUN npm ci
+#19 22.76 
+#19 22.76 added 236 packages, and audited 237 packages in 22s
+#19 22.76 
+#19 22.76 38 packages are looking for funding
+#19 22.76   run `npm fund` for details
+#19 22.84 
+#19 22.84 4 vulnerabilities (3 high, 1 critical)
+#19 22.84 
+#19 22.84 To address issues that do not require attention, run:
+#19 22.84   npm audit fix
+#19 22.84 
+#19 22.84 To address all issues (including breaking changes), run:
+#19 22.84   npm audit fix --force
+#19 22.84 
+#19 22.84 Run `npm audit` for details.
+#19 22.84 npm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:
+#19 22.84 npm warn install-scripts   @embedded-postgres/linux-x64@17.12.0-beta.19 (postinstall: node scripts/hydrate-symlinks.js)
+#19 22.84 npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+#19 22.84 npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+#19 22.84 npm warn install-scripts   @swc/core@1.16.22 (postinstall: node postinstall.js)
+#19 22.84 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#19 22.84 npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+#19 22.84 npm warn install-scripts
+#19 22.84 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#19 22.84 npm notice
+#19 22.84 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#19 22.84 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#19 22.84 npm notice To update run: npm install -g npm@12.2.3
+#19 22.84 npm notice
+#19 DONE 23.8s
+
+#19 [web 6/9] RUN npm ci
+#19 DONE 23.8s
+
+#24 [migrate 7/9] COPY --chown=node:node . .
+#24 DONE 0.7s
+
+#24 [web 7/9] COPY --chown=node:node . .
+#24 DONE 0.7s
+
+#25 [web 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.6s
+
+#25 [web 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.6s
+
+#26 [migrate 9/9] RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm run db:generate
+#26 0.489 
+#26 0.489 > vastfix@0.1.0 db:generate
+#26 0.489 > prisma generate --config database-starter/prisma7.config.ts
+#26 0.489 
+#26 1.248 Loaded Prisma config from database-starter/prisma7.config.ts.
+#26 1.248 
+#26 1.407 Prisma schema loaded from database-starter/prisma/schema.prisma.
+#26 1.770 
+#26 1.770 ✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 238ms
+#26 1.770 
+#26 DONE 1.9s
+
+#27 [migrate] exporting to image
+#27 exporting layers
+#27 ...
+
+#28 [web] exporting to image
+#28 exporting layers 26.8s done
+#28 exporting manifest sha256:f9cd1064e33193705254cfff8e0eb409bbf3b6ae15e5d6f723622af2f1fb05f4 0.1s done
+#28 exporting config sha256:128de87a77088e82eea5c64e96525e4b469e552389c21fdd425341c288da4cf1
+#28 ...
+
+#27 [migrate] exporting to image
+#27 exporting layers 26.8s done
+#27 exporting manifest sha256:399435888b4bb4402a491a6844c0a290027b6fb62461500fa74d2d50fb590ae5 0.1s done
+#27 exporting config sha256:dd8535baf0ac96c30f6ead6443f3b8ba2e92b4970a6816469f5a9b5342f6bd5a 0.1s done
+#27 exporting attestation manifest sha256:994641158373fc4c1864cc7b32423e40407dd7416bc78c80aa2b2adc7848ac94 0.1s done
+#27 exporting manifest list sha256:e8831327f9375d79badcc52075fb977d9c3d10477e71d5748711e02dced646cd
+#27 exporting manifest list sha256:e8831327f9375d79badcc52075fb977d9c3d10477e71d5748711e02dced646cd 0.0s done
+#27 naming to docker.io/library/vastfix-web:cp5qa 0.0s done
+#27 unpacking to docker.io/library/vastfix-web:cp5qa
+#27 ...
+
+#28 [web] exporting to image
+#28 exporting config sha256:128de87a77088e82eea5c64e96525e4b469e552389c21fdd425341c288da4cf1 0.1s done
+#28 exporting attestation manifest sha256:4885d19bb3804970cbd99e50d355e0b913a790cd1888b0da9c8949312ff8026d 0.1s done
+#28 exporting manifest list sha256:f7883e17704de0a265ea3c227aca45f1dc5173865abe47a1fb32788b4cd6fd19 0.1s done
+#28 naming to docker.io/library/vastfix-web:cp5qa done
+#28 unpacking to docker.io/library/vastfix-web:cp5qa 11.5s done
+#28 DONE 38.6s
+
+#27 [migrate] exporting to image
+#27 unpacking to docker.io/library/vastfix-web:cp5qa 11.5s done
+#27 DONE 38.6s
+
+#29 [migrate] resolving provenance for metadata file
+#29 ...
+
+#30 [web] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#29 [migrate] resolving provenance for metadata file
+#29 DONE 0.1s
+ Image vastfix-web:cp5qa Built 
+ Image vastfix-web:cp5qa Built 
+ Image vastfix-ai:cp5qa Built 
+ Network vastfix-cp5_default Creating 
+ Volume vastfix-cp5_vastfix_stack_pgdata Creating 
+ Volume vastfix-cp5_vastfix_photo_data Creating 
+ Volume vastfix-cp5_vastfix_stack_pgdata Creating 
+ Network vastfix-cp5_default Creating 
+ Volume vastfix-cp5_vastfix_photo_data Creating 
+ Volume vastfix-cp5_vastfix_photo_data Created 
+ Volume vastfix-cp5_vastfix_photo_data Created 
+ Volume vastfix-cp5_vastfix_stack_pgdata Created 
+ Volume vastfix-cp5_vastfix_stack_pgdata Created 
+ Network vastfix-cp5_default Created 
+ Network vastfix-cp5_default Created 
+ Container vastfix-cp5-ai-1 Creating 
+ Container vastfix-cp5-db-1 Creating 
+ Container vastfix-cp5-mailpit-1 Creating 
+ Container vastfix-cp5-db-1 Created 
+ Container vastfix-cp5-migrate-1 Creating 
+ Container vastfix-cp5-ai-1 Created 
+ Container vastfix-cp5-mailpit-1 Created 
+ Container vastfix-cp5-migrate-1 Created 
+ Container vastfix-cp5-web-1 Creating 
+ Container vastfix-cp5-web-1 Created 
+ Container vastfix-cp5-db-1 Starting 
+ Container vastfix-cp5-ai-1 Starting 
+ Container vastfix-cp5-mailpit-1 Starting 
+ Container vastfix-cp5-ai-1 Started 
+ Container vastfix-cp5-mailpit-1 Started 
+ Container vastfix-cp5-db-1 Started 
+ Container vastfix-cp5-db-1 Waiting 
+ Container vastfix-cp5-db-1 Healthy 
+ Container vastfix-cp5-migrate-1 Starting 
+ Container vastfix-cp5-migrate-1 Started 
+ Container vastfix-cp5-migrate-1 Waiting 
+ Container vastfix-cp5-migrate-1 Exited 
+ Container vastfix-cp5-web-1 Starting 
+ Container vastfix-cp5-web-1 Started 
+ Container vastfix-cp5-migrate-1 Waiting 
+ Container vastfix-cp5-mailpit-1 Waiting 
+ Container vastfix-cp5-ai-1 Waiting 
+ Container vastfix-cp5-web-1 Waiting 
+ Container vastfix-cp5-db-1 Waiting 
+ Container vastfix-cp5-migrate-1 Exited 
+ Container vastfix-cp5-db-1 Healthy 
+ Container vastfix-cp5-mailpit-1 Healthy 
+ Container vastfix-cp5-ai-1 Healthy 
+ Container vastfix-cp5-web-1 Healthy 
+
+real	1m31.714s
+user	0m0.061s
+sys	0m0.091s
+2026-12-17T23:09:19+07:00

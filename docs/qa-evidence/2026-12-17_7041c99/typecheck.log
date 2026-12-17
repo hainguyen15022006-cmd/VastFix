@@ -1,0 +1,27 @@
+
+> vastfix@0.1.0 typecheck
+> npm run db:generate && next typegen && tsc --noEmit
+
+
+> vastfix@0.1.0 db:generate
+> prisma generate --config database-starter/prisma7.config.ts
+
+Loaded Prisma config from database-starter\prisma7.config.ts.
+
+Prisma schema loaded from database-starter\prisma\schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.43                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.1) to .\database-starter\generated\prisma in 147ms
+
+Generating route types...
+✓ Types generated successfully
+exit=0

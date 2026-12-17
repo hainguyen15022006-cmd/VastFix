@@ -1,0 +1,9 @@
+{
+  "project": "vastfix-cp5-restore",
+  "dbVolume": "vastfix-cp5-restore_vastfix_stack_pgdata",
+  "photoVolume": "vastfix-cp5-restore_vastfix_photo_data",
+  "backupDigest": "fe34734b1c15b2b41b20fd88fa67b5d97f05ced64d8a408ea6e900e2cb887a97",
+  "restoredDigest": "fe34734b1c15b2b41b20fd88fa67b5d97f05ced64d8a408ea6e900e2cb887a97",
+  "differences": 0,
+  "sample": []
+}

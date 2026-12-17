@@ -1,0 +1,70 @@
+ Container vastfix-cp5-upg-migrate-run-5ef1868912eb Creating 
+ Container vastfix-cp5-upg-migrate-run-5ef1868912eb Created 
+{
+  "mode": "seed",
+  "mark": "[CP4-QA]",
+  "createdIssues": 120,
+  "createdPhotos": 12,
+  "counts": {
+    "users": [
+      {
+        "email": "cp4qa.manager2@usth.edu.vn",
+        "role": "MANAGER"
+      },
+      {
+        "email": "cp4qa.manager@usth.edu.vn",
+        "role": "MANAGER"
+      },
+      {
+        "email": "cp4qa.reporter.a@usth.edu.vn",
+        "role": "REPORTER"
+      },
+      {
+        "email": "cp4qa.reporter.b@usth.edu.vn",
+        "role": "REPORTER"
+      },
+      {
+        "email": "cp4qa.staff.a@usth.edu.vn",
+        "role": "STAFF"
+      },
+      {
+        "email": "cp4qa.staff.b@usth.edu.vn",
+        "role": "STAFF"
+      }
+    ],
+    "issues": 120,
+    "byStatus": {
+      "SUBMITTED": 30,
+      "TRIAGED": 20,
+      "ASSIGNED": 20,
+      "IN_PROGRESS": 20,
+      "AWAITING_REVIEW": 15,
+      "CLOSED": 15
+    },
+    "byPriority": {
+      "P0": 30,
+      "P1": 30,
+      "P2": 30,
+      "null": 30
+    },
+    "buildings": 3,
+    "areas": 18,
+    "photos": {
+      "oldDrafts": 6,
+      "newDrafts": 3,
+      "attached": 3
+    }
+  },
+  "log": [
+    "tạo cp4qa.manager@usth.edu.vn",
+    "tạo cp4qa.manager2@usth.edu.vn",
+    "tạo cp4qa.staff.a@usth.edu.vn",
+    "tạo cp4qa.staff.b@usth.edu.vn",
+    "tạo cp4qa.reporter.a@usth.edu.vn",
+    "tạo cp4qa.reporter.b@usth.edu.vn",
+    "bootstrap-manager: OK — Đã khởi tạo quản lý đầu tiên và ghi nhật ký đổi vai.",
+    "cấp MANAGER trực tiếp có nhật ký cho c4010000-0000-4000-8000-000000000002",
+    "grant-staff staff.a: OK — Đã cấp STAFF và lưu người cấp/lý do vào nhật ký.",
+    "grant-staff staff.b: OK — Đã cấp STAFF và lưu người cấp/lý do vào nhật ký."
+  ]
+}

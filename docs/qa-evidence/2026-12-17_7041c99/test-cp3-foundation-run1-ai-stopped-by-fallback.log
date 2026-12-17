@@ -1,0 +1,48 @@
+
+> vastfix@0.1.0 test:cp3-foundation
+> node scripts/check-cp3-foundation.mjs
+
+PASS additive CP2 upgrade preserves all old table rows; no invented legacy closure snapshot
+PASS signed grants: auth, user/issue scope, expiry, tampering, same-origin, repeat, zero reports/events, private image denial
+PASS real workflow close snapshots deduplicated reporters/followers, no staff/manager entitlement by role
+PASS CP3 collaboration API: owner-only notices, idempotent read, feedback, manager review, authorization and no workflow mutation
+PASS database constraints: participant FK, single feedback/cycle, mandatory reason, notification dedupe and source type
+PASS reverse restores original follow/Report, detaches target rights, old closure preserved; reopen and reclose create independent snapshot
+PASS concurrent follow and close: one edge, consistent closure snapshot
+PASS failed notification insert rolls back assignment and event before successful retry
+PASS owner-scoped follow and notification pagination, no duplicates and foreign cursor rejected
+PASS classify proxy: DB allowlist, VI/EN, abstention, malformed/unknown/timeout/503 fallback and report submission
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'unavailable'
+- 'ok'
+
+    at file:///C:/Users/ad/PROJECT/VastFix-cp4/scripts/check-cp3-foundation.mjs:329:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'unavailable',
+  expected: 'ok',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+Seed xong: 3 user demo, A1 minh họa, 4 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).
+Seed xong: 3 user demo, A1 minh họa, 4 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3141
+- Network:       http://127.0.0.1:3141
+✓ Ready in 225ms
+✓ Running next.config.ts took 59ms
+(node:41444) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+API request failed 99c7f577-8e9c-4e6c-8fd0-c0934ca9fcf3
+Category suggestion unavailable 13efcb3f-2fad-4cb1-b481-f2e10f10a9d6
+Category suggestion unavailable 65554eef-b24d-42d6-8925-1978681b56bf
+Category suggestion unavailable 6499cda6-0436-4534-a468-b36c0f96a2b5
+Category suggestion unavailable 34c5052e-d48c-46ef-baa3-213ebe9ca17d
+Category suggestion unavailable c6251ec3-3f44-41b2-9e21-1a27e6f829a6
+Category suggestion unavailable d2409731-2db9-4cca-a0a1-c5b277efdbe3
+Category suggestion unavailable 87926932-ea71-42eb-a832-6e32011a447c
+
+exit=1
