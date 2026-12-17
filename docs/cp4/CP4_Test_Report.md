@@ -1,6 +1,6 @@
 # CP4 · Báo cáo kiểm thử mức hệ thống (QA)
 
-Người giữ bảng: Hoàng Anh (Tích hợp/QA). Trạng thái: **bản 1, chạy 10–11/12/2026** trên máy Windows của QA. Kế hoạch: [CP4_Test_Plan.md](CP4_Test_Plan.md).
+Người giữ bảng: Hoàng Anh (Tích hợp/QA). Trạng thái: **bản 2, 17/12/2026** (bản 1 chạy 10–11/12; bản 2 sửa F1/F2/F5, chạy lại phần bị ảnh hưởng, so tham khảo SLA với nhánh `feat/cp34-sla-manager-integration`). Máy Windows của QA. Kế hoạch: [CP4_Test_Plan.md](CP4_Test_Plan.md). Runbook: [CP4_Runbook.md](CP4_Runbook.md). Release notes: [CP4_Release_Notes.md](CP4_Release_Notes.md). Demo: [CP4_Demo_Guide.md](CP4_Demo_Guide.md).
 
 Chỉ ghi PASS khi đã chạy và có bằng chứng; ca chờ tính năng ghi WAITING. Báo cáo này **không** kết luận hệ thống "production-ready": các tính năng SLA, job nhắc hạn, quản lý vai, tìm kiếm, recurrence, cache AI chưa có trên nhánh tích hợp.
 
@@ -102,27 +102,57 @@ Số liệu chỉ mô tả máy QA (Windows 11, Docker Desktop, web chạy `next
 
 ## 6. Lỗi và rủi ro tìm thấy
 
-| Mã | Mức | Mô tả | Ảnh hưởng | Đề xuất | Owner |
-| --- | --- | --- | --- | --- | --- |
-| F1 | P2 | `scripts/check-integration.mjs` (`--fallback`) gọi `docker compose stop ai` / `start ai` không kèm `-p`, nên luôn nhắm project `vastfix` từ `compose.yaml`, kể cả khi `WEB_URL` trỏ sang stack khác | Chạy check trên stack thử có thể dừng AI của stack nhóm, còn ca FB-01 lại đo sai stack | Nhận tham số project (hoặc đọc `COMPOSE_PROJECT_NAME`) và từ chối khi URL và project không khớp. QA đã chạy với `COMPOSE_PROJECT_NAME=vastfix-cp4` | Hoàng Anh |
-| F2 | P3 | `playwright.config.ts` cố định cổng 3100 cho `next start` của `test:ui`, trùng cổng web đề xuất cho E4 | Không chạy được `test:ui` khi E4 đang bật | Đọc cổng từ biến môi trường | Hoàng Anh |
-| F3 | P3 | `photos:cleanup` ở dry-run chỉ in số lượng, không in danh sách ID/storageKey | Người vận hành không duyệt được danh sách trước khi `--apply` | In danh sách (giới hạn 500) ở dry-run | Hải Anh |
-| F4 | P2 | Chưa có cơ chế cấp MANAGER thứ hai, hạ vai, chặn mất manager cuối (CLI bootstrap chỉ chạy khi chưa có manager đã xác minh) | Không có quy trình có kiểm soát khi manager nghỉ/đổi người | Thực hiện R03–R05 | Hải Anh |
-| F5 | P3 | Image tag trong `compose.yaml` cố định (`vastfix-web:local`, `vastfix-ai:local`) | Build nhánh khác dưới project khác vẫn ghi đè image của stack nhóm | Dùng biến tag; QA dùng `compose.cp4qa.yaml` | Hoàng Anh |
-| F6 | P3 | Repo chưa có script backup/restore chính thức | Vận hành dựa vào thao tác tay | Xem xét đưa `scripts/qa/backup.mjs`/`restore.mjs` thành runbook chính thức sau review | Hoàng Anh, Hải Anh |
+| Mã | Mức | Mô tả | Ảnh hưởng | Đề xuất | Owner | Trạng thái 17/12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 | P2 | `scripts/check-integration.mjs` (`--fallback`) gọi `docker compose stop ai` / `start ai` không kèm `-p`, nên luôn nhắm project `vastfix` từ `compose.yaml`, kể cả khi `WEB_URL` trỏ sang stack khác | Chạy check trên stack thử có thể dừng AI của stack nhóm, còn ca FB-01 lại đo sai stack | Nhận tham số project (hoặc đọc `COMPOSE_PROJECT_NAME`) và từ chối khi URL và project không khớp. QA đã chạy với `COMPOSE_PROJECT_NAME=vastfix-cp4` | Hoàng Anh | **Đã sửa 17/12 (af4a09f)**: `--project`/`COMPOSE_PROJECT_NAME`, từ chối khi thiếu project hoặc `AI_URL` không khớp; kiểm `f1-guards.log` + 15/15 E4 |
+| F2 | P3 | `playwright.config.ts` cố định cổng 3100 cho `next start` của `test:ui`, trùng cổng web đề xuất cho E4 | Không chạy được `test:ui` khi E4 đang bật | Đọc cổng từ biến môi trường | Hoàng Anh | **Đã sửa 17/12 (af4a09f)**: `PLAYWRIGHT_PORT`, test health so với `baseURL`; 69/69 ở 3150 (E4 bật) và 3100 |
+| F3 | P3 | `photos:cleanup` ở dry-run chỉ in số lượng, không in danh sách ID/storageKey | Người vận hành không duyệt được danh sách trước khi `--apply` | In danh sách (giới hạn 500) ở dry-run | Hải Anh | Còn mở |
+| F4 | P2 | Chưa có cơ chế cấp MANAGER thứ hai, hạ vai, chặn mất manager cuối (CLI bootstrap chỉ chạy khi chưa có manager đã xác minh) | Không có quy trình có kiểm soát khi manager nghỉ/đổi người | Thực hiện R03–R05 | Hải Anh | Còn mở trên `main`; nhánh cp34 có `src/lib/cp4/roles.ts` (chưa merge) |
+| F5 | P3 | Image tag trong `compose.yaml` cố định (`vastfix-web:local`, `vastfix-ai:local`) | Build nhánh khác dưới project khác vẫn ghi đè image của stack nhóm | Dùng biến tag; QA dùng `compose.cp4qa.yaml` | Hoàng Anh | **Đã sửa 17/12 (af4a09f)**: `VASTFIX_IMAGE_TAG`; build tag `cp4qa` không đổi ID `:local` (`f5-images.txt`) |
+| F6 | P3 | Repo chưa có script backup/restore chính thức | Vận hành dựa vào thao tác tay | Xem xét đưa `scripts/qa/backup.mjs`/`restore.mjs` thành runbook chính thức sau review | Hoàng Anh, Hải Anh | Đề xuất `scripts/qa/backup.mjs`/`restore.mjs` theo Runbook §7–8, chờ nhóm review |
 
 Không tìm thấy lỗi P0/P1 trong các ca đã chạy.
 
+
+## 6b. Cập nhật 17/12/2026 (bản 2)
+
+`origin/main` vẫn là 057ca4f (không có commit mới từ 01/12), nên không rebase và không có gì để nâng cấp O01–O02 lại. Các tính năng CP3/CP4 có trên nhánh feature chưa merge (Hải Anh `feat/cp34-sla-manager-integration` b3d5e04 gom 15 commit gồm `feat/cp3-feedback-notifications`, `feat/duong-cp3-cp4`, `codex/thanh-le-cp3-cp4`, `feat/cp4-platform-catalog-map`, `feat/cp3-manager-overview`; ngoài ra `feat/cp4-final-evaluation`, `feat/cp3-independent-evaluation`), nên các ca hệ thống tương ứng vẫn WAITING.
+
+| ID | Lớp | Commit | MT | Bước | Expected | Actual | Kết quả | Bằng chứng | Owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F1-V | Script | af4a09f | E4 | (a) `--fallback` với WEB 3100 không có project; (b) `--project vastfix`; (c) `COMPOSE_PROJECT_NAME=vastfix-cp4` đủ cờ; (d) `--project vastfix-cp4` với `AI_URL` 8000 | (a)(b)(d) từ chối, không đụng `vastfix`; (c) chạy và dừng đúng AI E4 | (a)(b)(d) dừng với thông báo; (c) 15/15 ĐẠT, in "dừng/bật service ai của project vastfix-cp4"; project `vastfix` vẫn Exited từ 2 tuần trước | PASS | `f1-guards.log`, `check-integration-e4.md` | Hoàng Anh |
+| F2-V | Config | af4a09f | E1 | `PLAYWRIGHT_PORT=3150 npm run test:ui` khi E4 đang chiếm 3100; rồi mặc định 3100 khi dừng web E4 | 69/69 cả hai | 69/69 (39.9 s) và 69/69 (40.6 s); lần đầu ở 3150 lộ 1 test cố định URL 3100, đã sửa test so với `baseURL` | PASS | `test-ui-port3150.log`, `test-ui-default3100.log` | Hoàng Anh |
+| F5-V | Config | af4a09f | E4 | `VASTFIX_IMAGE_TAG=cp4qa docker compose -p vastfix-cp4 -f compose.yaml build`; so ID image trước/sau | `:local` không đổi, `:cp4qa` mới | `vastfix-web:local` 094f756843a2 và `vastfix-ai:local` 781cc0d48815 giữ nguyên; `cp4qa` thành bb2202dedccc / b129096f72a2; E4 up lại healthy | PASS | `f5-images.txt`, `f5-build.log` | Hoàng Anh |
+| TC-V | Build | af4a09f | máy QA | `npm run typecheck` | PASS | PASS | PASS | `typecheck.log` | Hoàng Anh |
+| S-REF | Tham khảo | b3d5e04 (cp34) | máy QA | `scripts/qa/sla-reference-check.mjs`: lấy `calculateSlaDeadline` của nhánh bằng `git show`, chạy với lịch mẫu QA | Khớp oracle | 13/13 khớp (S01–S12, S14); biên 12:00/17:00 và P0 liên tục giống oracle | PASS (tham khảo, chưa phải ca hệ thống) | `sla-reference-cp34.json` | Hải Anh |
+
+Ca vẫn WAITING và nơi có tính năng:
+
+| Ca | Có ở đâu (chưa vào `main`) |
+| --- | --- |
+| S01–S17 | cp34: `src/lib/cp4/sla-calendar.ts`, `sla-policies.ts`, `sla-workflow.ts`, `/api/manager/sla` |
+| J01–J11 | cp34: `scripts/sla-reminders.ts` (`--once`, bật bằng `VASTFIX_CP4_SLA=1`), `src/lib/cp4/sla-reminders.ts` nhận thời điểm làm tham số; chưa có clock injectable toàn app |
+| R03–R05 | cp34: `src/lib/cp4/roles.ts`, `/api/manager/users` |
+| C02–C03 | cp34: migration `20261211010000_cp4_platform`, `src/lib/cp4/catalog.ts`, `/api/manager/catalog` |
+| M03–M07 | cp34: `src/lib/cp4/map.ts` và migration CP4 (chưa rà phần tìm không dấu) |
+| A04 | `codex/thanh-le-cp3-cp4` (`ai-service/app/embedding.py`) |
+| A05–A06 | `feat/cp4-final-evaluation`; chờ Thành Lê / Công Thành |
+| O07 | NOT RUN: cần người thứ hai |
+
+Bằng chứng bản 2: [`docs/qa-evidence/2026-12-17_057ca4f/`](../qa-evidence/2026-12-17_057ca4f/). Khi các nhánh trên vào `main`: rebase, rebuild `cp4qa`, chạy lại toàn bộ suite, ca WAITING và O01–O02 (057ca4f → `main` mới).
+
 ## 7. Bảng G6 · Hiện trạng theo nhóm {#g6}
+
+Commit cuối của nhánh QA: xem `git log -1 test/cp4-system-readiness` (base `origin/main` 057ca4f). Code ứng dụng được kiểm: 057ca4f + 3 sửa script/config (af4a09f).
 
 | Nhóm | Tính năng trên 057ca4f | Ca chạy được | Kết quả | Còn chờ |
 | --- | --- | --- | --- | --- |
-| 4-QA1 SLA | MỘT PHẦN (chỉ `dueAt` nhập tay) | Oracle S01–S12, S14 | Oracle PASS 14/14 | S01–S17 trên hệ thống; khóa O9 (biên 12:00/13:00, P0 liên tục, lịch chính thức) |
-| 4-QA2 Job nhắc hạn | CHƯA | — | — | J01–J11 |
-| 4-QA3 Quyền/catalog/ảnh | MỘT PHẦN | R01, R02, R06, C01, P01, P02 | 6/6 PASS | R03–R05, C02–C03 |
-| 4-QA4 Danh sách/bản đồ/AI | MỘT PHẦN | M01, M02, A01–A03 | 5/5 PASS | M03–M07, A04–A06 |
+| 4-QA1 SLA | MỘT PHẦN trên `main` (chỉ `dueAt` nhập tay); có trên nhánh cp34 | Oracle S01–S12, S14; so tham khảo cp34 | Oracle 14/14; cp34 13/13 (tham khảo) | S01–S17 trên hệ thống sau merge; khóa O9 |
+| 4-QA2 Job nhắc hạn | CHƯA trên `main`; cp34 có `sla:reminders --once` | — | — | J01–J11 sau merge |
+| 4-QA3 Quyền/catalog/ảnh | MỘT PHẦN; vai/catalog `active` trên cp34 | R01, R02, R06, C01, P01, P02 | 6/6 PASS | R03–R05, C02–C03 sau merge |
+| 4-QA4 Danh sách/bản đồ/AI | MỘT PHẦN; bản đồ trên cp34, cache trên nhánh Thành Lê | M01, M02, A01–A03 | 5/5 PASS | M03–M07, A04–A06 |
 | 4-QA5 Vận hành | Backup/restore do QA bổ sung; dọn nháp CÓ | O01–O06, O08, O09 | 8/8 PASS | O07 (người thứ hai); chạy lại O01–O02 khi có migration CP4 |
-| 4-QA6 Suite/tải | — | 11 suite + tải thử nhỏ | Suite PASS hết; tải thử 700 request, 0 lỗi | Tải thử trên cấu hình gần thật (`next start`, không chạy `next dev`) |
+| 4-QA6 Suite/tải | — | 11 suite + tải thử nhỏ; chạy lại typecheck, check:integration, test:ui (2 cổng) sau sửa F1/F2/F5 | Tất cả PASS; tải thử 700 request, 0 lỗi | Tải thử trên cấu hình gần thật (`next start`) |
 
 ## 8. Cách chạy lại
 
