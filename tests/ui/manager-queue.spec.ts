@@ -148,12 +148,13 @@ test("reporter content is rendered as text, never as HTML", async ({ page }) => 
   await expect(page.getByRole("table").locator("img")).toHaveCount(0);
 });
 
-test("production keeps development DB page private and health route unlocalized", async ({ page, request }) => {
+test("production keeps development DB page private and health route unlocalized", async ({ page, request, baseURL }) => {
   const response = await request.get("/dev/database");
   expect(response.status()).toBe(404);
   const health = await request.get("/api/health");
   expect([200, 503]).toContain(health.status());
-  expect(health.url()).toBe("http://127.0.0.1:3100/api/health");
+  // Cổng lấy từ baseURL (PLAYWRIGHT_PORT), mặc định vẫn là http://127.0.0.1:3100/api/health.
+  expect(health.url()).toBe(new URL("/api/health", baseURL).href);
   await page.goto("/vi");
   await expect(page.getByRole("link", { name: "Mở hàng đợi quản lý" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Mở trang kiểm tra DB" })).toHaveCount(0);

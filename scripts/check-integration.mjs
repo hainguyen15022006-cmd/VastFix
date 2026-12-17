@@ -22,6 +22,21 @@ const args = process.argv.slice(2);
 const WRITE = args.includes("--write") || args.includes("--fallback");
 const FALLBACK = args.includes("--fallback");
 const AUTH = args.includes("--auth");
+const projectIdx = args.indexOf("--project");
+const PROJECT_ARG = projectIdx >= 0 ? args[projectIdx + 1] : process.env.COMPOSE_PROJECT_NAME;
+const PROJECT = PROJECT_ARG || "vastfix";
+if (FALLBACK) {
+  if (!PROJECT_ARG && WEB !== "http://127.0.0.1:3000") {
+    throw new Error("--fallback với WEB_URL khác mặc định cần --project <tên> hoặc COMPOSE_PROJECT_NAME (không tự nhắm project vastfix).");
+  }
+  if (!/^[a-z0-9][a-z0-9_-]*$/.test(PROJECT)) throw new Error("Tên project Compose không hợp lệ");
+  // AI_URL phải là cổng publish của service ai thuộc đúng project sẽ bị dừng.
+  const aiId = execFileSync("docker", ["ps", "-q", "--filter", `label=com.docker.compose.project=${PROJECT}`, "--filter", "label=com.docker.compose.service=ai"], { encoding: "utf8" }).trim().split(/\s+/)[0];
+  if (!aiId) throw new Error(`Không thấy service ai đang chạy của project ${PROJECT}`);
+  const aiPort = execFileSync("docker", ["port", aiId, "8000/tcp"], { encoding: "utf8" }).trim().split("\n")[0].split(":").pop();
+  if (aiPort !== new URL(AI).port) throw new Error(`AI_URL (${AI}) không khớp cổng ${aiPort} của project ${PROJECT}`);
+  console.log(`--fallback sẽ dừng/bật service ai của project Compose: ${PROJECT}`);
+}
 const reportIdx = args.indexOf("--report");
 const REPORT_FILE = reportIdx >= 0 ? args[reportIdx + 1] : null;
 
@@ -234,7 +249,7 @@ await test("API-03", "Quản lý thấy hàng đợi SUBMITTED đúng field, có
 if (FALLBACK) {
   await test("FB-01", "AI tắt: gợi ý trả aiStatus unavailable, vẫn gửi được Report", "Chúc", async () => {
     if (!loggedIn()) return { result: SKIP, detail: "chưa đăng nhập được" };
-    execFileSync("docker", ["compose", "stop", "ai"], { stdio: "ignore" });
+    execFileSync("docker", ["compose", "-p", PROJECT, "stop", "ai"], { stdio: "ignore" });
     try {
       const s = await call("POST", `${WEB}/api/duplicate-suggestions`, { body: DEMO_INPUT, role: "reporter" });
       if (s.status !== 200 || s.json?.aiStatus !== "unavailable" || s.json?.suggestions?.length !== 0) return fail(`gợi ý: ${short(s)}`);
@@ -244,7 +259,7 @@ if (FALLBACK) {
       if (!q.json?.items?.some((it) => it.issueId === r.json.issue.id)) return fail("quản lý không thấy Issue tạo lúc AI tắt");
       return pass(`aiStatus=unavailable sau ${s.ms} ms; Report 201; quản lý thấy Issue`);
     } finally {
-      execFileSync("docker", ["compose", "start", "ai"], { stdio: "ignore" });
+      execFileSync("docker", ["compose", "-p", PROJECT, "start", "ai"], { stdio: "ignore" });
       // Đợi AI sống lại để các ca sau không bị ảnh hưởng.
       for (let i = 0; i < 40; i++) {
         if (await fetch(`${AI}/health`).then((r) => r.ok).catch(() => false)) break;
