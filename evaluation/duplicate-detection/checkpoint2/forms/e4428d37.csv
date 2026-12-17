@@ -1,6 +1,0 @@
-﻿contributor,cluster_id,object_or_incident,category_code,location_kind,building,floor,area,exact_location,source_reference,observed_at,data_origin,report_id,description,language,author,collection_status,verification_status,difficult_negative_cluster_id,notes
-Sơn,PENDING-SON-01,,,,,,,,,,,b878af76-b9fc-52c1-aeab-2750eb60b313,,vi,Sơn,DRAFT,NOT_VERIFIED,,
-Sơn,PENDING-SON-01,,,,,,,,,,,9e9aff52-b2ab-5a5f-9a0f-cae702ac2ac3,,vi,Sơn,DRAFT,NOT_VERIFIED,,
-Sơn,PENDING-SON-01,,,,,,,,,,,bfd13a5c-9d22-54e6-b0f1-a20684e5d382,,vi,Sơn,DRAFT,NOT_VERIFIED,,
-Sơn,PENDING-SON-01,,,,,,,,,,,f4e705e9-8a78-55d9-9579-65b2ac0e5eae,,vi,Sơn,DRAFT,NOT_VERIFIED,,
-Sơn,PENDING-SON-01,,,,,,,,,,,46747166-194a-54c9-9a5d-f51fcb811029,,en,Sơn,DRAFT,NOT_VERIFIED,,

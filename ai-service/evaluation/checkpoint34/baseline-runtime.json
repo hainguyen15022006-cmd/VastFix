@@ -1,0 +1,419 @@
+{
+  "source": "SYNTHETIC_SMOKE_ONLY",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "cpu_count": 8,
+  "model": {
+    "status": "ok",
+    "model_version": "baseline-v1"
+  },
+  "startup_seconds": 19.998063099999854,
+  "requests": 32,
+  "rss_bytes": 56217600,
+  "cpu_seconds": 0.078125,
+  "sequential_p50_ms": 2.7827000003526337,
+  "sequential_p95_ms": 3.810199999861652,
+  "concurrent_max_ms": 11.879099999987375,
+  "samples": [
+    {
+      "endpoint": "/classify",
+      "milliseconds": 4.06780000002982,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.241300000150659,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/duplicates",
+      "milliseconds": 3.188500000305794,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          }
+        ],
+        "model_version": "baseline-v1"
+      }
+    },
+    {
+      "endpoint": "/v2/duplicates",
+      "milliseconds": 2.9208000000835455,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "66666666-6666-4666-8666-666666666666"
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "60000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "model_version": "baseline-v1:multisource-max-v1"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.1126000001459033,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.8288999997130304,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/duplicates",
+      "milliseconds": 3.293000000212487,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          }
+        ],
+        "model_version": "baseline-v1"
+      }
+    },
+    {
+      "endpoint": "/v2/duplicates",
+      "milliseconds": 2.917799999977433,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "66666666-6666-4666-8666-666666666666"
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "60000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "model_version": "baseline-v1:multisource-max-v1"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.1615000000565487,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 1.9857000002048153,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/duplicates",
+      "milliseconds": 2.1983000001455366,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          }
+        ],
+        "model_version": "baseline-v1"
+      }
+    },
+    {
+      "endpoint": "/v2/duplicates",
+      "milliseconds": 2.7827000003526337,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "66666666-6666-4666-8666-666666666666"
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "60000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "model_version": "baseline-v1:multisource-max-v1"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.711800000270159,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.073600000130682,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/duplicates",
+      "milliseconds": 2.1389000003182446,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          }
+        ],
+        "model_version": "baseline-v1"
+      }
+    },
+    {
+      "endpoint": "/v2/duplicates",
+      "milliseconds": 2.572399999735353,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "66666666-6666-4666-8666-666666666666"
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "60000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "model_version": "baseline-v1:multisource-max-v1"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 3.2268999998450454,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/classify",
+      "milliseconds": 2.271199999995588,
+      "response": {
+        "category_code": null,
+        "confidence": null,
+        "model_version": "baseline-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+      }
+    },
+    {
+      "endpoint": "/duplicates",
+      "milliseconds": 3.810199999861652,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ]
+          }
+        ],
+        "model_version": "baseline-v1"
+      }
+    },
+    {
+      "endpoint": "/v2/duplicates",
+      "milliseconds": 3.1303000000661996,
+      "response": {
+        "request_id": "44444444-4444-4444-8444-444444444444",
+        "suggestions": [
+          {
+            "report_id": "55555555-5555-4555-8555-555555555555",
+            "score": 0.844812,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "66666666-6666-4666-8666-666666666666"
+          },
+          {
+            "report_id": "50000000-0000-4000-8000-000000000002",
+            "score": 0.687604,
+            "reason_codes": [
+              "SAME_AREA",
+              "SIMILAR_DESCRIPTION",
+              "SAME_CATEGORY",
+              "RECENT_REPORT"
+            ],
+            "issue_id": "60000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "model_version": "baseline-v1:multisource-max-v1"
+      }
+    }
+  ]
+}

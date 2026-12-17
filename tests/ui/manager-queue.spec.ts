@@ -112,12 +112,28 @@ test("all six workflow statuses are offered and locale changes ignore late respo
   await page.goto("/vi/manager/issues");
   const status = page.getByRole("combobox", { name: "Trạng thái", exact: true });
   await expect(status).toBeEnabled();
-  await expect(status.locator("option")).toHaveCount(6);
+  await expect(status.locator("option")).toHaveCount(7);
   await expect(status).toHaveValue("SUBMITTED");
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page.getByRole("table").getByText(rows[1].summary, { exact: true })).toBeVisible();
   releaseOld();
   await expect(page.getByRole("table").getByText(rows[0].summary, { exact: true })).toHaveCount(0);
+});
+
+test("overview status links apply the queue filter on arrival and reload", async ({ page }) => {
+  await mockQueue(page, body([]));
+  const firstRequest = page.waitForRequest(request =>
+    new URL(request.url()).searchParams.get("status") === "AWAITING_REVIEW"
+    && new URL(request.url()).pathname === "/api/manager/issues");
+  await page.goto("/vi/manager/issues?status=AWAITING_REVIEW");
+  await firstRequest;
+  const filter = page.getByRole("combobox", { name: "Trạng thái", exact: true });
+  await expect(filter).toHaveValue("AWAITING_REVIEW");
+
+  await filter.selectOption("TRIAGED");
+  await expect(page).toHaveURL(/status=TRIAGED$/);
+  await page.reload();
+  await expect(filter).toHaveValue("TRIAGED");
 });
 
 test("mobile queue and accessible detail dialog fit the screen", async ({ page }, info) => {

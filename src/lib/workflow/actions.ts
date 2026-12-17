@@ -1,16 +1,19 @@
 import { ApiError, uuid } from "@/lib/api";
 import { getDb } from "@/lib/db";
 import type { IssueStatus, Prisma, Role } from "../../../database-starter/generated/prisma/client";
+import { publishWorkflowNotices } from "@/lib/cp3/notifications";
+import { changeSlaDeadline, endSlaCycle, slaPriority } from "@/lib/cp4/sla-workflow";
+import { captureClosureParticipants } from "@/lib/cp3/participants";
 import { attachEvidence, hasEvidence } from "./photos";
 import { requiredText, triageFields } from "./inputs";
 import { isWriteConflict, lockIssues } from "./locks";
 
-export const managerActions = ["triage", "assign", "return-work", "close", "reopen", "return-to-triage"] as const;
+export const managerActions = ["triage", "assign", "return-work", "close", "reopen", "return-to-triage", "priority", "override-deadline"] as const;
 export const staffActions = ["start", "progress", "submit"] as const;
 type Action = typeof managerActions[number] | typeof staffActions[number];
 
-const transitions: Record<Action, { from: IssueStatus[]; to: IssueStatus; event: string; fields: string[] }> = {
-  triage: { from: ["SUBMITTED", "TRIAGED"], to: "TRIAGED", event: "ISSUE_TRIAGED", fields: ["categoryCode", "priority", "dueAt"] },
+const transitions: Record<Action, { from: IssueStatus[]; to: IssueStatus | null; event: string; fields: string[] }> = {
+  triage: { from: ["SUBMITTED", "TRIAGED"], to: "TRIAGED", event: "ISSUE_TRIAGED", fields: ["categoryCode", "priority", "dueAt", "overrideReason"] },
   assign: { from: ["TRIAGED"], to: "ASSIGNED", event: "ISSUE_ASSIGNED", fields: ["assigneeId"] },
   start: { from: ["ASSIGNED"], to: "IN_PROGRESS", event: "WORK_STARTED", fields: [] },
   progress: { from: ["IN_PROGRESS"], to: "IN_PROGRESS", event: "WORK_PROGRESS_UPDATED", fields: ["progressNote", "materials"] },
@@ -19,6 +22,8 @@ const transitions: Record<Action, { from: IssueStatus[]; to: IssueStatus; event:
   close: { from: ["AWAITING_REVIEW"], to: "CLOSED", event: "ISSUE_CLOSED", fields: ["evidenceReviewed"] },
   reopen: { from: ["CLOSED"], to: "TRIAGED", event: "ISSUE_REOPENED", fields: ["reason"] },
   "return-to-triage": { from: ["ASSIGNED", "IN_PROGRESS"], to: "TRIAGED", event: "ISSUE_RETURNED_TO_TRIAGE", fields: ["reason"] },
+  priority: { from: ["TRIAGED", "ASSIGNED", "IN_PROGRESS", "AWAITING_REVIEW"], to: null, event: "ISSUE_PRIORITY_CHANGED", fields: ["priority", "reason"] },
+  "override-deadline": { from: ["TRIAGED", "ASSIGNED", "IN_PROGRESS", "AWAITING_REVIEW"], to: null, event: "ISSUE_DEADLINE_OVERRIDDEN", fields: ["dueAt", "reason"] },
 };
 
 function conflict(message: string): never {
@@ -41,7 +46,7 @@ export async function applyWorkflow(
       await lockIssues(tx, [issueId]);
       const issue = await tx.issue.findUnique({
         where: { id: issueId },
-        select: { status: true, assigneeId: true, reviewRequired: true,
+        select: { status: true, assigneeId: true, reviewRequired: true, dueAt: true, priority: true,
           outgoingMerges: { where: { reversedAt: null }, take: 1, select: { id: true } },
           _count: { select: { events: true } } },
       });
@@ -53,8 +58,12 @@ export async function applyWorkflow(
       if (version !== expectedVersion) conflict("Phiếu đã thay đổi, hãy tải lại");
       if (!transition.from.includes(issue.status)) conflict("Trạng thái hiện tại không cho phép thao tác này");
 
-      const data: Prisma.IssueUncheckedUpdateInput = { status: transition.to };
-      const details: Prisma.InputJsonObject = { from: issue.status, to: transition.to };
+      const at = new Date();
+      const to = transition.to ?? issue.status;
+      const data: Prisma.IssueUncheckedUpdateInput = { status: to };
+      const details: Prisma.InputJsonObject = { from: issue.status, to };
+      const deadline = (action: Parameters<typeof changeSlaDeadline>[1]["action"], priority: ReturnType<typeof slaPriority>) =>
+        changeSlaDeadline(tx, { issueId, actorId: actor.id, at, priority, action, input, currentDueAt: issue.dueAt, currentPriority: issue.priority });
       let eventDetails = details;
       let evidence: string[] = [];
 
@@ -62,7 +71,20 @@ export async function applyWorkflow(
         case "triage": {
           const triage = await triageFields(tx, input);
           Object.assign(data, triage.data);
-          eventDetails = { ...details, ...triage.details };
+          const sla = await deadline("ACCEPTED", triage.details.priority);
+          data.dueAt = sla.dueAt;
+          eventDetails = { ...details, ...triage.details, ...sla.audit, dueAt: sla.dueAt?.toISOString() ?? null };
+          break;
+        }
+        case "priority":
+        case "override-deadline": {
+          const reason = requiredText(input.reason, "reason").trim();
+          const priority = slaPriority(action === "priority" ? input.priority : issue.priority);
+          if (action === "priority" && priority === issue.priority) conflict("Mức ưu tiên chưa thay đổi");
+          const sla = await deadline(action === "priority" ? "PRIORITY" : "OVERRIDE", priority);
+          data.dueAt = sla.dueAt;
+          data.priority = priority;
+          eventDetails = { ...details, ...sla.audit, priority, dueAt: sla.dueAt?.toISOString() ?? null, reason };
           break;
         }
         case "assign": {
@@ -98,6 +120,13 @@ export async function applyWorkflow(
           if (action !== "return-work") {
             data.assigneeId = null;
             data.closedAt = null;
+            data.currentCloseEventId = null;
+          }
+          if (action === "reopen" && issue.priority) {
+            await endSlaCycle(tx, issueId, at);
+            const sla = await deadline("REOPENED", issue.priority);
+            data.dueAt = sla.dueAt;
+            eventDetails = { ...eventDetails, ...sla.audit, dueAt: sla.dueAt?.toISOString() ?? null };
           }
           break;
         }
@@ -108,7 +137,8 @@ export async function applyWorkflow(
             orderBy: [{ occurredAt: "desc" }, { id: "desc" }], select: { id: true },
           });
           if (!submission || !await hasEvidence(tx, issueId, submission.id)) conflict("Phiếu chưa có minh chứng hợp lệ");
-          data.closedAt = new Date();
+          data.closedAt = at;
+          await endSlaCycle(tx, issueId, at);
           eventDetails = { ...details, submissionEventId: submission.id };
           break;
         }
@@ -121,10 +151,15 @@ export async function applyWorkflow(
         select: { id: true, status: true, assigneeId: true, closedAt: true, dueAt: true, priority: true },
       });
       const event = await tx.issueEvent.create({
-        data: { issueId, actorUserId: actor.id, eventType: transition.event, details: eventDetails },
+        data: { issueId, actorUserId: actor.id, eventType: transition.event, details: eventDetails, occurredAt: at },
         select: { id: true, eventType: true, occurredAt: true },
       });
+      if (action === "close") {
+        await tx.issue.update({ where: { id: issueId }, data: { currentCloseEventId: event.id } });
+        await captureClosureParticipants(tx, issueId, event.id);
+      }
       if (action === "submit") await attachEvidence(tx, issueId, actor.id, event.id, evidence);
+      await publishWorkflowNotices(tx, saved, event, issue.status);
       return { issue: { ...saved, version: version + 1 }, event };
     }, { isolationLevel: "Serializable" });
   } catch (error) {

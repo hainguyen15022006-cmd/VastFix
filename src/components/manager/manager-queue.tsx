@@ -2,19 +2,26 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/shared/icon";
-import { fetchManagerIssues, issueStatuses, normalizeSearch, QueueError, type IssueStatus, type ManagerIssue, type ManagerIssuesResponse } from "@/lib/manager-issues";
+import { fetchManagerIssues, issueStatuses, normalizeSearch, QueueError, type QueueStatus, type ManagerIssue, type ManagerIssuesResponse } from "@/lib/manager-issues";
 import { Link } from "@/i18n/navigation";
 
 type QueueState = { kind: "loading" } | { kind: "ready"; data: ManagerIssuesResponse } | { kind: "error"; error: QueueError };
 
 export function ManagerQueue() {
   const t = useTranslations("Queue");
+  const cp3 = useTranslations("Cp3Manager");
   const common = useTranslations("Common");
   const statuses = useTranslations("Status");
   const format = useFormatter();
   const locale = useLocale();
-  const [status, setStatus] = useState<IssueStatus>("SUBMITTED");
+  const params = useSearchParams();
+  const requestedStatus = params.get("status");
+  const status = requestedStatus === "all" ? "all" : issueStatuses.find(value => value === requestedStatus) ?? "SUBMITTED";
+  const overdue = params.get("overdue") === "true";
+  const asOf = params.get("asOf") ?? undefined;
+  const filters = new URLSearchParams([...params.entries()].filter(([key]) => ["scope", "q", "kind", "buildingId", "floorId", "areaId", "categoryCode", "priority", "from", "to", "sort"].includes(key))).toString();
   const [search, setSearch] = useState("");
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<QueueState>({ kind: "loading" });
@@ -25,6 +32,19 @@ export function ManagerQueue() {
   const paging = useRef(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [pageError, setPageError] = useState<QueueError | null>(null);
+
+  function setStatus(value: QueueStatus) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("status", value);
+    window.history.replaceState(null, "", url);
+  }
+
+  function clearOverdue() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("overdue");
+    url.searchParams.delete("asOf");
+    window.history.replaceState(null, "", url);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,13 +60,13 @@ export function ManagerQueue() {
     }, 15_000);
     setState({ kind: "loading" });
     setSelected(null);
-    fetchManagerIssues(status, controller.signal, { locale }).then((data) => {
+    fetchManagerIssues(status, controller.signal, { locale, overdue, asOf, filters }).then((data) => {
       if (active) setState({ kind: "ready", data });
     }).catch((error: unknown) => {
       if (active) setState({ kind: "error", error: error instanceof QueueError ? error : new QueueError("unavailable") });
     }).finally(() => clearTimeout(timeout));
     return () => { active = false; generation.current++; clearTimeout(timeout); controller.abort(); pageRequest.current?.abort(); };
-  }, [status, locale, revision]);
+  }, [status, locale, revision, overdue, asOf, filters]);
 
   async function loadMore() {
     if (state.kind !== "ready" || !state.data.nextCursor || paging.current) return;
@@ -58,7 +78,7 @@ export function ManagerQueue() {
     setLoadingMore(true); setPageError(null);
     const timeout = setTimeout(() => controller.abort(), 15_000);
     try {
-      const page = await fetchManagerIssues(status, controller.signal, { locale, cursor });
+      const page = await fetchManagerIssues(status, controller.signal, { locale, cursor, overdue, asOf, filters });
       if (current !== generation.current) return;
       if (page.nextCursor === cursor) throw new QueueError("unavailable", page.requestId);
       setState(previous => {
@@ -99,8 +119,9 @@ export function ManagerQueue() {
       </section>
       <section className="vf-queue" aria-label={t("listTitle")}>
         <div className="vf-filters">
-          <div className="vf-field vf-status-filter"><label htmlFor="queue-status">{t("statusFilter")}</label><select id="queue-status" value={status} onChange={event => setStatus(event.target.value as IssueStatus)}>{issueStatuses.map(value => <option key={value} value={value}>{statuses(value)}</option>)}</select><span>{t("statusScope")}</span></div>
+          <div className="vf-field vf-status-filter"><label htmlFor="queue-status">{t("statusFilter")}</label><select id="queue-status" value={status} onChange={event => setStatus(event.target.value as QueueStatus)}><option value="all">{cp3("allStatuses")}</option>{issueStatuses.map(value => <option key={value} value={value}>{statuses(value)}</option>)}</select><span>{t("statusScope")}</span></div>
           <label className="vf-field vf-search"><span>{t("searchLabel")}</span><span className="vf-input-wrap"><Icon name="search" /><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchPlaceholder")} /></span></label>
+          {overdue && <button type="button" className="vf-button" onClick={clearOverdue}>{cp3("clearOverdue")}</button>}
         </div>
         <div aria-live="polite" aria-atomic="true" className="vf-result-line">
           {state.kind === "ready" ? t("results", { visible: visible.length, loaded: items.length }) : state.kind === "loading" ? t("loadingTitle") : t(`${errorPrefix}Title`)}

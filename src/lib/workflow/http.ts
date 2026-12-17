@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { ApiError, body, handle, json } from "@/lib/api";
 import { currentUser } from "@/lib/current-user";
 import { requestLocale } from "@/lib/request-locale";
+import { requireSameOrigin } from "@/lib/cp3/http";
 import { applyWorkflow, managerActions, staffActions } from "./actions";
 import { issueDetail } from "./queries";
 import { reviewAfterUnmerge } from "./merges";
@@ -38,6 +39,7 @@ export function workflowAction(role: Role, request: NextRequest, context: Workfl
     }
     const action = (role === "MANAGER" ? managerActions : staffActions).find(value => value === slug);
     if (!action) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy thao tác");
+    if (action === "priority" || action === "override-deadline") requireSameOrigin(request);
     const data = await applyWorkflow(user, id, action, await body(request));
     return json({ ...data, requestId });
   });

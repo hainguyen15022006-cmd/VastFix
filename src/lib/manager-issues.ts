@@ -1,6 +1,7 @@
 /** Public contract DTOs, deliberately independent from Prisma/server-only modules. */
 export const issueStatuses = ["SUBMITTED", "TRIAGED", "ASSIGNED", "IN_PROGRESS", "AWAITING_REVIEW", "CLOSED"] as const;
 export type IssueStatus = typeof issueStatuses[number];
+export type QueueStatus = IssueStatus | "all";
 export type ManagerIssue = {
   issueId: string;
   originReportId: string;
@@ -27,9 +28,13 @@ function isIssue(value: unknown): value is ManagerIssue {
     && Number.isFinite(Date.parse(value.createdAt as string));
 }
 
-export async function fetchManagerIssues(status: IssueStatus, signal: AbortSignal, options: { locale: string; cursor?: string } = { locale: "vi" }): Promise<ManagerIssuesResponse> {
-  const query = new URLSearchParams({ status, locale: options.locale });
+export async function fetchManagerIssues(status: QueueStatus, signal: AbortSignal, options: { locale: string; cursor?: string; overdue?: boolean; asOf?: string; filters?: string } = { locale: "vi" }): Promise<ManagerIssuesResponse> {
+  const query = new URLSearchParams(options.filters);
+  query.set("status", status);
+  query.set("locale", options.locale);
   if (options.cursor) query.set("cursor", options.cursor);
+  if (options.overdue) query.set("overdue", "true");
+  if (options.asOf) query.set("asOf", options.asOf);
   const response = await fetch(`/api/manager/issues?${query}`, {
     signal, credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" },
   });

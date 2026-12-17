@@ -66,4 +66,4 @@ Các kiểm tra của lượt sửa dùng DB/SMTP local riêng; không sửa d�
 
 CẬP NHẬT DUYỆT NHÃN NGÀY 23/11/2026
 
-Theo yêu cầu Hải Anh giao AI duyệt bộ dữ liệu, đã hoàn tất một lượt duyệt 41 mô tả và 61 cặp: 14 tình huống AI_REVIEWED, 8 tình huống UNCERTAIN, không có HUMAN_REVIEWED. Bản nguồn và các kết quả lịch sử ở trên được giữ nguyên. Bản duyệt mới, lý do cho từng cặp và thông tin cần bổ sung nằm tại evaluation/duplicate-detection/AI_Label_Review_2026-11-23.txt và dataset.ai-reviewed.json. Điểm mới dùng 9 ca dương có nhãn đầy đủ, không so trực tiếp với 16 ca dương provisional của lượt trước.
+Kiểm tra nhãn tự động lịch sử được giữ trong Git. Active regression hiện dùng một source fixture và overlay không phải nhãn người; xem evaluation/duplicate-detection/README.md. Human reference review CP3 là một quy trình và version riêng.

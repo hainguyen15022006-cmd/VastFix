@@ -3,6 +3,7 @@
 Reference labels are derived from the fictional scenario specifications. They are
 proposals, not independent annotation. The real pilot and its gates stay intact.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -13,7 +14,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 ROOT = HERE / "synthetic-demo"
 PEOPLE = ["Hải Anh", "Chúc", "Dương", "Sơn", "Thành Lê", "Công Thành", "Hoàng Anh"]
-AUTHOR = "AI assistant"
+AUTHOR = "SYNTHETIC_CONSTRUCTION"
 FIELDS = ["pair_id", "case_id", "query_id", "candidate_id", "query_description", "candidate_description",
           "query_location", "candidate_location", "label", "reason", "needed_information", "reviewer", "reviewed_at"]
 
@@ -113,10 +114,9 @@ def build(spec):
     return dataset, challenges, answer, rows
 
 
-def main():
-    spec = json.loads((ROOT / "scenarios.json").read_text(encoding="utf-8"))
+def export(spec, out):
+    out = Path(out)
     dataset, challenges, reference, rows = build(spec)
-    out = ROOT / "generated"
     write_json(out / "dataset-unlabelled.json", dataset)
     write_json(out / "challenges-unlabelled.json", challenges)
     write_json(out / "ai-reference-DO-NOT-SEND-BEFORE-REVIEW.json", reference)
@@ -151,8 +151,16 @@ def main():
         "ranking_queries": len(dataset["cases"]), "uncertain_queries": len(challenges), "proposed_pairs": len(rows),
         "reviewer_pair_assignments": sum(loads.values()), "notice": spec["notice_vi"],
         "spec_sha256": hashlib.sha256((ROOT / "scenarios.json").read_bytes()).hexdigest()})
-    print(json.dumps({"clusters": 10, "descriptions": 50, "ranking_queries": 20, "challenge_queries": 3,
-                      "proposed_pairs": len(rows), "planned_review_load": loads, "human_labels": 0}, ensure_ascii=False))
+    return {"clusters": 10, "descriptions": 50, "ranking_queries": 20, "challenge_queries": 3,
+                      "proposed_pairs": len(rows), "planned_review_load": loads, "human_labels": 0}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True, help="Explicit destination for disposable regression exercise")
+    args = parser.parse_args()
+    spec = json.loads((ROOT / "scenarios.json").read_text(encoding="utf-8"))
+    print(json.dumps(export(spec, args.output), ensure_ascii=False))
 
 
 if __name__ == "__main__":

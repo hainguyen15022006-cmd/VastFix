@@ -1,0 +1,3160 @@
+{
+  "dataset_version": "vastfix-cp4-scenario-reference-v1",
+  "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+  "split_sha256": "df3f61d30f002fa64c5f97d14717f36ac95cb3ea56e4ae2a8875cac7ca5e39cc",
+  "source_registry_sha256": "31216f93e6991b39632a328cf833f01d61d31a496a40925c2d939326b0e4fb90",
+  "frozen_configuration_sha256": "ef47ec6e6dc60b1707125ae18eff281067ed7ea0b3ea3e7e6f863505a3531dc3",
+  "ai_source_commit": "c3e56e8e57e8e258b57f2e695099d51b706f2e66",
+  "e5_execution": {
+    "status": "RUN",
+    "version": "multilingual-e5-small-q8-v1",
+    "manifest": {
+      "repository": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "files": {
+        "tokenizer.json": {
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        "model_quantized.onnx": {
+          "bytes": 118308185,
+          "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+        }
+      },
+      "scorer": "multilingual-e5-small-q8-v1",
+      "dependencies": "ai-service/requirements-embedding.txt"
+    }
+  },
+  "source_sha256": {
+    "app/classification.py": "c4972426483305b7bf699ebddab5367a8a9d3d9091fdddc205a28fdd0967aaf4",
+    "app/embedding.py": "5f4d9e9abaa019a961d007bdb3ac2104dcfca8e3a47627a587eb49ad71a85e98",
+    "app/ranking.py": "bd2a9f77decdda1945eea83d90b6ad96828c428a11189261a7aa71b551922918",
+    "app/multisource.py": "cda99f316c1c8a03c9456b28862be50e4b9085a603d1ad9aec3bf235945a3a80",
+    "app/schemas.py": "dd87ca4471c3eac48f858174546588e98f3bdf7565aedfe6601e50683d92d1c9",
+    "evaluate_classifier.py": "26514bcbcb31886a8a08de0aff4ffd3c633156942de0e6065ff7a0dc66ec1d16",
+    "tune_classifier.py": "e7f6c9e07f535e57f93e9812562cdabeee5f0d24d762b7dcc6ed10bae03cb795",
+    "evaluate_multisource.py": "61b753f043a258cd36c06755ce5acb66fb3893510c675d5bdaaeba30a800487f"
+  },
+  "adapter_sha256": {
+    "workflow.py": "6f552494fafc5ae61c10b940d1a842f82f7c68896d56ded1487e82480dd5884a",
+    "run_evaluation.py": "a86c3a87666b9a15a27d7ac796e0b4cdd76e5d5a752d1bc2108f54e2b0130ffd",
+    "snapshot_protocol.py": "1f16aeb885b30cdccb3360efd05b02ae44a623a4e2ac0710e667da4f23c76e56"
+  },
+  "python_version": "3.13.15",
+  "dependencies": {
+    "pydantic": "2.14.3",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "dataset_counts": {
+    "clusters": 25,
+    "descriptions": 158,
+    "test_clusters": 9,
+    "test_descriptions": 58,
+    "dev_classification_rows": 99
+  },
+  "label_source": "CONSTRUCTED_SCENARIO_REFERENCE_PENDING_HUMAN_REVIEW",
+  "human_precision": null,
+  "classification_target_policy": {
+    "policy": "Category identity is separate from duplicate/location uncertainty. Score clear category even when equipment identity is uncertain. Preserve inherited CP3 targets; exclude the category-null CP3 light from tuning pending separate human target-policy review.",
+    "excluded_from_supervised_classification": [
+      "b1320350-fd0a-5eea-bdb0-cd78d82cc4da"
+    ],
+    "pending_review": true
+  },
+  "classification": {
+    "lexical": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.9137931034482759,
+        "macro_f1": 0.9504594108174671,
+        "coverage": 0.9310344827586207,
+        "abstention_rate": 0.06896551724137931,
+        "accepted_prediction_accuracy": 0.9814814814814815,
+        "accepted_prediction_count": 54,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.9375,
+            "recall": 0.8333333333333334,
+            "f1": 0.8823529411764706,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.9629629629629629,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.9210526315789473,
+          "macro_f1": 0.9625668449197861,
+          "coverage": 0.9210526315789473,
+          "abstention_rate": 0.07894736842105263,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 35,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              10,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.9,
+          "macro_f1": 0.9226190476190477,
+          "coverage": 0.95,
+          "abstention_rate": 0.05,
+          "accepted_prediction_accuracy": 0.9473684210526315,
+          "accepted_prediction_count": 19,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.9504594108174671,
+        "coverage": 0.9310344827586207,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": "ELECTRICAL",
+            "count": 11
+          },
+          {
+            "actual": "ELECTRICAL",
+            "predicted": "CIVIL",
+            "count": 1
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": "PLUMBING",
+            "count": 14
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "HVAC",
+            "count": 13
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": "CIVIL",
+            "count": 15
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 3
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "ACCEPTED": 54,
+        "INSUFFICIENT_MARGIN": 3,
+        "BELOW_THRESHOLD": 1
+      },
+      "selected_config": {
+        "threshold": 0.35,
+        "margin": 0.02
+      },
+      "same_set_cp3_thresholds": {
+        "overall": {
+          "n": 58,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              18
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              14
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              14
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 38,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "accepted_prediction_accuracy": null,
+            "accepted_prediction_count": 0,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 12
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 8
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              },
+              "PLUMBING": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 9
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                12
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                9
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                9
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "en": {
+            "n": 20,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "accepted_prediction_accuracy": null,
+            "accepted_prediction_count": 0,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 6
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "HVAC": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 5
+              },
+              "PLUMBING": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 5
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 58,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": null,
+              "count": 12
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": null,
+              "count": 14
+            },
+            {
+              "actual": "HVAC",
+              "predicted": null,
+              "count": 14
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": null,
+              "count": 18
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "BELOW_THRESHOLD": 58
+        }
+      },
+      "historical_comparison_note": "Same CP4 inputs and current dev prototypes; threshold policy comparison only, not reproduction of historical CP3 metrics"
+    },
+    "e5": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.6896551724137931,
+        "macro_f1": 0.8066168935734153,
+        "coverage": 0.7068965517241379,
+        "abstention_rate": 0.29310344827586204,
+        "accepted_prediction_accuracy": 0.975609756097561,
+        "accepted_prediction_count": 41,
+        "per_category": {
+          "CIVIL": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 0.9090909090909091,
+            "recall": 0.8333333333333334,
+            "f1": 0.8695652173913043,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.9629629629629629,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            8,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.5789473684210527,
+          "macro_f1": 0.7141402714932127,
+          "coverage": 0.6052631578947368,
+          "abstention_rate": 0.39473684210526316,
+          "accepted_prediction_accuracy": 0.9565217391304348,
+          "accepted_prediction_count": 23,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.8571428571428571,
+              "recall": 0.75,
+              "f1": 0.8,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.4444444444444444,
+              "f1": 0.6153846153846154,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              4,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.9,
+          "macro_f1": 0.9494949494949495,
+          "coverage": 0.9,
+          "abstention_rate": 0.1,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 18,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.8066168935734153,
+        "coverage": 0.7068965517241379,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": "ELECTRICAL",
+            "count": 10
+          },
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": "PLUMBING",
+            "count": 13
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "HVAC",
+            "count": 8
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 5
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "ELECTRICAL",
+            "count": 1
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 9
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": "CIVIL",
+            "count": 9
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "ACCEPTED": 41,
+        "INSUFFICIENT_MARGIN": 16,
+        "BELOW_THRESHOLD": 1
+      },
+      "selected_config": {
+        "threshold": 0.85,
+        "margin": 0.02
+      },
+      "same_set_cp3_thresholds": {
+        "overall": {
+          "n": 58,
+          "accuracy": 0.43103448275862066,
+          "macro_f1": 0.5896741854636591,
+          "coverage": 0.43103448275862066,
+          "abstention_rate": 0.5689655172413793,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 25,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857,
+              "support": 18
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 12
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "f1": 0.5263157894736842,
+              "support": 14
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.7857142857142857,
+              "f1": 0.88,
+              "support": 14
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0,
+              0,
+              15
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              11,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "languages": {
+          "vi": {
+            "n": 38,
+            "accuracy": 0.5526315789473685,
+            "macro_f1": 0.7034259857789269,
+            "coverage": 0.5526315789473685,
+            "abstention_rate": 0.4473684210526316,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 21,
+            "per_category": {
+              "CIVIL": {
+                "precision": 1.0,
+                "recall": 0.25,
+                "f1": 0.4,
+                "support": 12
+              },
+              "ELECTRICAL": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.8571428571428571,
+                "support": 8
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 0.4444444444444444,
+                "f1": 0.6153846153846154,
+                "support": 9
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 0.8888888888888888,
+                "f1": 0.9411764705882353,
+                "support": 9
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                3,
+                0,
+                0,
+                0,
+                9
+              ],
+              [
+                0,
+                6,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                8,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "en": {
+            "n": 20,
+            "accuracy": 0.2,
+            "macro_f1": 0.2708333333333333,
+            "coverage": 0.2,
+            "abstention_rate": 0.8,
+            "accepted_prediction_accuracy": 1.0,
+            "accepted_prediction_count": 4,
+            "per_category": {
+              "CIVIL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 6
+              },
+              "ELECTRICAL": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 4
+              },
+              "HVAC": {
+                "precision": 1.0,
+                "recall": 0.2,
+                "f1": 0.3333333333333333,
+                "support": 5
+              },
+              "PLUMBING": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "support": 5
+              }
+            },
+            "confusion_labels": [
+              "CIVIL",
+              "ELECTRICAL",
+              "HVAC",
+              "PLUMBING",
+              "ABSTAIN_OR_OUT_OF_SCOPE"
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                6
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "owner_evaluator_crosscheck": {
+          "n": 58,
+          "macro_f1": 0.5896741854636591,
+          "coverage": 0.43103448275862066,
+          "confusion": [
+            {
+              "actual": "ELECTRICAL",
+              "predicted": "ELECTRICAL",
+              "count": 6
+            },
+            {
+              "actual": "ELECTRICAL",
+              "predicted": null,
+              "count": 6
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": "PLUMBING",
+              "count": 11
+            },
+            {
+              "actual": "PLUMBING",
+              "predicted": null,
+              "count": 3
+            },
+            {
+              "actual": "HVAC",
+              "predicted": "HVAC",
+              "count": 5
+            },
+            {
+              "actual": "HVAC",
+              "predicted": null,
+              "count": 9
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": null,
+              "count": 15
+            },
+            {
+              "actual": "CIVIL",
+              "predicted": "CIVIL",
+              "count": 3
+            }
+          ]
+        },
+        "decision_diagnostics": {
+          "ACCEPTED": 25,
+          "BELOW_THRESHOLD": 26,
+          "INSUFFICIENT_MARGIN": 7
+        }
+      },
+      "historical_comparison_note": "Same CP4 inputs and current dev prototypes; threshold policy comparison only, not reproduction of historical CP3 metrics"
+    }
+  },
+  "duplicates": {
+    "all": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 84,
+        "known_selected": 201,
+        "positive_selected": 81,
+        "uncertain_selected": 4,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.6148148148148148,
+        "recall_at_5": 0.8074074074074074,
+        "mrr_at_5": 0.6488888888888888,
+        "scenario_precision_at_threshold": 0.40298507462686567,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 169,
+          "2": 36
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 84,
+        "known_selected": 201,
+        "positive_selected": 81,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.6148148148148148,
+        "recall_at_5": 0.8074074074074074,
+        "mrr_at_5": 0.6488888888888888,
+        "scenario_precision_at_threshold": 0.40298507462686567,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 181,
+          "2": 40
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 18,
+        "uncertain_candidates": 84,
+        "known_selected": 50,
+        "positive_selected": 22,
+        "uncertain_selected": 5,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.4166666666666667,
+        "recall_at_5": 0.537037037037037,
+        "mrr_at_5": 0.6622222222222223,
+        "scenario_precision_at_threshold": 0.44,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 34,
+          "2": 21
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_single": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 108,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.421875,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 228,
+          "2": 48
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 108,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.421875,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 54,
+          "1": 222
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_centroid": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 108,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.421875,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 55,
+          "1": 221
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 58,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.4222222222222222,
+        "recall_at_5": 0.6018518518518519,
+        "mrr_at_5": 0.5548148148148148,
+        "scenario_precision_at_threshold": 0.2265625,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 213,
+          "2": 63
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 80,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.6092592592592593,
+        "recall_at_5": 0.7962962962962963,
+        "mrr_at_5": 0.6433333333333333,
+        "scenario_precision_at_threshold": 0.3125,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 60,
+          "1": 216
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 61,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.43333333333333335,
+        "recall_at_5": 0.6240740740740741,
+        "mrr_at_5": 0.5788888888888889,
+        "scenario_precision_at_threshold": 0.23828125,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 64,
+          "1": 212
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 72,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.5537037037037037,
+        "recall_at_5": 0.7166666666666667,
+        "mrr_at_5": 0.5914814814814815,
+        "scenario_precision_at_threshold": 0.28125,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 62,
+          "1": 214
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 58,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 13,
+        "positive_candidates": 108,
+        "candidate_issues": 720,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 84,
+        "known_selected": 256,
+        "positive_selected": 108,
+        "uncertain_selected": 20,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 4,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.421875,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 54,
+          "1": 222
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 58,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 60
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      }
+    },
+    "VI-VI": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 4,
+        "uncertain_candidates": 32,
+        "known_selected": 109,
+        "positive_selected": 37,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7283950617283951,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.6493827160493827,
+        "scenario_precision_at_threshold": 0.3394495412844037,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 90,
+          "2": 19
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 32,
+        "known_selected": 111,
+        "positive_selected": 37,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7283950617283951,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.6493827160493827,
+        "scenario_precision_at_threshold": 0.3333333333333333,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 101,
+          "2": 20
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 12,
+        "uncertain_candidates": 32,
+        "known_selected": 37,
+        "positive_selected": 19,
+        "uncertain_selected": 3,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.8888888888888888,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.8271604938271605,
+        "scenario_precision_at_threshold": 0.5135135135135135,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 29,
+          "2": 11
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_single": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2710843373493976,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 153,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2710843373493976,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 153,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_centroid": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2710843373493976,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 153,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 33,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.6666666666666666,
+        "recall_at_5": 0.8271604938271605,
+        "mrr_at_5": 0.578395061728395,
+        "scenario_precision_at_threshold": 0.19879518072289157,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 158,
+          "2": 18
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 37,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.8395061728395061,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.6753086419753086,
+        "scenario_precision_at_threshold": 0.22289156626506024,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 153,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 33,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7037037037037037,
+        "recall_at_5": 0.8271604938271605,
+        "mrr_at_5": 0.5814814814814815,
+        "scenario_precision_at_threshold": 0.19879518072289157,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 158,
+          "2": 18
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 35,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7283950617283951,
+        "recall_at_5": 0.8518518518518519,
+        "mrr_at_5": 0.5833333333333334,
+        "scenario_precision_at_threshold": 0.21084337349397592,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 156,
+          "2": 20
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 45,
+        "candidate_issues": 343,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 32,
+        "known_selected": 166,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2710843373493976,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 153,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 139,
+          "SELF_MATCH": 38,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      }
+    },
+    "EN-EN": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 4,
+        "uncertain_candidates": 16,
+        "known_selected": 39,
+        "positive_selected": 9,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6425925925925926,
+        "scenario_precision_at_threshold": 0.23076923076923078,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 39
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 16,
+        "known_selected": 39,
+        "positive_selected": 9,
+        "uncertain_selected": 8,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6425925925925926,
+        "scenario_precision_at_threshold": 0.23076923076923078,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 47
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 12,
+        "uncertain_candidates": 16,
+        "known_selected": 7,
+        "positive_selected": 1,
+        "uncertain_selected": 1,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7166666666666667,
+        "scenario_precision_at_threshold": 0.14285714285714285,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 8
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_single": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_centroid": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6481481481481481,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7037037037037037,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7037037037037037,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7037037037037037,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 9,
+        "candidate_issues": 111,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 16,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 85
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 225,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      }
+    },
+    "VI-EN": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 18,
+        "known_selected": 57,
+        "positive_selected": 27,
+        "uncertain_selected": 2,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7592592592592593,
+        "scenario_precision_at_threshold": 0.47368421052631576,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 59
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 18,
+        "known_selected": 58,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7592592592592593,
+        "scenario_precision_at_threshold": 0.46551724137931033,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 68
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 38,
+        "uncertain_candidates": 18,
+        "known_selected": 0,
+        "positive_selected": 0,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 0.9629629629629629,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7314814814814815,
+        "scenario_precision_at_threshold": null,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {},
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_single": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_centroid": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 0.9629629629629629,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7191358024691358,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7716049382716049,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7283950617283951,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7160493827160493,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 38,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 11,
+        "positive_candidates": 27,
+        "candidate_issues": 139,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 18,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 10,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 131
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 38,
+          "LANGUAGE_PROTOCOL_FILTER": 378,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 562,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      }
+    },
+    "EN-VI": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 62,
+        "positive_selected": 32,
+        "uncertain_selected": 2,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7083333333333334,
+        "recall_at_5": 0.8194444444444444,
+        "mrr_at_5": 0.7425925925925926,
+        "scenario_precision_at_threshold": 0.5161290322580645,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 64
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 62,
+        "positive_selected": 32,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7083333333333334,
+        "recall_at_5": 0.8194444444444444,
+        "mrr_at_5": 0.7425925925925926,
+        "scenario_precision_at_threshold": 0.5161290322580645,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 72
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 20,
+        "uncertain_candidates": 34,
+        "known_selected": 0,
+        "positive_selected": 0,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.5972222222222222,
+        "recall_at_5": 0.6388888888888888,
+        "mrr_at_5": 0.6314814814814815,
+        "scenario_precision_at_threshold": null,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {},
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_single": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.875,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.5357142857142857,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.875,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.5357142857142857,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "e5_centroid": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.875,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.5357142857142857,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 34,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7361111111111112,
+        "recall_at_5": 0.8472222222222222,
+        "mrr_at_5": 0.8055555555555556,
+        "scenario_precision_at_threshold": 0.40476190476190477,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 35,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.75,
+        "recall_at_5": 0.8611111111111112,
+        "mrr_at_5": 0.8055555555555556,
+        "scenario_precision_at_threshold": 0.4166666666666667,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "semantic_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 35,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.75,
+        "recall_at_5": 0.8611111111111112,
+        "mrr_at_5": 0.8055555555555556,
+        "scenario_precision_at_threshold": 0.4166666666666667,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_location": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 35,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.7638888888888888,
+        "recall_at_5": 0.8611111111111112,
+        "mrr_at_5": 0.8055555555555556,
+        "scenario_precision_at_threshold": 0.4166666666666667,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      },
+      "without_time": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 20,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 2,
+        "positive_candidates": 45,
+        "candidate_issues": 225,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 34,
+        "known_selected": 84,
+        "positive_selected": 45,
+        "uncertain_selected": 10,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 2,
+        "recall_at_3": 0.875,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.5357142857142857,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 94
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 20,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 352,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 111,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim."
+      }
+    }
+  },
+  "selected_aggregation": "e5_single",
+  "operational_merge_trial": {
+    "merges": 0,
+    "confirmed_incorrect_reversed_merges": 0,
+    "incorrect_merge_rate": null,
+    "status": "N/A_NO_TRIAL_TRANSACTIONS"
+  },
+  "protocol_status": "PENDING_HAI_ANH_CHUC_ACCEPTANCE",
+  "limitation": "CP3 all exposed dev. New holdout constructed by evaluator, not independent real-world. New human review and independent annotation pending. No production transaction evidence.",
+  "query_category_input": {
+    "gold_used": false,
+    "source": "frozen dev-trained owner E5 classifier",
+    "nonnull": 41,
+    "queries": 58
+  },
+  "source_count_sensitivity": {
+    "replicated_text_queries_checked": 58,
+    "max_and_centroid_identical_text_invariant": true,
+    "limitation": "Max over varied texts still has multiple-opportunity bias; source-count subgroup is descriptive, not causal"
+  },
+  "controlled_snapshot_probes": {
+    "status": "PASS",
+    "n": 10,
+    "boundaries": [
+      "CLOSE",
+      "MERGE",
+      "REOPEN",
+      "REVERSE",
+      "UNSUCCESSFUL_REPAIR"
+    ],
+    "included_in_holdout_metrics": false,
+    "scope": "Actual owner ranker with one warmed E5 scorer; controlled scenario replay, not production transactions"
+  },
+  "human_annotation": {
+    "annotation_type": "PENDING_INDEPENDENT_ANNOTATION",
+    "missing_descriptions": [
+      158,
+      158
+    ],
+    "human_agreement": {
+      "status": "NOT_RUN",
+      "cohens_kappa": null,
+      "policy": "Calculate Cohen's kappa separately for each reviewer pair before adjudication; never pool different reviewers"
+    },
+    "batches": {
+      "2H": {
+        "assigned_reviewers": [
+          "Chúc",
+          "Hoàng Anh"
+        ],
+        "received_reviewers": [
+          null,
+          null
+        ],
+        "missing_descriptions": [
+          82,
+          82
+        ],
+        "human_agreement": {
+          "status": "NOT_RUN",
+          "unit": "unordered relation between two stable blind description IDs, before adjudication",
+          "overlapping_decisions": 0,
+          "missing_left": 0,
+          "missing_right": 0,
+          "observed_agreement": null,
+          "cohens_kappa": null,
+          "uncertain_policy": "UNCERTAIN is a third nominal class; missing decisions are excluded, never negative",
+          "limitation": "Relations derived from a cluster are dependent; small sample/constant labels do not establish reliable human agreement"
+        }
+      },
+      "A21": {
+        "assigned_reviewers": [
+          "Dương",
+          "Sơn"
+        ],
+        "received_reviewers": [
+          null,
+          null
+        ],
+        "missing_descriptions": [
+          76,
+          76
+        ],
+        "human_agreement": {
+          "status": "NOT_RUN",
+          "unit": "unordered relation between two stable blind description IDs, before adjudication",
+          "overlapping_decisions": 0,
+          "missing_left": 0,
+          "missing_right": 0,
+          "observed_agreement": null,
+          "cohens_kappa": null,
+          "uncertain_policy": "UNCERTAIN is a third nominal class; missing decisions are excluded, never negative",
+          "limitation": "Relations derived from a cluster are dependent; small sample/constant labels do not establish reliable human agreement"
+        }
+      }
+    }
+  },
+  "privacy": "Aggregate only; complete references, requests, predictions and errors held outside repository"
+}

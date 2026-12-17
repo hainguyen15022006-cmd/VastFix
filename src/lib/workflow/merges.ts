@@ -1,4 +1,6 @@
 import { ApiError, uuid } from "@/lib/api";
+import { publishWorkflowNotices } from "@/lib/cp3/notifications";
+import { changeSlaDeadline, endSlaCycle } from "@/lib/cp4/sla-workflow";
 import { getDb } from "@/lib/db";
 import { Prisma, type Role } from "../../../database-starter/generated/prisma/client";
 import { requiredText, triageFields, validVersion } from "./inputs";
@@ -6,7 +8,7 @@ import { isWriteConflict, lockIssues, touchIssue } from "./locks";
 
 type Actor = { id: string; role: Role };
 const selectIssue = {
-  id: true, status: true, assigneeId: true, reviewRequired: true,
+  id: true, status: true, assigneeId: true, reviewRequired: true, dueAt: true,
   outgoingMerges: { where: { reversedAt: null }, select: { id: true } },
   incomingMerges: { where: { reversedAt: null }, select: { id: true } },
   _count: { select: { events: true } },
@@ -21,9 +23,11 @@ function issueVersion(issue: SelectedIssue, version: unknown) {
   if (!validVersion(version)) throw new ApiError(400, "BAD_REQUEST", "Phiên bản phiếu không hợp lệ");
   if (issue._count.events !== version) conflict("Phiếu đã thay đổi, hãy tải lại chi tiết nguồn và đích");
 }
-function eligible(issue: SelectedIssue) {
-  if (!["SUBMITTED", "TRIAGED"].includes(issue.status) || issue.assigneeId || issue.reviewRequired || issue.outgoingMerges.length) {
-    conflict("Chỉ gộp phiếu mới/đã tiếp nhận, chưa giao việc và không cần rà soát");
+function eligible(issue: SelectedIssue, target = false) {
+  const expanded = target && process.env.VASTFIX_CP4_ACTIVE_TARGET_MERGES === "1" &&
+    ["ASSIGNED", "IN_PROGRESS"].includes(issue.status) && !!issue.assigneeId;
+  if ((!expanded && (!["SUBMITTED", "TRIAGED"].includes(issue.status) || issue.assigneeId)) || issue.reviewRequired || issue.outgoingMerges.length) {
+    conflict("Trạng thái, quan hệ gộp hoặc bước rà soát hiện tại không cho phép gộp");
   }
 }
 async function manager(tx: Prisma.TransactionClient, actor: Actor) {
@@ -54,10 +58,12 @@ export async function mergeIssues(actor: Actor, input: Record<string, unknown>) 
       const source = issues.find(i => i.id === sourceIssueId), target = issues.find(i => i.id === targetIssueId);
       if (!source || !target) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy phiếu nguồn hoặc đích");
       issueVersion(source, input.expectedSourceVersion); issueVersion(target, input.expectedTargetVersion);
-      eligible(source); eligible(target);
+      eligible(source); eligible(target, true);
       if (source.incomingMerges.length) conflict("Phiếu đang làm đích gộp không thể trở thành nguồn; chỉ gộp một tầng");
       await touchIssue(tx, sourceIssueId); await touchIssue(tx, targetIssueId);
-      const merge = await tx.issueMerge.create({ data: { sourceIssueId, targetIssueId, mergedByUserId: actor.id, reason } });
+      const at = new Date();
+      await endSlaCycle(tx, sourceIssueId, at);
+      const merge = await tx.issueMerge.create({ data: { sourceIssueId, targetIssueId, mergedByUserId: actor.id, reason, mergedAt: at } });
       for (const issue of [source, target]) await tx.issueEvent.create({ data: {
         issueId: issue.id, actorUserId: actor.id, eventType: "ISSUE_MERGED",
         details: { from: issue.status, to: issue.status, mergeId: merge.id, sourceIssueId, targetIssueId, reason, side: issue.id === sourceIssueId ? "SOURCE" : "TARGET" },
@@ -96,7 +102,7 @@ export async function reverseMerge(actor: Actor, mergeId: string, input: Record<
 }
 
 export async function reviewAfterUnmerge(actor: Actor, issueId: string, input: Record<string, unknown>) {
-  fields(input, ["expectedVersion", "categoryCode", "priority", "dueAt", "reason"]);
+  fields(input, ["expectedVersion", "categoryCode", "priority", "dueAt", "reason", "overrideReason"]);
   if (!uuid(issueId) || !validVersion(input.expectedVersion)) throw new ApiError(400, "BAD_REQUEST", "Mã phiếu hoặc phiên bản không hợp lệ");
   const reason = requiredText(input.reason, "reason");
   try {
@@ -112,10 +118,14 @@ export async function reviewAfterUnmerge(actor: Actor, issueId: string, input: R
         orderBy: [{ reversedAt: "desc" }, { id: "desc" }], select: { id: true } });
       if (!reversed) conflict("Phiếu chưa có lần hủy gộp để rà lại");
       const triage = await triageFields(tx, input);
-      const saved = await tx.issue.update({ where: { id: issueId }, data: { ...triage.data, status: "TRIAGED", reviewRequired: false },
+      const at = new Date();
+      const sla = await changeSlaDeadline(tx, { issueId, actorId: actor.id, at, priority: triage.details.priority,
+        action: "REVIEWED_AFTER_UNMERGE", input, currentDueAt: issue.dueAt });
+      const saved = await tx.issue.update({ where: { id: issueId }, data: { ...triage.data, dueAt: sla.dueAt, status: "TRIAGED", reviewRequired: false },
         select: { id: true, status: true, reviewRequired: true, priority: true, dueAt: true, assigneeId: true } });
       const event = await tx.issueEvent.create({ data: { issueId, actorUserId: actor.id, eventType: "ISSUE_REVIEWED_AFTER_UNMERGE",
-        details: { from: issue.status, to: "TRIAGED", ...triage.details, reason, mergeId: reversed.id } }, select: { id: true, eventType: true, occurredAt: true } });
+        details: { from: issue.status, to: "TRIAGED", ...triage.details, ...sla.audit, dueAt: sla.dueAt?.toISOString() ?? null, reason, mergeId: reversed.id }, occurredAt: at }, select: { id: true, eventType: true, occurredAt: true } });
+      await publishWorkflowNotices(tx, saved, event, issue.status);
       return { issue: { ...saved, version: issue._count.events + 1 }, event };
     }, { isolationLevel: "Serializable" });
   } catch (error) { return mergeError(error); }

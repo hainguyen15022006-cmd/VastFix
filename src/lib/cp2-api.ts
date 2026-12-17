@@ -6,6 +6,7 @@ export type Photo = { id: string };
 export type Entry = { id: string; description: string; locationLabel: string; status: Status; updatedAt: string };
 export type Event = { id: string; type: string; note: string | null; createdAt: string };
 export type Detail = Entry & {
+  issueId?: string; effectiveIssueId?: string; recurrenceOfIssueId?: string | null; closeEventId?: string | null; canGiveFeedback?: boolean; hasFeedback?: boolean;
   locationDetail?: string | null; version: number; dueAt: string | null; merged: boolean; reviewRequired: boolean;
   photos: Photo[]; evidencePhotos: Photo[]; events: Event[]; returnReason: string | null;
 };
