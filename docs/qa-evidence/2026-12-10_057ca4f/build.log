@@ -1,0 +1,81 @@
+
+> vastfix@0.1.0 build
+> npm run db:generate && next build
+
+
+> vastfix@0.1.0 db:generate
+> prisma generate --config database-starter/prisma7.config.ts
+
+Loaded Prisma config from database-starter\prisma7.config.ts.
+
+Prisma schema loaded from database-starter\prisma\schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.42                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.1) to .\database-starter\generated\prisma in 112ms
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 58ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2s
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 31 workers ...
+  Generating static pages using 31 workers (0/16) ...
+  Generating static pages using 31 workers (4/16) 
+  Generating static pages using 31 workers (8/16) 
+  Generating static pages using 31 workers (12/16) 
+✓ Generating static pages using 31 workers (16/16) in 410ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/manager/issues
+├ ƒ /[locale]/manager/issues/[id]
+├ ƒ /[locale]/my-reports
+├ ƒ /[locale]/my-reports/[id]
+├ ƒ /[locale]/reports/new
+├ ƒ /[locale]/staff/issues
+├ ƒ /[locale]/staff/issues/[id]
+├ ○ /account
+├ ƒ /api/auth/[...all]
+├ ƒ /api/dev/session
+├ ƒ /api/duplicate-suggestions
+├ ƒ /api/health
+├ ƒ /api/manager/issues
+├ ƒ /api/manager/issues/[id]
+├ ƒ /api/manager/issues/[id]/[action]
+├ ƒ /api/manager/merges
+├ ƒ /api/manager/merges/[id]/reverse
+├ ƒ /api/manager/staff
+├ ƒ /api/me
+├ ƒ /api/my/reports
+├ ƒ /api/my/reports/[id]
+├ ƒ /api/photos/[id]
+├ ƒ /api/report-options
+├ ƒ /api/reports
+├ ƒ /api/staff/issues
+├ ƒ /api/staff/issues/[id]
+├ ƒ /api/staff/issues/[id]/[action]
+├ ƒ /api/uploads
+├ ƒ /dev/database
+├ ○ /login
+└ ○ /register
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

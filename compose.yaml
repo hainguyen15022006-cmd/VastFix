@@ -4,6 +4,7 @@
 # Lần đầu: npm run demo:env   rồi:  docker compose up -d --build --wait
 # Chỉ dùng cho máy phát triển. Mật khẩu DB là giá trị dev công khai giống compose.database.yaml.
 name: vastfix
+# Tag image web/ai: mặc định "local"; đặt VASTFIX_IMAGE_TAG khi build nhánh khác để không ghi đè image của stack chung.
 
 x-db-url: &db_url postgresql://vastfix_dev:vastfix_dev_only@db:5432/vastfix_dev?schema=public
 
@@ -27,7 +28,7 @@ services:
   # Chạy một lần mỗi lần "up": áp các migration đã có, nạp seed (upsert theo ID cố định), verify.
   migrate:
     build: .
-    image: vastfix-web:local
+    image: vastfix-web:${VASTFIX_IMAGE_TAG:-local}
     command: ["sh", "-c", "npm run db:deploy && npm run db:seed && npm run db:verify"]
     environment:
       DATABASE_URL: *db_url
@@ -45,7 +46,7 @@ services:
   # Giữ nguyên Dockerfile và healthcheck trong ai-service/ của Thành Lê; baseline mặc định.
   ai:
     build: ./ai-service
-    image: vastfix-ai:local
+    image: vastfix-ai:${VASTFIX_IMAGE_TAG:-local}
     ports:
       - "127.0.0.1:${VASTFIX_AI_PORT:-8000}:8000"
     healthcheck:
@@ -56,7 +57,7 @@ services:
 
   web:
     build: .
-    image: vastfix-web:local
+    image: vastfix-web:${VASTFIX_IMAGE_TAG:-local}
     environment:
       DATABASE_URL: *db_url
       # Tên biến theo docs/Chuc_Checkpoint1.md. Next.js gọi AI qua mạng nội bộ Compose.

@@ -1,0 +1,34 @@
+## backup --project vastfix
+file:///C:/Users/ad/PROJECT/VastFix-cp4/scripts/qa/lib/compose-qa.mjs:79
+  if (PROTECTED_PROJECTS.has(project)) throw new Error(`Từ chối ${action} trên project "${project}" của nhóm.`);
+                                             ^
+
+Error: Từ chối backup (cần dừng web) trên project "vastfix" của nhóm.
+
+Node.js v24.19.0
+exit=0
+## restore --project vastfix
+file:///C:/Users/ad/PROJECT/VastFix-cp4/scripts/qa/lib/compose-qa.mjs:79
+  if (PROTECTED_PROJECTS.has(project)) throw new Error(`Từ chối ${action} trên project "${project}" của nhóm.`);
+                                             ^
+
+Error: Từ chối restore trên project "vastfix" của nhóm.
+
+Node.js v24.19.0
+## restore vào project đã có (vastfix-cp4)
+Manifest khớp sha256 từng file.
+file:///C:/Users/ad/PROJECT/VastFix-cp4/scripts/qa/restore.mjs:35
+if (existing || volumes) throw new Error(`Project ${project} đã có container/volume; chỉ khôi phục vào project trống.`);
+                               ^
+
+Error: Project vastfix-cp4 đã có container/volume; chỉ khôi phục vào project trống.
+
+Node.js v24.19.0
+## manifest bị sửa
+file:///C:/Users/ad/PROJECT/VastFix-cp4/scripts/qa/restore.mjs:29
+  if (actual !== meta.sha256) throw new Error(`${name}: sha256 không khớp manifest (${actual} ≠ ${meta.sha256})`);
+                                    ^
+
+Error: photos.tar: sha256 không khớp manifest (8f7c4fd1824c50c8cae6b6465c70ab9268aa170b71cae1a0227d2428853308d3 ≠ e62362e496336b7818631aea06aec94ea171afb8469eec6926d90fd514c80eaf)
+
+Node.js v24.19.0

@@ -1,0 +1,5 @@
+
+> vastfix@0.1.0 test:workflow
+> node scripts/check-workflow-api.mjs
+
+PASS CP2 workflow: Better Auth, scope, transitions, evidence metadata (production Photo migration), events, concurrent writes, merge guard and pagination.

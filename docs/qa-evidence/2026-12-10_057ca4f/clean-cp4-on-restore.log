@@ -1,0 +1,38 @@
+## dry-run
+{
+  "mode": "dry-run",
+  "plan": {
+    "users": 6,
+    "issues": 121,
+    "photos": 12,
+    "foreignEvents": 0,
+    "foreignAssign": 0
+  }
+}
+## apply
+{
+  "mode": "apply",
+  "plan": {
+    "users": 6,
+    "issues": 121,
+    "photos": 12,
+    "foreignEvents": 0,
+    "foreignAssign": 0
+  },
+  "filesRemoved": 12,
+  "usersKept": false
+}
+## counts sau
+{
+  "users": [],
+  "issues": 0,
+  "byStatus": {},
+  "byPriority": {},
+  "buildings": 0,
+  "areas": 0,
+  "photos": {
+    "oldDrafts": 0,
+    "newDrafts": 0,
+    "attached": 0
+  }
+}

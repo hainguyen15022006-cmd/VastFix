@@ -1,0 +1,42 @@
+{
+  "ranAt": "2026-12-10T18:10:31.100Z",
+  "env": "E4 vastfix-cp4, web next dev trong Docker Desktop (Windows 11)",
+  "results": [
+    {
+      "name": "GET /api/manager/issues (6 trạng thái xoay vòng)",
+      "total": 300,
+      "concurrency": 10,
+      "codes": {
+        "200": 300
+      },
+      "p50ms": 39,
+      "p95ms": 81,
+      "maxms": 287,
+      "rps": 204
+    },
+    {
+      "name": "GET /api/health",
+      "total": 300,
+      "concurrency": 20,
+      "codes": {
+        "200": 300
+      },
+      "p50ms": 38,
+      "p95ms": 51,
+      "maxms": 77,
+      "rps": 512.4
+    },
+    {
+      "name": "POST /api/duplicate-suggestions (AI baseline)",
+      "total": 100,
+      "concurrency": 5,
+      "codes": {
+        "200": 100
+      },
+      "p50ms": 40,
+      "p95ms": 55,
+      "maxms": 60,
+      "rps": 119.2
+    }
+  ]
+}

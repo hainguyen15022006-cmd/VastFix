@@ -1,0 +1,113 @@
+{
+  "ref": "origin/feat/cp34-sla-manager-integration",
+  "commit": "b3d5e04",
+  "note": "Tham khảo: hàm thuần của nhánh chưa merge vào main; không phải ca hệ thống",
+  "pass": 13,
+  "fail": 0,
+  "rows": [
+    {
+      "id": "S01",
+      "startVN": "2026-12-14T09:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-15T02:00:00.000Z",
+      "actualUTC": "2026-12-15T02:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S02",
+      "startVN": "2026-12-14T12:30",
+      "priority": "P1",
+      "expectedUTC": "2026-12-15T05:00:00.000Z",
+      "actualUTC": "2026-12-15T05:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S03",
+      "startVN": "2026-12-14T16:30",
+      "priority": "P1",
+      "expectedUTC": "2026-12-15T09:30:00.000Z",
+      "actualUTC": "2026-12-15T09:30:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S04",
+      "startVN": "2026-12-11T15:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-14T08:00:00.000Z",
+      "actualUTC": "2026-12-14T08:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S05",
+      "startVN": "2026-12-12T10:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-14T10:00:00.000Z",
+      "actualUTC": "2026-12-14T10:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S06",
+      "startVN": "2026-12-31T14:00",
+      "priority": "P1",
+      "expectedUTC": "2027-01-04T07:00:00.000Z",
+      "actualUTC": "2027-01-04T07:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S07",
+      "startVN": "2026-12-11T16:00",
+      "priority": "P0",
+      "expectedUTC": "2026-12-11T13:00:00.000Z",
+      "actualUTC": "2026-12-11T13:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S08",
+      "startVN": "2026-12-14T10:00",
+      "priority": "P2",
+      "expectedUTC": "2026-12-17T03:00:00.000Z",
+      "actualUTC": "2026-12-17T03:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S09",
+      "startVN": "2026-12-14T09:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-15T02:00:00.000Z",
+      "actualUTC": "2026-12-15T02:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S10",
+      "startVN": "2026-12-14T07:30",
+      "priority": "P1",
+      "expectedUTC": "2026-12-14T10:00:00.000Z",
+      "actualUTC": "2026-12-14T10:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S11",
+      "startVN": "2026-12-14T17:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-15T10:00:00.000Z",
+      "actualUTC": "2026-12-15T10:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S12",
+      "startVN": "2026-12-11T22:00",
+      "priority": "P0",
+      "expectedUTC": "2026-12-11T19:00:00.000Z",
+      "actualUTC": "2026-12-11T19:00:00.000Z",
+      "result": "PASS"
+    },
+    {
+      "id": "S14",
+      "startVN": "2026-12-16T10:00",
+      "priority": "P1",
+      "expectedUTC": "2026-12-17T03:00:00.000Z",
+      "actualUTC": "2026-12-17T03:00:00.000Z",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "seed",
+  "mark": "[CP4-QA]",
+  "createdIssues": 0,
+  "createdPhotos": 0,
+  "counts": {
+    "users": [
+      {
+        "email": "cp4qa.manager2@usth.edu.vn",
+        "role": "MANAGER"
+      },
+      {
+        "email": "cp4qa.manager@usth.edu.vn",
+        "role": "MANAGER"
+      },
+      {
+        "email": "cp4qa.reporter.a@usth.edu.vn",
+        "role": "REPORTER"
+      },
+      {
+        "email": "cp4qa.reporter.b@usth.edu.vn",
+        "role": "REPORTER"
+      },
+      {
+        "email": "cp4qa.staff.a@usth.edu.vn",
+        "role": "STAFF"
+      },
+      {
+        "email": "cp4qa.staff.b@usth.edu.vn",
+        "role": "STAFF"
+      }
+    ],
+    "issues": 120,
+    "byStatus": {
+      "SUBMITTED": 30,
+      "TRIAGED": 20,
+      "ASSIGNED": 20,
+      "IN_PROGRESS": 20,
+      "AWAITING_REVIEW": 15,
+      "CLOSED": 15
+    },
+    "byPriority": {
+      "P0": 30,
+      "P1": 30,
+      "P2": 30,
+      "null": 30
+    },
+    "buildings": 3,
+    "areas": 18,
+    "photos": {
+      "oldDrafts": 6,
+      "newDrafts": 3,
+      "attached": 3
+    }
+  },
+  "log": []
+}

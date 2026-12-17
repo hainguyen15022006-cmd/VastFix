@@ -1,0 +1,14 @@
+## trước
+vastfix-ai:cp4e5base 1268b5fbc45b
+vastfix-ai:cp4qa 9768151e0b6c
+vastfix-ai:local 781cc0d48815
+vastfix-web:cp4e5base 29211e54e277
+vastfix-web:cp4qa 9691486f70a4
+vastfix-web:local 094f756843a2
+## sau (VASTFIX_IMAGE_TAG=cp4qa docker compose -p vastfix-cp4 -f compose.yaml build)
+vastfix-ai:cp4e5base 1268b5fbc45b
+vastfix-ai:cp4qa b129096f72a2
+vastfix-ai:local 781cc0d48815
+vastfix-web:cp4e5base 29211e54e277
+vastfix-web:cp4qa bb2202dedccc
+vastfix-web:local 094f756843a2

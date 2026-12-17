@@ -1,0 +1,20 @@
+Dừng web vastfix-cp4 để chụp nhất quán...
+Đã bật lại web.
+{
+  "out": "C:\\Users\\ad\\PROJECT\\VastFix-cp4\\backups\\vastfix-cp4-o04",
+  "snapshotDigest": "404a01413da0d58581f6688b90025b52ea8bd3c7aa934f514d70d289c9b6bc5e",
+  "files": {
+    "db.dump": {
+      "sha256": "93aced5740a7354d338539fadf86793979e321e51e7f47d9a4c8a2b36ac1711f",
+      "bytes": 54183
+    },
+    "photos.tar": {
+      "sha256": "e62362e496336b7818631aea06aec94ea171afb8469eec6926d90fd514c80eaf",
+      "bytes": 20480
+    },
+    "snapshot.json": {
+      "sha256": "5dcb2749ed4b5ee6b8243454cb4cd30901e7c743f67a0ed7b49d19f32d111c1b",
+      "bytes": 84897
+    }
+  }
+}

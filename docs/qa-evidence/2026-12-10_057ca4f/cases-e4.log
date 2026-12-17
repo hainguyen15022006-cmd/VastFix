@@ -1,0 +1,12 @@
+PASS R01 Ma trận 401/403/404 gọi API trực tiếp
+PASS R02 Không tự nâng vai qua sign-up / update-user
+PASS R06 Quyền đọc lấy từ DB mỗi request
+PASS C01 FK cha-con tòa→tầng→khu (Restrict)
+PASS P01 Ảnh private sau merge
+PASS P02 Ảnh private sau reverse merge
+PASS M01 Paging cursor qua toàn bộ 120 Issue fixture
+PASS M02 Tổng theo trạng thái khớp DB
+PASS A01 Gợi ý trùng ≤ 5, không lặp
+PASS A03 Cụm nhiều nguồn được gợi ý
+PASS A02 AI tắt: vẫn gửi được Report
+Tổng: 11 PASS, 0 FAIL

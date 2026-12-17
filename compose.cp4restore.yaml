@@ -1,0 +1,22 @@
+# Stack đích cho kiểm thử khôi phục (project vastfix-restore). Dùng lại image đã build (--no-build).
+#   node scripts/qa/restore.mjs --from <backup> --project vastfix-restore --compose compose.yaml,compose.cp4restore.yaml
+# Cổng riêng: DB 5454, web 3110, AI 8110, Mailpit UI 8135.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5454:5432"
+  migrate:
+    image: vastfix-web:cp4qa
+  web:
+    image: vastfix-web:cp4qa
+    ports: !override
+      - "127.0.0.1:3110:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3110
+  ai:
+    image: vastfix-ai:cp4qa
+    ports: !override
+      - "127.0.0.1:8110:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8135:8025"

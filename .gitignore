@@ -62,3 +62,7 @@ VastFix_CP4_Private_Evaluation.zip
 /evaluation/duplicate-detection/independent-evaluation/query-candidates.json
 /evaluation/duplicate-detection/independent-evaluation/scenario-events.json
 /evaluation/duplicate-detection/independent-evaluation/foundation/
+# QA CP4 (E4) — bản sao lưu cục bộ
+backups/
+# Log bằng chứng QA được đưa lên Git (đã rà secret)
+!docs/qa-evidence/**/*.log

@@ -1,0 +1,18 @@
+{
+  "digest": "25f9ab80915fe8a175b31853625adf840318aab6a65d627e77e4c0d0b3f90629",
+  "migrations": 5,
+  "counts": {
+    "Report": 123,
+    "Issue": 123,
+    "IssueEvent": 378,
+    "IssueMerge": 0,
+    "Photo": 12,
+    "User": 9,
+    "UserRoleEvent": 4,
+    "Catalog": 40
+  },
+  "photoFiles": 12,
+  "compareWith": "docs/qa-evidence/2026-12-10_057ca4f/o01-e5-before.json",
+  "differences": 0,
+  "sample": []
+}

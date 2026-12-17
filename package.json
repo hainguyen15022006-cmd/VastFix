@@ -42,7 +42,11 @@
     "test:workflow": "node scripts/check-workflow-api.mjs",
     "test:ai-integration": "node ai-service/tests/integration/check-cp2-ai.mjs",
     "test:smtp": "node --import tsx --test tests/smtp-config.test.ts",
-    "demo:cp2-env": "node scripts/setup-cp2-review.mjs"
+    "demo:cp2-env": "node scripts/setup-cp2-review.mjs",
+    "qa:seed-cp4": "tsx scripts/qa/seed-cp4-fixture.ts",
+    "qa:clean-cp4": "tsx scripts/qa/seed-cp4-fixture.ts clean",
+    "qa:counts-cp4": "tsx scripts/qa/seed-cp4-fixture.ts counts",
+    "qa:sla-oracle": "python scripts/qa/sla-oracle.py"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

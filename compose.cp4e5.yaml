@@ -1,0 +1,23 @@
+# Môi trường nâng cấp E5 (project vastfix-upg). Cùng project + volume, đổi image để mô phỏng nâng cấp.
+#   Bản gốc CP2 (057ca4f, build từ git archive):  CP4_E5_TAG=cp4e5base
+#   Bản nâng cấp (nhánh test/cp4-system-readiness): CP4_E5_TAG=cp4qa
+# Cổng riêng: DB 5464, web 3140, AI 8140, Mailpit UI 8145.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5464:5432"
+  migrate:
+    image: vastfix-web:${CP4_E5_TAG:-cp4e5base}
+  web:
+    image: vastfix-web:${CP4_E5_TAG:-cp4e5base}
+    ports: !override
+      - "127.0.0.1:3140:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3140
+  ai:
+    image: vastfix-ai:${CP4_E5_TAG:-cp4e5base}
+    ports: !override
+      - "127.0.0.1:8140:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8145:8025"
