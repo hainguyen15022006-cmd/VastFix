@@ -77,38 +77,26 @@ def test_checker_preserves_disagreement_and_rejects_missing_timestamp():
     assert invalid["status"] == "INVALID"
 
 
-def test_filled_ai_drafts_cover_all_assignments_without_human_authorship(tmp_path):
+def test_export_builds_blank_reviewer_packets_without_touching_pilot(tmp_path):
     import hashlib
-    from fill_synthetic_proposals import generate
-    from build_synthetic_pack import PEOPLE
     from zipfile import ZipFile
-    protected = list((ROOT / "generated/blind-review").glob("*")) + [ROOT.parent / "dataset/pilot.json"]
-    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in protected}
-    result = generate(ROOT / "generated", tmp_path, "2026-12-01T15:44:59Z")
-    assert [p["recipient"] for p in result["people"]] == PEOPLE
-    assert [len(p["rows"]) for p in result["people"]] == [36, 38, 38, 40, 40, 36, 36]
-    rows = [r for p in result["people"] for r in p["rows"]]
-    assert len(rows) == 264 and len({r["pair_id"] for r in rows}) == 132
-    assert all(r["label"] and r["reason"] and r["reviewer"] == "AI assistant" and not r["reviewed_at"] for r in rows)
-    assert all(r["human_review_status"] == "NOT_REVIEWED" for r in rows)
-    assert all(r["needed_information"] for r in rows if r["label"] == "UNCERTAIN")
-    assert result["manifest"]["unique_pair_label_counts"] == {"DUPLICATE": 40, "NOT_DUPLICATE": 84, "UNCERTAIN": 8}
-    assert result["manifest"]["received_valid_individual_human_readings"] == 0
-    assert before == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in protected}
-    with ZipFile(tmp_path / "VastFix_CP2_7_Ban_nhap_AI_da_dien.zip") as archive:
+    from build_synthetic_pack import export
+    pilot = ROOT.parent / "dataset/pilot.json"
+    before = hashlib.sha256(pilot.read_bytes()).hexdigest()
+    result = export(json.loads((ROOT / "scenarios.json").read_text(encoding="utf-8")), tmp_path)
+    assert result["proposed_pairs"] == 132 and result["human_labels"] == 0
+    assert hashlib.sha256(pilot.read_bytes()).hexdigest() == before
+    with ZipFile(tmp_path / "VastFix_CP2_Goi_doc_nhan.zip") as archive:
         assert archive.testzip() is None
-        assert len([n for n in archive.namelist() if n.endswith("_AI_DRAFT.csv")]) == 7
+        assert len([n for n in archive.namelist() if n.endswith(".csv")]) == 8
 
 
-def test_ai_draft_is_not_counted_even_if_reviewer_and_time_are_changed(tmp_path):
-    from fill_synthetic_proposals import generate, read_csv
+def test_automated_draft_cannot_become_human_by_changing_name_and_time():
     from check_synthetic_reviews import check
-    result = generate(ROOT / "generated", tmp_path, "2026-12-01T15:44:59Z")
-    person = result["people"][0]
-    forged = [dict(r, reviewer=person["recipient"], reviewed_at="2026-12-01T23:00:00+07:00") for r in person["rows"]]
     _, _, _, rows = exercise()
-    plan = read_csv(ROOT / "generated/review-plan.csv")
-    checked = check(rows, plan, [(person["file"], forged)])
-    assert checked["status"] == "INVALID"
-    assert checked["received_valid_individual_readings"] == 0
-    assert len(checked["errors"]) == len(forged)
+    row = rows[0]
+    plan = [{"case_id": row["case_id"], "reviewer_1": "Reader A", "reviewer_2": "Reader B", "adjudicator_if_needed": "Resolver"}]
+    forged = dict(row, label="DUPLICATE", reason="Unit fixture only", reviewer="Reader A", reviewed_at="2026-12-11T10:00:00Z", label_origin="AI_PROPOSED_SYNTHETIC_REFERENCE", human_review_status="NOT_REVIEWED")
+    checked = check(rows[:1], plan, [("draft.csv", [forged])])
+    assert checked["status"] == "INVALID" and checked["received_valid_individual_readings"] == 0
+    assert len(checked["errors"]) == 1

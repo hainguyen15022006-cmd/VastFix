@@ -1,0 +1,31 @@
+{
+  "fingerprint": {
+    "dataset_sha256": "d1e87e8ad186f1a746900009874a4a7b224b7aba8740166cd75a4e8ba0d0136b",
+    "dev_rows_sha256": "c5aa2919542400536ac57c935de3aba25883b2cbfc43a7fefa634063e8df9f31",
+    "prototypes_sha256": "5e8e1415250ead065da2788eecd7459ba28d561eb39d8a8264a3a431f9dff427",
+    "ai_commit": "c3e56e8e57e8e258b57f2e695099d51b706f2e66",
+    "split_sha256": "580b5318725c834039f482fe51d72b72ab4fcb4324b0b3a53722d5457bf5a96d"
+  },
+  "initial_defaults": {
+    "threshold": 0.85,
+    "margin": 0.08
+  },
+  "selection": "Carry forward v1 dev-selected thresholds/margins; update dev prototypes only; no tuning from observed test results",
+  "models": {
+    "lexical": {
+      "selected": {
+        "threshold": 0.95,
+        "margin": 0.12
+      },
+      "model_version": "baseline-v1"
+    },
+    "e5": {
+      "selected": {
+        "threshold": 0.9,
+        "margin": 0.02
+      },
+      "model_version": "multilingual-e5-small-q8-v1"
+    }
+  },
+  "policy_sha256": "8fede30abc678dcc6d29598a4553c77505fd3dbebf8ec4d3023edccc22b1149c"
+}
