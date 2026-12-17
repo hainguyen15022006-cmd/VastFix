@@ -1,0 +1,24 @@
+# Thử nâng cấp CP5 (T11): dựng bản cũ rồi chuyển image sang bản ứng viên trên CÙNG volume.
+#   Bản cũ  (trong thư mục git archive <commit cũ>): CP5_UPG_TAG=cp5upgbase docker compose -p vastfix-cp5-upg -f compose.yaml -f compose.cp5upg.yaml up -d --build --wait
+#   Bản mới (trong repo):                            CP5_UPG_TAG=cp5qa      docker compose -p vastfix-cp5-upg -f compose.yaml -f compose.cp5upg.yaml up -d --wait --no-build
+# Không khai báo sla-reminders để file dùng được với compose.yaml cũ (CP2 chưa có service này).
+# Cổng: DB 5494, web 3190, AI 8190, Mailpit UI 8195.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5494:5432"
+  migrate:
+    image: vastfix-web:${CP5_UPG_TAG:?Đặt CP5_UPG_TAG}
+  web:
+    image: vastfix-web:${CP5_UPG_TAG:?Đặt CP5_UPG_TAG}
+    ports: !override
+      - "127.0.0.1:3190:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3190
+  ai:
+    image: vastfix-ai:${CP5_UPG_TAG:?Đặt CP5_UPG_TAG}
+    ports: !override
+      - "127.0.0.1:8190:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8195:8025"

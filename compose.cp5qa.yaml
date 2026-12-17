@@ -1,0 +1,26 @@
+# Môi trường QA CP5 tách riêng (bản ứng viên chung) — không đụng project `vastfix` của nhóm.
+#   docker compose -p vastfix-cp5 -f compose.yaml -f compose.cp5qa.yaml up -d --build --wait
+# Project name khác => volume riêng (vastfix-cp5_vastfix_stack_pgdata, vastfix-cp5_vastfix_photo_data).
+# Image tag riêng => build nhánh này không ghi đè vastfix-web:local / vastfix-ai:local.
+# Cổng riêng: DB 5474, web 3170, AI 8170, Mailpit UI 8175.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5474:5432"
+  migrate:
+    image: vastfix-web:cp5qa
+  web:
+    image: vastfix-web:cp5qa
+    ports: !override
+      - "127.0.0.1:3170:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3170
+  ai:
+    image: vastfix-ai:cp5qa
+    ports: !override
+      - "127.0.0.1:8170:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8175:8025"
+  sla-reminders:
+    image: vastfix-web:cp5qa

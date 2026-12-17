@@ -1,0 +1,23 @@
+# Đích khôi phục CP5 (bản sao) — chỉ dùng với scripts/qa/restore.mjs, project vastfix-cp5-restore.
+# Dùng lại image :cp5qa đã build (restore chạy --no-build). Cổng: DB 5484, web 3180, AI 8180, Mailpit UI 8185.
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5484:5432"
+  migrate:
+    image: vastfix-web:cp5qa
+  web:
+    image: vastfix-web:cp5qa
+    ports: !override
+      - "127.0.0.1:3180:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:3180
+  ai:
+    image: vastfix-ai:cp5qa
+    ports: !override
+      - "127.0.0.1:8180:8000"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8185:8025"
+  sla-reminders:
+    image: vastfix-web:cp5qa
