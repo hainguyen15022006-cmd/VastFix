@@ -1,0 +1,16 @@
+{
+  "code_commit": "158e5da",
+  "includes": {"feat/cp34-sla-manager-integration": "b3d5e04", "feat/cp4-final-evaluation": "ada57a3", "main": "057ca4f"},
+  "branch": "test/cp3-integration",
+  "run_at_utc": "2026-12-17T15:52Z/16:00Z",
+  "environment": "E1: Linux x86_64 cloud (Ubuntu 24.04), Node 24.24.0, npm 11.21.3, embedded PostgreSQL 17, Google Chrome for Testing 158, Python 3.13.18, non-root",
+  "results": {
+    "typecheck": "PASS", "build": "PASS", "test:smtp": "PASS 4/4", "test:workflow": "PASS", "test:photos": "PASS 9/9",
+    "test:merges": "PASS 12/12", "test:reporter-flow": "PASS 7/7", "test:cp3-foundation": "PASS 10/10",
+    "test:cp4-platform": "PASS 12/12", "check-duong-cp2 --cp34": "PASS", "test:ui": "PASS 76/76", "test:cp2": "PASS 9/9",
+    "ai pytest": "PASS 31/31", "evaluation pytest": "PASS 107, skipped 1", "qa-cp3-g1g2": "PASS 14/14",
+    "ai baseline uvicorn": "PASS", "ai e5": "NOT RUN", "cp3-preview production": "PASS (404)",
+    "docker clean/restart": "NOT RUN", "data validator workflow.py": "NOT RUN (private data outside repo)"
+  },
+  "p0": 0, "p1": 0
+}

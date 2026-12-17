@@ -1,6 +1,6 @@
 # CP3 · Runbook dựng bản chung, nâng cấp và chạy kiểm thử (bản nháp)
 
-Người viết: Hoàng Anh. Bản nháp 1, 10/12/2026, áp dụng nhánh `test/cp3-integration` (commit code `3a9d1ea`). Phần có dấu **[CHỜ CP3]** sẽ điền khi có migration/API CP3 đã khóa. Hướng dẫn CP2 đầy đủ vẫn ở [bàn giao CP2](Checkpoint2_Final_Handoff.md).
+Người viết: Hoàng Anh. Bản 2, 17/12/2026, áp dụng nhánh `test/cp3-integration` (commit code `158e5da`). Hướng dẫn CP2 đầy đủ vẫn ở [bàn giao CP2](Checkpoint2_Final_Handoff.md).
 
 ## 1. Yêu cầu máy
 
@@ -45,7 +45,16 @@ python -m pytest -q evaluation/duplicate-detection
 
 Windows PowerShell: `$env:PLAYWRIGHT_CHANNEL="chrome"; npm.cmd run test:ui`. Các script API dùng PostgreSQL tạm, không đụng DB nhóm.
 
-**[CHỜ CP3]** Thêm lệnh test follow/notification/feedback/overview do BE bàn giao và script E2E G1/G2 của QA.
+Kiểm CP3/CP4 (DB tạm, không đụng DB nhóm):
+
+```bash
+npm run test:cp3-foundation
+npm run test:cp4-platform
+node scripts/check-duong-cp2.mjs --cp34
+node scripts/qa-cp3-g1g2.mjs --json test-results/qa-cp3-g1g2.json   # script QA độc lập, cần npm run build trước
+```
+
+`qa-cp3-g1g2` dùng cổng 3161/55493 (đổi bằng `QA_CP3_PORT`, `QA_CP3_DB_PORT`). Muốn thử classify với AI thật: chạy `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` trong `ai-service`, rồi `CP3_REAL_AI_URL=http://127.0.0.1:8000 npm run test:cp3-foundation`.
 
 Lưu log vào `docs/qa-evidence/<ngày>_<commit ngắn>/`, cập nhật [báo cáo CP3](Checkpoint3_Test_Report.md) và cột trạng thái trong [ma trận](Checkpoint3_Test_Matrix.md).
 
@@ -72,7 +81,7 @@ Script có sẵn làm việc này trên project riêng: `CP2_RECORD_VIDEO=1 node
 
 ## 6. Nâng cấp DB CP2 → CP3
 
-**[CHỜ CP3]** Khi Hải Anh có migration CP3:
+Migration CP3 `20261211000000_cp3_foundation` và các migration CP4 chỉ thêm, không xóa dữ liệu (đã PASS trên DB tạm). Trên DB Docker thật:
 
 1. Backup DB trước: `docker compose -p <project> exec db pg_dump -U vastfix_dev vastfix_dev > backup-<ngày>.sql` (để ngoài repo).
 2. Tính checksum các bảng CP2 (Report, Photo, Issue, IssueEvent, merge) trước nâng cấp.

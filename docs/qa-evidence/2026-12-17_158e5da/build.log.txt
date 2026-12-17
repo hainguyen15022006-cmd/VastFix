@@ -1,0 +1,102 @@
+
+> vastfix@0.1.0 build
+> npm run db:generate && next build
+
+
+> vastfix@0.1.0 db:generate
+> prisma generate --config database-starter/prisma7.config.ts
+
+Loaded Prisma config from database-starter/prisma7.config.ts.
+
+Prisma schema loaded from database-starter/prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 372ms
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 131ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.4s
+  Running TypeScript ...
+  Finished TypeScript in 10.4s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/26) ...
+  Generating static pages using 3 workers (6/26) 
+  Generating static pages using 3 workers (12/26) 
+  Generating static pages using 3 workers (19/26) 
+✓ Generating static pages using 3 workers (26/26) in 281ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/followed-issues
+├ ƒ /[locale]/issues/[id]/summary
+├ ƒ /[locale]/issues/map
+├ ƒ /[locale]/manager/catalog
+├ ƒ /[locale]/manager/cp3-preview
+├ ƒ /[locale]/manager/feedback
+├ ƒ /[locale]/manager/feedback/[id]
+├ ƒ /[locale]/manager/issues
+├ ƒ /[locale]/manager/issues/[id]
+├ ƒ /[locale]/manager/map
+├ ƒ /[locale]/manager/overview
+├ ƒ /[locale]/manager/sla
+├ ƒ /[locale]/manager/users
+├ ƒ /[locale]/my-reports
+├ ƒ /[locale]/my-reports/[id]
+├ ƒ /[locale]/reports/new
+├ ƒ /[locale]/staff/issues
+├ ƒ /[locale]/staff/issues/[id]
+├ ○ /account
+├ ƒ /api/auth/[...all]
+├ ƒ /api/category-suggestions
+├ ƒ /api/dev/session
+├ ƒ /api/duplicate-suggestions
+├ ƒ /api/health
+├ ƒ /api/issue-map
+├ ƒ /api/issues/[id]/follow
+├ ƒ /api/issues/[id]/outcome-feedback
+├ ƒ /api/issues/[id]/summary
+├ ƒ /api/manager/catalog/[kind]
+├ ƒ /api/manager/catalog/[kind]/[id]
+├ ƒ /api/manager/issues
+├ ƒ /api/manager/issues/[id]
+├ ƒ /api/manager/issues/[id]/[action]
+├ ƒ /api/manager/merges
+├ ƒ /api/manager/merges/[id]/reverse
+├ ƒ /api/manager/metrics
+├ ƒ /api/manager/outcome-feedback
+├ ƒ /api/manager/outcome-feedback/[id]
+├ ƒ /api/manager/outcome-feedback/[id]/review
+├ ƒ /api/manager/overview
+├ ƒ /api/manager/sla/policy
+├ ƒ /api/manager/sla/preview
+├ ƒ /api/manager/staff
+├ ƒ /api/manager/users
+├ ƒ /api/manager/users/[id]/role
+├ ƒ /api/manager/users/[id]/role-history
+├ ƒ /api/me
+├ ƒ /api/my/followed-issues
+├ ƒ /api/my/notifications
+├ ƒ /api/my/notifications/[id]/read
+├ ƒ /api/my/reports
+├ ƒ /api/my/reports/[id]
+├ ƒ /api/photos/[id]
+├ ƒ /api/report-options
+├ ƒ /api/reports
+├ ƒ /api/staff/issues
+├ ƒ /api/staff/issues/[id]
+├ ƒ /api/staff/issues/[id]/[action]
+├ ƒ /api/uploads
+├ ƒ /dev/database
+├ ○ /login
+└ ○ /register
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

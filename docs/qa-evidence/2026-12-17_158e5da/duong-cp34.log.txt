@@ -1,0 +1,8 @@
+PASS Reporter creates a real report with uploaded photo; my-reports ownership and photo access enforced
+PASS CP3 follow persists across reload, unfollow removes it, and neither action creates a Report
+PASS Assigned staff starts and saves progress/materials through UI; reload reads real persisted history
+PASS Real upload/submit, manager return, second submission and close preserve both evidence histories
+PASS CP3 feedback survives reload; CP4 recurrence links the old issue; category proxy and scoped accentless search work
+PASS Reporter sees closed result without internal notes; reopening revokes previous staff access
+PASS My-reports pagination, filters, merge/unmerge projection preserve ownership and original descriptions
+CP3/CP4 Dương integration PASS

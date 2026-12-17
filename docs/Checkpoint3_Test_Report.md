@@ -1,93 +1,90 @@
-# CP3 · Báo cáo QA và tích hợp (bản nháp)
+# CP3 · Báo cáo QA và tích hợp
 
-Người giữ: Hoàng Anh (QA/tích hợp). **Bản nháp 1, 10/12/2026.** Chỉ ghi PASS khi đã chạy trên commit ghi bên dưới và có log. PASS của CP2 không thay cho test CP3.
+Người giữ: Hoàng Anh (QA/tích hợp). **Bản 2, 17/12/2026** (bản 1 ngày 10/12 chỉ có baseline CP2 vì khi đó chưa có API CP3). Chỉ ghi PASS khi đã chạy trên commit ghi dưới đây và có log. PASS của CP2 không thay cho test CP3.
 
 ## Kết luận ngắn
 
-- **Kỹ thuật G3: CHƯA ĐẠT.** Trên remote hiện mới có giao diện chuẩn bị của Sơn (`feat/cp3-manager-overview`, dữ liệu mẫu). Chưa có contract/migration/API follow, notification, feedback, overview và `/classify`, nên G1, G2 và ca khó đều WAITING-API.
-- **Baseline CP2 trên bản ghép mới nhất: không có lỗi hồi quy.** Mọi suite tự động CP2 chạy lại đều đạt, kể cả 70/70 UI có test mới của Sơn.
-- **Docker sạch/restart: NOT RUN** trong lượt này vì không tải được image nền (Docker Hub trả 429) và build image không ra được mạng. Cần chạy lại trên Windows của Hoàng Anh trong project Docker riêng.
-- **Dữ liệu: WAITING.** 0/10 cụm thật, 0 nhãn người. Công cụ validator chạy đúng và từ chối dữ liệu thiếu.
+- **Kỹ thuật G1 và G2: ĐẠT trên bản ghép, trong môi trường đã thử.** Script QA độc lập 14/14 nhóm PASS; mọi suite của thành viên chạy lại trên cùng bản ghép đều PASS. Không phát hiện P0/P1.
+- **G3 chưa đóng hoàn toàn.** Còn thiếu: Docker cài sạch/restart cho bản CP3 (E01/E02), E5 thật, kiểm tay giao diện (đổi tài khoản, EN, màn hẹp) trên stack thật, video demo. Đây là thiếu bằng chứng, không phải lỗi đã thấy.
+- **Dữ liệu: PARTIAL.** Bộ CP3 của Công Thành có 16 cụm/100 mô tả nhưng provenance là SCENARIO, occurrence UNVERIFIED, mới một lượt review tham chiếu; chưa có hai nhãn người độc lập. 2 cụm thật của Hoàng Anh: WAITING.
+- **Thầy nghiệm thu: chưa.**
 
 ## 1. Bản được kiểm
 
 | Mục | Giá trị |
 | --- | --- |
-| Nhánh QA | `test/cp3-integration` (tạo từ `origin/feat/cp3-manager-overview`) |
-| Commit code được test | `3a9d1ea` (Sơn, 10/12/2026), nền `main` `057ca4f` (CP2 đã ghép 01/12) |
-| Nhánh remote đã đối chiếu (10/12, 17:45 UTC) | `main` 057ca4f · `feat/cp3-manager-overview` 3a9d1ea · `data/cp2-pilot-review` 87a53e6. Không có nhánh `feat/cp3-follow-foundation`, `feat/cp3-feedback-notifications`, `feat/cp3-reporter-follow-feedback`, `feat/cp3-category-suggestions` hay `data/cp3-independent-evaluation`. |
-| Xung đột khi ghép | Không có: nhánh Sơn đi thẳng từ `main`. Không sửa code thành viên. |
-| Môi trường E1 | Linux x86_64 cloud (Ubuntu 24.04), Node 24.24.0, npm 11.21.3, PostgreSQL 17 tạm qua `embedded-postgres`, Google Chrome for Testing 158 (Playwright channel `chrome`), Python 3.13.18. User thường, không root. |
-| Thiết bị/trình duyệt thật | **Chỉ E1.** Chưa chạy trên Windows, Safari/iOS, điện thoại thật hay màn hẹp thủ công trong lượt này. |
-| Bằng chứng | [`docs/qa-evidence/2026-12-10_3a9d1ea/`](qa-evidence/2026-12-10_3a9d1ea/) |
+| Nhánh QA | `test/cp3-integration` |
+| Commit code được test | `158e5da` = `origin/feat/cp34-sla-manager-integration` `b3d5e04` (Hải Anh, 17/12) + merge `origin/feat/cp4-final-evaluation` `ada57a3` (Công Thành). Commit QA phía trên chỉ thêm tài liệu, log và script QA. |
+| Đã có trong bản ghép | `feat/cp3-follow-foundation` 6baeb24 · `feat/cp3-feedback-notifications` 5017f43 · `feat/cp4-platform-catalog-map` f544795 · `feat/cp3-manager-overview` f4eea90 · `codex/thanh-le-cp3-cp4` c3e56e8 · `feat/duong-cp3-cp4` 7f9173e · `feat/cp3-independent-evaluation` 46bedea · `feat/cp4-final-evaluation` ada57a3 · nền `main` 057ca4f |
+| Xung đột khi ghép | Không có. Không sửa code của thành viên. |
+| Môi trường E1 | Linux x86_64 cloud (Ubuntu 24.04), Node 24.24.0, npm 11.21.3, PostgreSQL 17 tạm qua `embedded-postgres`, Google Chrome for Testing 158 (Playwright `chrome`), Python 3.13.18; user thường, không root. |
+| Thiết bị/trình duyệt đã thật sự dùng | **Chỉ E1.** Chưa chạy bản này trên Windows, Docker, Safari/iOS hay điện thoại thật. |
+| Thời điểm chạy | 17/12/2026, 15:52-16:00 UTC (22:52-23:00 giờ Việt Nam) |
+| Bằng chứng | [`docs/qa-evidence/2026-12-17_158e5da/`](qa-evidence/2026-12-17_158e5da/) |
 
-## 2. Bước 1: smoke CP2 baseline (E1, commit 3a9d1ea)
+## 2. Suite tự động (E1, commit 158e5da)
 
-| Lệnh | Kết quả | Thời gian | Log |
-| --- | --- | --- | --- |
-| `npm run typecheck` | PASS | 7 s | `typecheck.log` |
-| `npm run build` | PASS, 38 route gồm `/[locale]/manager/cp3-preview` | 14 s | `build.log` |
-| `npm run test:smtp` | PASS 4/4 | 1 s | `smtp.log` |
-| `npm run test:workflow` | PASS (auth, scope, chuyển trạng thái, evidence, event, ghi song song, merge guard, paging) | 15 s | `workflow.log` |
-| `npm run test:photos` | PASS 9/9 nhóm | 16 s | `photos.log` |
-| `npm run test:merges` | PASS 12/12 nhóm, gồm 6 ca cạnh tranh | 16 s | `merges.log` |
-| `npm run test:reporter-flow` | PASS 7/7 nhóm, gồm AI tắt vẫn tạo đúng 1 Report | 7 s | `reporter-flow.log` |
-| `npm run test:ui` (Chrome) | PASS 70/70 (CP2 có 69; thêm ca lọc URL của Sơn) | 51 s | `ui.log` |
-| `npm run test:cp2` | PASS 9 nhóm: ba vai qua UI thật, DB tạm, session thật, AI tắt | 31 s | `cp2.log` |
-| `pytest ai-service/tests` | PASS 18/18 | 1 s | `ai-pytest.log` |
-| `pytest evaluation/duplicate-detection` | PASS 45/45 | 1 s | `eval-pytest.log` |
-
-Kết luận baseline: không có lỗi cũ còn mở trong phạm vi suite tự động. Lỗi phát hiện sau này trên các luồng CP2 sẽ được coi là lỗi mới do CP3, trừ khi tái hiện được trên `057ca4f`.
-
-## 3. Bước 3: hồi quy workflow/merge/ảnh, AI on/off, validator
-
-| ID | Phạm vi | Kết quả | Ghi chú |
-| --- | --- | --- | --- |
-| R01-R08 | Workflow/merge/ảnh/UI/ba vai CP2 | PASS | Bảng mục 2. |
-| R09a | AI tắt | PASS | `test:cp2` và `test:reporter-flow` chạy với AI không phản hồi: Report vẫn tạo đúng một lần. |
-| R09b | AI bật, runtime baseline | PASS | Uvicorn baseline: `/health` 200 `baseline-v1`, `/ready` 200, `/duplicates` mẫu `h2-03` trả 2 gợi ý, payload sai 422. Log `ai-on-baseline.log`. |
-| R10 | AI E5 thật | NOT RUN | Không tải được model từ huggingface trong môi trường thử. Chạy lại trên máy có model đã chuẩn bị. |
-| R11 | `/classify` (CP3) | WAITING-API | Service trả 404; nhánh Thành Lê chưa có. |
-| R12 | Validator dữ liệu | PASS (công cụ) | `prepare_pilot.py` trả INVALID `INSUFFICIENT_CLUSTERS 0/10`, không ghi đè; `evaluate_pilot.py` NOT_RUN, metrics null; `verify.py` bộ C01-C10 PASS: 50 mô tả, 980 cặp, **0 lượt đọc người độc lập**. Không sửa nhãn để validator xanh. |
-| E04 | Preview CP3 ở production | PASS | `next start`: `/vi` và `/en/manager/cp3-preview` đều 404. |
-| E01-E02 | Docker cài sạch, restart giữ DB/session/ảnh | NOT RUN | Mục 5. |
-
-## 4. G1, G2 và ca khó
-
-Toàn bộ ca F/N/FB/OV/H trong [ma trận test](Checkpoint3_Test_Matrix.md) là **WAITING-API**. Đầu vào cần có trước khi chạy:
-
-| Cần | Từ | Dùng cho |
+| Lệnh | Kết quả | Log |
 | --- | --- | --- |
-| Phụ lục API CP3 đã khóa: route, field, mã lỗi, ví dụ JSON thành công/sai quyền/stale | Hải Anh + Chúc (G0) | Chốt expected toàn ma trận |
-| Migration follow/feedback/notification + seed demo riêng | Hải Anh | G1-M, E03 |
-| Quyết định mở: follower có được feedback không; STAFF/MANAGER có follow không | Hải Anh/Chúc | F08, FB06 |
-| API notification assign + mark-read | Chúc | N01-N08 |
-| Route điểm đến cho follower/feedback | Dương/Sơn | N06, FB10 |
-| `/classify` v1 + proxy web | Thành Lê/Hải Anh | H07-H09 |
+| `npm run typecheck` | PASS | `typecheck.log.txt` |
+| `npm run build` | PASS | `build.log.txt` |
+| `npm run test:smtp` | PASS 4/4 | `smtp.log.txt` |
+| `npm run test:workflow` | PASS | `workflow.log.txt` |
+| `npm run test:photos` | PASS 9/9 nhóm | `photos.log.txt` |
+| `npm run test:merges` | PASS 12/12 nhóm | `merges.log.txt` |
+| `npm run test:reporter-flow` | PASS 7/7 nhóm | `reporter-flow.log.txt` |
+| `npm run test:cp3-foundation` (Hải Anh/Chúc) | PASS 10/10 nhóm (nhóm AI thật tùy chọn không bật) | `cp3-foundation.log.txt` |
+| `npm run test:cp4-platform` (gồm SLA workflow) | PASS 12/12 nhóm | `cp4-platform.log.txt` |
+| `node scripts/check-duong-cp2.mjs --cp34` (Dương) | PASS | `duong-cp34.log.txt` |
+| `PLAYWRIGHT_CHANNEL=chrome npm run test:ui` | PASS 76/76 (fixture/route, gồm test CP3 của Sơn và Dương) | `ui.log.txt` |
+| `npm run test:cp2` | PASS 9/9 nhóm, ba vai qua UI thật | `cp2.log.txt` |
+| `pytest ai-service/tests` | PASS 31/31 | `ai-pytest.log.txt` |
+| `pytest evaluation/duplicate-detection` | PASS 107, skip 1 | `eval-pytest.log.txt` |
+| **`node scripts/qa-cp3-g1g2.mjs` (QA)** | **PASS 14/14 nhóm** | `qa-cp3-g1g2.log.txt`, `qa-cp3-g1g2.json` |
 
-UI của Sơn hiện chỉ chạy với dữ liệu mẫu ở `/manager/cp3-preview` (dev). QA không nghiệm thu từ preview.
+Hồi quy CP2: không có lỗi so với baseline 10/12 (`3a9d1ea`).
 
-## 5. Môi trường Docker
+## 3. Kiểm độc lập G1/G2 của QA
 
-`docker compose -f compose.yaml -f compose.cp2.yaml up -d --build --wait` trên E1 không hoàn tất: Docker Hub trả `429 Too Many Requests` khi lấy `node:24-bookworm-slim`, `python:3.13-slim`, `axllent/mailpit`; sau khi lấy được image nền, bước `apt-get install openssl` trong `Dockerfile.cp2` không ra được mạng. Đây là giới hạn của môi trường thử, không phải lỗi code. Log `docker-up.log`.
+`scripts/qa-cp3-g1g2.mjs` do QA viết riêng, không dùng lại assert của BE. Năm tài khoản (REPORTER A/B, STAFF A/B, MANAGER), PostgreSQL tạm, Better Auth thật, `next start` production, gọi HTTP trực tiếp. AI chỉ là fixture để có `followToken`.
 
-Việc tiếp: chạy E01/E02 trên Windows của Hoàng Anh với **project và cổng riêng** (`npm run demo:cp2-env`, project `vastfix-cp2-review`), không đụng stack/DB đang dùng của nhóm, không `down -v`.
+| Nhóm | Ca trong ma trận | Đã kiểm |
+| --- | --- | --- |
+| G1 follow | F01-F07, F09 | Chưa đăng nhập 401; RB đổi UUID không follow/xem summary được; follow qua gợi ý không tạo Report/Issue; follow lặp và hai request song song vẫn 1 dòng; summary không chứa ảnh, email hay ID người báo; RB vẫn không đọc được ảnh; bỏ follow lặp an toàn |
+| G1 thông báo | N01, N03-N05 | Assign tạo đúng 1 thông báo cho SA; assign version cũ 409 không để lại thông báo; SB/RB không mark-read được của SA; mark-read lặp giữ `readAt`; unreadCount giảm đúng 1 |
+| G2 đóng/feedback | FB01-FB11 | Đóng: chỉ RA (người báo) và RB (follower) nhận, mỗi người 1; chưa đạt thiếu lý do bị chặn; STAFF/người ngoài bị chặn; lặp y nguyên trả bản cũ, khác nội dung 409; không tự reopen; manager nhận 1 thông báo chưa đạt, hài lòng không báo; chỉ manager xem/ghi nhận, ghi nhận lặp giữ thời điểm; reopen chặn `closeEventId` cũ; đóng lần hai có cycle mới, phản hồi lần một còn nguyên |
+| Overview | OV01, OV02, OV04 | Chỉ manager; tổng = tổng theo trạng thái; nguồn đang gộp không bị đếm đôi, reverse đếm lại đúng |
+| Ca khó | H01-H03 | RA vừa báo đích vừa follow nguồn chỉ nhận 1 thông báo; chủ nguồn nhận cập nhật đích; reverse: nguồn về, không chép kết quả đóng, chủ nguồn mất quyền phản hồi đích, nguồn `reviewRequired` |
 
-## 6. Lỗi và ghi chú
+Các ca race/rollback còn lại (N02, H04, H05) và classify khi AI lỗi (H07) được kiểm bằng test của BE, QA chạy lại trên cùng bản ghép. Chi tiết từng dòng ở [ma trận](Checkpoint3_Test_Matrix.md).
+
+## 4. Hồi quy workflow/merge/ảnh, AI bật/tắt, validator (Bước 3)
+
+| ID | Phạm vi | Kết quả |
+| --- | --- | --- |
+| R01-R08 | Workflow/merge/ảnh/UI/ba vai CP2 | PASS (mục 2) |
+| R09a | AI tắt | PASS: `test:cp2`, `test:reporter-flow`, foundation (timeout/503/JSON hỏng) vẫn gửi được báo cáo |
+| R09b | AI bật, runtime baseline thật | PASS: uvicorn `/health` 200 `baseline-v1`, `/ready` 200, `/duplicates` 200, payload sai 422, `/classify` 200 (abstain null/null với mô tả mẫu, model `baseline-v1:classify-v1:t0.85:m0.08`). Log `ai-on-baseline.log.txt` |
+| R10 | AI E5 thật | NOT RUN: môi trường thử không tải được model từ huggingface |
+| R12 | Validator dữ liệu | PARTIAL: 107 test PASS; `workflow.py validate` của Công Thành cần `VASTFIX_EVAL_DATA` (dữ liệu riêng ngoài repo), QA chưa có quyền truy cập nên chưa chạy lại. Không sửa nhãn để validator xanh |
+| E04 | Preview CP3 ở production | PASS: `/vi` và `/en/manager/cp3-preview` 404 |
+| E01-E03 | Docker cài sạch, restart, nâng cấp DB Docker thật | NOT RUN cho bản này (lượt 10/12: Docker Hub 429). Nâng cấp CP2→CP3→CP4 đã PASS trên DB tạm trong test BE |
+
+## 5. Lỗi và ghi chú
 
 | ID | Mức | Mô tả | Owner | Trạng thái |
 | --- | --- | --- | --- | --- |
-| QA3-01 | P2 (runbook) | Với npm 11.21, `npm ci` không chạy install script của `embedded-postgres`, `@prisma/engines`, `prisma`, `esbuild`, `@swc/core`, `@parcel/watcher` (cảnh báo `install-scripts ... not yet covered by allowScripts`). Script API sau đó lỗi. Cách làm tiếp: chạy tay các script đó (xem runbook CP3 mục 2) hoặc dùng npm 11 bản cũ hơn. Nhóm nên chốt `allowScripts` trong `package.json`. | Hải Anh (quyết định) / QA | OPEN |
-| QA3-02 | Ghi chú | Thiếu `.env` thì `typecheck`/`build` lỗi `Cannot resolve environment variable: DATABASE_URL`. Runbook đã yêu cầu `npm run demo:env` trước. | QA | Đã ghi vào runbook |
-| QA3-03 | Chặn G3 | Chưa có API/migration CP3 trên remote. | Hải Anh/Chúc | WAITING |
+| QA3-01 | P2 | npm 11.21 không chạy install script của `embedded-postgres`, `@prisma/engines`, `prisma`, `esbuild`, `@swc/core`; script API lỗi nếu không chạy tay. Cách làm tiếp ở runbook mục 2. Đề nghị chốt `allowScripts` trong `package.json`. | Hải Anh (quyết định) | OPEN |
+| QA3-02 | Ghi chú | Thiếu `.env` thì typecheck/build lỗi `DATABASE_URL`. Runbook yêu cầu `npm run demo:env` trước. | QA | Đã ghi runbook |
+| QA3-03 | Ghi chú | Triage bắt buộc `dueAt` khi chưa có policy SLA hoạt động (ghi cho người viết test/demo). | — | Không phải lỗi |
+| QA3-04 | Thiếu bằng chứng | Docker sạch/restart, E5 thật, kiểm tay UI EN/đổi tài khoản/màn hẹp, video demo | QA | OPEN |
 
-Không có P0/P1 mới trong phạm vi đã chạy. Vì G1/G2 chưa chạy được, **không** kết luận P0/P1 = 0 cho CP3.
+**P0 = 0, P1 = 0 trong phạm vi đã chạy.** Chưa ghi đạt G3 vì QA3-04 còn mở.
 
-## 7. Dữ liệu
+## 6. Dữ liệu
 
 | Mục | Trạng thái |
 | --- | --- |
-| Cụm thật CP3 cả nhóm | 0/10 (WAITING) |
-| 2 cụm của Hoàng Anh | WAITING: mẫu ở [`qa/cp3-du-lieu/`](qa/cp3-du-lieu/), cần quan sát thật |
-| Đọc gói độc lập | WAITING: chưa có gói CP3 |
-| Bộ C01-C10 | Giả lập + nhãn đề xuất của trợ lý; không tính vào pilot/nhãn người |
+| Bộ CP3 Công Thành `vastfix-cp3-reviewed-reference-v2` | 16 cụm × 6 mô tả + 4 báo cáo thiếu thông tin; SCENARIO/UNVERIFIED; 1 review tham chiếu, chưa có hai nhãn người độc lập → PARTIAL |
+| 2 cụm thật của Hoàng Anh | WAITING: mẫu ở [`qa/cp3-du-lieu/`](qa/cp3-du-lieu/) |
+| Đọc gói độc lập của Hoàng Anh | WAITING: chưa có gói đọc ẩn đáp án được phát |
