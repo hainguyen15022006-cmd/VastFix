@@ -13,6 +13,7 @@ import { checkSlaWorkflow } from "./check-cp4-sla-workflow.mjs";
 import { checkCp4ManagerBrowser } from "./check-cp4-manager-browser.mjs";
 
 const activeSla = process.argv.includes("--sla");
+const cp5Only = process.argv.includes("--cp5-manager-only");
 
 const port=Number(process.env.CP4_TEST_PORT||3144),dbPort=Number(process.env.CP4_TEST_DB_PORT||55494),base=`http://127.0.0.1:${port}`;
 const password=randomBytes(24).toString("hex"),dbPassword=randomBytes(24).toString("hex");
@@ -82,6 +83,18 @@ try{
   }catch{res.statusCode=400;res.end();}});ai.listen(0,"127.0.0.1");await once(ai,"listening");env.FASTAPI_BASE_URL=`http://127.0.0.1:${ai.address().port}`;
   web=run(["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)]);let ready=false;for(let i=0;i<80&&web.exitCode===null;i++){try{if((await fetch(base+"/api/health")).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(ready,logs);
   for(const user of Object.values(users)){const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});let res=await sign();if(res.status===429){const sec=Number(res.headers.get("x-retry-after")||10);await res.body?.cancel();await new Promise(r=>setTimeout(r,(sec+1)*1000));res=await sign();}assert.equal(res.status,200);user.cookie=res.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");}
+  if (cp5Only) {
+    await call("manager", rolePath("managerB"), { role: "MANAGER", expectedVersion: 0, reason: "Fixture second manager" }, 200, "PATCH");
+    const options = await call("owner", "report-options");
+    const building = options.buildings.find(item => item.code === "A21");
+    const floor = building?.floors.find(item => item.code === "4") ?? building?.floors[0];
+    const area = floor?.areas[0];
+    assert.ok(building && floor && area);
+    const location = { kind: "INDOOR", buildingId: building.id, floorId: floor.id, areaId: area.id, detail: "SO1 demo light" };
+    const { checkCp5ManagerBrowser } = await import("./check-cp5-manager-browser.mjs");
+    await checkCp5ManagerBrowser({ base, users, call, detail, act, make, upload, location, root, pass });
+    console.log(`PASS ${checks.length} groups including CP5 SO1 and database setup`);
+  } else {
   await call("owner",catalog("buildings"),undefined,403);await call("owner",catalog("categories"),{code:"BAD",nameVi:"Bad",nameEn:"Bad"},403);await call(null,catalog("buildings"),undefined,401);
   let b=await create("buildings",{code:"TEST-B",nameVi:"Tòa thử",nameEn:"Test building",latitude:21,longitude:105});const f=await create("floors",{parentId:b.id,code:"2",nameVi:"Tầng 2",nameEn:"Floor 2"});let a=await create("areas",{parentId:f.id,code:"HALL",nameVi:"Hành lang",nameEn:"Hallway"});
   const b2=await create("buildings",{code:"TEST-C",nameVi:"Tòa khác",nameEn:"Other building"});const f2=await create("floors",{parentId:b2.id,code:"1",nameVi:"Tầng 1",nameEn:"Floor 1"});const a2=await create("areas",{parentId:f2.id,code:"HALL",nameVi:"Hành lang",nameEn:"Hallway"});
@@ -237,7 +250,12 @@ try{
     if (process.argv.includes("--manager-browser")) await checkCp4ManagerBrowser({ base, users, ...testedIssue, pass });
   }
   await call("manager",rolePath("managerB"),{role:"MANAGER",expectedVersion:0,reason:"Fixture second manager"},200,"PATCH");
+  if (process.argv.includes("--cp5-manager-browser")) {
+    const { checkCp5ManagerBrowser } = await import("./check-cp5-manager-browser.mjs");
+    await checkCp5ManagerBrowser({ base, users, call, detail, act, make, upload, location, root, pass });
+  }
   const changes=await Promise.all([raw("manager",rolePath("manager"),{role:"REPORTER",expectedVersion:0,reason:"Concurrent demotion"},"PATCH"),raw("managerB",rolePath("managerB"),{role:"REPORTER",expectedVersion:1,reason:"Concurrent demotion"},"PATCH")]);assert.ok(changes.every(r=>[200,409,403].includes(r.status)));assert.ok((await db.query('SELECT count(*)::int AS n FROM "User" WHERE role=\'MANAGER\' AND "emailVerified"')).rows[0].n>=1);
   pass("concurrent manager demotion cannot remove last verified manager");
   console.log(`PASS ${checks.length} CP4 platform groups`);
+  }
 }catch(e){console.error(e);console.error(logs);process.exitCode=1;}finally{if(web&&web.exitCode===null){const stopped=once(web,"exit");web.kill();await stopped;}if(ai){ai.closeAllConnections();await new Promise(r=>ai.close(r));}if(db)await db.end();if(started)await postgres.stop();}

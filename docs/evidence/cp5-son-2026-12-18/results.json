@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "two verified managers: stale triage returns 409 and reloads server priority",
+    "merge preserves both report IDs, descriptions, locations and images; source leaves active queue",
+    "stale reversal returns 409; retry restores original source, preserves target assignment and allows source review",
+    "assign, real staff start/submission, return, resubmit, image review, close and readable history",
+    "reporter denied management detail and mutation"
+  ],
+  "targetId": "331a5887-6c52-42f4-b1f2-ecd775a55baf",
+  "sourceId": "be0c4aad-e1bc-4153-86a8-c8a02cbb3acf",
+  "targetPhoto": "fc99e19f-2888-4d24-9f27-c8870d823653",
+  "sourcePhoto": "20f20fd1-f543-41b7-aa9e-e4b73d3768bb",
+  "viewport": "1280x900",
+  "database": "disposable PostgreSQL",
+  "browser": "Chrome"
+}
