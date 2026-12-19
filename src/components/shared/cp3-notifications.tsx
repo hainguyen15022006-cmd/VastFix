@@ -9,6 +9,7 @@ import { NotificationBell } from "./notification-bell";
 
 const blank = { items: [] as WorkspaceNotice[], unreadCount: 0, nextCursor: null as string | null };
 const sessionFor = (signal: AbortSignal) => cp3Json<{ user: Cp3Viewer }>("/api/me", signal);
+const sameViewer = (a: Cp3Viewer, b: Cp3Viewer) => a.id === b.id && a.role === b.role;
 
 export function Cp3Notifications({ pathname }: { pathname: string }) {
   const t = useTranslations("Cp3Manager");
@@ -24,7 +25,7 @@ export function Cp3Notifications({ pathname }: { pathname: string }) {
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
-    const { signal } = controller;
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
     if (operation === "refresh") { setPage(blank); setState("loading"); }
     setBusy(true);
     setError(false);
@@ -32,7 +33,7 @@ export function Cp3Notifications({ pathname }: { pathname: string }) {
     try {
       const { user } = await sessionFor(signal);
       if (signal.aborted) return;
-      const changed = viewerOnScreen && (user.id !== viewerOnScreen.id || user.role !== viewerOnScreen.role);
+      const changed = viewerOnScreen && !sameViewer(user, viewerOnScreen);
       if (changed) { setPage(blank); setState("loading"); }
       setViewer(user);
       const reading = !changed && operation === "read" ? value : undefined;
@@ -43,8 +44,15 @@ export function Cp3Notifications({ pathname }: { pathname: string }) {
       const data = await cp3Json<NoticePage>(`/api/my/notifications${query}`, signal);
       const latest = (await sessionFor(signal)).user;
       if (signal.aborted) return;
-      if (latest.id !== user.id || latest.role !== user.role) {
-        setViewer(null); setPage(blank);
+      if (!sameViewer(latest, user)) {
+        setViewer(latest); setPage(blank); setState("loading");
+        const fresh = await cp3Json<NoticePage>("/api/my/notifications", signal);
+        const confirmed = (await sessionFor(signal)).user;
+        if (signal.aborted) return;
+        if (!sameViewer(confirmed, latest)) { setViewer(null); return; }
+        const freshItems = fresh.items.map(noticeModel).filter((item): item is WorkspaceNotice => item !== null);
+        setPage({ items: freshItems, unreadCount: fresh.unreadCount, nextCursor: fresh.nextCursor });
+        setState(freshItems.length || fresh.nextCursor ? "ready" : "empty");
         return;
       }
       const items = data.items.map(noticeModel).filter((item): item is WorkspaceNotice => item !== null);
@@ -55,10 +63,21 @@ export function Cp3Notifications({ pathname }: { pathname: string }) {
       }));
       setState(items.length || query || reading || data.nextCursor ? "ready" : "empty");
     } catch (cause) {
-      if (signal.aborted) return;
+      if (controller.signal.aborted) return;
       if (accessLost(cause)) { setViewer(null); setPage(blank); }
       else if (operation === "refresh") setState("error");
-      else setError(true);
+      else {
+        // A failed read or cursor can belong to a session that has just changed.
+        try {
+          const current = (await sessionFor(AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]))).user;
+          if (controller.signal.aborted) return;
+          if (!viewerOnScreen || !sameViewer(current, viewerOnScreen)) {
+            setViewer(current); setPage(blank); setState("error");
+          } else setError(true);
+        } catch {
+          if (!controller.signal.aborted) { setViewer(null); setPage(blank); }
+        }
+      }
     } finally {
       if (pending.current === controller) { pending.current = null; setBusy(false); }
     }
@@ -66,20 +85,24 @@ export function Cp3Notifications({ pathname }: { pathname: string }) {
 
   useEffect(() => {
     const refresh = () => { if (!document.hidden) void run("refresh"); };
+    const restored = (event: PageTransitionEvent) => { if (event.persisted) refresh(); };
     refresh();
     window.addEventListener("focus", refresh);
     document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", restored);
     return () => {
       pending.current?.abort();
       pending.current = null;
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", restored);
     };
   }, [pathname, run]);
 
   if (!viewer) return null;
   const refresh = () => void run("refresh", viewer);
   return <NotificationBell
+    key={`${viewer.id}:${viewer.role}`}
     state={state} unreadCount={page.unreadCount} items={page.items} hasMore={!!page.nextCursor}
     busy={busy} error={error ? t("loadError") : undefined}
     onOpen={refresh} onRefresh={refresh}

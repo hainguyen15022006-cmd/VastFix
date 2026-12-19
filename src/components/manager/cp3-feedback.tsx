@@ -37,6 +37,7 @@ export function Cp3Feedback({ state, items, onReview, renderIssueAction, filter 
           <p>{t("closure", { time: format.dateTime(new Date(item.closedAt), {
             dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh",
           }) })}</p>
+          {item.closeEventId && <p className="vf-reference">{t("closureReference", { id: item.closeEventId })}</p>}
           {item.note && <p>{item.note}</p>}
           <div className="cp3-actions">
             {onReview && <button className="vf-button" type="button" aria-disabled={item.reviewed} onClick={() => { if (!item.reviewed) onReview(item.id); }}>

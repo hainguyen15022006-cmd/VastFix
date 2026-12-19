@@ -14,6 +14,7 @@ import { checkCp4ManagerBrowser } from "./check-cp4-manager-browser.mjs";
 
 const activeSla = process.argv.includes("--sla");
 const cp5Only = process.argv.includes("--cp5-manager-only");
+const cp5So23Only = process.argv.includes("--cp5-so23-only");
 
 const port=Number(process.env.CP4_TEST_PORT||3144),dbPort=Number(process.env.CP4_TEST_DB_PORT||55494),base=`http://127.0.0.1:${port}`;
 const password=randomBytes(24).toString("hex"),dbPassword=randomBytes(24).toString("hex");
@@ -82,18 +83,25 @@ try{
     if(mode==="mismatch"&&suggestions.length)suggestions[0].issue_id=randomUUID();res.setHeader("Content-Type","application/json");res.end(JSON.stringify({request_id:data.request_id,model_version:"cp4-fixture",suggestions}));
   }catch{res.statusCode=400;res.end();}});ai.listen(0,"127.0.0.1");await once(ai,"listening");env.FASTAPI_BASE_URL=`http://127.0.0.1:${ai.address().port}`;
   web=run(["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)]);let ready=false;for(let i=0;i<80&&web.exitCode===null;i++){try{if((await fetch(base+"/api/health")).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(ready,logs);
-  for(const user of Object.values(users)){const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});let res=await sign();if(res.status===429){const sec=Number(res.headers.get("x-retry-after")||10);await res.body?.cancel();await new Promise(r=>setTimeout(r,(sec+1)*1000));res=await sign();}assert.equal(res.status,200);user.cookie=res.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");}
-  if (cp5Only) {
-    await call("manager", rolePath("managerB"), { role: "MANAGER", expectedVersion: 0, reason: "Fixture second manager" }, 200, "PATCH");
+  for(const [name,user] of Object.entries(users)){if(cp5So23Only&&!['manager','managerB','owner','staff','outsider'].includes(name))continue;const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});let res=await sign();if(res.status===429){const sec=Number(res.headers.get("x-retry-after")||10);await res.body?.cancel();await new Promise(r=>setTimeout(r,(sec+1)*1000));res=await sign();}assert.equal(res.status,200);user.cookie=res.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");}
+  if (cp5Only || cp5So23Only) {
     const options = await call("owner", "report-options");
     const building = options.buildings.find(item => item.code === "A21");
     const floor = building?.floors.find(item => item.code === "4") ?? building?.floors[0];
     const area = floor?.areas[0];
     assert.ok(building && floor && area);
     const location = { kind: "INDOOR", buildingId: building.id, floorId: floor.id, areaId: area.id, detail: "SO1 demo light" };
-    const { checkCp5ManagerBrowser } = await import("./check-cp5-manager-browser.mjs");
-    await checkCp5ManagerBrowser({ base, users, call, detail, act, make, upload, location, root, pass });
-    console.log(`PASS ${checks.length} groups including CP5 SO1 and database setup`);
+    if (cp5So23Only) {
+      assert.ok(activeSla, "CP5 SO2/SO3 requires --sla");
+      const { checkCp5So23Browser } = await import("./check-cp5-so23-browser.mjs");
+      await checkCp5So23Browser({ base, users, password, call, detail, act, make, upload, location, root, pass });
+      console.log(`PASS ${checks.length} groups including CP5 SO2/SO3 and database setup`);
+    } else {
+      await call("manager", rolePath("managerB"), { role: "MANAGER", expectedVersion: 0, reason: "Fixture second manager" }, 200, "PATCH");
+      const { checkCp5ManagerBrowser } = await import("./check-cp5-manager-browser.mjs");
+      await checkCp5ManagerBrowser({ base, users, call, detail, act, make, upload, location, root, pass });
+      console.log(`PASS ${checks.length} groups including CP5 SO1 and database setup`);
+    }
   } else {
   await call("owner",catalog("buildings"),undefined,403);await call("owner",catalog("categories"),{code:"BAD",nameVi:"Bad",nameEn:"Bad"},403);await call(null,catalog("buildings"),undefined,401);
   let b=await create("buildings",{code:"TEST-B",nameVi:"Tòa thử",nameEn:"Test building",latitude:21,longitude:105});const f=await create("floors",{parentId:b.id,code:"2",nameVi:"Tầng 2",nameEn:"Floor 2"});let a=await create("areas",{parentId:f.id,code:"HALL",nameVi:"Hành lang",nameEn:"Hallway"});

@@ -15,6 +15,7 @@ export type WorkspaceNotice = {
 export type ManagerFeedback = {
   id: string;
   issueId: string;
+  closeEventId?: string;
   outcome: "satisfied" | "unsatisfied";
   note: string | null;
   closedAt: string;

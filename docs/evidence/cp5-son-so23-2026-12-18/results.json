@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "SO2 read persists, deep link selects exact old closure, review and unreviewed filter remain independent; VI/EN",
+    "SO2 real logout/login in same profile resets count and notices, staff opens staff destination",
+    "SO3 catalog parent validation, explicit deactivation, active report options and preserved historic location",
+    "SO3 role confirmation, last-manager guard, open-work guard and persistent audit",
+    "SO3 actual 403 after role revocation hides catalog and account data",
+    "SO3 provisional SLA, due-time boundary, override reason, VI/EN filter preservation and matching map/metrics/overview/queue"
+  ],
+  "feedbackIssue": "46dd2b93-4acc-4d6c-9c19-5a80b710f246",
+  "firstClose": "fffb2338-a8f5-4005-beea-1591c29fb5b4",
+  "secondClose": "5e79e2e6-1d83-4e4e-8e55-8ea8b2565304",
+  "firstFeedback": "bf8327a4-0aac-4642-8457-dc0a51d2084d",
+  "secondFeedback": "84c7b74b-5bc8-4c38-9433-0927675705d0",
+  "building": "b1eee5e3-a344-4145-9a36-087952780bb8",
+  "area": "5e66d74f-9a17-44b2-8f75-a170e12a5bf5",
+  "overdueIssue": "0698f671-28c8-4e7f-a6eb-b27f7b6b4a72",
+  "futureIssue": "d0aa9be1-5beb-44a8-9eee-790845a13534",
+  "filteredAsOf": "2026-12-18T03:20:15.805Z",
+  "counts": {
+    "map": 1,
+    "metrics": 1,
+    "overview": 1,
+    "queue": 1
+  },
+  "viewport": "390x844",
+  "database": "disposable PostgreSQL",
+  "browser": "Chrome"
+}

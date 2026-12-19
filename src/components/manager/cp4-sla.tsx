@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Timestamp } from "@/components/reporter/cp2-common";
 import type { SlaCalendar, SlaPriority } from "@/lib/cp4/sla-calendar";
-import { AdminFailure, adminJson, useAdminData } from "./cp4-admin-api";
+import { AdminError, AdminFailure, adminAccessLost, adminJson, useAdminData } from "./cp4-admin-api";
 
 type Policy = { revision: number; timeZone: string; p0Minutes: number; p1Minutes: number; p2Minutes: number;
   nearDueMinutes: number; calendar: SlaCalendar; provisional: boolean; reason: string; createdAt: string };
@@ -18,18 +18,25 @@ export function Cp4Sla() {
   const t = useTranslations("Cp4");
   const [revision, revise] = useState(0);
   const [saved, setSaved] = useState(false);
-  const state = useAdminData<PolicyState>(policyPath, revision);
+  const [mutationError, setMutationError] = useState<unknown>(null);
+  const accessError = adminAccessLost(mutationError);
+  const state = useAdminData<PolicyState>(accessError ? null : policyPath, revision);
+  function failed(error: unknown) {
+    setMutationError(error); setSaved(false);
+    if (adminAccessLost(error) || error instanceof AdminError && error.status === 409) revise(n => n + 1);
+  }
   return <section className="vf-cp2">
     <h1>{t("sla")}</h1>
-    {state?.error ? <AdminFailure error={state.error} /> : !state && <p role="status">{t("loading")}</p>}
+    {!!mutationError && <AdminFailure error={mutationError} />}
+    {state?.error ? <AdminFailure error={state.error} /> : !state && !accessError && <p role="status">{t("loading")}</p>}
     {saved && <p role="status">{t("saved")}</p>}
-    {state?.data && <>
+    {!accessError && state?.data && <>
       <p>{t(state.data.automaticEnabled ? "slaOn" : "slaOff")}</p>
       <p>{t("policyScope")}</p>
-      <PolicyForm key={state.data.policy?.revision ?? 0} policy={state.data.policy} saved={() => { setSaved(true); revise(n => n + 1); }} />
-      {state.data.policy && <SlaPreview key={state.data.policy.revision} policy={state.data.policy} />}
+      <PolicyForm key={state.data.policy?.revision ?? 0} policy={state.data.policy} failed={failed} saved={() => { setMutationError(null); setSaved(true); revise(n => n + 1); }} />
+      {state.data.policy && <SlaPreview key={state.data.policy.revision} policy={state.data.policy} accessDenied={failed} />}
     </>}
-    <button type="button" className="vf-button" onClick={() => { setSaved(false); revise(n => n + 1); }}>{t("reload")}</button>
+    <button type="button" className="vf-button" onClick={() => { setSaved(false); setMutationError(null); revise(n => n + 1); }}>{t("reload")}</button>
   </section>;
 }
 
@@ -45,7 +52,7 @@ function Slots({ value, change }: { value: SlaCalendar["intervals"]; change: (va
   </>;
 }
 
-function PolicyForm({ policy, saved }: { policy: Policy | null; saved: () => void }) {
+function PolicyForm({ policy, saved, failed }: { policy: Policy | null; saved: () => void; failed: (error: unknown) => void }) {
   const t = useTranslations("Cp4");
   const [calendar, setCalendar] = useState(policy?.calendar ?? defaultCalendar);
   const [holidays, setHolidays] = useState(calendar.holidays.join("\n"));
@@ -62,7 +69,7 @@ function PolicyForm({ policy, saved }: { policy: Policy | null; saved: () => voi
     };
     setError(null); setBusy(true);
     try { await adminJson(policyPath, AbortSignal.timeout(15000), "POST", data); saved(); }
-    catch (cause) { setError(cause); }
+    catch (cause) { if (adminAccessLost(cause) || cause instanceof AdminError && cause.status === 409) failed(cause); else setError(cause); }
     finally { setBusy(false); }
   }
   return <form className="vf-cp2-card" onSubmit={submit}>
@@ -109,7 +116,7 @@ function PolicyForm({ policy, saved }: { policy: Policy | null; saved: () => voi
   </form>;
 }
 
-function SlaPreview({ policy }: { policy: Policy }) {
+function SlaPreview({ policy, accessDenied }: { policy: Policy; accessDenied: (error: unknown) => void }) {
   const t = useTranslations("Cp4");
   const [preview, setPreview] = useState<Preview>();
   const [error, setError] = useState<unknown>(null);
@@ -121,7 +128,7 @@ function SlaPreview({ policy }: { policy: Policy }) {
     const input = { startedAt: `${form.get("startedAt")}:00+07:00`, priority: form.get("priority") as SlaPriority, policyRevision: policy.revision };
     setPreview(undefined); setError(null); setBusy(true);
     try { setPreview(await adminJson<Preview>("/api/manager/sla/preview", AbortSignal.timeout(15000), "POST", input)); }
-    catch (cause) { setError(cause); }
+    catch (cause) { if (adminAccessLost(cause)) accessDenied(cause); else setError(cause); }
     finally { setBusy(false); }
   }
   return <form className="vf-cp2-card" onSubmit={submit} onChange={() => { setPreview(undefined); setError(null); }}>

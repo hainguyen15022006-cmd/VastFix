@@ -31,7 +31,7 @@ export function NotificationBell({ state, unreadCount, items, hasMore, busy, err
     <button ref={trigger} className="vf-button" type="button" aria-haspopup="dialog" onClick={() => { dialog.current?.showModal(); onOpen?.(); }}>
       <Icon name="bell" />
       {t("notifications")}
-      {state === "ready" && <span className="vf-badge" aria-live="polite">{t("unreadCount", { count: unreadCount })}</span>}
+      {(state === "ready" || state === "empty") && <span className="vf-badge" aria-live="polite">{t("unreadCount", { count: unreadCount })}</span>}
     </button>
     <dialog ref={dialog} className="vf-dialog cp3-notice-dialog" aria-labelledby={headingId} onClose={() => trigger.current?.focus()}>
       <header className="vf-dialog-header">

@@ -1,21 +1,25 @@
 "use client";
 
+import { useEffect } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { issueStatuses, type IssueStatus } from "@/lib/manager-issues";
 import { Timestamp } from "@/components/reporter/cp2-common";
-import { AdminFailure, useAdminData } from "./cp4-admin-api";
+import { AdminFailure, adminAccessLost, useAdminData } from "./cp4-admin-api";
 
 type Metrics = { asOf: string; total: number; overdueCount: number; recurrenceCount: number;
   byStatus: Record<IssueStatus, number>; byBuilding: { buildingCode: string; count: number }[];
   withoutBuilding: number; byCategory: { categoryCode: string | null; count: number }[];
   processing: { completedCycles: number; averageMinutes: number | null } };
 
-export function Cp4Metrics({ query, expectedTotal }: { query: string; expectedTotal: number }) {
+export function Cp4Metrics({ query, expectedTotal, onAccessLost }: {
+  query: string; expectedTotal: number; onAccessLost: (status: number) => void;
+}) {
   const t = useTranslations("Cp4");
   const status = useTranslations("Status");
   const format = useFormatter();
   const state = useAdminData<Metrics>(`/api/manager/metrics?${query}`);
+  useEffect(() => { if (adminAccessLost(state?.error)) onAccessLost(state.error.status); }, [state?.error, onAccessLost]);
   const metrics = state?.data;
   if (state?.error) return <AdminFailure error={state.error} />;
   if (!metrics) return <p role="status">{t("loadingMetrics")}</p>;

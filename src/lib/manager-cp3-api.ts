@@ -58,7 +58,7 @@ export function noticeModel(dto: NoticeDto): WorkspaceNotice | null {
 
 export function feedbackModel(dto: FeedbackDto): ManagerFeedback {
   return {
-    id: dto.id, issueId: dto.issueId, closedAt: dto.closedAt, note: dto.note,
+    id: dto.id, issueId: dto.issueId, closeEventId: dto.closeEventId, closedAt: dto.closedAt, note: dto.note,
     outcome: dto.outcome === "SATISFIED" ? "satisfied" : "unsatisfied",
     reviewed: dto.reviewedAt !== null,
   };

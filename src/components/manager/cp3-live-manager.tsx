@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { accessLost, Cp3ApiError, cp3Json, feedbackModel, type Cp3Page, type FeedbackDto, type OverviewDto } from "@/lib/manager-cp3-api";
 import { Cp3Feedback } from "./cp3-feedback";
 import { Cp3Overview } from "./cp3-overview";
+import { useSessionRefresh } from "@/components/reporter/session-refresh";
 
 export function Cp3ManagerNav() {
   const t = useTranslations("Cp3Manager");
@@ -36,6 +37,8 @@ export function Cp3LiveOverview() {
   const [snapshot, setSnapshot] = useState<OverviewDto | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => { setSnapshot(null); setError(null); setRevision(n => n + 1); }, []);
+  useSessionRefresh(refresh);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,7 +54,7 @@ export function Cp3LiveOverview() {
       state={error ? "error" : !snapshot ? "loading" : snapshot.total ? "ready" : "empty"}
       snapshot={snapshot && { asOf: snapshot.asOf, counts: snapshot.byStatus, overdueCount: snapshot.overdueCount }}
       overdueHref={snapshot ? `/manager/issues?status=all&overdue=true&asOf=${encodeURIComponent(snapshot.asOf)}` : undefined}
-      onRefresh={() => { setSnapshot(null); setError(null); setRevision(n => n + 1); }}
+      onRefresh={refresh}
     />
     {error && accessLost(error) && <Cp3RequestError error={error} />}
   </>;
@@ -66,7 +69,7 @@ export function Cp3LiveFeedbackList() {
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | null>(null);
 
-  function reset(nextFilter: boolean) {
+  const reset = useCallback((nextFilter: boolean) => {
     pending.current?.abort();
     pending.current = null;
     setPage(null);
@@ -74,7 +77,9 @@ export function Cp3LiveFeedbackList() {
     setBusy(false);
     setOnlyUnreviewed(nextFilter);
     setRevision(n => n + 1);
-  }
+  }, []);
+  const refresh = useCallback(() => reset(onlyUnreviewed), [reset, onlyUnreviewed]);
+  useSessionRefresh(refresh);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,6 +135,11 @@ export function Cp3LiveFeedbackDetail({ id }: { id: string }) {
   const [saving, setSaving] = useState(false);
   const pending = useRef<AbortController | null>(null);
   const path = `/api/manager/outcome-feedback/${encodeURIComponent(id)}`;
+  const refresh = useCallback(() => {
+    pending.current?.abort(); pending.current = null;
+    setItem(null); setError(null); setNote(""); setSaving(false); setRevision(n => n + 1);
+  }, []);
+  useSessionRefresh(refresh);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -170,10 +180,12 @@ export function Cp3LiveFeedbackDetail({ id }: { id: string }) {
       <h1>{t("feedbackDetail")}</h1>
       {error && <Cp3RequestError error={error} />}
       {!item && !error && <p role="status">{t("loading")}</p>}
-      {!item && error && <button type="button" className="vf-button" onClick={() => { setError(null); setRevision(n => n + 1); }}>{t("refresh")}</button>}
+      {!item && error && <button type="button" className="vf-button" onClick={refresh}>{t("refresh")}</button>}
       {item && <>
         <p><strong>{t(item.outcome === "SATISFIED" ? "satisfied" : "unsatisfied")}</strong></p>
+        <p className="vf-reference">{t("issueReference", { id: item.issueId })}</p>
         <p>{t("closure", { time: date(item.closedAt) })}</p>
+        <p className="vf-reference">{t("closureReference", { id: item.closeEventId })}</p>
         {item.note && <p className="vf-detail-summary">{item.note}</p>}
         {item.reviewedAt ? <div>
           <span className="vf-badge">{t("reviewed")}</span>

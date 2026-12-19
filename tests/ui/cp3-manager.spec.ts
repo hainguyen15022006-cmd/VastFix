@@ -86,3 +86,36 @@ test("notification read survives reload and the followed destination handles rev
   await dialog.getByRole("link", { name: "Open item" }).click();
   await expect(page.getByText("This item is no longer available or you no longer have access.")).toBeVisible();
 });
+
+test("notification pagination and a changed session discard the previous account's list", async ({ page }) => {
+  let viewer = { id: feedbackId, role: "MANAGER" };
+  const other = { id: issueId, role: "STAFF" };
+  const first = { id: noticeId, type: "OUTCOME_FEEDBACK_UNSATISFACTORY", payload: { feedbackId }, createdAt: asOf, readAt: null };
+  const second = { ...first, id: "55555555-5555-4555-8555-555555555555" };
+  let switched = false;
+  await page.route("**/api/me", route => route.fulfill({ json: { user: viewer } }));
+  await page.route("**/api/my/notifications?*", route => {
+    expect(new URL(route.request().url()).searchParams.get("cursor")).toBe(noticeId);
+    return route.fulfill({ json: { items: [first, second], nextCursor: null, unreadCount: 2 } });
+  });
+  await page.route("**/api/my/notifications", route => route.fulfill({ json: switched
+    ? { items: [{ ...first, type: "ISSUE_ASSIGNED", payload: { issueId } }], unreadCount: 1, nextCursor: null }
+    : { items: [first], unreadCount: 2, nextCursor: noticeId } }));
+  await page.route(`**/api/my/notifications/${noticeId}/read`, route => {
+    switched = true; viewer = other;
+    return route.fulfill({ status: 404, json: {} });
+  });
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Notifications 2 unread" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Load more" }).click();
+  await expect(dialog.getByRole("listitem")).toHaveCount(2);
+  await expect(dialog.getByRole("button", { name: "Load more" })).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Mark as read" }).first().click();
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Notifications", exact: true }).click();
+  await expect(dialog.getByRole("listitem")).toHaveCount(1);
+  await expect(dialog.getByText("You have a new assignment")).toBeVisible();
+  await expect(dialog.getByText("New feedback needs review")).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "Open item" })).toHaveAttribute("href", `/en/staff/issues/${issueId}`);
+});

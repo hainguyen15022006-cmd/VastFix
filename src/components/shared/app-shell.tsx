@@ -1,13 +1,25 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon } from "./icon";
 import { Cp3Notifications } from "./cp3-notifications";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+function LanguageLinks({ pathname }: { pathname: string }) {
   const t = useTranslations("Common");
   const locale = useLocale();
+  const query = useSearchParams().toString();
+  const href = query ? `${pathname}?${query}` : pathname;
+  return <nav className="vf-languages" aria-label={t("language")}>
+    {(["vi", "en"] as const).map(value => <Link key={value} href={href} locale={value} lang={value} hrefLang={value}
+      aria-current={locale === value ? "true" : undefined} aria-label={value === "vi" ? "Tiếng Việt" : "English"}>{value.toUpperCase()}</Link>)}
+  </nav>;
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("Common");
   const duong = useTranslations("Duong");
   const pathname = usePathname();
   return (
@@ -33,9 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="vf-context"><span className="vf-context-dot" />{pathname.startsWith("/manager") ? t("managerArea") : t("campus")}</span>
           <div className="cp3-top-actions">
           {pathname !== "/manager/cp3-preview" && <Cp3Notifications pathname={pathname} />}
-          <nav className="vf-languages" aria-label={t("language")}>
-            {(["vi", "en"] as const).map((value) => <Link key={value} href={pathname} locale={value} lang={value} hrefLang={value} aria-current={locale === value ? "true" : undefined} aria-label={value === "vi" ? "Tiếng Việt" : "English"}>{value.toUpperCase()}</Link>)}
-          </nav>
+          <Suspense fallback={null}><LanguageLinks pathname={pathname} /></Suspense>
           </div>
         </header>
         <main id="main-content" tabIndex={-1} className="vf-main">{children}</main>

@@ -21,7 +21,7 @@ export function ManagerQueue() {
   const status = requestedStatus === "all" ? "all" : issueStatuses.find(value => value === requestedStatus) ?? "SUBMITTED";
   const overdue = params.get("overdue") === "true";
   const asOf = params.get("asOf") ?? undefined;
-  const filters = new URLSearchParams([...params.entries()].filter(([key]) => ["scope", "q", "kind", "buildingId", "floorId", "areaId", "categoryCode", "priority", "from", "to", "sort"].includes(key))).toString();
+  const filters = new URLSearchParams([...params.entries()].filter(([key]) => ["scope", "q", "kind", "buildingId", "floorId", "areaId", "categoryCode", "priority", "from", "to", "sort", "bounds", "outdoorDetail"].includes(key))).toString();
   const [search, setSearch] = useState("");
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<QueueState>({ kind: "loading" });

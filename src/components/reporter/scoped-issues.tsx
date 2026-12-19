@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Cp4Metrics } from "@/components/manager/cp4-metrics";
 import { CampusMap } from "@/components/shared/campus-map";
-import { cp2Failure, statuses, type Status } from "@/lib/cp2-api";
+import { Cp2Error, cp2Failure, statuses, type Status } from "@/lib/cp2-api";
 import { getReportOptions, type ReportOptions } from "@/lib/reporter-api";
 import { workspaceJson } from "@/lib/reporter-workspace";
 import { Failure, Timestamp } from "./cp2-common";
@@ -69,6 +69,10 @@ export function ScopedIssues({ staff, manager, filters }: { staff?: boolean; man
     } finally { if (!c.signal.aborted) setBusy(false); }
   }, [query]);
   const refresh = useCallback(() => { void load(); }, [load]);
+  const metricsAccessLost = useCallback((status: number) => {
+    request.current?.abort();
+    setResult(undefined); setError(new Cp2Error(status)); setBusy(false);
+  }, []);
   useEffect(() => {
     const c = new AbortController();
     getReportOptions(AbortSignal.any([c.signal, AbortSignal.timeout(15000)])).then(setCatalog).catch(() => { if (!c.signal.aborted) setCatalogError(true); });
@@ -125,7 +129,7 @@ export function ScopedIssues({ staff, manager, filters }: { staff?: boolean; man
     {busy && <p role="status">{t("working")}</p>}
     {error && <><Failure error={error} /><button className="vf-button" onClick={refresh}>{t("refresh")}</button></>}
     {result && <>
-      {manager && <Cp4Metrics query={`${query}&asOf=${encodeURIComponent(result.asOf)}`} expectedTotal={result.total} />}
+      {manager && <Cp4Metrics query={`${query}&asOf=${encodeURIComponent(result.asOf)}`} expectedTotal={result.total} onAccessLost={metricsAccessLost} />}
       <p role="status">{t("total", { count: result.total })} · {t(filters.sort === "oldest" ? "oldest" : "newest")}</p>
       <button type="button" className="vf-button" aria-expanded={map} onClick={() => setMap(!map)}>{t(map ? "hideMap" : "map")}</button>
       {map && (points.length ? <CampusMap points={points} /> : <p>{t("noPins")}</p>)}
