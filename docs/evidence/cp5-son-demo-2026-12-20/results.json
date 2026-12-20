@@ -1,0 +1,92 @@
+{
+  "checks": [
+    "SO5 browser merge/reverse preserves Report IDs and decoded photos; assignment, staff submit and manager close on PostgreSQL",
+    "SO4 filtered map, metrics, overview and queue agree on two issues and shared asOf",
+    "SO4 1280x720 projector and 390x844 mobile, accessible menu, no page overflow, VI/EN filter retention"
+  ],
+  "location": "A21 / floor 4 / HALL (synthetic demo)",
+  "targetId": "5eda0ba3-8850-491f-8aed-587ef56075e2",
+  "sourceId": "cc13661f-6a1d-43b4-a7e3-255a1aa58043",
+  "targetReportId": "efcf9c24-0d35-4990-8243-20be94771111",
+  "sourceReportId": "c6181efd-09cb-42df-b301-f9473e96d62b",
+  "targetPhoto": "cc91c328-8cd0-4213-b53d-39c76b5688d6",
+  "sourcePhoto": "0b100251-9745-4e03-ac2c-f40754fb0280",
+  "proof": "f297fa1f-48ba-4241-aaf9-6bf6a8bd3cad",
+  "mergeId": "90c032a8-66ab-4416-b13e-4d26547c9a7b",
+  "closeEventId": "67bdf6f3-f8eb-40f3-975f-996ae33e1956",
+  "asOf": "2026-12-20T09:09:33.502Z",
+  "counts": {
+    "map": 2,
+    "metrics": 2,
+    "overview": 2,
+    "queue": 2
+  },
+  "byStatus": {
+    "SUBMITTED": 1,
+    "TRIAGED": 0,
+    "ASSIGNED": 0,
+    "IN_PROGRESS": 0,
+    "AWAITING_REVIEW": 0,
+    "CLOSED": 1
+  },
+  "projector": "1280x720",
+  "mobile": "390x844",
+  "mobileHeadingY": 464.5,
+  "recording": false,
+  "cues": [
+    {
+      "elapsedMs": 4499,
+      "screenshot": "01-queue.png",
+      "note": "Hai phiếu cùng vị trí ở hàng đợi"
+    },
+    {
+      "elapsedMs": 6153,
+      "screenshot": "02-triage.png",
+      "note": "Tiếp nhận và tính hạn từ SLA thử nghiệm"
+    },
+    {
+      "elapsedMs": 6541,
+      "screenshot": "03-compare.png",
+      "note": "So sánh nguồn và đích"
+    },
+    {
+      "elapsedMs": 7370,
+      "screenshot": "04-merged-originals.png",
+      "note": "Hai báo cáo gốc và ảnh được giữ nguyên"
+    },
+    {
+      "elapsedMs": 8095,
+      "screenshot": "05-merged-queue.png",
+      "note": "Chỉ còn phiếu đích trong hàng đợi"
+    },
+    {
+      "elapsedMs": 9815,
+      "screenshot": "06-restored-source.png",
+      "note": "Nguồn trở lại với cùng Report ID, mô tả và ảnh"
+    },
+    {
+      "elapsedMs": 11125,
+      "screenshot": "07-assigned.png",
+      "note": "Phân công nhân viên"
+    },
+    {
+      "elapsedMs": 11757,
+      "screenshot": "08-evidence.png",
+      "note": "Đã xem minh chứng do nhân viên nộp"
+    },
+    {
+      "elapsedMs": 12175,
+      "screenshot": "09-closed.png",
+      "note": "Phiếu đã đóng trên dữ liệu thật"
+    },
+    {
+      "elapsedMs": 13767,
+      "screenshot": "10-statistics.png",
+      "note": "Thống kê cùng bộ lọc, cùng mốc thời gian"
+    }
+  ],
+  "database": "disposable PostgreSQL",
+  "browser": "Chrome",
+  "images": "synthetic test cards",
+  "sla": "provisional demo policy"
+}

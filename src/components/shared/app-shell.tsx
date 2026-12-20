@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Icon } from "./icon";
@@ -22,13 +22,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Common");
   const duong = useTranslations("Duong");
   const pathname = usePathname();
+  const [navigationOpen, setNavigationOpen] = useState(false);
   return (
     <div className="vf-app">
       <a href="#main-content" className="vf-skip">{t("skip")}</a>
       <aside className="vf-sidebar">
-        <Link className="vf-logo" href="/"><span className="vf-monogram" aria-hidden="true">V<span>F</span></span><span>{t("brand")}<small>{t("campus")}</small></span></Link>
+        <div className="vf-sidebar-heading">
+          <Link className="vf-logo" href="/" onClick={() => setNavigationOpen(false)}><span className="vf-monogram" aria-hidden="true">V<span>F</span></span><span>{t("brand")}<small>{t("campus")}</small></span></Link>
+          <button type="button" className="vf-button vf-navigation-toggle" aria-expanded={navigationOpen} aria-controls="vf-main-navigation"
+            onClick={() => setNavigationOpen(open => !open)}>{t("menu")}</button>
+        </div>
         <p className="vf-nav-label">{t("workspace")}</p>
-        <nav aria-label={t("navigation")} className="vf-nav">
+        <nav id="vf-main-navigation" aria-label={t("navigation")} className={`vf-nav${navigationOpen ? " vf-nav-open" : ""}`}
+          onClick={event => { if (event.target instanceof Element && event.target.closest("a")) setNavigationOpen(false); }}>
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined}><Icon name="home" />{t("home")}</Link>
           <Link href="/reports/new" aria-current={pathname.startsWith("/reports") ? "page" : undefined}><Icon name="pin" />{t("report")}</Link>
           <Link href="/my-reports" aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}><Icon name="inbox" />{t("myReports")}</Link>

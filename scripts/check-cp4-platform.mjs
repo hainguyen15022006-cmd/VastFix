@@ -15,6 +15,7 @@ import { checkCp4ManagerBrowser } from "./check-cp4-manager-browser.mjs";
 const activeSla = process.argv.includes("--sla");
 const cp5Only = process.argv.includes("--cp5-manager-only");
 const cp5So23Only = process.argv.includes("--cp5-so23-only");
+const cp5DemoOnly = process.argv.includes("--cp5-demo-only");
 
 const port=Number(process.env.CP4_TEST_PORT||3144),dbPort=Number(process.env.CP4_TEST_DB_PORT||55494),base=`http://127.0.0.1:${port}`;
 const password=randomBytes(24).toString("hex"),dbPassword=randomBytes(24).toString("hex");
@@ -39,7 +40,7 @@ async function reverse(source,target,m){return call("manager",`manager/merges/${
 const outdoor=(detail="Sân thử riêng",latitude=null,longitude=null)=>({kind:"OUTDOOR",detail,...(latitude===null?{}:{latitude,longitude})});
 const make=(user,description,location,extra={})=>call(user,"reports",{description,location,...extra},201);
 async function roleVersion(user){const result=await call("manager",`manager/users?q=${encodeURIComponent(users[user].email)}`);return result.items.find(x=>x.id===users[user].id).version;}
-async function upload(user,purpose="REPORT",issueId){const form=new FormData();form.append("purpose",purpose);if(issueId)form.append("issueId",issueId);form.append("file",new Blob([await sharp({create:{width:16,height:16,channels:3,background:"#224466"}}).png().toBuffer()],{type:"image/png"}),"fixture.png");const res=await fetch(base+"/api/uploads",{method:"POST",headers:{cookie:users[user].cookie,origin:base},body:form});const result=await res.json();assert.equal(res.status,201,JSON.stringify(result));return result.photo.photoId;}
+async function upload(user,purpose="REPORT",issueId,png){const form=new FormData();form.append("purpose",purpose);if(issueId)form.append("issueId",issueId);form.append("file",new Blob([png??await sharp({create:{width:16,height:16,channels:3,background:"#224466"}}).png().toBuffer()],{type:"image/png"}),"fixture.png");const res=await fetch(base+"/api/uploads",{method:"POST",headers:{cookie:users[user].cookie,origin:base},body:form});const result=await res.json();assert.equal(res.status,201,JSON.stringify(result));return result.photo.photoId;}
 async function photoStatus(user,id){return (await fetch(base+`/api/photos/${id}`,{headers:{cookie:users[user].cookie}})).status;}
 async function rows(table){return (await db.query(`SELECT to_jsonb(t) AS row FROM "${table}" t ORDER BY to_jsonb(t)::text`)).rows.map(x=>x.row);}
 function oldProjection(table,values){return values.map(row=>{const copy={...row};if(["Building","Floor","Area","Category"].includes(table)){delete copy.active;delete copy.sortOrder;delete copy.version;}if(table==="Building"){delete copy.latitude;delete copy.longitude;}if(table==="Notification")delete copy.deadlineRevisionId;return copy;});}
@@ -83,8 +84,18 @@ try{
     if(mode==="mismatch"&&suggestions.length)suggestions[0].issue_id=randomUUID();res.setHeader("Content-Type","application/json");res.end(JSON.stringify({request_id:data.request_id,model_version:"cp4-fixture",suggestions}));
   }catch{res.statusCode=400;res.end();}});ai.listen(0,"127.0.0.1");await once(ai,"listening");env.FASTAPI_BASE_URL=`http://127.0.0.1:${ai.address().port}`;
   web=run(["node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port",String(port)]);let ready=false;for(let i=0;i<80&&web.exitCode===null;i++){try{if((await fetch(base+"/api/health")).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(ready,logs);
-  for(const [name,user] of Object.entries(users)){if(cp5So23Only&&!['manager','managerB','owner','staff','outsider'].includes(name))continue;const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});let res=await sign();if(res.status===429){const sec=Number(res.headers.get("x-retry-after")||10);await res.body?.cancel();await new Promise(r=>setTimeout(r,(sec+1)*1000));res=await sign();}assert.equal(res.status,200);user.cookie=res.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");}
-  if (cp5Only || cp5So23Only) {
+  for(const [name,user] of Object.entries(users)){if(cp5So23Only&&!['manager','managerB','owner','staff','outsider'].includes(name))continue;if(cp5DemoOnly&&!['manager','owner','sourceOwner','staff'].includes(name))continue;const sign=()=>fetch(base+"/api/auth/sign-in/email",{method:"POST",headers:{origin:base,"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password})});let res=await sign();if(res.status===429){const sec=Number(res.headers.get("x-retry-after")||10);await res.body?.cancel();await new Promise(r=>setTimeout(r,(sec+1)*1000));res=await sign();}assert.equal(res.status,200);user.cookie=res.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");}
+  if (cp5DemoOnly) {
+    assert.ok(activeSla, "CP5 demo requires --sla for this fixture");
+    const building = (await call("manager", catalog("buildings"))).items.find(item => item.code === "A21");
+    const floor = (await call("manager", catalog("floors")+`?parentId=${building.id}`)).items.find(item => item.code === "4");
+    const area = (await call("manager", catalog("areas")+`?parentId=${floor.id}`)).items.find(item => item.code === "HALL");
+    assert.ok(building.active && floor.active && area.active);
+    const location = { kind: "INDOOR", buildingId: building.id, floorId: floor.id, areaId: area.id, detail: "Bóng đèn hành lang (fixture diễn tập)" };
+    const { checkCp5DemoBrowser } = await import("./check-cp5-demo-browser.mjs");
+    await checkCp5DemoBrowser({ base, users, call, detail, act, make, upload, location, root, pass });
+    console.log(`PASS ${checks.length} groups including CP5 demo and database setup`);
+  } else if (cp5Only || cp5So23Only) {
     const options = await call("owner", "report-options");
     const building = options.buildings.find(item => item.code === "A21");
     const floor = building?.floors.find(item => item.code === "4") ?? building?.floors[0];
