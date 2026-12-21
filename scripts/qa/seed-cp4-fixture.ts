@@ -23,9 +23,7 @@ function fid(kind: number, n: number) {
   return `c4${kind.toString(16).padStart(2, "0")}0000-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
 }
 const K = { user: 0x01, building: 0x02, floor: 0x03, area: 0x04, category: 0x05, report: 0x06, issue: 0x07, event: 0x08, photo: 0x09 };
-export const CP4_ID_PREFIX = "c4";
-// Cột UUID không hỗ trợ startsWith → lọc theo khoảng.
-export const CP4_RANGE = { gte: "c4000000-0000-0000-0000-000000000000", lte: "c4ffffff-ffff-ffff-ffff-ffffffffffff" };
+const idsOf = (kind: number, count: number) => Array.from({ length: count }, (_, i) => fid(kind, i + 1));
 
 export const accounts = [
   { key: "manager", role: "MANAGER" },
@@ -59,6 +57,8 @@ const problems = [
 const statusPlan: [string, number][] = [
   ["SUBMITTED", 30], ["TRIAGED", 20], ["ASSIGNED", 20], ["IN_PROGRESS", 20], ["AWAITING_REVIEW", 15], ["CLOSED", 15],
 ];
+const issueCount = statusPlan.reduce((total, [, count]) => total + count, 0);
+const photoCount = 12;
 const priorities = ["P0", "P1", "P2"] as const;
 const clusters = [
   { area: 0, category: 2, texts: ["Máy lạnh phòng học số 1 chảy nước ướt bàn", "Điều hòa phòng 01 rỉ nước xuống bàn học", "Máy điều hoà phòng học 1 bị chảy nước"] },
@@ -179,7 +179,7 @@ async function seedIssues(ids: Record<string, string>, areaIds: { id: string; sn
   const clusterSlots = new Map<number, { area: number; category: number; text: string; cluster: number }>();
   // 6 Issue SUBMITTED đầu tiên là 2 cụm trùng × 3 Report.
   clusters.forEach((c, ci) => c.texts.forEach((text, ti) => clusterSlots.set(ci * 3 + ti, { area: c.area, category: c.category, text, cluster: ci + 1 })));
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < issueCount; i++) {
     const n = i + 1, status = statuses[i];
     const reportId = fid(K.report, n), issueId = fid(K.issue, n);
     if (await prisma.issue.findUnique({ where: { id: issueId }, select: { id: true } })) continue;
@@ -228,7 +228,7 @@ async function seedPhotos(ids: Record<string, string>) {
   const now = Date.now();
   // 1–6: nháp cũ 8 ngày không tham chiếu; 7–9: nháp mới; 10–12: đã gắn Report 1–3.
   let created = 0;
-  for (let n = 1; n <= 12; n++) {
+  for (let n = 1; n <= photoCount; n++) {
     const id = fid(K.photo, n), storageKey = `${id}.png`;
     const bytes = tinyPng(n);
     const exists = await prisma.photo.findUnique({ where: { id }, select: { id: true } });
@@ -241,7 +241,7 @@ async function seedPhotos(ids: Record<string, string>) {
     created++;
   }
   // Report 1–3 thuộc reporter.a/b xen kẽ; ảnh gắn Report phải cùng chủ Report.
-  for (let n = 10; n <= 12; n++) {
+  for (let n = 10; n <= photoCount; n++) {
     const report = await prisma.report.findUniqueOrThrow({ where: { id: fid(K.report, n - 9) }, select: { reporterId: true } });
     await prisma.photo.update({ where: { id: fid(K.photo, n) }, data: { ownerUserId: report.reporterId } });
   }
@@ -259,62 +259,96 @@ async function seed() {
   console.log(JSON.stringify({ mode: "seed", mark: MARK, createdIssues: issues, createdPhotos: photos.created, counts, log }, null, 2));
 }
 
+const fixtureUsers = {
+  id: { in: idsOf(K.user, accounts.length) },
+  email: { in: accounts.map(a => emailOf(a.key)) },
+  name: { startsWith: MARK },
+};
+
 export async function fixtureCounts() {
-  const users = await prisma.user.findMany({ where: { email: { startsWith: "cp4qa." } }, select: { email: true, role: true }, orderBy: { email: "asc" } });
-  const byStatus = await prisma.issue.groupBy({ by: ["status"], where: { id: CP4_RANGE }, _count: { _all: true } });
-  const byPriority = await prisma.issue.groupBy({ by: ["priority"], where: { id: CP4_RANGE }, _count: { _all: true } });
+  const issues = { id: { in: idsOf(K.issue, issueCount) } };
+  const photos = { id: { in: idsOf(K.photo, photoCount) } };
+  const users = await prisma.user.findMany({ where: fixtureUsers, select: { email: true, role: true }, orderBy: { email: "asc" } });
+  const byStatus = await prisma.issue.groupBy({ by: ["status"], where: issues, _count: { _all: true } });
+  const byPriority = await prisma.issue.groupBy({ by: ["priority"], where: issues, _count: { _all: true } });
   return {
-    users, issues: await prisma.issue.count({ where: { id: CP4_RANGE } }),
+    users, issues: await prisma.issue.count({ where: issues }),
     byStatus: Object.fromEntries(byStatus.map(r => [r.status, r._count._all])),
     byPriority: Object.fromEntries(byPriority.map(r => [r.priority ?? "null", r._count._all])),
-    buildings: await prisma.building.count({ where: { code: { startsWith: "CP4QA-" } } }),
-    areas: await prisma.area.count({ where: { id: CP4_RANGE } }),
+    buildings: await prisma.building.count({ where: { id: { in: idsOf(K.building, buildings.length) }, code: { startsWith: "CP4QA-" } } }),
+    areas: await prisma.area.count({ where: { id: { in: idsOf(K.area, buildings.length * floorDefs.length * areaDefs.length) } } }),
     photos: {
-      oldDrafts: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: null, submissionEventId: null, createdAt: { lt: new Date(Date.now() - 7 * DAY) } } }),
-      newDrafts: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: null, submissionEventId: null, createdAt: { gte: new Date(Date.now() - 7 * DAY) } } }),
-      attached: await prisma.photo.count({ where: { id: CP4_RANGE, reportId: { not: null } } }),
+      oldDrafts: await prisma.photo.count({ where: { ...photos, reportId: null, submissionEventId: null, createdAt: { lt: new Date(Date.now() - 7 * DAY) } } }),
+      newDrafts: await prisma.photo.count({ where: { ...photos, reportId: null, submissionEventId: null, createdAt: { gte: new Date(Date.now() - 7 * DAY) } } }),
+      attached: await prisma.photo.count({ where: { ...photos, reportId: { not: null } } }),
     },
   };
 }
 
 async function clean(apply: boolean) {
   requireDevelopmentDatabase();
-  const users = await prisma.user.findMany({ where: { email: { startsWith: "cp4qa." }, name: { startsWith: MARK } }, select: { id: true } });
-  const userIds = users.map(u => u.id);
-  // Issue của fixture (ID c4…) và Issue tạo qua API trong lúc test bởi reporter [CP4-QA].
-  const issues = await prisma.issue.findMany({ where: { OR: [{ id: CP4_RANGE }, { originReport: { reporterId: { in: userIds } } }] }, select: { id: true, originReportId: true } });
-  const issueIds = issues.map(i => i.id), reportIds = issues.map(i => i.originReportId);
-  const photos = await prisma.photo.findMany({ where: { OR: [{ ownerUserId: { in: userIds } }, { issueId: { in: issueIds } }, { reportId: { in: reportIds } }] }, select: { id: true, storageKey: true } });
-  // Tham chiếu từ dữ liệu KHÔNG thuộc fixture tới tài khoản [CP4-QA] → không xóa tài khoản, báo lại.
-  const foreignEvents = await prisma.issueEvent.count({ where: { actorUserId: { in: userIds }, issueId: { notIn: issueIds } } });
-  const foreignAssign = await prisma.issue.count({ where: { assigneeId: { in: userIds }, id: { notIn: issueIds } } });
-  const plan = { users: userIds.length, issues: issueIds.length, photos: photos.length, foreignEvents, foreignAssign };
-  if (!apply) { console.log(JSON.stringify({ mode: "dry-run", plan }, null, 2)); return; }
-  const root = await photoRoot();
-  await prisma.$transaction(async tx => {
+  const root = apply ? await photoRoot() : undefined;
+  const { plan, files } = await prisma.$transaction(async tx => {
+    const users = await tx.user.findMany({ where: fixtureUsers, select: { id: true } });
+    const userIds = users.map(u => u.id);
+    // Phiếu do đúng tài khoản fixture tạo, gồm phiếu seed và phiếu gửi qua UI/API.
+    const reports = await tx.report.findMany({ where: { reporterId: { in: userIds } }, select: { id: true, issue: { select: { id: true } } } });
+    const reportIds = reports.map(r => r.id);
+    const issueIds = reports.flatMap(r => r.issue ? [r.issue.id] : []);
+    const eventIds = (await tx.issueEvent.findMany({ where: { issueId: { in: issueIds } }, select: { id: true } })).map(e => e.id);
+    const buildingIds = idsOf(K.building, buildings.length);
+    const floorIds = idsOf(K.floor, buildings.length * floorDefs.length);
+    const areaIds = idsOf(K.area, floorIds.length * areaDefs.length);
+    const categoryIds = idsOf(K.category, categories.length);
+    const photos = await tx.photo.findMany({
+      where: { OR: [
+        { reportId: { in: reportIds } }, { issueId: { in: issueIds } },
+        { ownerUserId: { in: userIds }, reportId: null, issueId: null, submissionEventId: null },
+      ] },
+      select: { id: true, storageKey: true },
+    });
+    const [foreignMerges, foreignRecurrences, foreignCatalog] = await Promise.all([
+      tx.issueMerge.count({ where: { OR: [
+        { sourceIssueId: { in: issueIds }, targetIssueId: { notIn: issueIds } },
+        { targetIssueId: { in: issueIds }, sourceIssueId: { notIn: issueIds } },
+      ] } }),
+      tx.issue.count({ where: { recurrenceOfIssueId: { in: issueIds }, id: { notIn: issueIds } } }),
+      tx.report.count({ where: { id: { notIn: reportIds }, OR: [{ areaId: { in: areaIds } }, { proposedCategoryId: { in: categoryIds } }] } }),
+    ]);
+    const plan = { users: userIds.length, issues: issueIds.length, photos: photos.length, foreignMerges, foreignRecurrences, foreignCatalog };
+    if (!apply) return { plan, files: [] };
+    if (foreignMerges || foreignRecurrences || foreignCatalog) {
+      throw new Error("Có phiếu ngoài fixture liên kết với dữ liệu CP4-QA. Hãy dùng một stack QA độc lập.");
+    }
     await tx.photo.deleteMany({ where: { id: { in: photos.map(p => p.id) } } });
-    await tx.issueMerge.deleteMany({ where: { OR: [{ sourceIssueId: { in: issueIds } }, { targetIssueId: { in: issueIds } }] } });
-    await tx.issueEvent.deleteMany({ where: { issueId: { in: issueIds } } });
-    await tx.issue.updateMany({ where: { recurrenceOfIssueId: { in: issueIds } }, data: { recurrenceOfIssueId: null } });
+    await tx.notification.deleteMany({ where: { issueId: { in: issueIds } } });
+    await tx.issueFollow.deleteMany({ where: { issueId: { in: issueIds } } });
+    await tx.outcomeFeedback.deleteMany({ where: { closeEventId: { in: eventIds } } });
+    await tx.closureParticipant.deleteMany({ where: { closeEventId: { in: eventIds } } });
+    await tx.slaDeadlineRevision.deleteMany({ where: { cycle: { issueId: { in: issueIds } } } });
+    await tx.issueSlaCycle.deleteMany({ where: { issueId: { in: issueIds } } });
+    await tx.issueMerge.deleteMany({ where: { sourceIssueId: { in: issueIds }, targetIssueId: { in: issueIds } } });
+    await tx.issue.updateMany({ where: { id: { in: issueIds } }, data: { currentCloseEventId: null, recurrenceOfIssueId: null } });
+    await tx.issueEvent.deleteMany({ where: { id: { in: eventIds } } });
     await tx.issue.deleteMany({ where: { id: { in: issueIds } } });
     await tx.report.deleteMany({ where: { id: { in: reportIds } } });
-    await tx.area.deleteMany({ where: { id: CP4_RANGE } });
-    await tx.floor.deleteMany({ where: { id: CP4_RANGE } });
-    await tx.building.deleteMany({ where: { id: CP4_RANGE } });
-    await tx.category.deleteMany({ where: { id: CP4_RANGE } });
-    if (!foreignEvents && !foreignAssign) {
-      await tx.userRoleEvent.deleteMany({ where: { OR: [{ subjectUserId: { in: userIds } }, { actorUserId: { in: userIds } }] } });
-      await tx.demoSession.deleteMany({ where: { userId: { in: userIds } } });
-      await tx.user.deleteMany({ where: { id: { in: userIds } } }); // Session/Account xóa theo cascade
-    }
-  });
-  let files = 0;
-  for (const p of photos) {
-    if (!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}\.(jpg|png|webp)$/.test(p.storageKey)) continue;
-    await unlink(resolve(root, p.storageKey)).then(() => files++, e => { if (e.code !== "ENOENT") throw e; });
+    await tx.catalogEvent.deleteMany({ where: { actorUserId: { in: userIds }, entityId: { in: [...buildingIds, ...floorIds, ...areaIds, ...categoryIds] } } });
+    await tx.area.deleteMany({ where: { id: { in: areaIds }, floorId: { in: floorIds } } });
+    await tx.floor.deleteMany({ where: { id: { in: floorIds }, buildingId: { in: buildingIds } } });
+    await tx.building.deleteMany({ where: { id: { in: buildingIds }, code: { startsWith: "CP4QA-" } } });
+    await tx.category.deleteMany({ where: { id: { in: categoryIds }, code: { startsWith: "CP4QA_" } } });
+    await tx.userRoleEvent.deleteMany({ where: { subjectUserId: { in: userIds } } });
+    await tx.demoSession.deleteMany({ where: { userId: { in: userIds } } });
+    await tx.user.deleteMany({ where: { id: { in: userIds } } }); // FK còn tham chiếu sẽ rollback toàn bộ.
+    return { plan, files: photos.map(p => p.storageKey) };
+  }, { isolationLevel: "Serializable" });
+  if (root === undefined) { console.log(JSON.stringify({ mode: "dry-run", plan }, null, 2)); return; }
+  let filesRemoved = 0;
+  for (const file of files) {
+    if (!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}\.(jpg|png|webp)$/.test(file)) continue;
+    await unlink(resolve(root, file)).then(() => filesRemoved++, e => { if (e.code !== "ENOENT") throw e; });
   }
-  console.log(JSON.stringify({ mode: "apply", plan, filesRemoved: files,
-    usersKept: foreignEvents || foreignAssign ? "giữ tài khoản vì còn tham chiếu từ dữ liệu ngoài fixture" : false }, null, 2));
+  console.log(JSON.stringify({ mode: "apply", plan, filesRemoved }, null, 2));
 }
 
 const [command, ...rest] = process.argv.slice(2);

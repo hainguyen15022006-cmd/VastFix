@@ -17,6 +17,8 @@ services:
     image: vastfix-ai:cp4qa
     ports: !override
       - "127.0.0.1:8110:8000"
+  sla-reminders:
+    image: vastfix-web:cp4qa
   mailpit:
     ports: !override
       - "127.0.0.1:8135:8025"

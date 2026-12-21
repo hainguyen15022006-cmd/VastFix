@@ -1,10 +1,14 @@
 # CP4 · Release notes nhánh QA `test/cp4-system-readiness`
 
-Ngày: 17/12/2026. Người giữ: Hoàng Anh (Tích hợp/QA). Base: `origin/main` **057ca4f** (chưa có commit mới nào trên `main` kể từ 01/12).
+Ngày: 17/12/2026. Người giữ: Hoàng Anh (Tích hợp/QA). Bản QA ban đầu dựa trên `main` **057ca4f**. Các mục dưới đây lưu trạng thái lần chạy lịch sử 17/12.
 
 **Không phải bản production-ready.** Nhánh này thêm công cụ và bằng chứng QA cho CP4, cùng 3 sửa nhỏ ở script/config. Nó không chứa tính năng CP4 (SLA, thông báo, quản lý vai, bản đồ...): các tính năng đó đang nằm trên nhánh feature chưa merge vào `main`.
 
-## 1. Nội dung
+## Bản ghép QA CP3/CP4
+
+Bản ghép trên nền `7041c99` giữ các tính năng CP3/CP4 và đưa hai nhánh QA vào cùng bản chạy. Bản này dùng cổng cấu hình cho toàn bộ Playwright, cùng tag image cho Web và job SLA khi dựng stack thử, và so backup v2 trước khi chạy các dịch vụ ghi dữ liệu. Phần kiểm mới và giới hạn được cập nhật trong [báo cáo CP4](CP4_Test_Report.md).
+
+## 1. Nội dung của nhánh QA ban đầu
 
 | Loại | Thay đổi |
 | --- | --- |

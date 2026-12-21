@@ -2,9 +2,22 @@
 
 Người giữ bảng: Hoàng Anh (Tích hợp/QA). Trạng thái: **bản 2, 17/12/2026** (bản 1 chạy 10–11/12; bản 2 sửa F1/F2/F5, chạy lại phần bị ảnh hưởng, so tham khảo SLA với nhánh `feat/cp34-sla-manager-integration`). Máy Windows của QA. Kế hoạch: [CP4_Test_Plan.md](CP4_Test_Plan.md). Runbook: [CP4_Runbook.md](CP4_Runbook.md). Release notes: [CP4_Release_Notes.md](CP4_Release_Notes.md). Demo: [CP4_Demo_Guide.md](CP4_Demo_Guide.md).
 
-Chỉ ghi PASS khi đã chạy và có bằng chứng; ca chờ tính năng ghi WAITING. Báo cáo này **không** kết luận hệ thống "production-ready": các tính năng SLA, job nhắc hạn, quản lý vai, tìm kiếm, recurrence, cache AI chưa có trên nhánh tích hợp.
+## Kiểm lại trên bản ghép QA
 
-## 1. Bản được kiểm
+Bản ghép dựa trên `main` trước khi tích hợp QA (`7041c99`), gồm `test/cp3-integration` (`7a71dd8`), `test/cp4-system-readiness` (`de90d0d`) và các sửa đổi đi kèm báo cáo này. Kiểm lại 17–21/12/2026 trên macOS arm64, Node 24.20, Chrome, PostgreSQL 17 và Docker Compose riêng.
+
+| Phạm vi | Kết quả kiểm lại |
+| --- | --- |
+| Typecheck, build, UI | Đạt build và typecheck. Playwright đạt 76/76 ở cổng tùy chỉnh, gồm đăng nhập và đăng ký. |
+| CP2–CP4 và SLA | Đạt luồng CP2, luồng Dương, 14 nhóm QA CP3, 12 nhóm nền CP3 và 16 nhóm nền CP4 có trình duyệt. Hàm tính hạn khớp 13/13 đáp án kiểm được. |
+| Thẻ image và AI gián đoạn | Web, migrate và job SLA dùng cùng tag ở cả các overlay QA. Tích hợp Docker đạt 15/15, gồm Mailpit và việc gửi phiếu khi tạm dừng AI. Cấu hình trỏ Web sang project khác bị từ chối. |
+| Nâng cấp và restart | Dựng DB từ `057ca4f`, dùng migration của bản tích hợp và giữ nguyên các dòng CP2 đã có. Sau khi seed fixture CP4, restart giữ các bản ghi, migration và checksum 12 ảnh. |
+| Backup, restore và dọn fixture | Bản khôi phục khớp checksum và migration, 0 khác biệt. Tài khoản người báo đăng nhập lại và mở được ảnh đính kèm. Lệnh dọn xóa 120 phiếu fixture và 12 ảnh, giữ nguyên phiếu đối chứng có UUID bắt đầu bằng `c4`. |
+| AI E5 | Smoke 32 request trên model E5 đã xác minh checksum. Web CP3 gọi `/classify` và CP4 gọi `/v2/duplicates` qua HTTP thật. Đây là bằng chứng runtime, tách khỏi điểm đánh giá mô hình. |
+
+Pilot thực địa, nhãn độc lập, buổi diễn tập trước thầy và nghiệm thu của thầy giữ trạng thái theo bằng chứng riêng. Các mục còn lại lưu kết quả lịch sử trên nền CP2, bao gồm những dòng “chưa vào main” ở thời điểm chạy.
+
+## 1. Bản được kiểm trong đợt QA lịch sử
 
 | Mục | Giá trị |
 | --- | --- |

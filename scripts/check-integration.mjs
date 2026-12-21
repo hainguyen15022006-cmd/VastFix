@@ -9,8 +9,8 @@
 // VASTFIX_DEMO_*_PASSWORD (đọc từ .env qua --env-file).
 // Kết quả mỗi ca: ĐẠT | LỖI | BỎ QUA. Tên trường lấy đúng từ API contract v1.
 
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { container, docker } from "./qa/lib/compose-qa.mjs";
 
 const WEB = (process.env.WEB_URL ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const AI = (process.env.AI_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
@@ -25,16 +25,25 @@ const AUTH = args.includes("--auth");
 const projectIdx = args.indexOf("--project");
 const PROJECT_ARG = projectIdx >= 0 ? args[projectIdx + 1] : process.env.COMPOSE_PROJECT_NAME;
 const PROJECT = PROJECT_ARG || "vastfix";
+let fallbackAiId;
 if (FALLBACK) {
+  if (projectIdx >= 0 && (!PROJECT_ARG || PROJECT_ARG.startsWith("--"))) throw new Error("Thiếu tên project sau --project.");
   if (!PROJECT_ARG && WEB !== "http://127.0.0.1:3000") {
     throw new Error("--fallback với WEB_URL khác mặc định cần --project <tên> hoặc COMPOSE_PROJECT_NAME (không tự nhắm project vastfix).");
   }
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(PROJECT)) throw new Error("Tên project Compose không hợp lệ");
-  // AI_URL phải là cổng publish của service ai thuộc đúng project sẽ bị dừng.
-  const aiId = execFileSync("docker", ["ps", "-q", "--filter", `label=com.docker.compose.project=${PROJECT}`, "--filter", "label=com.docker.compose.service=ai"], { encoding: "utf8" }).trim().split(/\s+/)[0];
-  if (!aiId) throw new Error(`Không thấy service ai đang chạy của project ${PROJECT}`);
-  const aiPort = execFileSync("docker", ["port", aiId, "8000/tcp"], { encoding: "utf8" }).trim().split("\n")[0].split(":").pop();
-  if (aiPort !== new URL(AI).port) throw new Error(`AI_URL (${AI}) không khớp cổng ${aiPort} của project ${PROJECT}`);
+  const targets = [["web", 3000, WEB, "WEB_URL"], ["ai", 8000, AI, "AI_URL"]];
+  if (AUTH) targets.push(["mailpit", 8025, MAIL, "MAIL_URL"]);
+  for (const [service, port, endpoint, variable] of targets) {
+    const id = container(PROJECT, service);
+    const bindings = docker(["port", id, `${port}/tcp`]).split("\n");
+    const url = new URL(endpoint);
+    const expectedPort = url.port || (url.protocol === "https:" ? "443" : "80");
+    if (!bindings.some(binding => binding.split(":").at(-1) === expectedPort)) {
+      throw new Error(`${variable} (${endpoint}) không khớp cổng của ${service} trong project ${PROJECT}`);
+    }
+    if (service === "ai") fallbackAiId = id;
+  }
   console.log(`--fallback sẽ dừng/bật service ai của project Compose: ${PROJECT}`);
 }
 const reportIdx = args.indexOf("--report");
@@ -249,7 +258,7 @@ await test("API-03", "Quản lý thấy hàng đợi SUBMITTED đúng field, có
 if (FALLBACK) {
   await test("FB-01", "AI tắt: gợi ý trả aiStatus unavailable, vẫn gửi được Report", "Chúc", async () => {
     if (!loggedIn()) return { result: SKIP, detail: "chưa đăng nhập được" };
-    execFileSync("docker", ["compose", "-p", PROJECT, "stop", "ai"], { stdio: "ignore" });
+    docker(["stop", fallbackAiId]);
     try {
       const s = await call("POST", `${WEB}/api/duplicate-suggestions`, { body: DEMO_INPUT, role: "reporter" });
       if (s.status !== 200 || s.json?.aiStatus !== "unavailable" || s.json?.suggestions?.length !== 0) return fail(`gợi ý: ${short(s)}`);
@@ -259,7 +268,7 @@ if (FALLBACK) {
       if (!q.json?.items?.some((it) => it.issueId === r.json.issue.id)) return fail("quản lý không thấy Issue tạo lúc AI tắt");
       return pass(`aiStatus=unavailable sau ${s.ms} ms; Report 201; quản lý thấy Issue`);
     } finally {
-      execFileSync("docker", ["compose", "-p", PROJECT, "start", "ai"], { stdio: "ignore" });
+      docker(["start", fallbackAiId]);
       // Đợi AI sống lại để các ca sau không bị ảnh hưởng.
       for (let i = 0; i < 40; i++) {
         if (await fetch(`${AI}/health`).then((r) => r.ok).catch(() => false)) break;

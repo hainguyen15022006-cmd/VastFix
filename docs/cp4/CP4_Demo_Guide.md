@@ -1,19 +1,15 @@
-# CP4 · Hướng dẫn demo cho nhóm (bản QA)
+# CP4 · Hướng dẫn demo trên bản tích hợp
 
-Ngắn gọn, dùng stack riêng E4 (`vastfix-cp4`, web http://127.0.0.1:3100). Dựng và seed theo [CP4_Runbook.md](CP4_Runbook.md) §3–5. Mục lục demo bám các nhóm ca của kế hoạch CP4 (trang 36 của tài liệu kế hoạch không có trên máy QA: khi chốt kịch bản cuối, đối chiếu lại thứ tự với trang đó).
+Dựng và seed project riêng `vastfix-cp4` bằng [runbook](CP4_Runbook.md) §3–5. Dùng phiên riêng cho người báo, nhân viên và quản lý. Các phiếu `[CP4-QA]`, vị trí demo và lịch SLA dùng cho diễn tập.
 
-**Giới hạn phải nói rõ khi demo:** bản này là `main` 057ca4f. Chưa có máy tính SLA, lịch làm việc, job nhắc hạn, **mô phỏng thời gian (clock injectable/tua giờ)**, quản lý vai, tìm kiếm, bản đồ, recurrence, cache AI. Các phần đó chỉ trình bày bằng bảng đáp án và kế hoạch kiểm thử, không demo trên hệ thống.
+| Phần | Thao tác | Điểm cần chỉ ra |
+| --- | --- | --- |
+| Gửi và theo dõi | Người báo chọn tòa/tầng/khu, nhập mô tả đèn hỏng, mở gợi ý rồi theo dõi | Người báo thấy lý do gợi ý và nhận cập nhật. Dùng phiếu mới nếu là thiết bị hoặc lần hỏng khác. |
+| Quản lý | Gộp hai Report cùng sự cố, mở chi tiết gốc, rồi hủy gộp và phân công | Source giữ mô tả, vị trí và ảnh. Quyền xem ảnh phụ thuộc vai và quan hệ với phiếu. |
+| Nhân viên và phản hồi | Nhân viên cập nhật, tải minh chứng, gửi duyệt. Quản lý đóng. Người báo mở thông báo và gửi phản hồi | Phản hồi gắn với lần đóng hiện tại. Khi báo tái phát, Issue mới liên kết ca cũ. |
+| Hạn và nhắc việc | Bật SLA theo runbook. Tiếp nhận phiếu mới, mở phần hạn và thử một lượt job trên project demo | Hạn theo giờ Việt Nam và độ ưu tiên. Nếu dùng chính sách mặc định, nói rõ lịch là minh họa. |
+| Tra cứu | Tìm mô tả tiếng Việt không dấu, thử bộ lọc ở danh sách và bản đồ | Đối chiếu phạm vi và số lượng. Vị trí trong nhà dùng tòa/tầng/khu vực. |
+| Khi AI gián đoạn | Dùng `check:integration --fallback` trên project demo, sau đó bật lại AI | Người báo vẫn gửi được phiếu khi gợi ý tạm không khả dụng. |
+| Bằng chứng vận hành | Mở báo cáo QA, cho xem kết quả migrate, backup và restore | Nêu dùng fixture, ghi mã bản và kết quả thực sự đã chạy. |
 
-| # | Thời lượng | Nội dung | Thao tác | Kết quả cần thấy |
-| --- | --- | --- | --- | --- |
-| 1 | 1′ | Môi trường tách riêng | `docker compose ls`; mở `/api/health` | `vastfix` của nhóm vẫn tắt; E4 healthy ở 3100 |
-| 2 | 2′ | Dữ liệu fixture | Đăng nhập `cp4qa.manager@usth.edu.vn` (mật khẩu trong `.env` máy demo); mở hàng đợi | 120 Issue `[CP4-QA]` đủ 6 trạng thái, tên tòa có dấu; phân trang cursor |
-| 3 | 2′ | Quyền | Đăng nhập `cp4qa.reporter.a`, mở `/vi/manager/issues`; staff.a mở Issue giao cho staff.b | 403 / 404, không lộ dữ liệu (ca R01) |
-| 4 | 2′ | Gợi ý trùng | reporter.b tạo báo cáo "Máy lạnh phòng học số 1 bị chảy nước" ở Tòa Thí nghiệm Đông, Tầng 1, Hành lang | 3 Report cùng cụm đứng đầu top-5 (A03) |
-| 5 | 1′ | AI tắt | `docker stop vastfix-cp4-ai-1`, gửi báo cáo, rồi `docker start vastfix-cp4-ai-1` | Báo "gợi ý tạm không khả dụng", vẫn gửi được (A02) |
-| 6 | 2′ | Gộp và ảnh private | Manager gộp 2 Issue cùng cụm; reporter của đích mở ảnh của nguồn | Manager xem được, reporter khác 404; hủy gộp trả quyền như cũ (P01–P02) |
-| 7 | 2′ | Backup/restore | `node scripts/qa/backup.mjs --project vastfix-cp4 --out backups\demo`; `restore.mjs` vào `vastfix-restore` | `differences: 0`, digest trùng (O04–O05) |
-| 8 | 1′ | Dọn nháp | `photos:cleanup` dry-run rồi `--apply` | Chỉ ảnh nháp > 7 ngày bị xóa (O08–O09) |
-| 9 | 2′ | SLA (chỉ bảng) | `python scripts/qa/sla-oracle.py` | Bảng S01–S14 PASS; nói rõ đây là oracle, hệ thống chưa tính hạn |
-
-Sau demo: gỡ stack theo Runbook §10 nếu không dùng nữa (không chạy `down -v` với `vastfix`).
+Nếu trình diễn cho thầy trong CP5, dùng luồng chính gửi, gộp/hủy, giao việc, minh chứng và phản hồi. Giữ màn hình SLA, bản đồ và dữ liệu cho phần hỏi đáp. Đánh giá AI trình bày cùng tên bộ dữ liệu và phạm vi nhãn đã xác nhận.

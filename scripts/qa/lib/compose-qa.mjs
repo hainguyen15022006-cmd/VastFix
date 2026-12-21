@@ -20,11 +20,15 @@ export function docker(args, { input, allowFail = false } = {}) {
   return r.stdout.trim();
 }
 
-export function container(project, service, { running = true } = {}) {
-  const id = docker(["ps", ...(running ? [] : ["-a"]), "-q", "--filter", `label=com.docker.compose.project=${project}`,
-    "--filter", `label=com.docker.compose.service=${service}`]).split(/\s+/).filter(Boolean)[0];
-  if (!id) throw new Error(`Không thấy container ${service} của project ${project}`);
-  return id;
+export function containers(project, service, { running = true } = {}) {
+  return docker(["ps", ...(running ? [] : ["-a"]), "-q", "--filter", `label=com.docker.compose.project=${project}`,
+    "--filter", `label=com.docker.compose.service=${service}`]).split(/\s+/).filter(Boolean);
+}
+
+export function container(project, service, options) {
+  const ids = containers(project, service, options);
+  if (ids.length !== 1) throw new Error(`Cần đúng một container ${service} của project ${project}, tìm thấy ${ids.length}`);
+  return ids[0];
 }
 
 export const photoVolume = project => `${project}_vastfix_photo_data`;
@@ -76,5 +80,6 @@ export function volumeFileHashes(volume) {
 
 export function refuseProtected(project, action) {
   if (!project) throw new Error("Thiếu --project");
+  if (!/^[a-z0-9][a-z0-9_-]*$/.test(project)) throw new Error("Tên project Compose không hợp lệ.");
   if (PROTECTED_PROJECTS.has(project)) throw new Error(`Từ chối ${action} trên project "${project}" của nhóm.`);
 }

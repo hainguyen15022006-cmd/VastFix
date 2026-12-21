@@ -4,11 +4,13 @@ Người giữ: Hoàng Anh; đối chiếu cùng Hải Anh. Bản 2, 17/12/2026,
 
 ## Tình trạng hiện tại
 
-| Hạng mục | Trạng thái 10/12 |
+| Hạng mục | Trạng thái lịch sử 17/12 |
 | --- | --- |
 | Kỹ thuật G3 | **CHƯA ĐÓNG**: G1/G2 PASS, P0/P1 = 0; còn thiếu bằng chứng Docker/E5/kiểm tay UI/video (QA3-04) |
 | Dữ liệu CP3 | **PARTIAL**: 16 cụm SCENARIO có 1 review tham chiếu; 0 cụm quan sát thật; chưa có hai nhãn người độc lập |
 | Thầy nghiệm thu | Chưa |
+
+Kết quả kiểm lại trên bản ghép QA được lưu tại [Báo cáo CP3](Checkpoint3_Test_Report.md#kiểm-lại-trên-bản-ghép-qa). Hai cụm thực địa, nhãn độc lập, lượt demo và xác nhận của thầy vẫn cần bằng chứng từ nhóm.
 
 ## Ma trận G3
 

@@ -101,7 +101,7 @@ services:
 
   sla-reminders:
     profiles: ["sla"]
-    image: vastfix-web:local
+    image: vastfix-web:${VASTFIX_IMAGE_TAG:-local}
     command: ["npm", "run", "sla:reminders", "--", "--watch"]
     environment:
       DATABASE_URL: *db_url

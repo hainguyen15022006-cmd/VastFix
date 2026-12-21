@@ -12,7 +12,8 @@ Người viết: Hoàng Anh. Bản 2, 17/12/2026, áp dụng nhánh `test/cp3-in
 
 ```bash
 git fetch origin
-git switch test/cp3-integration      # hoặc nhánh ứng viên CP3 Hải Anh công bố
+git switch main
+git pull --ff-only origin main
 npm ci
 npm run demo:env                     # bắt buộc trước typecheck/build, tạo .env không ghi đè giá trị có sẵn
 ```

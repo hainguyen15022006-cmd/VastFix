@@ -21,7 +21,6 @@ const dir = await mkdtemp(join(tmpdir(), "cp4-sla-"));
 const file = join(dir, "sla-calendar.ts");
 await writeFile(file, source);
 const runner = join(dir, "run.ts");
-const vn = (s) => `new Date("${s}+07:00")`;
 const cases = [
   ["S01", "2026-12-14T09:00", "P1", "2026-12-15T09:00"], ["S02", "2026-12-14T12:30", "P1", "2026-12-15T12:00"],
   ["S03", "2026-12-14T16:30", "P1", "2026-12-15T16:30"], ["S04", "2026-12-11T15:00", "P1", "2026-12-14T15:00"],
@@ -45,9 +44,9 @@ let rows;
 try {
   rows = JSON.parse(execFileSync(process.execPath, ["--import", "tsx", runner], { encoding: "utf8" }));
 } finally { await rm(dir, { recursive: true, force: true }); }
-const summary = { ref, commit, note: "Tham khảo: hàm thuần của nhánh chưa merge vào main; không phải ca hệ thống", pass: rows.filter(r => r.result === "PASS").length, fail: rows.filter(r => r.result === "FAIL").length, rows };
+const summary = { ref, commit, note: "Đối chiếu hàm tính hạn trên ref đã chọn, độc lập với kiểm thử hệ thống", pass: rows.filter(r => r.result === "PASS").length, fail: rows.filter(r => r.result === "FAIL").length, rows };
 for (const r of rows) console.log(`${r.result} ${r.id} ${r.startVN} ${r.priority} → ${r.actualUTC} (kỳ vọng ${r.expectedUTC})`);
 console.log(`Tổng ${summary.pass} PASS, ${summary.fail} FAIL (ref ${ref} @ ${commit})`);
 const out = arg("out");
 if (out) await writeFile(out, JSON.stringify(summary, null, 2));
-void vn;
+if (summary.fail) process.exitCode = 1;

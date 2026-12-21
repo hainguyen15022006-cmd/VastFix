@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 for (const path of ["/login", "/register"]) {
-  test(`${path} cannot submit credentials before JavaScript is ready`, async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+  test(`${path} cannot submit credentials before JavaScript is ready`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
     try {
       const page = await context.newPage();
-      await page.goto(`http://127.0.0.1:3100${path}`);
+      await page.goto(path);
       await expect(page.getByRole("alert")).toContainText("bật JavaScript");
       await expect(page.getByLabel("Email USTH", { exact: true })).toBeDisabled();
       await expect(page.getByLabel("Mật khẩu", { exact: true })).toBeDisabled();

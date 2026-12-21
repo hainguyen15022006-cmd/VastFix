@@ -1,6 +1,6 @@
 # CP4 · Runbook vận hành stack QA riêng
 
-Người viết: Hoàng Anh (Tích hợp/QA). Áp dụng cho nhánh `test/cp4-system-readiness` (code ứng dụng = `origin/main` 057ca4f). Chỉ dùng cho máy phát triển; không chạy vào stack chung `vastfix` của nhóm.
+Người viết: Hoàng Anh (Tích hợp/QA). Bản này áp dụng cho `main` sau khi ghép QA CP3 và CP4. Dựng một project Docker riêng với DB và volume ảnh riêng để chạy các lệnh tạo dữ liệu, dọn fixture, sao lưu và khôi phục.
 
 Mọi lệnh chạy trong thư mục repo (PowerShell hoặc Git Bash). Không có secret trong tài liệu này: mật khẩu sinh ngẫu nhiên vào `.env` (không đưa lên Git).
 
@@ -39,7 +39,8 @@ Bảng cổng stack QA:
 
 ```powershell
 git fetch origin
-git switch test/cp4-system-readiness      # hoặc: git worktree add ..\VastFix-cp4 test/cp4-system-readiness
+git switch main
+git pull --ff-only origin main
 npm ci
 npm run demo:env                          # tạo .env, BETTER_AUTH_SECRET và mật khẩu demo ngẫu nhiên
 ```
@@ -57,7 +58,16 @@ docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml up -d --buil
 docker compose -p vastfix-cp4 ps
 ```
 
-Kiểm: `http://127.0.0.1:3100/api/health` trả `{"status":"ok","database":"ok"}`. Image được tag `vastfix-web:cp4qa`, `vastfix-ai:cp4qa`, không ghi đè `:local` của nhóm.
+Kiểm: `http://127.0.0.1:3100/api/health` trả `{"status":"ok","database":"ok"}`. Image QA dùng tag `cp4qa` riêng cho web, migrate, AI và job SLA.
+
+Để thử SLA với lịch minh họa, đặt `VASTFIX_CP4_SLA=1` trong cấu hình riêng và chạy:
+
+```powershell
+docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml --profile sla up -d --build --wait
+docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml run --rm --no-deps migrate npm run db:seed:cp4-demo
+```
+
+Tạo và tiếp nhận phiếu mới để có chu kỳ SLA. Các fixture có sẵn chỉ cung cấp hạn thủ công. Lịch seed là lịch minh họa chờ xác nhận.
 
 ## 5. Seed fixture `[CP4-QA]`
 
@@ -82,7 +92,7 @@ node --env-file=.env scripts/qa/run-cp4-cases.mjs --out cases-e4.json
 python scripts/qa/sla-oracle.py
 ```
 
-`check:integration --fallback` sẽ in project nó dừng AI; nếu `WEB_URL` khác mặc định mà không có `COMPOSE_PROJECT_NAME`/`--project` thì script từ chối.
+`check:integration --fallback` xác minh cổng Web và AI thuộc cùng project. Khi có `--auth`, nó kiểm cả cổng Mailpit. Script in project và tạm dừng đúng container AI đã xác minh.
 
 ## 7. Backup đồng bộ
 
@@ -90,7 +100,7 @@ python scripts/qa/sla-oracle.py
 node scripts/qa/backup.mjs --project vastfix-cp4 --out backups\cp4-<ngày>
 ```
 
-Trình tự: dừng `web` → `pg_dump -Fc` → tar volume ảnh → ảnh chụp checksum → bật lại `web` → `manifest.json` (sha256 từng file, số dòng, migration, digest). Thư mục `backups/` bị Git bỏ qua. Script từ chối project `vastfix`.
+Chọn thư mục đầu ra mới cho mỗi lượt. Script tạm dừng Web và job SLA đang chạy, lưu DB và ảnh, chụp checksum, rồi bật lại đúng dịch vụ đã dừng. Manifest v2 ghi hash từng file, migration và hash các bảng CP3/CP4. `backups/` nằm ngoài Git và Docker build context. Script từ chối project `vastfix`.
 
 ## 8. Khôi phục vào project mới
 
@@ -98,7 +108,9 @@ Trình tự: dừng `web` → `pg_dump -Fc` → tar volume ảnh → ảnh chụ
 node scripts/qa/restore.mjs --from backups\cp4-<ngày> --project vastfix-restore --compose compose.yaml,compose.cp4restore.yaml
 ```
 
-Script kiểm sha256 theo manifest, từ chối project `vastfix` và project đích đã có container/volume, rồi up DB → `pg_restore` → giải nén ảnh → up phần còn lại → so checksum. Kết quả đúng: `differences: 0`, `restoredDigest` = `backupDigest`.
+Script kiểm manifest và chỉ khôi phục vào project trống. Sau khi phục hồi DB và ảnh, nó so migration, các bảng nghiệp vụ và ảnh trước khi khởi động Web, migrate hoặc job SLA. Kết quả khôi phục phải có `differences: 0` và hai digest khớp nhau. Với archive v1, phạm vi đối chiếu bảng giữ theo snapshot CP2.
+
+Khi kiểm **nâng cấp**, lưu snapshot v2 trước khi đổi image bằng `checksum-snapshot.mjs --project vastfix-upg --out before.json`. Sau khi migrate, truyền `--compare before.json --upgrade` vào cùng script để chấp nhận migration và dữ liệu seed mới, đồng thời kiểm toàn bộ dòng cũ và ảnh. Dùng chế độ mặc định để so khôi phục hoặc restart cùng phiên bản.
 
 ## 9. Dọn ảnh nháp
 
@@ -113,9 +125,9 @@ Lưu ý: dry-run chỉ in số lượng (known issue F3). Để duyệt danh sá
 ## 10. Dọn fixture và gỡ stack QA
 
 ```powershell
-# chỉ xóa dữ liệu [CP4-QA] (mặc định dry-run)
+# Xem trước dữ liệu thuộc đúng các tài khoản và danh mục fixture
 docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml run --rm --no-deps -e VASTFIX_UPLOAD_DIR=/app/data/private/photos -v vastfix-cp4_vastfix_photo_data:/app/data/private/photos migrate node --import tsx scripts/qa/seed-cp4-fixture.ts clean
-# ... thêm --apply sau khi xem kế hoạch
+# Thêm --apply sau khi xem kế hoạch. Script dừng nếu có liên kết ngoài fixture.
 
 # gỡ hẳn stack QA (KHÔNG BAO GIỜ dùng với project vastfix)
 docker compose -p vastfix-cp4 -f compose.yaml -f compose.cp4qa.yaml down -v

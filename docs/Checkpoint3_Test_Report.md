@@ -2,7 +2,13 @@
 
 Người giữ: Hoàng Anh (QA/tích hợp). **Bản 2, 17/12/2026** (bản 1 ngày 10/12 chỉ có baseline CP2 vì khi đó chưa có API CP3). Chỉ ghi PASS khi đã chạy trên commit ghi dưới đây và có log. PASS của CP2 không thay cho test CP3.
 
-## Kết luận ngắn
+## Kiểm lại trên bản ghép QA
+
+Bản ghép trên nền `7041c99` đã chạy lại script QA CP3, đạt 14/14 nhóm G1/G2. Đợt kiểm mới có thêm Playwright 76/76 ở cổng tùy chỉnh, Web gọi E5 thật và Docker nâng cấp/restart. Phạm vi và giới hạn của lượt mới ghi trong [báo cáo kiểm thử CP4](cp4/CP4_Test_Report.md#kiểm-lại-trên-bản-ghép-qa).
+
+Các kết luận bên dưới ghi lần chạy gốc của Hoàng Anh. Hai cụm thực địa, nhãn độc lập, diễn tập và xác nhận của thầy cần bằng chứng của nhóm.
+
+## Kết luận đợt chạy gốc
 
 - **Kỹ thuật G1 và G2: ĐẠT trên bản ghép, trong môi trường đã thử.** Script QA độc lập 14/14 nhóm PASS; mọi suite của thành viên chạy lại trên cùng bản ghép đều PASS. Không phát hiện P0/P1.
 - **G3 chưa đóng hoàn toàn.** Còn thiếu: Docker cài sạch/restart cho bản CP3 (E01/E02), E5 thật, kiểm tay giao diện (đổi tài khoản, EN, màn hẹp) trên stack thật, video demo. Đây là thiếu bằng chứng, không phải lỗi đã thấy.

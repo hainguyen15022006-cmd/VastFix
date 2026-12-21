@@ -15,4 +15,5 @@ venv
 test-results
 playwright-report
 data/private
+backups/
 .DS_Store

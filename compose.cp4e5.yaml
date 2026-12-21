@@ -18,6 +18,8 @@ services:
     image: vastfix-ai:${CP4_E5_TAG:-cp4e5base}
     ports: !override
       - "127.0.0.1:8140:8000"
+  sla-reminders:
+    image: vastfix-web:${CP4_E5_TAG:-cp4e5base}
   mailpit:
     ports: !override
       - "127.0.0.1:8145:8025"
