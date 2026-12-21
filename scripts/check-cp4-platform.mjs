@@ -234,7 +234,9 @@ try{
   pass("SLA schema only: unique active cycle, policy/revision rules, notice dedupe, no automatic mutation of existing dueAt");
   if (activeSla) {
     const testedIssue = await checkSlaWorkflow({ call, detail, act, make, outdoor, users, db, policyInput: draft, pass, run, merge, reverse, upload });
-    if (process.argv.includes("--manager-browser")) await checkCp4ManagerBrowser({ base, users, ...testedIssue, pass });
+    if (process.argv.includes("--manager-browser")) {
+      await checkCp4ManagerBrowser({ base, users, ...testedIssue, pass, evidenceDir: join(root, "manager-browser") });
+    }
   }
   await call("manager",rolePath("managerB"),{role:"MANAGER",expectedVersion:0,reason:"Fixture second manager"},200,"PATCH");
   const changes=await Promise.all([raw("manager",rolePath("manager"),{role:"REPORTER",expectedVersion:0,reason:"Concurrent demotion"},"PATCH"),raw("managerB",rolePath("managerB"),{role:"REPORTER",expectedVersion:1,reason:"Concurrent demotion"},"PATCH")]);assert.ok(changes.every(r=>[200,409,403].includes(r.status)));assert.ok((await db.query('SELECT count(*)::int AS n FROM "User" WHERE role=\'MANAGER\' AND "emailVerified"')).rows[0].n>=1);

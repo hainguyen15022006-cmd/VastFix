@@ -10,6 +10,10 @@ export async function checkSlaWorkflow({ call, detail, act, make, outdoor, users
   const startedAt = Date.parse(accepted.sla[0].startedAt);
   assert.equal(Date.parse(accepted.dueAt) - startedAt, 240 * 60000);
   assert.equal(accepted.sla[0].deadlines[0].policy.revision, 2);
+  const acceptanceEvent = accepted.history.find(event => event.eventType === "ISSUE_TRIAGED");
+  assert.equal(acceptanceEvent.details.cycleNo, "1");
+  assert.equal(acceptanceEvent.details.policyRevision, "2");
+  assert.equal(acceptanceEvent.details.deadlineRevision, "1");
   await act("manager", issue, "assign", { assigneeId: users.staff.id });
   await act("staff", issue, "start");
   assert.equal((await detail(issue)).dueAt, accepted.dueAt);
@@ -35,6 +39,9 @@ export async function checkSlaWorkflow({ call, detail, act, make, outdoor, users
   const upcoming = await detail(issue);
   assert.equal(upcoming.sla[0].deadlines[0].overrideReason, "Near-due fixture");
   assert.equal(upcoming.sla[0].deadlines[0].source, "MANUAL_OVERRIDE");
+  const overrideEvent = upcoming.history.find(event => event.eventType === "ISSUE_DEADLINE_OVERRIDDEN");
+  assert.equal(overrideEvent.details.policyRevision, "2");
+  assert.equal(overrideEvent.details.deadlineRevision, "3");
   async function reminders() {
     const child = run(["--import", "tsx", "scripts/sla-reminders.ts", "--once"]);
     assert.equal((await once(child, "exit"))[0], 0);
@@ -43,15 +50,39 @@ export async function checkSlaWorkflow({ call, detail, act, make, outdoor, users
     return (await db.query(`SELECT type::text, count(*)::int FROM "Notification" WHERE "issueId"=$1 AND "deadlineRevisionId" IS NOT NULL GROUP BY type`, [id])).rows
       .reduce((all, row) => ({ ...all, [row.type]: row.count }), {});
   }
+  async function recipients(id, type) {
+    return (await db.query(`
+      SELECT n."recipientUserId" AS recipient, n."deadlineRevisionId" AS "deadlineId",
+             d.revision, c."cycleNo", n.payload
+      FROM "Notification" n
+      JOIN "SlaDeadlineRevision" d ON d.id = n."deadlineRevisionId"
+      JOIN "IssueSlaCycle" c ON c.id = d."cycleId"
+      WHERE n."issueId" = $1 AND n.type = $2 ORDER BY n."recipientUserId"
+    `, [id, type])).rows;
+  }
+  async function expectRevision(type, revision, dueAt) {
+    const notices = await recipients(issue, type);
+    assert.deepEqual(notices.map(row => row.recipient), [users.manager.id, users.staff.id].sort());
+    assert.equal(new Set(notices.map(row => row.deadlineId)).size, 1);
+    for (const notice of notices) {
+      assert.equal(notice.cycleNo, 1);
+      assert.equal(notice.revision, revision);
+      assert.deepEqual(notice.payload, { issueId: issue, dueAt });
+    }
+  }
+
   await Promise.all([reminders(), reminders()]);
   await reminders();
   assert.deepEqual(await counts(issue), { SLA_NEAR_DUE: 2 });
+  await expectRevision("SLA_NEAR_DUE", 3, upcoming.dueAt);
   const notifications = await call("staff", "my/notifications");
   assert.ok(notifications.items.some(notice => notice.type === "SLA_NEAR_DUE" && notice.payload.issueId === issue));
   await override(issue, -60_000, "Overdue fixture");
+  const overdue = await detail(issue);
   await reminders();
   await reminders();
   assert.deepEqual(await counts(issue), { SLA_NEAR_DUE: 2, SLA_OVERDUE: 2 });
+  await expectRevision("SLA_OVERDUE", 4, overdue.dueAt);
   assert.ok(!(await call("owner", "my/notifications")).items.some(notice => notice.type.startsWith("SLA_")));
 
   const source = await fresh("SLA merge source fixture");
@@ -97,6 +128,10 @@ export async function checkSlaWorkflow({ call, detail, act, make, outdoor, users
   const reopenedPreview = await call("manager", "manager/sla/preview", { startedAt: reopened.sla[0].startedAt, priority: "P1", policyRevision: 3 });
   assert.equal(reopened.dueAt, reopenedPreview.dueAt);
   assert.deepEqual(reopened.sla[1], closed.sla[0]);
+  const reopeningEvent = reopened.history.find(event => event.eventType === "ISSUE_REOPENED");
+  assert.equal(reopeningEvent.details.cycleNo, "2");
+  assert.equal(reopeningEvent.details.policyRevision, "3");
+  assert.equal(reopeningEvent.details.deadlineRevision, "1");
   pass("SLA close records processing time; reopen starts a fresh cycle without changing previous deadlines");
   return { issue, source };
 }

@@ -14,10 +14,7 @@ export type WorkflowContext = { params: Promise<{ id: string; action: string }> 
 export async function requireWorkflowRole(request: NextRequest, role: Role) {
   const user = await currentUser(request);
   if (user.role !== role) throw new ApiError(403, "FORBIDDEN", "Vai trò không có quyền thực hiện thao tác này");
-  const origin = request.headers.get("origin");
-  if (request.method === "POST" && origin && origin !== new URL(process.env.BETTER_AUTH_URL || request.url).origin) {
-    throw new ApiError(403, "FORBIDDEN", "Nguồn yêu cầu không hợp lệ");
-  }
+  if (request.method === "POST") requireSameOrigin(request);
   return user;
 }
 
@@ -39,7 +36,6 @@ export function workflowAction(role: Role, request: NextRequest, context: Workfl
     }
     const action = (role === "MANAGER" ? managerActions : staffActions).find(value => value === slug);
     if (!action) throw new ApiError(404, "NOT_FOUND", "Không tìm thấy thao tác");
-    if (action === "priority" || action === "override-deadline") requireSameOrigin(request);
     const data = await applyWorkflow(user, id, action, await body(request));
     return json({ ...data, requestId });
   });

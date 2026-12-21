@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
 
-export async function checkCp4ManagerBrowser({ base, users, issue, source, pass }) {
+export async function checkCp4ManagerBrowser({ base, users, issue, source, pass, evidenceDir }) {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome" });
   const verify = expect.configure({ timeout: 15000 });
   async function pageFor(user) {
@@ -46,6 +48,8 @@ export async function checkCp4ManagerBrowser({ base, users, issue, source, pass 
     await page.getByLabel(/Cycle starts/).fill("2026-12-14T08:00");
     await page.getByRole("button", { name: "Preview deadline" }).click();
     await verify(page.getByText(/Calculated deadline.*Policy revision 3/)).toBeVisible();
+    await mkdir(evidenceDir, { recursive: true });
+    await page.screenshot({ path: join(evidenceDir, "sla-preview.png"), fullPage: true });
 
     await page.goto(base + "/en/manager/map");
     await page.getByLabel("Search issues").fill("SLA end-to-end fixture");
@@ -64,6 +68,35 @@ export async function checkCp4ManagerBrowser({ base, users, issue, source, pass 
     await sla.getByLabel("Reason", { exact: true }).fill("Browser override fixture");
     await page.getByRole("button", { name: "Save deadline override" }).click();
     await verify(page.getByText("Browser override fixture", { exact: true })).toBeVisible();
+
+    const detailUrl = base + "/api/manager/issues/" + issue;
+    const { issue: persisted } = await (await page.request.get(detailUrl)).json();
+    const overrideUrl = detailUrl + "/override-deadline";
+    const otherManagerWrite = await page.request.post(overrideUrl, {
+      data: { expectedVersion: persisted.version, dueAt: persisted.dueAt, reason: "Concurrent deadline change" },
+    });
+    assert.equal(otherManagerWrite.status(), 200);
+    await page.getByLabel(/New deadline/).fill(deadline);
+    await sla.getByLabel("Reason", { exact: true }).fill("Stale deadline change");
+    const saveOverride = page.getByRole("button", { name: "Save deadline override" });
+    await verify(saveOverride).toBeEnabled();
+    const [staleResponse] = await Promise.all([
+      page.waitForResponse(response => response.url() === overrideUrl && response.request().method() === "POST"),
+      saveOverride.click(),
+    ]);
+    assert.equal(staleResponse.status(), 409);
+    await verify(page.getByRole("alert").filter({ hasText: /data changed|issue changed|Reload/i })).toBeVisible();
+    await verify(page.getByText("Concurrent deadline change", { exact: true })).toBeVisible();
+    const { issue: recovered } = await (await page.request.get(detailUrl)).json();
+    assert.equal(recovered.version, persisted.version + 1);
+    assert.equal(recovered.sla[0].deadlines[0].overrideReason, "Concurrent deadline change");
+    await page.screenshot({ path: join(evidenceDir, "sla-conflict-reloaded.png"), fullPage: true });
+
+    await page.getByRole("button", { name: "History", exact: true }).click();
+    const history = page.locator(".vf-workflow-history");
+    await verify(history.getByText("SLA policy revision", { exact: true }).first()).toBeVisible();
+    await verify(history.getByText("Deadline revision", { exact: true }).first()).toBeVisible();
+    await page.screenshot({ path: join(evidenceDir, "sla-workflow-history.png"), fullPage: true });
 
     await page.getByRole("button", { name: /Notifications/ }).click();
     await page.getByRole("dialog").getByRole("listitem").filter({ hasText: "SLA deadline overdue" }).first()
@@ -86,7 +119,8 @@ export async function checkCp4ManagerBrowser({ base, users, issue, source, pass 
     const reporter = await pageFor("owner");
     await reporter.goto(base + "/vi/manager/catalog");
     await verify(reporter.locator("main").getByRole("alert")).toContainText("Chỉ quản lý");
-    pass("Manager Chrome: catalog creation/deactivation, role audit, SLA preview/override and scoped map-to-queue at 390px");
+    pass("Manager Chrome: catalog, role audit, SLA preview/history, stale override recovery and scoped map-to-queue at 390px");
+    console.log("Manager browser evidence:", evidenceDir);
   } catch (error) {
     console.error("Manager browser URL:", page.url());
     console.error(await page.locator("main").innerText({ timeout: 3000 }).catch(() => "<unavailable>"));

@@ -189,7 +189,11 @@ try {
   await call("outsider", feedbackPath, answer, 404);
   await call("owner", feedbackPath, { ...answer, note: " " }, 400);
   await call("owner", feedbackPath, answer, 403, "POST", "https://other.invalid");
-  const submitted = await call("owner", feedbackPath, answer, 201);
+  const feedbackRace = await Promise.all([raw("owner", feedbackPath, answer), raw("owner", feedbackPath, answer)]);
+  const submitted = feedbackRace.find(result => result.status === 201)?.data;
+  assert.ok(submitted);
+  assert.equal(feedbackRace.filter(result => result.status === 201).length, 1);
+  assert.ok(feedbackRace.every(result => [200, 201, 409].includes(result.status)));
   const outcomeId = submitted.item.id;
   assert.equal((await call("owner", feedbackPath, answer)).item.id, outcomeId);
   await call("owner", feedbackPath, { ...answer, note: "Khác nội dung" }, 409);
@@ -294,6 +298,15 @@ try {
   assert.ok(!(await call("staff", noticesPath)).items.some(item => item.issueId === rollbackIssue));
   await act("manager", rollbackIssue, "assign", { assigneeId: users.staff.id });
   assert.ok((await call("staff", noticesPath)).items.some(item => item.issueId === rollbackIssue));
+  const assignedVersion = await version(rollbackIssue);
+  await call("owner", `manager/issues/${rollbackIssue}/assign`, { expectedVersion: assignedVersion, assigneeId: users.staff.id }, 403);
+  await call("owner", `staff/issues/${rollbackIssue}/start`, { expectedVersion: assignedVersion }, 403);
+  const crossSite = await fetch(base + `/api/staff/issues/${rollbackIssue}/start`, {
+    method: "POST", headers: { cookie: users.staff.cookie, "Content-Type": "application/json", "Sec-Fetch-Site": "cross-site" },
+    body: JSON.stringify({ expectedVersion: assignedVersion }), signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(crossSite.status, 403);
+  assert.equal(await version(rollbackIssue), assignedVersion);
   pass("failed notification insert rolls back assignment and event before successful retry");
 
   // Own reports: direct relation allows follow without a capability, sufficient for paging.

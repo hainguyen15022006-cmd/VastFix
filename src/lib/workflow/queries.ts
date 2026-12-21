@@ -63,6 +63,7 @@ export async function staffQueue(request: NextRequest, staffId: string, locale: 
   return { items, nextCursor: issues.length > pageSize ? items[pageSize - 1].issueId : null };
 }
 
+const managerSlaDetailKeys = new Set(["cycleNo", "policyRevision", "deadlineRevision"]);
 const publicDetailKeys = [
   "from", "to", "categoryCode", "priority", "dueAt", "assigneeId", "progressNote",
   "materials", "completionNote", "reason", "reportId", "submissionEventId",
@@ -120,8 +121,13 @@ export async function issueDetail(id: string, locale: "vi" | "en", staffId?: str
     const history = issue.events.map(event => ({
       id: event.id, actorUserId: event.actorUserId, actorName: event.actor.name, eventType: event.eventType, occurredAt: event.occurredAt,
       details: isRecord(event.details)
-        ? Object.fromEntries(Object.entries(event.details).filter(([key, value]) =>
-          publicDetailKeys.includes(key) && (value === null || typeof value === "string")))
+        ? Object.fromEntries(Object.entries(event.details).flatMap(([key, value]) => {
+          if (publicDetailKeys.includes(key) && (value === null || typeof value === "string")) return [[key, value]];
+          if (!staffId && managerSlaDetailKeys.has(key) && typeof value === "number" && Number.isSafeInteger(value) && value > 0) {
+            return [[key, String(value)]];
+          }
+          return [];
+        }))
         : {},
       evidencePhotos: eventPhotos.get(event.id) ?? [],
     }));
