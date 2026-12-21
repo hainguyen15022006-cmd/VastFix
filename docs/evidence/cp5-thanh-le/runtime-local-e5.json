@@ -1,0 +1,35 @@
+{
+  "source": "SYNTHETIC_RUNTIME_ONLY",
+  "mode": "e5",
+  "model_version": "multilingual-e5-small-q8-v1",
+  "environment": "Windows local",
+  "hardware": "Intel Core i5-1145G7, 8 logical CPUs",
+  "commit": "7041c99",
+  "client_platform": "Windows-11-10.0.26300-SP0",
+  "startup_seconds": 7.815,
+  "samples_per_series": 20,
+  "candidates": 50,
+  "issues": 13,
+  "timings": {
+    "classification": {
+      "unique_text": {
+        "p50_ms": 12.528,
+        "p95_ms": 18.344
+      },
+      "repeated_text": {
+        "p50_ms": 3.093,
+        "p95_ms": 4.26
+      }
+    },
+    "duplicates_v2": {
+      "unique_text": {
+        "p50_ms": 471.518,
+        "p95_ms": 612.26
+      },
+      "repeated_text": {
+        "p50_ms": 5.493,
+        "p95_ms": 7.237
+      }
+    }
+  }
+}
