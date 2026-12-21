@@ -1,0 +1,96 @@
+{
+  "experiment_id": "cp5-config-audit-v3",
+  "ai_commit": "6416f67a52f5d02389f7c7dc3e31e2a52e39b63f",
+  "base_commit": "7041c997fb3e7d0e3171e6234460f502d5f71aaf",
+  "dataset_version": "vastfix-cp4-scenario-reference-v1",
+  "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+  "split_sha256": "df3f61d30f002fa64c5f97d14717f36ac95cb3ea56e4ae2a8875cac7ca5e39cc",
+  "events_sha256": "15ecb58fe6642ab20f31961000ae21fa35a61972fdac97199d1473aae52660d1",
+  "candidate_snapshot_sha256": "c7ece3230e55b3de7dd7ed06e2bebd362fcfa677b6035b3bfda56f0fd971800b",
+  "cp4_prototypes_sha256": "99a4ed0b367920345c12095e0b6106cc64e32ec2db7b7a496fa89b9af42c3e51",
+  "cp5_catalog": [
+    {
+      "code": "ELECTRICAL",
+      "name_vi": "Điện",
+      "name_en": "Electrical"
+    },
+    {
+      "code": "PLUMBING",
+      "name_vi": "Cấp thoát nước",
+      "name_en": "Plumbing"
+    },
+    {
+      "code": "HVAC",
+      "name_vi": "Điều hòa / thông gió",
+      "name_en": "HVAC"
+    },
+    {
+      "code": "CIVIL",
+      "name_vi": "Cơ sở vật chất",
+      "name_en": "Facilities / civil"
+    }
+  ],
+  "cp5_prototypes": {},
+  "query_category": "ABSENT_OPTIONAL_USER_CATEGORY",
+  "duplicate_threshold": 0.35,
+  "classification_threshold": 0.85,
+  "cp4_margin": 0.02,
+  "cp5_margin": 0.08,
+  "weights": [
+    0.6,
+    0.2,
+    0.1,
+    0.05,
+    0.05
+  ],
+  "recency_half_life_days": 7,
+  "issue_limit": 50,
+  "sources_per_issue": 4,
+  "source_limit": 200,
+  "return_limit": 5,
+  "model_manifest": {
+    "repository": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "files": {
+      "tokenizer.json": {
+        "bytes": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "model_quantized.onnx": {
+        "bytes": 118308185,
+        "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+      }
+    },
+    "scorer": "multilingual-e5-small-q8-v1",
+    "dependencies": "ai-service/requirements-embedding.txt"
+  },
+  "model_version": "multilingual-e5-small-q8-v1",
+  "model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "runtime": {
+    "python": "3.13.15",
+    "onnxruntime": "1.32.0",
+    "provider": "CPUExecutionProvider",
+    "intra_op_threads": 2,
+    "max_tokens": 512,
+    "cache": 2048
+  },
+  "adapter_sha256": {
+    "final_benchmark.py": "4350785a1251a48a2d5ddeae5ab7685686125ab04f0ed416a51608bc1e108c5c",
+    "final_review.py": "9b7e13b6f8c21c957e38347d619239873653fed6603c355bbb7a09807be3d1a4",
+    "workflow.py": "6f552494fafc5ae61c10b940d1a842f82f7c68896d56ded1487e82480dd5884a",
+    "snapshot_protocol.py": "1f16aeb885b30cdccb3360efd05b02ae44a623a4e2ac0710e667da4f23c76e56",
+    "run_evaluation.py": "2c93719468e8868edcb781f2ec76d210e22d773aa7c49a5e089f21f307c0d37b"
+  },
+  "ai_source_sha256": {
+    "app/embedding.py": "5f4d9e9abaa019a961d007bdb3ac2104dcfca8e3a47627a587eb49ad71a85e98",
+    "app/ranking.py": "bd2a9f77decdda1945eea83d90b6ad96828c428a11189261a7aa71b551922918",
+    "app/multisource.py": "cda99f316c1c8a03c9456b28862be50e4b9085a603d1ad9aec3bf235945a3a80",
+    "app/classification.py": "c4972426483305b7bf699ebddab5367a8a9d3d9091fdddc205a28fdd0967aaf4",
+    "app/schemas.py": "dd87ca4471c3eac48f858174546588e98f3bdf7565aedfe6601e50683d92d1c9",
+    "app/main.py": "6854da8a6f800cad294dab262efcce86029bbd2fe496a35a352bfab2c05b7be5"
+  },
+  "exposure": "CP4 test already observed in CP4; no tuning, no new unseen CP5 data",
+  "protocol_revision": "v3 seals final review validation, including named firsthand witness requirements. Scoring, inputs and configuration are identical to v2; v1/v2 retained privately. No model/threshold/label tuning",
+  "label_source": "SCENARIO_CONSTRUCTION_PENDING_CP4_REFERENCE_REVIEW",
+  "evidence_level": "UNVERIFIED_SCENARIO"
+}

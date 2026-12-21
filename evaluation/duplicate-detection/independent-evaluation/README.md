@@ -1,5 +1,15 @@
 # Independent data and evaluation
 
+## CP5 final configuration audit
+
+See [CP5 report and handoff](../../../docs/Checkpoint5_Data_Evaluation.md). `final_review.py` prepares a new external package, consolidates observation reviews and validates independent pair labels. `final_benchmark.py` runs the actual pinned CP5 E5 implementation on previously exposed CP4 scenarios. Final safe aggregates are under `results/cp5-config-audit-v7/`; historical CP3/CP4 outputs are preserved.
+
+The primary replay has 54 structured-location queries / 45 positive queries; the 58-query compatibility replay retains the incomplete-location diagnostics. E5 max has R@5 1.0000 and reference precision 108/256. The proposed seed-name classifier at `.85/.08` abstains on 58/58. These are scenario results, with no independently labelled or physically verified test queries.
+
+All 25 VF-OBS forms remain PENDING because original content is missing. No observation-to-benchmark mapping or human decision is invented. The full workbook and coordinator ZIP contain answers and stay outside every Git worktree. Two blind pair workbooks have blank labels; reviewer eligibility must be confirmed before distributing them. See the report for actual import/consolidation and reproduction commands.
+
+`export_review.mjs --final-package` reuses the existing complete-workbook exporter. `--blind-pairs` exports a packet without answer keys; `--labels-to-csv` imports its explicit reviewer fields and preserves original XLSX bytes by hash. Existing output files are rejected. `--refine-review EXISTING_XLSX --final-package PRIVATE_PACKAGE` preserves prior workbook decisions and adds the scoped CP5 context. `final_review.py --manager-workbook SAVED_XLSX --package PRIVATE_PACKAGE` imports actual manager trials with raw-byte preservation and immutable history. Technical validation is recorded separately from human decisions. Optional `plot_results.py` exports measured charts directly to an external directory.
+
 ## Current CP4 workflow
 
 CP4 technical implementation extends this package. The private `vastfix-cp4-scenario-reference-v1` has 25 scenario clusters / 158 reports, including 9 new clusters awaiting human review. All CP3 data is exposed dev; the new scenario holdout is preliminary. Independent human labels and physical observations remain pending.
@@ -95,3 +105,5 @@ git diff --check
 For a later actual review, `workflow.py verify-update` accepts the designated workbook fields or decisions keyed by stable IDs, actual reviewer, review date/time, a new version and a new external output path. It preserves source type, requires evidence for occurrence verification, and records revision history. Prepare the new package and regenerate affected results. Earlier metrics belong only to the earlier checksum.
 
 The final private workbook is exported with `export_review.mjs --data PRIVATE_DATA --output NEW_ABSOLUTE_XLSX_PATH`, using the supported artifact-tool runtime supplied through `ARTIFACT_TOOL_NODE_MODULES`. Existing files and in-repository output paths are rejected. The original workbook is preserved.
+
+The v7 export derives both ranking and presentation CSVs from measured JSON and the frozen configuration, rejecting stale IDs and numerical mismatches. V3 and v6 remain unchanged; the v6 CSV has a documented historical v3-ID defect. CP5 approved classification coverage 0/58 is reproduced through an actual HTTP service with startup/model loading, not treated as an integration failure. Re-imports are idempotent; completed observation decisions and existing pair labels cannot be replaced in place. See the report for new review-version commands and genuine-data dependencies.

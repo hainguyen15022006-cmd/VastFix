@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "experiment_id": "cp5-config-audit-v6",
+  "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+  "prior_deliverables_unchanged": "PASS",
+  "cp4_benchmark_files_preserved": 30,
+  "v3_v5_scoring_and_snapshots": "IDENTICAL",
+  "workbook_original_cells_changed": [
+    [
+      "Overview",
+      "C27"
+    ],
+    [
+      "Overview",
+      "C55"
+    ],
+    [
+      "Overview",
+      "C56"
+    ],
+    [
+      "Overview",
+      "B62"
+    ],
+    [
+      "Overview",
+      "C62"
+    ],
+    [
+      "Overview",
+      "B63"
+    ],
+    [
+      "Overview",
+      "C63"
+    ],
+    [
+      "Incident_Clusters",
+      "Q15"
+    ],
+    [
+      "Location_Coverage",
+      "F11"
+    ]
+  ],
+  "human_decisions_preserved": "PASS",
+  "workbook_saved_recalculation": {
+    "status": "PASS",
+    "saved_import_recalculation": "PASS",
+    "incomplete_OK_excluded": "PASS",
+    "complete_required_fields_counted": "PASS",
+    "change_restore": "PASS",
+    "independent_description_count": 158,
+    "formula_error_scan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+    "native_excel": "NOT_RUN_NOT_INSTALLED"
+  },
+  "workbook_style_formula_schema": "PASS",
+  "actual_workbook_intake": "PASS_ZERO_OBSERVATIONS_ZERO_TRIALS",
+  "blinded_packets": "PASS_BLANK_SEPARATE_NO_HIDDEN_SHEETS",
+  "export_path_guards": "PASS_REJECT_REPO_AND_DETACHED_WORKTREE",
+  "python_node_syntax": "PASS",
+  "application_typecheck": "PASS_ISOLATED_LOCKFILE_DEPENDENCIES",
+  "application_database_access": "NONE",
+  "evaluation_tests": {
+    "passed": 154,
+    "failed": 0,
+    "skipped": 0
+  },
+  "integrated_ai_tests": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_model_routes": {
+    "status": "PASS_IN_PROCESS_ACTUAL_ENDPOINT",
+    "duplicate_requests": 54,
+    "classify_requests": 58,
+    "http_network_latency": "NOT_MEASURED"
+  },
+  "privacy_scan": {
+    "text_files": 404,
+    "holdout_texts_and_ids_found": []
+  },
+  "presentation": {
+    "status": "PASS",
+    "experiment_id": "cp5-config-audit-v6",
+    "pptx_sha256": "ab662779f40fcc6c131166315c24435b1e9e5039c4b6c49b0bfb8f8342bf0a15",
+    "package_findings": 0,
+    "layout_findings": 0,
+    "warnings": 0,
+    "native_chart_gate": true,
+    "original_embedded_chart_bytes": "PRESERVED",
+    "artifact_tool_reimport": "PASS",
+    "native_powerpoint": "NOT_RUN_NOT_INSTALLED",
+    "script_word_units": 244,
+    "timing": "TARGET_ONLY_NOT_RECORDED"
+  },
+  "native_excel_powerpoint": "NOT_RUN_NOT_INSTALLED",
+  "human_kappa": null,
+  "eligible_human_pairs": 0,
+  "missing_individual_pair_decisions": 90,
+  "false_merge_rate": null,
+  "scope": "Previously exposed scenario construction references; technical review/context does not establish independent or physical evidence",
+  "sealed_package_reproduction": {
+    "status": "PASS",
+    "private_output_bytes": "IDENTICAL",
+    "evaluation_passed": 154,
+    "integrated_ai_passed": 31,
+    "cross_process_hash_seed_regression": "PASS_THREE_SEEDS"
+  },
+  "delivered_archives": {
+    "VastFix_CP5_Private_Evaluation.zip": {
+      "status": "PASS",
+      "files": 120,
+      "bytes": 6283675,
+      "sha256": "837a3aaf2b699fc8f353261b6463be650eba609a4003c321358525447bf162d8",
+      "crc": "PASS",
+      "external_extract_all_hashes": "PASS"
+    },
+    "VastFix_CP5_Presentation_Materials.zip": {
+      "status": "PASS",
+      "files": 17,
+      "bytes": 740200,
+      "sha256": "966d7d603e80fe8b2de87bc9000fd71154bd2ab4bfd3dae4fc260c994d42c14a",
+      "crc": "PASS",
+      "external_extract_all_hashes": "PASS"
+    }
+  },
+  "final_delivery_directory_file_count": 3,
+  "existing_ignored_cache_acl_warnings": [
+    ".pytest_cache/",
+    "ai-service/.pytest_cache/"
+  ],
+  "cache_scope": "Pre-existing cache ACLs are unchanged. Regressions and all export processing use external Temp roots. Every actual private output path resolves outside every Git worktree."
+}

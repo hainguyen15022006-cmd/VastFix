@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "experiment_id": "cp5-config-audit-v7",
+  "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+  "prior_deliverables_unchanged": "PASS",
+  "cp4_benchmark_files_preserved": 30,
+  "v3_v6_scoring_and_snapshots": "IDENTICAL",
+  "workbook_original_cells_changed": [
+    [
+      "Overview",
+      "C27"
+    ],
+    [
+      "Overview",
+      "C55"
+    ],
+    [
+      "Overview",
+      "C56"
+    ],
+    [
+      "Overview",
+      "B62"
+    ],
+    [
+      "Overview",
+      "C62"
+    ],
+    [
+      "Overview",
+      "B63"
+    ],
+    [
+      "Overview",
+      "C63"
+    ],
+    [
+      "Incident_Clusters",
+      "Q15"
+    ],
+    [
+      "Location_Coverage",
+      "F11"
+    ]
+  ],
+  "human_decisions_preserved": "PASS",
+  "workbook_saved_recalculation": {
+    "status": "PASS",
+    "saved_import_recalculation": "PASS",
+    "incomplete_OK_excluded": "PASS",
+    "complete_required_fields_counted": "PASS",
+    "change_restore": "PASS",
+    "independent_description_count": 158,
+    "formula_error_scan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+    "native_excel": "NOT_RUN_NOT_INSTALLED"
+  },
+  "workbook_style_formula_schema": "PASS",
+  "actual_workbook_intake": "PASS_ZERO_OBSERVATIONS_ZERO_TRIALS",
+  "blinded_packets": "PASS_BLANK_SEPARATE_NO_HIDDEN_SHEETS",
+  "export_path_guards": "PASS_REJECT_REPO_AND_DETACHED_WORKTREE",
+  "python_node_syntax": "PASS",
+  "application_typecheck": "PASS_ISOLATED_LOCKFILE_DEPENDENCIES",
+  "application_database_access": "NONE",
+  "evaluation_tests": {
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0
+  },
+  "integrated_ai_tests": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_model_routes": {
+    "status": "PASS_IN_PROCESS_ACTUAL_ENDPOINT",
+    "duplicate_requests": 54,
+    "classify_requests": 58,
+    "http_network_latency": "NOT_MEASURED"
+  },
+  "privacy_scan": {
+    "text_files": 412,
+    "holdout_texts_and_ids_found": []
+  },
+  "presentation": {
+    "status": "PASS",
+    "experiment_id": "cp5-config-audit-v7",
+    "pptx_sha256": "c193981e803d22c029a710616b2acd52ab9576d1faaa8449bdde9f2b59887483",
+    "package_findings": 0,
+    "layout_findings": 0,
+    "warnings": 0,
+    "native_chart_gate": true,
+    "chart_cache_values": [
+      0.807,
+      0.537,
+      1.0
+    ],
+    "chart_units": "fractions_displayed_as_percent",
+    "original_embedded_chart_bytes": "PRESERVED_HISTORICAL_V3_VALUES_VERIFIED_AGAINST_V7",
+    "artifact_tool_reimport": "PASS",
+    "native_powerpoint": "NOT_RUN_NOT_INSTALLED",
+    "script_word_units": 244,
+    "timing": "TARGET_APPROXIMATELY_90_SECONDS_NOT_RECORDED"
+  },
+  "native_excel_powerpoint": "NOT_RUN_NOT_INSTALLED",
+  "human_kappa": null,
+  "eligible_human_pairs": 0,
+  "missing_individual_pair_decisions": 90,
+  "false_merge_rate": null,
+  "scope": "Previously exposed scenario construction references; technical review/context does not establish independent or physical evidence",
+  "actual_http_service": {
+    "experiment_id": "cp5-config-audit-v7",
+    "status": "PASS_ACTUAL_HTTP_SERVICE_WITH_LIFESPAN",
+    "ai_commit": "6416f67a52f5d02389f7c7dc3e31e2a52e39b63f",
+    "health": {
+      "status": "ok",
+      "model_version": "multilingual-e5-small-q8-v1"
+    },
+    "classification_requests": 58,
+    "duplicate_requests": 54,
+    "classification_model_versions": [
+      "multilingual-e5-small-q8-v1:classify-v1:t0.85:m0.08:p44136fa355b3678a"
+    ],
+    "prediction_and_confidence_mismatches": 0,
+    "invalid_inputs": 0,
+    "implementation_errors": 0,
+    "network_latency": "NOT_MEASURED"
+  },
+  "classification_gate_diagnostics": {
+    "n": 58,
+    "threshold": 0.85,
+    "margin": 0.08,
+    "rejection_counts": {
+      "threshold_only": 0,
+      "margin_only": 14,
+      "both": 44,
+      "accepted": 0,
+      "missing_or_invalid_input": 0,
+      "implementation_errors": 0
+    },
+    "top_one_similarity": {
+      "min": 0.7982832331322207,
+      "max": 0.8701165416549362,
+      "mean": 0.8363841500999848,
+      "p25": 0.8219117140053482,
+      "median": 0.8369091625476881,
+      "p75": 0.8492153681282468,
+      "p95": 0.863712895108876
+    },
+    "top_two_margin": {
+      "min": 0.0005103224998188605,
+      "max": 0.041833932626258674,
+      "mean": 0.011179722729853696,
+      "p25": 0.0036216325689883977,
+      "median": 0.007609283989417015,
+      "p75": 0.015958189349083607,
+      "p95": 0.03400535002887372
+    },
+    "scope": "Validated classification inputs; runtime errors abort the benchmark, never become abstentions"
+  },
+  "table_validation": {
+    "experiment_id": "cp5-config-audit-v7",
+    "rows": 28,
+    "csv_json_consistency": "PASS"
+  },
+  "sealed_reproduction": "PASS_ACTUAL_E5_BYTE_IDENTICAL_HTTP_168_EVALUATION_31_AI",
+  "final_deliverables": {
+    "folder_file_count": 3,
+    "zip_crc_extracted_checksums": "PASS",
+    "files": {
+      "VastFix_CP5_Dataset_Review.xlsx": {
+        "bytes": 92689,
+        "sha256": "330517c536c00dcdf61709a0b84130f0eff188b02e5654194de6c7687a557194"
+      },
+      "VastFix_CP5_Presentation_Materials.zip": {
+        "bytes": 734960,
+        "sha256": "ee3a0f0ad125d2d01ae6864496b26bcfd1525eaa6a449e14f2eb382abf284b8b"
+      },
+      "VastFix_CP5_Private_Evaluation.zip": {
+        "bytes": 7230614,
+        "sha256": "7c8af629953cd5c2b38a872e993c82560d000cc2990698c202811d975136fcce"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "evaluation_date": "2026-12-21",
+  "experiment": "cp5-config-audit-v3",
+  "base_commit": "7041c997fb3e7d0e3171e6234460f502d5f71aaf",
+  "branch": "feat/cp5-final-evaluation",
+  "commit_created": false,
+  "push_performed": false,
+  "regressions": {
+    "evaluation_passed": 136,
+    "integrated_ai_passed": 31,
+    "skipped": 0,
+    "isolated_copy": true,
+    "recovery": "Old CP3 Temp checkout had missing files; a new detached c3e56e8 checkout was used without modifying the old tree"
+  },
+  "actual_ai": {
+    "status": "RUN_ACTUAL_E5",
+    "duplicate_route_requests": 54,
+    "classify_route_requests": 58,
+    "network_latency": "NOT_MEASURED"
+  },
+  "historical_preservation": {
+    "cp4_files": 30,
+    "external_workbooks_and_zips": 5,
+    "original_cp3_dataset": "UNCHANGED",
+    "public_cp3_cp4_results": "UNCHANGED"
+  },
+  "private_export_paths": "OUTSIDE_ALL_GIT_WORKTREES_RESOLVED",
+  "public_privacy_scan": {
+    "text_files_checked": 407,
+    "exact_private_text_or_id_matches": 0
+  },
+  "review": {
+    "original_observation_forms": 0,
+    "pending_observation_rows": 25,
+    "valid_paired_annotations": 0,
+    "missing_valid_pairs": 45,
+    "missing_individual_decisions": 90,
+    "kappa": null,
+    "manager_false_merge_rate": null
+  },
+  "workbook": {
+    "status": "PASS",
+    "sheets": 11,
+    "clusters": 25,
+    "descriptions": 158,
+    "new_review_fields_blank": true,
+    "historical_reference_reviews_preserved": 116,
+    "pending_cluster_description_records": 67,
+    "observation_forms": 25,
+    "observation_original_content": 0,
+    "new_firsthand_confirmations": 0,
+    "native_source_hyperlinks": 1,
+    "csv_roundtrip_rows": 45,
+    "blind_workbooks": 2,
+    "blind_decisions": 0,
+    "native_excel": "NOT_RUN_NOT_INSTALLED",
+    "xlsx_sha256": "4d77a0896986ebb56a3bbc60ea22848c4acc235079ca9d903ec09baf72e0d669"
+  },
+  "saved_workbook_recalculation": "PASS_INPUT_CHANGE_AND_RESTORE",
+  "observation_workbook_import": "PASS_ON_EXTERNAL_SCRATCH_COPY",
+  "blind_xlsx_csv_roundtrip": "PASS_45_BLANK_ROWS",
+  "blind_reviewer_packets": 2,
+  "presentation": {
+    "slides": 2,
+    "native_tables": 2,
+    "native_charts": 1,
+    "embedded_chart_data": "PASS",
+    "notes": "PASS",
+    "import_and_render": "PASS",
+    "desktop_office": "NOT_RUN_NOT_INSTALLED"
+  },
+  "figures": {
+    "measured_figures": 3,
+    "png_dpi": 300,
+    "vector_svg": 3,
+    "v2_v3_measurements_identical": true
+  },
+  "git_diff_check": "PASS",
+  "new_file_whitespace_check": "PASS",
+  "cp1_and_application_changes": 0,
+  "staged_files": 0,
+  "sealed_package_reproduction": {
+    "status": "PASS",
+    "exact_frozen_output_bytes": "UNCHANGED",
+    "evaluation_passed": 136,
+    "integrated_ai_passed": 31
+  },
+  "delivered_archives": {
+    "VastFix_CP5_Private_Evaluation.zip": {
+      "status": "PASS",
+      "files": 79,
+      "bytes": 3416501,
+      "sha256": "77d8612011f32937cacf82e45f0bad42425678485f0c21deff136aab5e7d3ff1",
+      "crc": "PASS",
+      "external_extraction_and_all_file_hashes": "PASS"
+    },
+    "VastFix_CP5_Presentation_Materials.zip": {
+      "status": "PASS",
+      "files": 17,
+      "bytes": 741464,
+      "sha256": "9490704d2c02833f210eff8305b251d1f8f8e301ef1a398eb6c414fe1dcbfc9a",
+      "crc": "PASS",
+      "external_extraction_and_all_file_hashes": "PASS"
+    }
+  },
+  "existing_ignored_cache_acl_warnings": [
+    ".pytest_cache/",
+    "ai-service/.pytest_cache/"
+  ],
+  "cache_warning_scope": "Pre-existing cache enumeration denied; regressions ran in isolated Temp roots. Every actual export path was resolved and checked outside all Git worktrees.",
+  "preview_export_guard": {
+    "status": "PASS",
+    "current_repository": "REJECTED_BEFORE_IO",
+    "detached_git_worktree": "REJECTED_BEFORE_IO",
+    "missing_directory_argument": "REJECTED_BEFORE_IO",
+    "output_created": false
+  }
+}

@@ -14,7 +14,7 @@ from workflow import (AI_COMMIT, HERE, REVIEW_BATCHES, annotation_report, artifa
                       private_data_path, require_private, reference_relation, uid, validate, validate_split)
 
 
-def runtime(source):
+def runtime(source, expected_commit=AI_COMMIT):
     root = Path(source).resolve()
     if (root / "ai-service").is_dir():
         root /= "ai-service"
@@ -22,8 +22,8 @@ def runtime(source):
     # supplied detached checkout for these read-only commands, never global config.
     git = ["git", "-c", "safe.directory=" + root.parent.as_posix(), "-C", str(root)]
     commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
-    if commit != AI_COMMIT:
-        raise ValueError(f"Expected pinned AI commit {AI_COMMIT}; received {commit}")
+    if commit != expected_commit:
+        raise ValueError(f"Expected pinned AI commit {expected_commit}; received {commit}")
     dirty = subprocess.check_output([*git, "status", "--porcelain", "--", "."], text=True)
     if dirty.strip():
         raise ValueError("Pinned AI source is modified")

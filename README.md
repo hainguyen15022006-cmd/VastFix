@@ -124,3 +124,7 @@ The repeatable seed now includes H2-03, the difficult H2-04 negative, and a diff
 ## Checkpoint 4 data and AI evaluation
 
 [CP4 handoff](docs/Checkpoint4_Data_Evaluation.md): 25 scenario clusters / 158 reports, actual pinned E5 and multi-source evaluation, private review workbook and reproducible package. New human review, independent annotations, physical evidence and team integration/QA remain pending. Full test answers stay outside Git.
+
+## Checkpoint 5 data and final evaluation
+
+[CP5 report and handoff](docs/Checkpoint5_Data_Evaluation.md) records the final configuration audit, review consolidation, independent annotation gates and presentation materials. Actual E5 runs on preserved, previously exposed CP4 scenarios. The approved classification profile abstains on all 58 test descriptions; original observation forms, physical evidence and independent human labels remain pending. Private workbooks and archives are delivered outside the repository.

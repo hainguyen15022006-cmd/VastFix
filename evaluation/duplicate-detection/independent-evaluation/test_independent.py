@@ -16,6 +16,379 @@ from run_evaluation import (classification_metrics, classification_rows, duplica
                             duplicate_evaluation, eligible, runtime)
 
 
+def test_final_observation_assignments_and_empty_content():
+    from final_review import observations, validate_observations
+    rows = observations()
+    assert validate_observations(rows)["original_forms_available"] == 0
+    assert [r["observation_id"] for r in rows if r["assigned_reviewer"] == "Công Thành"] == ["VF-OBS-017", "VF-OBS-018", "VF-OBS-019"]
+    assert all(r["firsthand_confirmation"] is None for r in rows)
+
+
+@pytest.mark.parametrize("change", ["duplicate", "assignment", "status", "unsubstantiated_review", "firsthand", "mapping", "location"])
+def test_final_invalid_observation_review(change):
+    from final_review import observations, validate_observations
+    rows = observations()
+    if change == "duplicate": rows[1] = deepcopy(rows[0])
+    if change == "assignment": rows[0]["assigned_reviewer"] = "Unit stranger"
+    if change == "status": rows[0]["status"] = "DONE"
+    if change == "unsubstantiated_review": rows[0]["status"] = "OK"
+    if change == "firsthand": rows[0]["firsthand_confirmation"] = True
+    if change == "mapping": rows[0]["benchmark_cluster_id"] = "unit-cluster"
+    if change == "location": rows[0].update(building="A10", floor="7")
+    with pytest.raises(ValueError): validate_observations(rows)
+
+
+def test_final_observation_correction_requires_provenance():
+    from final_review import observations, validate_observations
+    rows = observations()
+    rows[0].update(status="NEEDS_CORRECTION", original_value="Unit fixture old", proposed_correction="Unit fixture new",
+                   reason="Unit reason", actual_reviewer="Chúc", decision_date="2026-12-21T01:00:00Z", building="A10", floor="8")
+    assert validate_observations(rows)["original_forms_available"] == 1
+    rows[0]["proposed_correction"] = None
+    with pytest.raises(ValueError): validate_observations(rows)
+
+
+def test_final_pair_agreement_missing_uncertain_and_constant():
+    from final_review import pair_agreement
+    assert pair_agreement(["a", "b"], {}, {})["missing_valid_pairs"] == 2
+    result = pair_agreement(["a", "b", "c"], {"a": "UNCERTAIN", "b": "DUPLICATE"}, {"a": "NON_DUPLICATE", "b": "DUPLICATE"})
+    assert result["valid_paired_annotations"] == 2 and result["missing_valid_pairs"] == 1
+    assert result["observed_agreement"] == .5 and len(result["disagreements"]) == 1
+    assert sum(map(sum, result["agreement_matrix"])) == 2
+    assert pair_agreement(["a"], {"a": "DUPLICATE"}, {"a": "DUPLICATE"})["status"] == "N/A_UNDEFINED_KAPPA"
+    with pytest.raises(ValueError): pair_agreement(["a"], {"b": "DUPLICATE"}, {})
+
+
+@pytest.mark.parametrize("change", ["unknown_exposure", "seen", "author", "checksum", "timestamp", "blindness", "duplicate", "label"])
+def test_final_pair_eligibility(change):
+    from final_review import validate_pair_labels
+    mapping = {"unit-pair": {"authors": ["Unit author"]}}
+    row = dict(pair_id="unit-pair", dataset_sha256="unit-hash", label="UNCERTAIN", reason="Unit reason", reviewer="Unit reviewer",
+               reviewed_at="2026-12-21T02:00:00Z", blindness_confirmation="NO_REFERENCE_ACCESS")
+    exposure = {"unit reviewer": {"reference_access": "NO", "authorship_checked": True, "seen_pairs": [], "attested_at": "2026-12-21T01:00:00Z"}}
+    if change == "unknown_exposure": exposure = {}
+    if change == "seen": exposure["unit reviewer"]["seen_pairs"] = ["unit-pair"]
+    if change == "author": mapping["unit-pair"]["authors"] = ["Unit reviewer"]
+    if change == "checksum": row["dataset_sha256"] = "wrong"
+    if change == "timestamp": row["reviewed_at"] = "2026-12-20T00:00:00Z"
+    if change == "blindness": row["blindness_confirmation"] = ""
+    if change == "label": row["label"] = "NEGATIVE"
+    rows = [row, deepcopy(row)] if change == "duplicate" else [row]
+    with pytest.raises(ValueError): validate_pair_labels(rows, mapping, "unit-hash", "Unit reviewer", exposure)
+
+
+def test_final_valid_pair_labels_are_separate_from_missing():
+    from final_review import validate_pair_labels
+    mapping = {"unit-pair": {"authors": ["Unit author"]}, "unit-blank": {"authors": []}}
+    row = dict(pair_id="unit-pair", dataset_sha256="unit-hash", label="UNCERTAIN", reason="Unit fixture", reviewer="Unit reviewer",
+               reviewed_at="2026-12-21T02:00:00Z", blindness_confirmation="NO_REFERENCE_ACCESS")
+    exposure = {"unit reviewer": {"reference_access": "NO", "authorship_checked": True, "attested_at": "2026-12-21T01:00:00Z"}}
+    assert validate_pair_labels([row, dict(pair_id="unit-blank", dataset_sha256="unit-hash")], mapping, "unit-hash", "Unit reviewer", exposure) == {"unit-pair": "UNCERTAIN"}
+
+
+def test_final_blind_packet_excludes_answers(data):
+    from final_review import blind_pairs
+    a, b = data["descriptions"][:2]
+    data["reference_pairs"] = [dict(case_id="unit-case", left=a["description_id"], right=b["description_id"], label="DUPLICATE", reason="SECRET_UNIT_ANSWER", focus="unit")]
+    packet, mapping = blind_pairs(data)
+    serialized = json.dumps(packet)
+    assert len(packet) == 1 and "SECRET_UNIT_ANSWER" not in serialized
+    assert "cluster_id" not in serialized and "label" not in serialized and a["description_id"] not in serialized
+    assert mapping[packet[0]["pair_id"]]["left"] == a["description_id"]
+
+
+def test_final_external_exports_reject_checkout_and_junction(tmp_path):
+    from final_review import external_path
+    checkout = tmp_path / "checkout"
+    checkout.mkdir(); (checkout / ".git").write_text("gitdir: unit", encoding="utf-8")
+    with pytest.raises(ValueError): external_path(checkout / "private.xlsx")
+    with pytest.raises(ValueError): external_path(HERE / "private.xlsx")
+    with pytest.raises(ValueError): external_path(tmp_path / "other/private.xlsx", [tmp_path / "other"])
+    assert external_path(tmp_path / "outside.xlsx") == (tmp_path / "outside.xlsx").resolve()
+
+
+def test_final_manager_trials_exclude_fixtures_and_unknown():
+    from final_review import manager_trials
+    assert manager_trials([])["false_merge_rate"] is None
+    common = dict(manager="Unit manager", decided_at="2026-12-21T02:00:00Z", reason="Unit decision", expected_reason="Unit reference", evidence="Unit fixture evidence",
+                  source_issue="source", target_issue="target", decision="MERGE", data_kind="HUMAN_TRIAL")
+    rows = [{**common, "trial_id": "unit-a", "expected": "NON_DUPLICATE"}, {**common, "trial_id": "unit-b", "expected": "DUPLICATE"},
+            {**common, "trial_id": "unit-c", "expected": "UNCERTAIN"}, {**common, "trial_id": "unit-d", "expected": "NON_DUPLICATE", "data_kind": "SYNTHETIC_TEST"}]
+    result = manager_trials(rows)
+    assert result["false_merge_rate"] == .5 and result["known_expected_merges"] == 2
+    assert result["uncertain_merges_excluded"] == 1 and len(result["excluded_trials"]) == 1
+    with pytest.raises(ValueError): manager_trials(rows + [rows[0]])
+
+
+def test_final_caps_preserve_original_and_report_exclusions(data):
+    from final_benchmark import bounded_snapshot
+    from snapshot_protocol import snapshot_cases
+    split = make_split(data)
+    events = {"events": []}
+    cases = snapshot_cases(data, split, events)
+    base = max(cases, key=lambda c: len(c["relations"]))
+    before = deepcopy(base)
+    result = bounded_snapshot(base, data, events, issue_limit=2, source_limit=1)
+    assert base == before
+    assert len(result["relations"]) <= 2 and len(result["request"]["candidates"]) <= 2
+    assert any(r["reason"] == "ISSUE_LIMIT" for r in result["excluded"])
+    assert result["snapshot_sha256"] == digest(result["request"])
+    with pytest.raises(ValueError): bounded_snapshot(base, data, events, issue_limit=51)
+
+
+def test_final_kappa_three_class_hand_calculation():
+    from final_review import pair_agreement
+    left = dict(a="DUPLICATE", b="DUPLICATE", c="NON_DUPLICATE", d="UNCERTAIN")
+    right = dict(a="DUPLICATE", b="NON_DUPLICATE", c="NON_DUPLICATE", d="UNCERTAIN")
+    result = pair_agreement(left, left, right)
+    assert result["observed_agreement"] == .75
+    assert result["cohens_kappa"] == pytest.approx(7/11)
+
+
+def test_final_agreement_serialization_is_stable_across_hash_seeds():
+    code = "import json,sys;sys.path.insert(0,sys.argv[1]);from final_review import pair_agreement;print(json.dumps(pair_agreement(['a','b','c'],{'a':'DUPLICATE','b':'NON_DUPLICATE','c':'UNCERTAIN'},{'a':'DUPLICATE','b':'UNCERTAIN','c':'UNCERTAIN'}),sort_keys=True))"
+    outputs = [subprocess.check_output([sys.executable, "-B", "-c", code, str(HERE)],
+               env={**os.environ, "PYTHONHASHSEED": seed}, text=True) for seed in ["1", "2", "99"]]
+    assert len(set(outputs)) == 1
+    assert json.loads(outputs[0])["agreement_labels"] == ["DUPLICATE", "NON_DUPLICATE", "UNCERTAIN"]
+
+
+def test_final_structured_location_exclusions_are_explicit(data):
+    from final_benchmark import structured_location_cases
+    from snapshot_protocol import snapshot_cases
+    split = make_split(data)
+    cases = snapshot_cases(data, split, {"events": []})
+    key = cases[-1]["query_id"]
+    row = next(r for r in data["descriptions"] if r["description_id"] == key)
+    row["area"] = ""
+    usable, excluded = structured_location_cases(cases, data)
+    assert excluded == [{"query_id": key, "reason": "MISSING_REQUIRED_BACKEND_LOCATION"}]
+    assert all(c["query_id"] != key for c in usable)
+    assert all(source["report_id"] != key for c in usable for source in c["request"]["candidates"])
+    assert all(c["snapshot_sha256"] == digest(c["request"]) for c in usable)
+
+
+def test_final_pair_unknown_authorship_is_ineligible():
+    from final_review import validate_pair_labels
+    row = dict(pair_id="unit", dataset_sha256="hash", label="DUPLICATE", reason="unit fixture", reviewer="Unit reviewer",
+               reviewed_at="2026-12-21T02:00:00Z", blindness_confirmation="NO_REFERENCE_ACCESS")
+    with pytest.raises(ValueError, match="exposure"):
+        validate_pair_labels([row], {"unit": {"authors": []}}, "hash", "Unit reviewer",
+                             {"unit reviewer": {"reference_access": "NO", "attested_at": "2026-12-21T01:00:00Z"}})
+
+
+def test_final_firsthand_requires_named_dated_witness():
+    from final_review import observations, validate_observations
+    rows = observations()
+    rows[0].update(firsthand_confirmation=True, evidence=["Unit fixture evidence"])
+    with pytest.raises(ValueError, match="named dated witness"):
+        validate_observations(rows)
+    rows[0].update(actual_reviewer="Chúc", decision_date="2026-12-21T02:00:00Z", incident_at="2026-12-21T01:00:00Z",
+                   building="A10", floor="8", room="Unit room", equipment_id="Unit equipment", original_value="Unit observation")
+    assert validate_observations(rows)["original_forms_available"] == 1
+
+
+def test_final_consolidation_preserves_raw_and_pre_adjudication(data, tmp_path):
+    import csv
+    from final_review import blind_pairs, consolidate
+    data["reference_pairs"] = [dict(case_id=f"unit-pair-{i}", left=data["descriptions"][i*6]["description_id"],
+        right=data["descriptions"][i*6+1]["description_id"], label="DUPLICATE", reason="Unit fixture", focus="unit") for i in range(3)]
+    package = tmp_path / "external-review"
+    dump(package / "benchmark/dataset.json", data)
+    packet, _ = blind_pairs(data)
+    fields = ["pair_id", "dataset_sha256", "label", "reason", "reviewer", "reviewed_at", "blindness_confirmation"]
+    paths = []
+    for slot, labels in (("A", ["DUPLICATE", "NON_DUPLICATE", "UNCERTAIN"]), ("B", ["DUPLICATE", "DUPLICATE", "UNCERTAIN"])):
+        file = tmp_path / ("unit-" + slot + ".csv")
+        with file.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
+            writer.writerows(dict(pair_id=p["pair_id"], dataset_sha256=digest(data), label=label, reason="Unit fixture reason", reviewer="Unit " + slot,
+                reviewed_at="2026-12-21T02:00:00Z", blindness_confirmation="NO_REFERENCE_ACCESS") for p, label in zip(packet, labels))
+        paths.append(file)
+    originals = [f.read_bytes() for f in paths]
+    exposure = {"unit " + slot.lower(): dict(reference_access="NO", authorship_checked=True, attested_at="2026-12-21T01:00:00Z") for slot in ("A", "B")}
+    decision = dict(pair_id=packet[1]["pair_id"], label="NON_DUPLICATE", reason="Unit adjudication", adjudicator="Unit C", adjudicated_at="2026-12-21T03:00:00Z")
+    result = consolidate(package, *paths, "Unit A", "Unit B", exposure, [decision])
+    assert result["pre_adjudication"]["cohens_kappa"] == pytest.approx(.5)
+    assert result["raw_labels"]["right"][packet[1]["pair_id"]] == "DUPLICATE"
+    assert result["resolved"][packet[1]["pair_id"]] == "NON_DUPLICATE"
+    assert [f.read_bytes() for f in paths] == originals
+    assert sorted(f.read_bytes() for f in (package / "annotations/raw").iterdir()) == sorted(originals)
+    saved = (package / "annotations/agreement.json").read_bytes()
+    assert consolidate(package, *paths, "Unit A", "Unit B", exposure, [decision]) == result
+    assert (package / "annotations/agreement.json").read_bytes() == saved
+    changed = paths[0].read_text(encoding="utf-8").replace(",UNCERTAIN,", ",NON_DUPLICATE,")
+    paths[0].write_text(changed, encoding="utf-8", newline="\n")
+    with pytest.raises(ValueError, match="immutable"):
+        consolidate(package, *paths, "Unit A", "Unit B", exposure, [decision])
+    assert (package / "annotations/agreement.json").read_bytes() == saved
+    paths[0].write_bytes(originals[0])
+    with pytest.raises(ValueError, match="actual disagreement"):
+        consolidate(package, *paths, "Unit A", "Unit B", exposure, [{**decision, "pair_id": packet[0]["pair_id"]}])
+
+
+@pytest.mark.parametrize("mutation", ["csv_id", "number", "missing_row", "extra_row", "config_id", "config_hash", "dataset"])
+def test_final_csv_rejects_stale_metadata_and_numeric_mismatch(mutation):
+    from final_benchmark import RANKING_KEYS, ranking_csv, validate_ranking_csv
+    config = {"experiment_id": "unit-current", "dataset_sha256": "unit-data"}
+    value = {key: 1 for key in RANKING_KEYS}
+    metrics = dict(experiment_id="unit-current", configuration_sha256=digest(config), dataset_sha256="unit-data",
+                   duplicates={"all": {"e5_max": value}}, compatibility_all={"e5_max": value})
+    text = ranking_csv(metrics, config)
+    assert validate_ranking_csv(text, metrics, config)["rows"] == 2
+    if mutation == "csv_id": text = text.replace("unit-current", "unit-historical")
+    if mutation == "number": text = text.replace(",1,1,1,", ",99,1,1,")
+    if mutation == "missing_row": text = "\n".join(text.splitlines()[:-1]) + "\n"
+    if mutation == "extra_row": text += text.splitlines()[-1] + "\n"
+    if mutation == "config_id": config["experiment_id"] = "unit-historical"
+    if mutation == "config_hash": metrics["configuration_sha256"] = "stale"
+    if mutation == "dataset": metrics["dataset_sha256"] = "stale"
+    with pytest.raises(ValueError): validate_ranking_csv(text, metrics, config)
+
+
+def test_final_classification_gate_counts_and_boundary():
+    from final_benchmark import classification_diagnostics
+    rows = []
+    for best, second in [( .85, .75), (.84, .70), (.90, .87), (.80, .79)]:
+        rows.append(dict(best_score=best, margin=best-second, ranked_category_scores=[(best,"A"),(second,"B")],
+                         predicted="A" if best >= .85 and best-second >= .08 else None))
+    result = classification_diagnostics(rows, .85, .08)
+    assert result["rejection_counts"] == dict(threshold_only=1, margin_only=1, both=1, accepted=1,
+                                               missing_or_invalid_input=0, implementation_errors=0)
+    assert result["top_one_similarity"]["mean"] == pytest.approx(.8475)
+    assert result["top_two_margin"]["max"] == pytest.approx(.14)
+    boundary = dict(best_score=.85, margin=.85-.75, ranked_category_scores=[(.85,"A"),(.75,"B")], predicted="A")
+    assert classification_diagnostics([boundary], .85, .85-.75)["rejection_counts"]["accepted"] == 1
+    rows[2]["predicted"] = "A"
+    with pytest.raises(ValueError, match="gate/prediction"): classification_diagnostics(rows, .85, .08)
+
+
+def test_final_table_export_cli_and_output_preservation(tmp_path):
+    from final_benchmark import RANKING_KEYS, validate_ranking_csv
+    config = {"experiment_id": "unit-export", "dataset_sha256": "unit-data"}
+    metrics = dict(experiment_id=config["experiment_id"], configuration_sha256=digest(config), dataset_sha256="unit-data",
+                   duplicates={"all": {"e5_max": {key: 1 for key in RANKING_KEYS}}}, compatibility_all={})
+    dump(tmp_path / "metrics.json", metrics)
+    dump(tmp_path / "frozen.json", config)
+    output = tmp_path / "comparison.csv"
+    command = [sys.executable, "-B", str(HERE / "final_benchmark.py"), "--export-metrics", str(tmp_path / "metrics.json"),
+               "--frozen-config", str(tmp_path / "frozen.json"), "--table-output", str(output)]
+    subprocess.run(command, check=True, capture_output=True)
+    assert validate_ranking_csv(output.read_text(encoding="utf-8"), metrics, config)["rows"] == 1
+    before = output.read_bytes()
+    assert subprocess.run(command, capture_output=True).returncode != 0
+    assert output.read_bytes() == before
+
+
+@pytest.mark.parametrize("name", ["../old", "CP5", "a/b", "a--b"])
+def test_final_experiment_id_cannot_escape_result_directory(name):
+    from types import SimpleNamespace
+    from final_benchmark import run
+    with pytest.raises(ValueError, match="stable lowercase"):
+        run(SimpleNamespace(experiment_id=name))
+
+
+def test_final_observation_reimport_preserves_decisions(tmp_path, monkeypatch):
+    import final_review as final
+    package = tmp_path / "review"
+    rows = final.observations()
+    rows[0].update(status="OK", original_value="Unit scenario only", reason="Unit reason",
+                   actual_reviewer=rows[0]["assigned_reviewer"], decision_date="2026-12-21T01:00:00Z")
+    dump(package / "review/observations.json", rows)
+    dump(package / "benchmark/dataset.json", {"clusters": []})
+    columns = dict(B="observation_id", C="assigned_reviewer", D="original_value", E="building", F="floor", G="room", H="equipment_id",
+                   I="incident_at", J="evidence", K="status", L="proposed_correction", M="reason", N="actual_reviewer", O="decision_date",
+                   P="firsthand_confirmation", Q="benchmark_cluster_id", R="mapping_evidence", S="area_kind")
+    cells = {c+str(i): ("\n".join(row[k]) if isinstance(row[k],list) else row[k] or "")
+             for i,row in enumerate(rows,6) for c,k in columns.items()}
+    workbook = tmp_path / "unit.xlsx"
+    workbook.write_bytes(b"Unit fixture: reader mocked")
+    monkeypatch.setattr(final, "workbook_cells", lambda *args: cells)
+    before = (package / "review/observations.json").read_bytes()
+    final.import_observation_workbook(package, workbook)
+    assert (package / "review/observations.json").read_bytes() == before
+    cells["K6"] = "UNCERTAIN"
+    with pytest.raises(ValueError, match="immutable"): final.import_observation_workbook(package, workbook)
+    assert (package / "review/observations.json").read_bytes() == before
+
+
+@pytest.mark.parametrize("kind", ["RESTROOM", "CORRIDOR", "TECHNICAL", "OTHER", None, "UNKNOWN"])
+def test_final_a21_nonacademic_floor_is_preserved(kind):
+    from final_review import observations, validate_observations
+    rows = observations()
+    rows[0].update(building="A21", floor="3", room="Unit restroom", area_kind=kind)
+    before = deepcopy(rows)
+    report = validate_observations(rows)
+    assert rows == before
+    assert len(report["scope_warnings"]) == int(kind in (None, "UNKNOWN"))
+    rows[0]["area_kind"] = "ACADEMIC"
+    with pytest.raises(ValueError, match="academic"):
+        validate_observations(rows)
+
+
+@pytest.mark.parametrize("change", [{"firsthand_confirmation": 1}, {"evidence": "unit"},
+                                    {"evidence": [""]}, {"area_kind": "MADE_UP"}])
+def test_final_observation_input_types_are_explicit(change):
+    from final_review import observations, validate_observations
+    rows = observations(); rows[0].update(change)
+    with pytest.raises(ValueError): validate_observations(rows)
+
+
+def test_final_technical_validation_is_not_human_review(data):
+    from final_review import quality_inventory
+    before = deepcopy(data)
+    result = quality_inventory(data, load(HERE / "sources.json"))
+    assert result["technical_validation"]["clusters_checked"] == len(data["clusters"])
+    assert result["physically_verified_clusters"] == 0 and data == before
+    data["descriptions"][0]["text"] += " DUPLICATE"
+    result = quality_inventory(data, load(HERE / "sources.json"))
+    assert result["technical_validation"]["explicit_reference_hint_count"] == 1
+
+
+@pytest.mark.parametrize("change", [
+    {"reversed_at": "2026-12-20T01:00:00Z", "reversal_reason": "unit"},
+    {"reversed_at": "2026-12-22T01:00:00Z"}, {"reversal_reason": "unit"},
+    {"decision": "KEEP_SEPARATE", "reversed_at": "2026-12-22T01:00:00Z", "reversal_reason": "unit"}])
+def test_final_trial_reverse_requires_actual_merge_and_chronology(change):
+    from final_review import manager_trials
+    row = dict(trial_id="unit", data_kind="HUMAN_TRIAL", manager="Unit manager",
+               decided_at="2026-12-21T01:00:00Z", reason="unit", expected_reason="unit", evidence="unit",
+               source_issue="a", target_issue="b", expected="NON_DUPLICATE", decision="MERGE")
+    row.update(change)
+    with pytest.raises(ValueError): manager_trials([row])
+
+
+def test_final_manager_workbook_import_preserves_raw_and_prior(tmp_path, monkeypatch):
+    import final_review as final
+    package = tmp_path / "private"; dump(package / "review/manager-trials.json", [])
+    workbook = tmp_path / "unit.xlsx"; workbook.write_bytes(b"Unit software input, never a research submission")
+    cells = dict(B7="unit-trial", C7="HUMAN_TRIAL", D7="a", E7="b", F7="NON_DUPLICATE",
+                 G7="unit expected", H7="MERGE", I7="unit decision", J7="Unit manager",
+                 K7="2026-12-21T01:00:00Z", L7="Unit fixture evidence")
+    monkeypatch.setattr(final, "workbook_cells", lambda *_: cells)
+    result = final.import_manager_workbook(package, workbook)
+    assert result["false_merge_rate"] == 1 and result["eligible_trials"] == 1
+    assert final.import_manager_workbook(package, workbook)["eligible_trials"] == 1
+    assert next((package / "review/raw").iterdir()).read_bytes() == workbook.read_bytes()
+    prior = (package / "review/manager-trials.json").read_bytes()
+    cells["I7"] = "changed decision reason"
+    with pytest.raises(ValueError, match="immutable"): final.import_manager_workbook(package, workbook)
+    assert (package / "review/manager-trials.json").read_bytes() == prior
+    cells["B7"] = "unit-new"; cells["C7"] = "SYNTHETIC_TEST"
+    with pytest.raises(ValueError, match="synthetic"): final.import_manager_workbook(package, workbook)
+
+
+def test_final_review_input_rejects_formulas(tmp_path):
+    import zipfile
+    from final_review import workbook_cells
+    workbook = tmp_path / "unit-formula.xlsx"
+    with zipfile.ZipFile(workbook, "w") as archive:
+        archive.writestr("xl/workbook.xml", '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Observation_Review" r:id="rId1"/></sheets></workbook>')
+        archive.writestr("xl/_rels/workbook.xml.rels", '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>')
+        archive.writestr("xl/worksheets/sheet1.xml", '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row><c r="N6"><f>"Unit reviewer"</f><v>Unit reviewer</v></c></row></sheetData></worksheet>')
+    with pytest.raises(ValueError, match="explicit values"): workbook_cells(workbook, "Observation_Review")
+
+
 @pytest.fixture
 def data():
     if os.environ.get("VASTFIX_EVAL_DATA"):

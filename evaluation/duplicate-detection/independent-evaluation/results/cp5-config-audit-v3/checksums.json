@@ -1,0 +1,10 @@
+{
+  "text_normalization": "CRLF to LF",
+  "files": {
+    "error-analysis.md": "1357026465f365ff43f06ae76fad01d3c21bc505ca04f5b04552ad9cdc2ba280",
+    "frozen-experiment.json": "0d9008dd0187f72c5894ee01007d912656630c2ddf36a27df18e30f85c045d00",
+    "metrics.json": "ebff7e5d92334e7aa94d9d2b95cd33e5a87f5cb5f2871620e460cee43031bdf4",
+    "ranking-metrics.csv": "98a1939053ddbd953de2f9c7768813bd80484f965f2d5a72ff998284c3bfde15",
+    "validation.json": "bf9e8db0aa2b1037e87587129071a8b39a298a6d89391a937ac2dd5d6d42c7e5"
+  }
+}

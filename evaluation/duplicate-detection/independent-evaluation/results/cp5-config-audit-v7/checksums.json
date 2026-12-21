@@ -1,0 +1,11 @@
+{
+  "experiment_id": "cp5-config-audit-v7",
+  "text_normalization": "CRLF to LF",
+  "files": {
+    "error-analysis.md": "515311646447e400ff5564cdd053f49008bcc7de56e96625d94d260f9a884f29",
+    "frozen-experiment.json": "3871054a1df94a187e93319f8ae1896bb31979881a63caac16204595085bf451",
+    "metrics.json": "323bcf2efadffea5f56d5a9f5d3527da49caf21cd6e2220c4b38e5d53b559677",
+    "ranking-metrics.csv": "f16ad905323c80994a32a632fff8b1c2d020ec57ba2b37414a9129e49a95422f",
+    "validation.json": "c7d510de3a8fb4606de7a062e7d4def60d9384ca52fffb1394c5f6b576c62b30"
+  }
+}

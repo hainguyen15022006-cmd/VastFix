@@ -1,0 +1,2587 @@
+{
+  "experiment_id": "cp5-config-audit-v6",
+  "configuration_sha256": "2efa624268b7049c684f6994ff0863f9edda074c8de970f4c03926c0af3e5f8b",
+  "dataset_version": "vastfix-cp4-scenario-reference-v1",
+  "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+  "ai_status": "RUN_ACTUAL_E5",
+  "scope": "CP4 test already observed in CP4; no tuning, no new unseen CP5 data",
+  "label_source": "SCENARIO_CONSTRUCTION_PENDING_CP4_REFERENCE_REVIEW",
+  "evidence_level": "UNVERIFIED_SCENARIO",
+  "classification": {
+    "cp4_frozen": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.6896551724137931,
+        "macro_f1": 0.8066168935734153,
+        "coverage": 0.7068965517241379,
+        "abstention_rate": 0.29310344827586204,
+        "accepted_prediction_accuracy": 0.975609756097561,
+        "accepted_prediction_count": 41,
+        "per_category": {
+          "CIVIL": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 0.9090909090909091,
+            "recall": 0.8333333333333334,
+            "f1": 0.8695652173913043,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.9629629629629629,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            8,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "abstention_count": 17
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.5789473684210527,
+          "macro_f1": 0.7141402714932127,
+          "coverage": 0.6052631578947368,
+          "abstention_rate": 0.39473684210526316,
+          "accepted_prediction_accuracy": 0.9565217391304348,
+          "accepted_prediction_count": 23,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.8571428571428571,
+              "recall": 0.75,
+              "f1": 0.8,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.4444444444444444,
+              "f1": 0.6153846153846154,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              4,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.9,
+          "macro_f1": 0.9494949494949495,
+          "coverage": 0.9,
+          "abstention_rate": 0.1,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 18,
+          "per_category": {
+            "CIVIL": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.8066168935734153,
+        "coverage": 0.7068965517241379,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": "ELECTRICAL",
+            "count": 10
+          },
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 2
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": "PLUMBING",
+            "count": 13
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 1
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "HVAC",
+            "count": 8
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 5
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "ELECTRICAL",
+            "count": 1
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 9
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": "CIVIL",
+            "count": 9
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "ACCEPTED": 41,
+        "INSUFFICIENT_MARGIN": 16,
+        "BELOW_THRESHOLD": 1
+      }
+    },
+    "cp4_bank_cp5_margin": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "accepted_prediction_accuracy": null,
+        "accepted_prediction_count": 0,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "abstention_count": 58
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 14
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 14
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 18
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "INSUFFICIENT_MARGIN": 57,
+        "BELOW_THRESHOLD": 1
+      }
+    },
+    "cp5_names_cp4_margin": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.1724137931034483,
+        "macro_f1": 0.2289855072463768,
+        "coverage": 0.1724137931034483,
+        "abstention_rate": 0.8275862068965517,
+        "accepted_prediction_accuracy": 1.0,
+        "accepted_prediction_count": 10,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 1.0,
+            "recall": 0.6428571428571429,
+            "f1": 0.782608695652174,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 1.0,
+            "recall": 0.07142857142857142,
+            "f1": 0.13333333333333333,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            13
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "abstention_count": 48
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.13157894736842105,
+          "macro_f1": 0.17857142857142858,
+          "coverage": 0.13157894736842105,
+          "abstention_rate": 0.868421052631579,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 5,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.5555555555555556,
+              "f1": 0.7142857142857143,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.25,
+          "macro_f1": 0.3055555555555555,
+          "coverage": 0.25,
+          "abstention_rate": 0.75,
+          "accepted_prediction_accuracy": 1.0,
+          "accepted_prediction_count": 5,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.2289855072463768,
+        "coverage": 0.1724137931034483,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 13
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": "PLUMBING",
+            "count": 1
+          },
+          {
+            "actual": "HVAC",
+            "predicted": "HVAC",
+            "count": 9
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 5
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 18
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "BELOW_THRESHOLD": 44,
+        "INSUFFICIENT_MARGIN": 4,
+        "ACCEPTED": 10
+      }
+    },
+    "cp5_runtime": {
+      "overall": {
+        "n": 58,
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "accepted_prediction_accuracy": null,
+        "accepted_prediction_count": 0,
+        "per_category": {
+          "CIVIL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "ELECTRICAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "HVAC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          },
+          "PLUMBING": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          }
+        },
+        "confusion_labels": [
+          "CIVIL",
+          "ELECTRICAL",
+          "HVAC",
+          "PLUMBING",
+          "ABSTAIN_OR_OUT_OF_SCOPE"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            18
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "abstention_count": 58
+      },
+      "languages": {
+        "vi": {
+          "n": 38,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "en": {
+          "n": 20,
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "coverage": 0.0,
+          "abstention_rate": 1.0,
+          "accepted_prediction_accuracy": null,
+          "accepted_prediction_count": 0,
+          "per_category": {
+            "CIVIL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            },
+            "ELECTRICAL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "HVAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "PLUMBING": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_labels": [
+            "CIVIL",
+            "ELECTRICAL",
+            "HVAC",
+            "PLUMBING",
+            "ABSTAIN_OR_OUT_OF_SCOPE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "owner_evaluator_crosscheck": {
+        "n": 58,
+        "macro_f1": 0.0,
+        "coverage": 0.0,
+        "confusion": [
+          {
+            "actual": "ELECTRICAL",
+            "predicted": null,
+            "count": 12
+          },
+          {
+            "actual": "PLUMBING",
+            "predicted": null,
+            "count": 14
+          },
+          {
+            "actual": "HVAC",
+            "predicted": null,
+            "count": 14
+          },
+          {
+            "actual": "CIVIL",
+            "predicted": null,
+            "count": 18
+          }
+        ]
+      },
+      "decision_diagnostics": {
+        "BELOW_THRESHOLD": 44,
+        "INSUFFICIENT_MARGIN": 14
+      }
+    }
+  },
+  "duplicates": {
+    "all": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 108,
+        "candidate_issues": 636,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 201,
+        "positive_selected": 81,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.6148148148148148,
+        "recall_at_5": 0.8074074074074074,
+        "mrr_at_5": 0.6488888888888888,
+        "scenario_precision_at_threshold": 0.40298507462686567,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 165,
+          "2": 36
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 54,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 201,
+        "false_positives": 120,
+        "false_negatives_at_threshold": 27,
+        "missed_positive_issues_at_5": 27,
+        "precision_fraction": {
+          "numerator": 81,
+          "denominator": 201
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 27.666666666666668,
+          "sum_query_recall_at_5": 36.333333333333336,
+          "sum_reciprocal_ranks_at_5": 29.2
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 108,
+        "candidate_issues": 636,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 201,
+        "positive_selected": 81,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.6148148148148148,
+        "recall_at_5": 0.8074074074074074,
+        "mrr_at_5": 0.6488888888888888,
+        "scenario_precision_at_threshold": 0.40298507462686567,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 165,
+          "2": 36
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 54,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 201,
+        "false_positives": 120,
+        "false_negatives_at_threshold": 27,
+        "missed_positive_issues_at_5": 27,
+        "precision_fraction": {
+          "numerator": 81,
+          "denominator": 201
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 27.666666666666668,
+          "sum_query_recall_at_5": 36.333333333333336,
+          "sum_reciprocal_ranks_at_5": 29.2
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 108,
+        "candidate_issues": 636,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 17,
+        "uncertain_candidates": 0,
+        "known_selected": 50,
+        "positive_selected": 22,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.4166666666666667,
+        "recall_at_5": 0.537037037037037,
+        "mrr_at_5": 0.6622222222222223,
+        "scenario_precision_at_threshold": 0.44,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 32,
+          "2": 18
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 54,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 50,
+        "false_positives": 28,
+        "false_negatives_at_threshold": 86,
+        "missed_positive_issues_at_5": 54,
+        "precision_fraction": {
+          "numerator": 22,
+          "denominator": 50
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 18.75,
+          "sum_query_recall_at_5": 24.166666666666668,
+          "sum_reciprocal_ranks_at_5": 29.8
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 108,
+        "candidate_issues": 636,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 256,
+        "positive_selected": 108,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 45,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.421875,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "2": 47,
+          "1": 209
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 54,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "FUTURE_CANDIDATE": 1479,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 256,
+        "false_positives": 148,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 108,
+          "denominator": 256
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 42.75,
+          "sum_query_recall_at_5": 45.0,
+          "sum_reciprocal_ranks_at_5": 45.0
+        }
+      }
+    },
+    "vi_vi": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 45,
+        "candidate_issues": 311,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 109,
+        "positive_selected": 37,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7283950617283951,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.6493827160493827,
+        "scenario_precision_at_threshold": 0.3394495412844037,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 90,
+          "2": 19
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 121,
+          "SELF_MATCH": 36,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 109,
+        "false_positives": 72,
+        "false_negatives_at_threshold": 8,
+        "missed_positive_issues_at_5": 8,
+        "precision_fraction": {
+          "numerator": 37,
+          "denominator": 109
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 19.666666666666668,
+          "sum_query_recall_at_5": 24.333333333333332,
+          "sum_reciprocal_ranks_at_5": 17.533333333333335
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 45,
+        "candidate_issues": 311,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 109,
+        "positive_selected": 37,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7283950617283951,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.6493827160493827,
+        "scenario_precision_at_threshold": 0.3394495412844037,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 90,
+          "2": 19
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 121,
+          "SELF_MATCH": 36,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 109,
+        "false_positives": 72,
+        "false_negatives_at_threshold": 8,
+        "missed_positive_issues_at_5": 8,
+        "precision_fraction": {
+          "numerator": 37,
+          "denominator": 109
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 19.666666666666668,
+          "sum_query_recall_at_5": 24.333333333333332,
+          "sum_reciprocal_ranks_at_5": 17.533333333333335
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 45,
+        "candidate_issues": 311,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 11,
+        "uncertain_candidates": 0,
+        "known_selected": 37,
+        "positive_selected": 19,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.8888888888888888,
+        "recall_at_5": 0.9012345679012346,
+        "mrr_at_5": 0.8271604938271605,
+        "scenario_precision_at_threshold": 0.5135135135135135,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 26,
+          "2": 11
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 121,
+          "SELF_MATCH": 36,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 37,
+        "false_positives": 18,
+        "false_negatives_at_threshold": 26,
+        "missed_positive_issues_at_5": 8,
+        "precision_fraction": {
+          "numerator": 19,
+          "denominator": 37
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 24.0,
+          "sum_query_recall_at_5": 24.333333333333332,
+          "sum_reciprocal_ranks_at_5": 22.333333333333332
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 45,
+        "candidate_issues": 311,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 166,
+        "positive_selected": 45,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2710843373493976,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 143,
+          "2": 23
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "LANGUAGE_PROTOCOL_FILTER": 121,
+          "SELF_MATCH": 36,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 166,
+        "false_positives": 121,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 45,
+          "denominator": 166
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 27.0,
+          "sum_query_recall_at_5": 27.0,
+          "sum_reciprocal_ranks_at_5": 27.0
+        }
+      }
+    },
+    "en_en": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 9,
+        "candidate_issues": 95,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 39,
+        "positive_selected": 9,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6425925925925926,
+        "scenario_precision_at_threshold": 0.23076923076923078,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 39
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 191,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 39,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 9,
+          "denominator": 39
+        },
+        "ranking_denominators": {
+          "macro_query_count": 9,
+          "sum_query_recall_at_3": 7.0,
+          "sum_query_recall_at_5": 9.0,
+          "sum_reciprocal_ranks_at_5": 5.783333333333333
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 9,
+        "candidate_issues": 95,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 2,
+        "uncertain_candidates": 0,
+        "known_selected": 39,
+        "positive_selected": 9,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.6425925925925926,
+        "scenario_precision_at_threshold": 0.23076923076923078,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 39
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 191,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 39,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 9,
+          "denominator": 39
+        },
+        "ranking_denominators": {
+          "macro_query_count": 9,
+          "sum_query_recall_at_3": 7.0,
+          "sum_query_recall_at_5": 9.0,
+          "sum_reciprocal_ranks_at_5": 5.783333333333333
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 9,
+        "candidate_issues": 95,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 11,
+        "uncertain_candidates": 0,
+        "known_selected": 7,
+        "positive_selected": 1,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7777777777777778,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7166666666666667,
+        "scenario_precision_at_threshold": 0.14285714285714285,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 7
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 191,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 7,
+        "false_positives": 6,
+        "false_negatives_at_threshold": 8,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 1,
+          "denominator": 7
+        },
+        "ranking_denominators": {
+          "macro_query_count": 9,
+          "sum_query_recall_at_3": 7.0,
+          "sum_query_recall_at_5": 9.0,
+          "sum_reciprocal_ranks_at_5": 6.45
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 9,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 9,
+        "candidate_issues": 95,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 75,
+        "positive_selected": 9,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.12,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 75
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 191,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 75,
+        "false_positives": 66,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 9,
+          "denominator": 75
+        },
+        "ranking_denominators": {
+          "macro_query_count": 9,
+          "sum_query_recall_at_3": 9.0,
+          "sum_query_recall_at_5": 9.0,
+          "sum_reciprocal_ranks_at_5": 9.0
+        }
+      }
+    },
+    "vi_en": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 27,
+        "candidate_issues": 121,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 0,
+        "known_selected": 57,
+        "positive_selected": 27,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 8,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7592592592592593,
+        "scenario_precision_at_threshold": 0.47368421052631576,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 57
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 36,
+          "LANGUAGE_PROTOCOL_FILTER": 346,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 57,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 27,
+          "denominator": 57
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 27.0,
+          "sum_query_recall_at_5": 27.0,
+          "sum_reciprocal_ranks_at_5": 20.5
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 27,
+        "candidate_issues": 121,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 0,
+        "known_selected": 57,
+        "positive_selected": 27,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 8,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7592592592592593,
+        "scenario_precision_at_threshold": 0.47368421052631576,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 57
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 36,
+          "LANGUAGE_PROTOCOL_FILTER": 346,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 57,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 27,
+          "denominator": 57
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 27.0,
+          "sum_query_recall_at_5": 27.0,
+          "sum_reciprocal_ranks_at_5": 20.5
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 27,
+        "candidate_issues": 121,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 36,
+        "uncertain_candidates": 0,
+        "known_selected": 0,
+        "positive_selected": 0,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 8,
+        "recall_at_3": 0.9629629629629629,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.7314814814814815,
+        "scenario_precision_at_threshold": null,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {},
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 36,
+          "LANGUAGE_PROTOCOL_FILTER": 346,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 0,
+        "false_positives": 0,
+        "false_negatives_at_threshold": 27,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 26.0,
+          "sum_query_recall_at_5": 27.0,
+          "sum_reciprocal_ranks_at_5": 19.75
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 36,
+        "eligible_positive_queries": 27,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 27,
+        "candidate_issues": 121,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 0,
+        "known_selected": 121,
+        "positive_selected": 27,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 36,
+        "unassessable_queries": 8,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.2231404958677686,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 121
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1051,
+          "SELF_MATCH": 36,
+          "LANGUAGE_PROTOCOL_FILTER": 346,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 510,
+          "CLOSED_EFFECTIVE_ISSUE": 24
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 121,
+        "false_positives": 94,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 27,
+          "denominator": 121
+        },
+        "ranking_denominators": {
+          "macro_query_count": 27,
+          "sum_query_recall_at_3": 27.0,
+          "sum_query_recall_at_5": 27.0,
+          "sum_reciprocal_ranks_at_5": 27.0
+        }
+      }
+    },
+    "en_vi": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 0,
+        "positive_candidates": 45,
+        "candidate_issues": 191,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 62,
+        "positive_selected": 32,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7083333333333334,
+        "recall_at_5": 0.8194444444444444,
+        "mrr_at_5": 0.7425925925925926,
+        "scenario_precision_at_threshold": 0.5161290322580645,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 62
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 95,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 62,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 13,
+        "missed_positive_issues_at_5": 13,
+        "precision_fraction": {
+          "numerator": 32,
+          "denominator": 62
+        },
+        "ranking_denominators": {
+          "macro_query_count": 18,
+          "sum_query_recall_at_3": 12.75,
+          "sum_query_recall_at_5": 14.75,
+          "sum_reciprocal_ranks_at_5": 13.366666666666667
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 0,
+        "positive_candidates": 45,
+        "candidate_issues": 191,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 62,
+        "positive_selected": 32,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.7083333333333334,
+        "recall_at_5": 0.8194444444444444,
+        "mrr_at_5": 0.7425925925925926,
+        "scenario_precision_at_threshold": 0.5161290322580645,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 62
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 95,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 62,
+        "false_positives": 30,
+        "false_negatives_at_threshold": 13,
+        "missed_positive_issues_at_5": 13,
+        "precision_fraction": {
+          "numerator": 32,
+          "denominator": 62
+        },
+        "ranking_denominators": {
+          "macro_query_count": 18,
+          "sum_query_recall_at_3": 12.75,
+          "sum_query_recall_at_5": 14.75,
+          "sum_reciprocal_ranks_at_5": 13.366666666666667
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 0,
+        "positive_candidates": 45,
+        "candidate_issues": 191,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 18,
+        "uncertain_candidates": 0,
+        "known_selected": 0,
+        "positive_selected": 0,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.5972222222222222,
+        "recall_at_5": 0.6388888888888888,
+        "mrr_at_5": 0.6314814814814815,
+        "scenario_precision_at_threshold": null,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {},
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 95,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 0,
+        "false_positives": 0,
+        "false_negatives_at_threshold": 45,
+        "missed_positive_issues_at_5": 26,
+        "precision_fraction": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "ranking_denominators": {
+          "macro_query_count": 18,
+          "sum_query_recall_at_3": 10.75,
+          "sum_query_recall_at_5": 11.5,
+          "sum_reciprocal_ranks_at_5": 11.366666666666667
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 18,
+        "eligible_positive_queries": 18,
+        "queries_without_eligible_positives": 0,
+        "positive_candidates": 45,
+        "candidate_issues": 191,
+        "queries_without_candidates": 0,
+        "queries_without_suggestions": 0,
+        "uncertain_candidates": 0,
+        "known_selected": 84,
+        "positive_selected": 45,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 18,
+        "unassessable_queries": 0,
+        "recall_at_3": 0.875,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.5357142857142857,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 84
+        },
+        "excluded_reasons": {
+          "SELF_MATCH": 18,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 300,
+          "FUTURE_CANDIDATE": 428,
+          "LANGUAGE_PROTOCOL_FILTER": 95,
+          "CLOSED_EFFECTIVE_ISSUE": 12
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 84,
+        "false_positives": 39,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 45,
+          "denominator": 84
+        },
+        "ranking_denominators": {
+          "macro_query_count": 18,
+          "sum_query_recall_at_3": 15.75,
+          "sum_query_recall_at_5": 18.0,
+          "sum_reciprocal_ranks_at_5": 18.0
+        }
+      }
+    },
+    "cross_language": {
+      "location_only": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 72,
+        "candidate_issues": 312,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 0,
+        "known_selected": 119,
+        "positive_selected": 59,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 54,
+        "unassessable_queries": 8,
+        "recall_at_3": 0.8833333333333333,
+        "recall_at_5": 0.9277777777777778,
+        "mrr_at_5": 0.7525925925925926,
+        "scenario_precision_at_threshold": 0.4957983193277311,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 119
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1479,
+          "SELF_MATCH": 54,
+          "LANGUAGE_PROTOCOL_FILTER": 441,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 119,
+        "false_positives": 60,
+        "false_negatives_at_threshold": 13,
+        "missed_positive_issues_at_5": 13,
+        "precision_fraction": {
+          "numerator": 59,
+          "denominator": 119
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 39.75,
+          "sum_query_recall_at_5": 41.75,
+          "sum_reciprocal_ranks_at_5": 33.86666666666667
+        }
+      },
+      "location_category": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 72,
+        "candidate_issues": 312,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 9,
+        "uncertain_candidates": 0,
+        "known_selected": 119,
+        "positive_selected": 59,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 54,
+        "unassessable_queries": 8,
+        "recall_at_3": 0.8833333333333333,
+        "recall_at_5": 0.9277777777777778,
+        "mrr_at_5": 0.7525925925925926,
+        "scenario_precision_at_threshold": 0.4957983193277311,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 119
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1479,
+          "SELF_MATCH": 54,
+          "LANGUAGE_PROTOCOL_FILTER": 441,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 119,
+        "false_positives": 60,
+        "false_negatives_at_threshold": 13,
+        "missed_positive_issues_at_5": 13,
+        "precision_fraction": {
+          "numerator": 59,
+          "denominator": 119
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 39.75,
+          "sum_query_recall_at_5": 41.75,
+          "sum_reciprocal_ranks_at_5": 33.86666666666667
+        }
+      },
+      "tfidf": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 72,
+        "candidate_issues": 312,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 54,
+        "uncertain_candidates": 0,
+        "known_selected": 0,
+        "positive_selected": 0,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 54,
+        "unassessable_queries": 8,
+        "recall_at_3": 0.8166666666666667,
+        "recall_at_5": 0.8555555555555555,
+        "mrr_at_5": 0.6914814814814815,
+        "scenario_precision_at_threshold": null,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {},
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1479,
+          "SELF_MATCH": 54,
+          "LANGUAGE_PROTOCOL_FILTER": 441,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 0,
+        "false_positives": 0,
+        "false_negatives_at_threshold": 72,
+        "missed_positive_issues_at_5": 26,
+        "precision_fraction": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 36.75,
+          "sum_query_recall_at_5": 38.5,
+          "sum_reciprocal_ranks_at_5": 31.116666666666667
+        }
+      },
+      "e5_max": {
+        "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+        "queries": 54,
+        "eligible_positive_queries": 45,
+        "queries_without_eligible_positives": 9,
+        "positive_candidates": 72,
+        "candidate_issues": 312,
+        "queries_without_candidates": 8,
+        "queries_without_suggestions": 8,
+        "uncertain_candidates": 0,
+        "known_selected": 205,
+        "positive_selected": 72,
+        "uncertain_selected": 0,
+        "queries_with_excluded_semantic_positive": 54,
+        "unassessable_queries": 8,
+        "recall_at_3": 0.95,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "scenario_precision_at_threshold": 0.35121951219512193,
+        "human_precision": null,
+        "threshold": 0.35,
+        "selected_by_source_count": {
+          "1": 205
+        },
+        "excluded_reasons": {
+          "FUTURE_CANDIDATE": 1479,
+          "SELF_MATCH": 54,
+          "LANGUAGE_PROTOCOL_FILTER": 441,
+          "DIFFERENT_BUILDING_BACKEND_SCOPE": 810,
+          "CLOSED_EFFECTIVE_ISSUE": 36
+        },
+        "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+        "returned_suggestions": 205,
+        "false_positives": 133,
+        "false_negatives_at_threshold": 0,
+        "missed_positive_issues_at_5": 0,
+        "precision_fraction": {
+          "numerator": 72,
+          "denominator": 205
+        },
+        "ranking_denominators": {
+          "macro_query_count": 45,
+          "sum_query_recall_at_3": 42.75,
+          "sum_query_recall_at_5": 45.0,
+          "sum_reciprocal_ranks_at_5": 45.0
+        }
+      }
+    }
+  },
+  "compatibility_all": {
+    "location_only": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 58,
+      "eligible_positive_queries": 45,
+      "queries_without_eligible_positives": 13,
+      "positive_candidates": 108,
+      "candidate_issues": 720,
+      "queries_without_candidates": 0,
+      "queries_without_suggestions": 2,
+      "uncertain_candidates": 84,
+      "known_selected": 201,
+      "positive_selected": 81,
+      "uncertain_selected": 4,
+      "queries_with_excluded_semantic_positive": 45,
+      "unassessable_queries": 4,
+      "recall_at_3": 0.6148148148148148,
+      "recall_at_5": 0.8074074074074074,
+      "mrr_at_5": 0.6488888888888888,
+      "scenario_precision_at_threshold": 0.40298507462686567,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 169,
+        "2": 36
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 58,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+        "FUTURE_CANDIDATE": 1479,
+        "CLOSED_EFFECTIVE_ISSUE": 60
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+      "returned_suggestions": 205,
+      "false_positives": 120,
+      "false_negatives_at_threshold": 27,
+      "missed_positive_issues_at_5": 27,
+      "precision_fraction": {
+        "numerator": 81,
+        "denominator": 201
+      },
+      "ranking_denominators": {
+        "macro_query_count": 45,
+        "sum_query_recall_at_3": 27.666666666666668,
+        "sum_query_recall_at_5": 36.333333333333336,
+        "sum_reciprocal_ranks_at_5": 29.2
+      }
+    },
+    "location_category": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 58,
+      "eligible_positive_queries": 45,
+      "queries_without_eligible_positives": 13,
+      "positive_candidates": 108,
+      "candidate_issues": 720,
+      "queries_without_candidates": 0,
+      "queries_without_suggestions": 2,
+      "uncertain_candidates": 84,
+      "known_selected": 201,
+      "positive_selected": 81,
+      "uncertain_selected": 4,
+      "queries_with_excluded_semantic_positive": 45,
+      "unassessable_queries": 4,
+      "recall_at_3": 0.6148148148148148,
+      "recall_at_5": 0.8074074074074074,
+      "mrr_at_5": 0.6488888888888888,
+      "scenario_precision_at_threshold": 0.40298507462686567,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 169,
+        "2": 36
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 58,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+        "FUTURE_CANDIDATE": 1479,
+        "CLOSED_EFFECTIVE_ISSUE": 60
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+      "returned_suggestions": 205,
+      "false_positives": 120,
+      "false_negatives_at_threshold": 27,
+      "missed_positive_issues_at_5": 27,
+      "precision_fraction": {
+        "numerator": 81,
+        "denominator": 201
+      },
+      "ranking_denominators": {
+        "macro_query_count": 45,
+        "sum_query_recall_at_3": 27.666666666666668,
+        "sum_query_recall_at_5": 36.333333333333336,
+        "sum_reciprocal_ranks_at_5": 29.2
+      }
+    },
+    "tfidf": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 58,
+      "eligible_positive_queries": 45,
+      "queries_without_eligible_positives": 13,
+      "positive_candidates": 108,
+      "candidate_issues": 720,
+      "queries_without_candidates": 0,
+      "queries_without_suggestions": 18,
+      "uncertain_candidates": 84,
+      "known_selected": 50,
+      "positive_selected": 22,
+      "uncertain_selected": 5,
+      "queries_with_excluded_semantic_positive": 45,
+      "unassessable_queries": 4,
+      "recall_at_3": 0.4166666666666667,
+      "recall_at_5": 0.537037037037037,
+      "mrr_at_5": 0.6622222222222223,
+      "scenario_precision_at_threshold": 0.44,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "1": 34,
+        "2": 21
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 58,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+        "FUTURE_CANDIDATE": 1479,
+        "CLOSED_EFFECTIVE_ISSUE": 60
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+      "returned_suggestions": 55,
+      "false_positives": 28,
+      "false_negatives_at_threshold": 86,
+      "missed_positive_issues_at_5": 54,
+      "precision_fraction": {
+        "numerator": 22,
+        "denominator": 50
+      },
+      "ranking_denominators": {
+        "macro_query_count": 45,
+        "sum_query_recall_at_3": 18.75,
+        "sum_query_recall_at_5": 24.166666666666668,
+        "sum_reciprocal_ranks_at_5": 29.8
+      }
+    },
+    "e5_max": {
+      "status": "RUN_PRELIMINARY_SCENARIO_LABELS_PENDING_HUMAN_REVIEW",
+      "queries": 58,
+      "eligible_positive_queries": 45,
+      "queries_without_eligible_positives": 13,
+      "positive_candidates": 108,
+      "candidate_issues": 720,
+      "queries_without_candidates": 0,
+      "queries_without_suggestions": 0,
+      "uncertain_candidates": 84,
+      "known_selected": 256,
+      "positive_selected": 108,
+      "uncertain_selected": 20,
+      "queries_with_excluded_semantic_positive": 45,
+      "unassessable_queries": 4,
+      "recall_at_3": 0.95,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "scenario_precision_at_threshold": 0.421875,
+      "human_precision": null,
+      "threshold": 0.35,
+      "selected_by_source_count": {
+        "2": 54,
+        "1": 222
+      },
+      "excluded_reasons": {
+        "SELF_MATCH": 58,
+        "DIFFERENT_BUILDING_BACKEND_SCOPE": 914,
+        "FUTURE_CANDIDATE": 1479,
+        "CLOSED_EFFECTIVE_ISSUE": 60
+      },
+      "warning": "Small constructed holdout; dependent paraphrases; no independent human labels or real-world accuracy claim.",
+      "returned_suggestions": 276,
+      "false_positives": 148,
+      "false_negatives_at_threshold": 0,
+      "missed_positive_issues_at_5": 0,
+      "precision_fraction": {
+        "numerator": 108,
+        "denominator": 256
+      },
+      "ranking_denominators": {
+        "macro_query_count": 45,
+        "sum_query_recall_at_3": 42.75,
+        "sum_query_recall_at_5": 45.0,
+        "sum_reciprocal_ranks_at_5": 45.0
+      }
+    }
+  },
+  "human_precision": null,
+  "excluded_query_counts": {
+    "all": 4,
+    "vi_vi": 2,
+    "en_en": 2,
+    "vi_en": 2,
+    "en_vi": 2
+  },
+  "stratified_population": {
+    "SCENARIO_CONSTRUCTION_PENDING_REFERENCE_REVIEW": {
+      "queries": 54,
+      "classification_rows": 58
+    },
+    "INDEPENDENT_HUMAN": {
+      "queries": 0,
+      "metrics": null
+    },
+    "VERIFIED_OBSERVATION": {
+      "queries": 0,
+      "metrics": null
+    }
+  },
+  "false_merge_trials": {
+    "status": "N/A_NO_ELIGIBLE_HUMAN_MERGES",
+    "submitted_trials": 0,
+    "eligible_trials": 0,
+    "known_expected_merges": 0,
+    "false_merges": 0,
+    "false_merge_rate": null,
+    "uncertain_merges_excluded": 0,
+    "excluded_trials": [],
+    "definition": "MERGE decisions with NON_DUPLICATE expected outcome / MERGE decisions with known expected outcome"
+  },
+  "inventory": {
+    "dataset_version": "vastfix-cp4-scenario-reference-v1",
+    "dataset_sha256": "2ba044874f1e02ce9a6b8be63de13b8119de1d8c6abc077bec484ccf705870f9",
+    "counts": {
+      "status": "VALID",
+      "clusters": 25,
+      "descriptions": 158,
+      "human_reference_review": {
+        "reviewer": "Công Thành",
+        "reviewer_type": "HUMAN",
+        "review_date": "2026-12-11",
+        "scope": [
+          "incident plausibility",
+          "description quality",
+          "category consistency",
+          "reference labels",
+          "hard-negative relationships",
+          "source information",
+          "overall dataset consistency"
+        ],
+        "outcome": "ACCEPTED_WITH_CORRECTIONS",
+        "evidence_type": "DIRECT_USER_ATTESTATION",
+        "original_dataset_sha256": "e2ac2ca527452f8f85e0edfa7ddb57dafc0683e84122ef184feea0c1afd24b42",
+        "independent_double_annotation": false
+      },
+      "independent_annotations": 0,
+      "notice": "Reference review and independent double annotation are separate; occurrence requires evidence"
+    },
+    "clusters": 25,
+    "descriptions": 158,
+    "languages": {
+      "vi": 104,
+      "en": 54
+    },
+    "buildings": {
+      "A21": 12,
+      "2H": 13
+    },
+    "physically_verified_clusters": 0,
+    "review_origins": {
+      "CP3_METADATA_CORRECTED": 14,
+      "CP3_REVIEWED": 102,
+      "CP4_PENDING": 67
+    },
+    "source_availability": "Registry references available; physical evidence not supplied",
+    "images": {
+      "supplied": 0,
+      "usage_permissions_verified": 0,
+      "status": "N/A_NO_IMAGES_SUPPLIED"
+    },
+    "target_buildings": "3–5",
+    "target_clusters": "20–25",
+    "cluster_count_target_met": true,
+    "building_count_target_met": false,
+    "technical_validation": {
+      "status": "PASS_SCHEMA_METADATA_AND_REFERENCE_CONSISTENCY",
+      "clusters_checked": 25,
+      "descriptions_checked": 158,
+      "linked_descriptions_checked": 150,
+      "reference_pairs_checked": 45,
+      "reference_label_counts": {
+        "NON_DUPLICATE": 11,
+        "DUPLICATE": 26,
+        "UNCERTAIN": 8
+      },
+      "explicit_reference_hint_count": 0,
+      "scope": "Automated structure, parent metadata, floor wording, provenance and construction-reference checks. Semantic plausibility, human review and physical verification are separate."
+    }
+  },
+  "metric_definitions": {
+    "recall": "Macro fraction of all eligible positive Issues in top k, positive queries only, before threshold",
+    "mrr": "Reciprocal rank of first positive, truncated at five, positive queries only",
+    "precision": "Known duplicate / known selected suggestions at .35, top five, UNCERTAIN excluded",
+    "false_negative": "Eligible positive Issues absent from thresholded top-five suggestions",
+    "classification": "Known-class abstention is a false negative and lowers recall/F1. Macro-F1 averages the four supported classes",
+    "cross_language": "Union of VI-EN and EN-VI protocols, recomputed per query, not an average of subgroup metrics"
+  },
+  "route_crosscheck": {
+    "status": "PASS_IN_PROCESS_ACTUAL_ENDPOINT",
+    "duplicate_requests": 54,
+    "classify_requests": 58,
+    "http_network_latency": "NOT_MEASURED"
+  }
+}
