@@ -1,0 +1,25 @@
+{
+  "reviewed_at": "2026-12-22T18:12:57.971260+00:00",
+  "branch": "demo/cp5-ai",
+  "base_main": "c3cb605",
+  "ai_source": "6416f67",
+  "runtime": "E5 q8 / Docker Python 3.13 / macOS host Node 24 + Chrome",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "ai_service_tests": 31,
+  "cp2_browser_groups": 9,
+  "cp3_foundation_groups": 11,
+  "cp4_cp5_groups": 23,
+  "compose_browser": {
+    "reporterAuth": "real",
+    "managerAuth": "explicit local demo",
+    "signupVerificationAndLogin": "PASS",
+    "realAiAndOriginalReportPersistence": "PASS",
+    "managerStatusFilter": "PASS",
+    "managerReloadAndLocalizedLocation": "PASS",
+    "paginationBeyond25Issues": "PASS",
+    "permissionsAndLogout": "PASS"
+  },
+  "data": "Synthetic test accounts, fixture reports and generated images; no survey records or independent labels imported",
+  "remaining": "Repeat on the actual presentation machine; other CP5 branches and independent labels are outside this AI integration"
+}

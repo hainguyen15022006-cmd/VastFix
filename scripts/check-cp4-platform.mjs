@@ -11,8 +11,18 @@ import { hashPassword } from "better-auth/crypto";
 import sharp from "sharp";
 import { checkSlaWorkflow } from "./check-cp4-sla-workflow.mjs";
 import { checkCp4ManagerBrowser } from "./check-cp4-manager-browser.mjs";
+import { checkCp5Ai } from "./check-cp5-ai.mjs";
 
 const activeSla = process.argv.includes("--sla");
+const cp5Ai = process.argv.includes("--cp5-ai");
+const realAi = process.env.CP4_REAL_AI_URL;
+const missingAi = process.env.CP5_MISSING_AI_URL;
+for (const url of [realAi, missingAi].filter(Boolean)) {
+  const parsed = new URL(url);
+  assert.equal(parsed.protocol, "http:");
+  assert.equal(parsed.hostname, "127.0.0.1");
+}
+if (cp5Ai) assert.ok(realAi && missingAi, "Set CP4_REAL_AI_URL and CP5_MISSING_AI_URL to the local E5 and missing-model services");
 
 const port=Number(process.env.CP4_TEST_PORT||3144),dbPort=Number(process.env.CP4_TEST_DB_PORT||55494),base=`http://127.0.0.1:${port}`;
 const password=randomBytes(24).toString("hex"),dbPassword=randomBytes(24).toString("hex");
@@ -73,9 +83,19 @@ try{
   assert.deepEqual(demo,[{code:"2H",floors:8,latitude:null},{code:"A21",floors:8,latitude:null}]);assert.equal((await db.query('SELECT count(*)::int AS n FROM "SlaPolicy"')).rows[0].n,1);
   pass("explicit demo seed idempotent; eight illustrative floors, no invented coordinates, provisional SLA");
   ai=createServer(async(req,res)=>{try{let body="";for await(const c of req)body+=c;const data=JSON.parse(body);lastPayload=data;
-    assert.equal(req.url,"/v2/duplicates");
+    assert.ok(req.url === "/v2/duplicates" || (cp5Ai && req.url === "/classify"));
     if(mode==="delay"){receivedAI?.();await new Promise(r=>releaseAI=r);}
-    if(mode==="real"){const real=await fetch(new URL("/v2/duplicates",process.env.CP4_REAL_AI_URL),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});res.statusCode=real.status;res.setHeader("Content-Type","application/json");return res.end(await real.text());}
+    if (mode === "timeout") {
+      return;
+    }
+    if (mode === "real" || mode === "missing") {
+      const upstream = await fetch(new URL(req.url, mode === "real" ? realAi : missingAi), {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+        redirect: "error", signal: AbortSignal.timeout(10000),
+      });
+      res.writeHead(upstream.status, { "Content-Type": "application/json" });
+      return res.end(await upstream.text());
+    }
     if(mode==="off"){res.statusCode=503;return res.end();}
     const suggestions=data.candidates.map((c,i)=>({issue_id:c.issue_id,report_id:c.report_id,score:c.report_id===chosenReport?.id?1:Math.max(.1,.95-i*.01),reason_codes:["SIMILAR_DESCRIPTION"]}));
     if(mode==="mismatch"&&suggestions.length)suggestions[0].issue_id=randomUUID();res.setHeader("Content-Type","application/json");res.end(JSON.stringify({request_id:data.request_id,model_version:"cp4-fixture",suggestions}));
@@ -184,6 +204,12 @@ try{
   assert.equal(recurrenceMetrics.total, 1);
   assert.equal(recurrenceMetrics.recurrenceCount, 1);
   pass("recurrence requires authorized closed ancestor; new Report/Issue independent; no mutation of prior repair/closure");
+
+  if (cp5Ai) await checkCp5Ai({
+    call, make, merge, reverse, act, location, pass, getPayload: () => lastPayload,
+    setMode: value => { mode = value; }, realAi, missingAi, db, base, cookie: users.follower.cookie,
+    browser: process.argv.includes("--ai-browser"),
+  });
 
   const policyPath = "manager/sla/policy";
   const previewPath = "manager/sla/preview";

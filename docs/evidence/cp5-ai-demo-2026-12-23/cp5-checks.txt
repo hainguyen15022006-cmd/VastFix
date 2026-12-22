@@ -1,0 +1,24 @@
+PASS CP3 upgrade preserves catalog, reports, closure, follow, feedback, notification and manual deadlines; extensions applied
+PASS explicit demo seed idempotent; eight illustrative floors, no invented coordinates, provisional SLA
+PASS catalog role checks, parent/create/deactivate race, coordinate bounds, immutable parent+code, version and original location snapshot preserved
+PASS role manager-only, last manager protected, audited optimistic changes, assignment/demotion race, open work blocks demotion, revoked session
+PASS map/list uses role scope, bounded nearby, unaccent literal search, filters, no-pin fallback, aggregate counts and scoped cursor pagination
+PASS CP4 metrics, manager queue, overview and map share filters, counts and scoped pagination
+PASS expanded assigned/in-progress merge preserves target work; reverse restores source and photo rights; AI source-anchored follow survives reverse, stale response rejected
+PASS multisource v2 authorized candidate snapshot, top-5 unique issues, mismatched upstream/AI off fallback and optional real AI HTTP
+PASS recurrence requires authorized closed ancestor; new Report/Issue independent; no mutation of prior repair/closure
+PASS CP5 T04 real E5 VI/EN, classification or abstain, distinct Issue, follow without Report, and refreshed snapshot after reverse
+PASS CP5 candidate removed while closed and eligible after web reopen; separate equipment and occurrence keep their Issue IDs
+PASS CP5 T04 off: both AI proxies fail open and report creation accepts manual category
+PASS CP5 T04 missing: both AI proxies fail open and report creation accepts manual category
+PASS CP5 T04 timeout: both AI proxies fail open and report creation accepts manual category
+PASS CP5 T12 E5 model version reported ready; separate missing-model runtime returns 503
+PASS CP5 T04 real Chrome VI/EN category and duplicate reasons, manual selection and report receipt after missing-model response
+PASS eight SLA previews, policy revision history and permissions, no change to issue deadlines
+PASS SLA schema only: unique active cycle, policy/revision rules, notice dedupe, no automatic mutation of existing dueAt
+PASS SLA accepts automatically, pins policy per cycle, recalculates from cycle start and enforces version/reason/role
+PASS SLA reminders are idempotent across workers, respect assignment and skip merged and unreviewed sources
+PASS SLA close records processing time; reopen starts a fresh cycle without changing previous deadlines
+PASS Manager Chrome: catalog creation/deactivation, role audit, SLA preview/override and scoped map-to-queue at 390px
+PASS concurrent manager demotion cannot remove last verified manager
+PASS 23 CP4 platform groups

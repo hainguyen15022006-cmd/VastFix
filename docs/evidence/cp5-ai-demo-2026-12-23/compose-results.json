@@ -1,0 +1,10 @@
+{
+  "reporterAuth": "real",
+  "managerAuth": "explicit local demo",
+  "signupVerificationAndLogin": "PASS",
+  "realAiAndOriginalReportPersistence": "PASS",
+  "managerStatusFilter": "PASS",
+  "managerReloadAndLocalizedLocation": "PASS",
+  "paginationBeyond25Issues": "PASS",
+  "permissionsAndLogout": "PASS"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "vastfix-ai:cp5-ai-demo",
+    "Name": "vastfix-cp5-ai-demo-ai-1",
+    "Service": "ai",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "postgres:17",
+    "Name": "vastfix-cp5-ai-demo-db-1",
+    "Service": "db",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "axllent/mailpit:v1.27.4",
+    "Name": "vastfix-cp5-ai-demo-mailpit-1",
+    "Service": "mailpit",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Image": "vastfix-web:cp5-ai-demo",
+    "Name": "vastfix-cp5-ai-demo-migrate-1",
+    "Service": "migrate",
+    "State": "exited"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "",
+    "Image": "vastfix-web:cp5-ai-demo",
+    "Name": "vastfix-cp5-ai-demo-sla-reminders-1",
+    "Service": "sla-reminders",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "vastfix-web:cp5-ai-demo",
+    "Name": "vastfix-cp5-ai-demo-web-1",
+    "Service": "web",
+    "State": "running"
+  }
+]

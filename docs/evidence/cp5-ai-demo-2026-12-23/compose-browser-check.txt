@@ -1,0 +1,1 @@
+PASS: Docker browser signup, verification, login, real AI, exact Report/Issue/event, manager reload, vi/en locations, pagination beyond 25, permissions and logout.

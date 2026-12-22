@@ -104,8 +104,21 @@ try {
   await managerPage.reload();
   await expect(row).toBeVisible();
   const status = managerPage.getByRole("combobox", { name: "Trạng thái", exact: true });
-  await expect(status).toBeDisabled();
-  await expect(status.locator("option")).toHaveCount(1);
+  await expect(status).toBeEnabled();
+  for (const value of ["CLOSED", "SUBMITTED"]) {
+    const filtered = managerPage.waitForResponse(response => {
+      const url = new URL(response.url());
+      return url.pathname === "/api/manager/issues" && url.searchParams.get("status") === value;
+    });
+    await status.selectOption(value);
+    const response = await filtered;
+    assert.equal(response.status(), 200);
+    const data = await response.json();
+    assert.ok(data.items.every(item => item.status === value));
+    if (value === "CLOSED") await expect(row).toHaveCount(0);
+    else await expect(row).toBeVisible();
+  }
+  results.managerStatusFilter = "PASS";
   await managerPage.getByRole("link", { name: "English", exact: true }).click();
   await expect(managerPage.getByRole("heading", { name: "Issue queue", exact: true })).toBeVisible();
   row = managerPage.getByRole("row").filter({ hasText: receipt.issue.id.slice(0, 8) });

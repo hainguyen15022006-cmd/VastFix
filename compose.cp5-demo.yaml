@@ -1,0 +1,12 @@
+# Local CP5 demo only. Combine with compose.yaml, ai-service/compose.e5.yaml
+# and compose.cp5-ai.yaml. Use a separate Compose project and database volumes.
+services:
+  migrate:
+    command: ["sh", "-c", "npm run db:deploy && npm run db:seed && npm run db:seed:cp4-demo && npm run db:verify"]
+  web:
+    environment:
+      VASTFIX_CP4_ACTIVE_TARGET_MERGES: "1"
+      VASTFIX_CP4_SLA: "1"
+  sla-reminders:
+    environment:
+      VASTFIX_CP4_SLA: "1"

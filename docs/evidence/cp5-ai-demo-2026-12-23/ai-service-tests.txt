@@ -1,0 +1,2 @@
+Python 3.13 / Docker E5 image, full AI tests with evaluation imports available
+31 passed, 1 warning in 0.45s

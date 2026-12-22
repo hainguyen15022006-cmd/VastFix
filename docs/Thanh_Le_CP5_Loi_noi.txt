@@ -1,0 +1,11 @@
+VASTFIX CP5 · SLIDE 5 · THÀNH LÊ
+10:00–11:30 trong bài trình bày 15 phút
+
+0:00–0:25 · Vấn đề và bộ lọc
+Khi có báo cáo mới, VastFix tìm các sự cố đang mở trong phạm vi người dùng được phép thấy. Ví dụ, nếu hai người cùng báo bóng đèn A ở một hành lang không sáng, hệ thống có thể đưa sự cố đã tồn tại lên đầu danh sách để người thứ hai đối chiếu và theo dõi.
+
+0:25–0:55 · Xếp hạng và lý do
+E5 biểu diễn mô tả tiếng Việt và tiếng Anh để so mức giống nhau về nội dung. Điểm xếp hạng còn dùng vị trí, chi tiết tại chỗ, loại và thời gian báo. Khi một sự cố có nhiều mô tả hợp lệ, hệ thống lấy điểm nguồn cao nhất rồi hiển thị tối đa năm sự cố khác nhau. Người dùng xem được lý do, chẳng hạn cùng khu vực và mô tả tương tự.
+
+0:55–1:30 · Giới hạn và dự phòng
+Hai bóng đèn khác nhau trong cùng hành lang vẫn có thể nhận điểm cao. Người quản lý đối chiếu thiết bị và quyết định có gộp hay không. Nếu bộ phân loại chưa chắc, người báo tự chọn loại. Nếu AI hết thời gian chờ hoặc gặp lỗi, họ vẫn gửi phiếu được. Tiếp theo, Công Thành sẽ trình bày cách nhóm đo chất lượng và phạm vi dữ liệu đã xác minh.
