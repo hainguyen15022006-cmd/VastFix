@@ -1,0 +1,5 @@
+Seed xong: 3 user demo, A1 minh họa, 4 loại demo, 3 Report + 3 Issue (H2-03, H2-04, TAP-1).
+> vastfix@0.1.0 db:seed:cp4-demo
+> tsx database-starter/prisma/seed-cp4-demo.ts
+Seed CP4 minh họa: A21/2H, tầng/khu vực mẫu, chính sách SLA provisional. Không tạo tọa độ hoặc sự cố thật.
+ĐẠT: 3 Report demo giữ quan hệ với 3 Issue SUBMITTED và nhật ký tạo phiếu.

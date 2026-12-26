@@ -1,0 +1,20 @@
+Tạm dừng web và job nhắc hạn đang chạy của vastfix-cp5t để sao lưu...
+Đã bật lại các service đã dừng.
+{
+  "out": "C:\\Users\\ad\\PROJECT\\VastFix-cp4\\backups\\cp5t-2026-12-26",
+  "snapshotDigest": "e6d958eec4740a145f79f63b1efd5f1168b248189f63b6c3a8c49e2001d032a3",
+  "files": {
+    "db.dump": {
+      "sha256": "92a1419e80ba9145ca5806c7b518ebed7a236c829673925d319825a59c59e752",
+      "bytes": 86641
+    },
+    "photos.tar": {
+      "sha256": "41e2aec675de26492bc3b1be4f02053bf9c907a1c0c163ffb1ac85abf4fef367",
+      "bytes": 20480
+    },
+    "snapshot.json": {
+      "sha256": "5a8d67f9e4f15f433c961b64b11a39055335d6afaf387ab7e6c3c918d1545247",
+      "bytes": 117323
+    }
+  }
+}

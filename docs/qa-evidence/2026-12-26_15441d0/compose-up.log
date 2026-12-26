@@ -1,0 +1,413 @@
+2026-12-26T08:57:08+07:00
+ Image vastfix-web:cp5trial Pulling 
+ Image vastfix-web:cp5trial Error pull access denied for vastfix-web, repository does not exist or may require 'docker login'
+ Image vastfix-ai:cp5trial Building 
+ Image vastfix-web:cp5trial Building 
+ Image vastfix-web:cp5trial Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.43kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.12kB 0.0s done
+#2 DONE 0.1s
+
+#3 [ai internal] load build definition from Dockerfile
+#3 transferring dockerfile: 410B done
+#3 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 ...
+
+#5 [ai internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 3.1s
+
+#6 [ai internal] load .dockerignore
+#6 transferring context: 78B done
+#6 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 3.3s
+
+#7 [ai internal] load build context
+#7 transferring context: 23.15kB 0.0s done
+#7 DONE 0.1s
+
+#8 [migrate internal] load .dockerignore
+#8 transferring context: 291B done
+#8 DONE 0.1s
+
+#9 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#9 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.1s done
+#9 DONE 0.3s
+
+#10 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#10 resolve docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 0.0s done
+#10 sha256:a2d57af1fc400d862562c5903536c9449853363937c899bd13d7e7730fb61a0c 0B / 447B 0.2s
+#10 sha256:a2d57af1fc400d862562c5903536c9449853363937c899bd13d7e7730fb61a0c 447B / 447B 0.4s done
+#10 sha256:6f708f0e62c1c673baa71af0a1dca281e4132ffe0a54caf100c31fd5b2f92389 0B / 1.71MB 0.2s
+#10 ...
+
+#11 [web internal] load build context
+#11 transferring context: 14.45MB 1.2s done
+#11 DONE 1.3s
+
+#10 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#10 sha256:21ff4e041fa993ea35ea558c0d0783fb437633975d687cb2d714d11efeb38169 0B / 3.31kB 0.2s
+#10 sha256:6f708f0e62c1c673baa71af0a1dca281e4132ffe0a54caf100c31fd5b2f92389 1.71MB / 1.71MB 1.6s done
+#10 sha256:6f708f0e62c1c673baa71af0a1dca281e4132ffe0a54caf100c31fd5b2f92389 1.71MB / 1.71MB 1.6s done
+#10 sha256:21ff4e041fa993ea35ea558c0d0783fb437633975d687cb2d714d11efeb38169 3.31kB / 3.31kB 0.7s done
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 0B / 51.31MB 0.2s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 0B / 28.25MB 0.2s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 2.10MB / 28.25MB 1.1s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 5.24MB / 28.25MB 1.2s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 7.34MB / 28.25MB 1.4s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 3.15MB / 51.31MB 1.7s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 10.49MB / 28.25MB 1.5s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 14.68MB / 28.25MB 1.7s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 17.83MB / 28.25MB 1.8s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 23.07MB / 28.25MB 2.3s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 28.25MB / 28.25MB 2.5s done
+#10 ...
+
+#9 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#9 sha256:4eff9693f1435b414630d37beac9b4d9a344001ea5021e198783314a590da22a 249B / 249B 0.4s done
+#9 sha256:6412bac4b93d3440bb6a5fd6d6c1cef7f3c61cbede27e3b9f32937480ceaad42 11.93MB / 11.93MB 1.6s done
+#9 sha256:44740977dfa3d34a6f7cd431e351d7c1b9e4db04e8ae10c500ecc517ebeb90d7 1.25MB / 1.25MB 3.0s done
+#9 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 3.4s done
+#9 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0.9s done
+#9 extracting sha256:44740977dfa3d34a6f7cd431e351d7c1b9e4db04e8ae10c500ecc517ebeb90d7 0.1s done
+#9 extracting sha256:6412bac4b93d3440bb6a5fd6d6c1cef7f3c61cbede27e3b9f32937480ceaad42 0.5s done
+#9 DONE 5.4s
+
+#10 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 6.29MB / 51.31MB 2.6s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 28.25MB / 28.25MB 2.5s done
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200
+#10 ...
+
+#9 [ai 1/6] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#9 extracting sha256:4eff9693f1435b414630d37beac9b4d9a344001ea5021e198783314a590da22a 0.0s done
+#9 DONE 5.4s
+
+#10 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 9.44MB / 51.31MB 2.9s
+#10 ...
+
+#12 [ai 2/6] WORKDIR /service
+#12 DONE 0.3s
+
+#13 [ai 3/6] COPY requirements*.txt ./
+#13 DONE 0.1s
+
+#10 [web 1/9] FROM docker.io/library/node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 13.63MB / 51.31MB 3.3s
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 1.0s done
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 17.83MB / 51.31MB 3.8s
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 1.0s done
+#10 extracting sha256:21ff4e041fa993ea35ea558c0d0783fb437633975d687cb2d714d11efeb38169 0.0s done
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 22.02MB / 51.31MB 4.1s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 26.21MB / 51.31MB 4.4s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 30.41MB / 51.31MB 4.7s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 33.53MB / 51.31MB 4.8s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 39.85MB / 51.31MB 5.3s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 44.04MB / 51.31MB 5.6s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 47.19MB / 51.31MB 5.9s
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 51.31MB / 51.31MB 6.1s done
+#10 sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 51.31MB / 51.31MB 6.1s done
+#10 extracting sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b
+#10 extracting sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 1.2s done
+#10 extracting sha256:6f708f0e62c1c673baa71af0a1dca281e4132ffe0a54caf100c31fd5b2f92389
+#10 extracting sha256:cc47635974ae4b586f273eb7cc56676c81b742cc6d2bec0e1e69496749c9847b 1.2s done
+#10 extracting sha256:6f708f0e62c1c673baa71af0a1dca281e4132ffe0a54caf100c31fd5b2f92389 0.1s done
+#10 extracting sha256:a2d57af1fc400d862562c5903536c9449853363937c899bd13d7e7730fb61a0c 0.0s done
+#10 extracting sha256:a2d57af1fc400d862562c5903536c9449853363937c899bd13d7e7730fb61a0c 0.0s done
+#10 DONE 10.0s
+
+#14 [web 2/9] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#14 0.425 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#14 0.552 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#14 0.597 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#14 0.641 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#14 1.350 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#14 1.357 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#14 1.882 Fetched 9427 kB in 2s (5919 kB/s)
+#14 1.882 Reading package lists...
+#14 2.247 Reading package lists...
+#14 2.711 Building dependency tree...
+#14 2.845 Reading state information...
+#14 2.928 The following additional packages will be installed:
+#14 2.928   libssl3
+#14 2.929 Suggested packages:
+#14 2.929   ca-certificates
+#14 2.951 The following NEW packages will be installed:
+#14 2.951   libssl3 openssl
+#14 3.045 0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+#14 3.045 Need to get 3482 kB of archives.
+#14 3.045 After this operation, 8558 kB of additional disk space will be used.
+#14 3.045 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#14 3.436 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#14 3.617 debconf: delaying package configuration, since apt-utils is not installed
+#14 3.660 Fetched 3482 kB in 1s (6188 kB/s)
+#14 3.706 Selecting previously unselected package libssl3:amd64.
+#14 3.706 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#14 3.713 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#14 3.733 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#14 3.887 Selecting previously unselected package openssl.
+#14 3.888 Preparing to unpack .../openssl_3.0.22-1~deb12u2_amd64.deb ...
+#14 3.899 Unpacking openssl (3.0.22-1~deb12u2) ...
+#14 4.023 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#14 4.051 Setting up openssl (3.0.22-1~deb12u2) ...
+#14 4.088 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#14 ...
+
+#15 [ai 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#15 1.933 Collecting fastapi==0.164.0 (from -r requirements.txt (line 1))
+#15 2.626   Downloading fastapi-0.164.0-py3-none-any.whl.metadata (27 kB)
+#15 3.019 Collecting pydantic==2.14.3 (from -r requirements.txt (line 2))
+#15 3.102   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#15 3.378 Collecting uvicorn==0.54.0 (from -r requirements.txt (line 3))
+#15 3.427   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#15 3.507 Collecting starlette>=1.6.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 3.552   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+#15 3.616 Collecting anyio>=4.1.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 3.667   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#15 3.760 Collecting typing-extensions>=4.8.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 3.802   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#15 3.865 Collecting typing-inspection>=0.4.2 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 3.911   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#15 3.962 Collecting annotated-doc>=0.0.2 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 4.017   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#15 4.083 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.164.0->-r requirements.txt (line 1))
+#15 4.127   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+#15 4.188 Collecting annotated-types>=0.6.0 (from pydantic==2.14.3->-r requirements.txt (line 2))
+#15 4.237   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#15 5.013 Collecting pydantic-core==2.50.4 (from pydantic==2.14.3->-r requirements.txt (line 2))
+#15 5.058   Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#15 5.122 Collecting click>=7.0 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#15 5.170   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#15 5.223 Collecting h11>=0.8 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#15 5.275   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#15 5.330 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.164.0->-r requirements.txt (line 1))
+#15 5.377   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#15 5.463 Downloading fastapi-0.164.0-py3-none-any.whl (157 kB)
+#15 5.624 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#15 5.944 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#15 6.018 Downloading pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#15 6.737    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 3.3 MB/s  0:00:00
+#15 6.793 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#15 6.852 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#15 6.907 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#15 6.978 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#15 7.045 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#15 7.099 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#15 7.165 Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+#15 7.227 Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+#15 7.287 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#15 7.340 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#15 7.426 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#15 8.324 
+#15 8.326 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.164.0 h11-0.16.0 idna-3.22 opentelemetry-api-1.46.2 pydantic-2.14.3 pydantic-core-2.50.4 starlette-1.11.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#15 8.326 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 8.328 
+#15 8.328 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#15 8.328 [notice] To update, run: pip install --upgrade pip
+#15 DONE 8.7s
+
+#14 [migrate 2/9] RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+#14 DONE 4.3s
+
+#16 [web 3/9] RUN mkdir /app && chown node:node /app
+#16 ...
+
+#17 [ai 5/6] COPY app ./app
+#17 DONE 0.2s
+
+#18 [ai 6/6] COPY model-manifest.json .
+#18 DONE 0.1s
+
+#19 [ai] exporting to image
+#19 exporting layers
+#19 ...
+
+#16 [migrate 3/9] RUN mkdir /app && chown node:node /app
+#16 DONE 0.4s
+
+#20 [migrate 4/9] WORKDIR /app
+#20 DONE 0.4s
+
+#21 [migrate 5/9] COPY --chown=node:node package.json package-lock.json ./
+#21 DONE 0.1s
+
+#19 [ai] exporting to image
+#19 exporting layers 0.8s done
+#19 exporting manifest sha256:66aa1f116f6cdba3925bc4041a6836351188c943086e2dd6c37b5a95713fe673 0.0s done
+#19 exporting config sha256:4e6d833e04dafda7cc930b292f683850371872433bd434f03059c4196a9427fd
+#19 exporting config sha256:4e6d833e04dafda7cc930b292f683850371872433bd434f03059c4196a9427fd 0.0s done
+#19 exporting attestation manifest sha256:7aac778396e8a2e3bbe02cd59961cc5de09e746951d22af11cea477368ac3d13 0.0s done
+#19 exporting manifest list sha256:a18461c96fad27869ae26732adc4ec115d4563b81610e655269a89c78368fcad
+#19 exporting manifest list sha256:a18461c96fad27869ae26732adc4ec115d4563b81610e655269a89c78368fcad 0.0s done
+#19 naming to docker.io/library/vastfix-ai:cp5trial done
+#19 unpacking to docker.io/library/vastfix-ai:cp5trial
+#19 unpacking to docker.io/library/vastfix-ai:cp5trial 2.4s done
+#19 DONE 3.4s
+
+#22 [migrate 6/9] RUN npm ci
+#22 ...
+
+#23 [ai] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#22 [migrate 6/9] RUN npm ci
+#22 29.86 
+#22 29.86 added 236 packages, and audited 237 packages in 29s
+#22 29.86 
+#22 29.86 38 packages are looking for funding
+#22 29.86   run `npm fund` for details
+#22 29.93 
+#22 29.93 5 vulnerabilities (4 high, 1 critical)
+#22 29.93 
+#22 29.93 To address issues that do not require attention, run:
+#22 29.93   npm audit fix
+#22 29.93 
+#22 29.93 To address all issues (including breaking changes), run:
+#22 29.93   npm audit fix --force
+#22 29.93 
+#22 29.93 Run `npm audit` for details.
+#22 29.94 npm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:
+#22 29.94 npm warn install-scripts   @embedded-postgres/linux-x64@17.12.0-beta.19 (postinstall: node scripts/hydrate-symlinks.js)
+#22 29.94 npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+#22 29.94 npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+#22 29.94 npm warn install-scripts   @swc/core@1.16.22 (postinstall: node postinstall.js)
+#22 29.94 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#22 29.94 npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+#22 29.94 npm warn install-scripts
+#22 29.94 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#22 29.94 npm notice
+#22 29.94 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#22 29.94 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#22 29.94 npm notice To update run: npm install -g npm@12.2.3
+#22 29.94 npm notice
+#22 DONE 30.6s
+
+#24 [web 7/9] COPY --chown=node:node . .
+#24 DONE 0.7s
+
+#25 [migrate 8/9] RUN mkdir -p /app/data/private/photos && chmod 700 /app/data/private/photos
+#25 DONE 0.4s
+
+#26 [migrate 9/9] RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm run db:generate
+#26 0.562 
+#26 0.562 > vastfix@0.1.0 db:generate
+#26 0.562 > prisma generate --config database-starter/prisma7.config.ts
+#26 0.562 
+#26 1.381 Loaded Prisma config from database-starter/prisma7.config.ts.
+#26 1.381 
+#26 1.511 Prisma schema loaded from database-starter/prisma/schema.prisma.
+#26 1.816 
+#26 1.816 ✔ Generated Prisma Client (7.10.1) to ./database-starter/generated/prisma in 201ms
+#26 1.816 
+#26 DONE 1.9s
+
+#27 [web] exporting to image
+#27 exporting layers
+#27 ...
+
+#28 [migrate] exporting to image
+#28 ...
+
+#27 [web] exporting to image
+#27 exporting layers 32.1s done
+#27 exporting manifest sha256:95e60376094ca2e6954d9469fe4fa45d26985935c1ddd1417833f03aabc156fb 0.1s done
+#27 exporting config sha256:e0546cc83718a03588d222a353e57fc4592b9b9d6d12a1819e9805cfac86a9c7
+#27 exporting config sha256:e0546cc83718a03588d222a353e57fc4592b9b9d6d12a1819e9805cfac86a9c7 0.1s done
+#27 exporting attestation manifest sha256:9ff968ec13329e4efdab4738ee37a80a2008c8144f0c879d07dbbd981fdee07c 0.1s done
+#27 exporting manifest list sha256:69a6ce4b49b122f7a66385795454e5a45dd05106bcb682db1cf5b029467a6c89
+#27 exporting manifest list sha256:69a6ce4b49b122f7a66385795454e5a45dd05106bcb682db1cf5b029467a6c89 0.0s done
+#27 naming to docker.io/library/vastfix-web:cp5trial 0.0s done
+#27 unpacking to docker.io/library/vastfix-web:cp5trial
+#27 ...
+
+#28 [migrate] exporting to image
+#28 exporting layers 32.1s done
+#28 exporting manifest sha256:86111d0a133c9f362a89e0a14a18554101529dfddb5d2f3daf0b972b535efbb6 0.0s done
+#28 exporting config sha256:9e6ef6460ff3149e14e76aa694a49a9b816aedcc69840cb950305197612087c9 0.1s done
+#28 exporting attestation manifest sha256:d4c96dbfea6aaf9b4c694ddc0201f5f09ea332e8680f23f9ff20d90d7083bc9a 0.1s done
+#28 exporting manifest list sha256:3fbf9c7a9936a72a501422e577c7099c531788006e3bf63b3a701b4b8816fb90 0.1s done
+#28 naming to docker.io/library/vastfix-web:cp5trial 0.0s done
+#28 ...
+
+#27 [web] exporting to image
+#27 unpacking to docker.io/library/vastfix-web:cp5trial 13.4s done
+#27 DONE 45.8s
+
+#28 [migrate] exporting to image
+#28 unpacking to docker.io/library/vastfix-web:cp5trial 13.4s done
+#28 DONE 45.9s
+
+#29 [web] resolving provenance for metadata file
+#29 DONE 0.1s
+
+#30 [migrate] resolving provenance for metadata file
+#30 DONE 0.0s
+ Image vastfix-ai:cp5trial Built 
+ Image vastfix-web:cp5trial Built 
+ Image vastfix-web:cp5trial Built 
+ Network vastfix-cp5t_default Creating 
+ Volume vastfix-cp5t_vastfix_photo_data Creating 
+ Volume vastfix-cp5t_vastfix_stack_pgdata Creating 
+ Volume vastfix-cp5t_vastfix_stack_pgdata Creating 
+ Volume vastfix-cp5t_vastfix_photo_data Creating 
+ Network vastfix-cp5t_default Creating 
+ Volume vastfix-cp5t_vastfix_stack_pgdata Created 
+ Volume vastfix-cp5t_vastfix_stack_pgdata Created 
+ Volume vastfix-cp5t_vastfix_photo_data Created 
+ Volume vastfix-cp5t_vastfix_photo_data Created 
+ Network vastfix-cp5t_default Created 
+ Network vastfix-cp5t_default Created 
+ Container vastfix-cp5t-mailpit-1 Creating 
+ Container vastfix-cp5t-db-1 Creating 
+ Container vastfix-cp5t-ai-1 Creating 
+ Container vastfix-cp5t-ai-1 Created 
+ Container vastfix-cp5t-mailpit-1 Created 
+ Container vastfix-cp5t-db-1 Created 
+ Container vastfix-cp5t-migrate-1 Creating 
+ Container vastfix-cp5t-migrate-1 Created 
+ Container vastfix-cp5t-sla-reminders-1 Creating 
+ Container vastfix-cp5t-web-1 Creating 
+ Container vastfix-cp5t-web-1 Created 
+ Container vastfix-cp5t-sla-reminders-1 Created 
+ Container vastfix-cp5t-ai-1 Starting 
+ Container vastfix-cp5t-db-1 Starting 
+ Container vastfix-cp5t-mailpit-1 Starting 
+ Container vastfix-cp5t-ai-1 Started 
+ Container vastfix-cp5t-db-1 Started 
+ Container vastfix-cp5t-db-1 Waiting 
+ Container vastfix-cp5t-mailpit-1 Started 
+ Container vastfix-cp5t-db-1 Healthy 
+ Container vastfix-cp5t-migrate-1 Starting 
+ Container vastfix-cp5t-migrate-1 Started 
+ Container vastfix-cp5t-migrate-1 Waiting 
+ Container vastfix-cp5t-migrate-1 Exited 
+ Container vastfix-cp5t-sla-reminders-1 Starting 
+ Container vastfix-cp5t-web-1 Starting 
+ Container vastfix-cp5t-sla-reminders-1 Started 
+ Container vastfix-cp5t-web-1 Started 
+ Container vastfix-cp5t-sla-reminders-1 Waiting 
+ Container vastfix-cp5t-db-1 Waiting 
+ Container vastfix-cp5t-migrate-1 Waiting 
+ Container vastfix-cp5t-mailpit-1 Waiting 
+ Container vastfix-cp5t-ai-1 Waiting 
+ Container vastfix-cp5t-web-1 Waiting 
+ Container vastfix-cp5t-migrate-1 Exited 
+ Container vastfix-cp5t-mailpit-1 Healthy 
+ Container vastfix-cp5t-db-1 Healthy 
+ Container vastfix-cp5t-ai-1 Healthy 
+ Container vastfix-cp5t-sla-reminders-1 Healthy 
+ Container vastfix-cp5t-web-1 Healthy 
+
+real	2m10.830s
+user	0m0.062s
+sys	0m0.106s
+2026-12-26T08:59:19+07:00
+exit=0

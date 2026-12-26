@@ -3,7 +3,36 @@
 Người kiểm: Hoàng Anh (QA, tích hợp, triển khai). Việc 5-QA1, 5-QA2 và phần chạy được tại máy của 5-QA3.
 Lần chạy: 17/12/2026, 23:07–23:20 (giờ Việt Nam). Bằng chứng: `docs/qa-evidence/2026-12-17_7041c99/`.
 
-## 1. Tóm tắt
+## 0. Cập nhật 26/12: bản ghép thử các nhánh CP5
+
+Từ 17/12, `main` lên **c3cb605** (Hải Anh nhập phần QA CP3/CP4) và nhóm đẩy 5 nhánh CP5, chưa nhánh nào vào `main`. Để báo sớm cho Hải Anh (5-HA1), tôi ghép thử trên máy QA, không đẩy lên GitHub:
+
+`c3cb605` + `demo/cp5-ai` (Hải Anh, gồm `feat/thanh-le-cp5-ai`) + `feat/cp5-chuc-workflow` + `feat/cp5-manager-finalization` (Sơn) + `feat/cp5-final-evaluation` (Công Thành) = bản thử **15441d0** (nhánh local `qa/cp5-trial-integration`).
+
+- Chỉ có **một xung đột**, ở `scripts/check-cp4-platform.mjs`: Hải Anh/Thành Lê thêm cờ `--cp5-ai`, Sơn thêm `--cp5-manager-only`, `--cp5-so23-only`, `--cp5-demo-only` cùng một chỗ. Giữ cả hai khối là đủ; không đụng code sản phẩm.
+- **Chưa có nhánh CP5 nào của Dương** (luồng người báo và nhân viên, 5-DU1 đến 5-DU5).
+
+Kết quả trên 15441d0 (bằng chứng `docs/qa-evidence/2026-12-26_15441d0/`):
+
+| Kiểm | Kết quả |
+| --- | --- |
+| typecheck, build | ĐẠT |
+| Compose `compose.yaml` + `compose.cp5-demo.yaml` + profile `sla` (SLA và gộp mở rộng bật, seed demo A21/2H) | 6 dịch vụ lên, 2 phút 11 giây; migrate thoát 0; job SLA chạy mỗi 60 giây không lỗi |
+| `check:integration --auth --fallback` | ĐẠT 15/15 |
+| CP2 ba vai trên Chrome | ĐẠT 9 nhóm |
+| CP3 `--manager-browser` | ĐẠT 11 nhóm |
+| CP4 `--sla --manager-browser --cp5-manager-browser` | ĐẠT 21 nhóm |
+| CP5 `--cp5-so23-only` / `--cp5-demo-only` | ĐẠT 8 nhóm / 5 nhóm |
+| UI Playwright | ĐẠT 83/83 (thêm 7 ca CP5 của Sơn) |
+| workflow, merges 12, photos 9, reporter-flow, SMTP 4 | ĐẠT |
+| pytest AI | ĐẠT 29, bỏ qua 1 (máy QA chưa cài `requirements-embedding.txt`) |
+| Backup → restore sang bản sao | 0 khác biệt, 6 s + 22 s; đăng nhập, mở phiếu, ảnh đúng, ẩn danh 401 |
+
+Chưa chạy trên bản thử: chế độ **E5** (`ai-service/compose.e5.yaml` + `compose.cp5-ai.yaml`) và ca `--cp5-ai`, vì máy QA chưa có file model (`Xenova/multilingual-e5-small`, khoảng 135 MB, tải bằng `ai-service/prepare_model.py` có kiểm SHA-256). Theo bàn giao của Hải Anh, đây là việc Hoàng Anh cần dựng lại và tập trên máy trình chiếu.
+
+Khi Hải Anh chốt commit chung, chạy lại bảng trên đúng mã đó; số của bản thử chỉ là cảnh báo sớm.
+
+## 1. Tóm tắt (lần chạy 17/12 trên 7041c99)
 
 Bản chung `origin/main` **7041c99** dựng sạch bằng Compose, lên đủ web, PostgreSQL, AI và Mailpit, đăng nhập được ba vai. Toàn bộ bộ test sẵn có trong repo đều đạt trên commit này. Sao lưu, khôi phục sang bản sao, restart và nâng cấp DB từ CP2 đều giữ nguyên dữ liệu và ảnh.
 
@@ -83,7 +112,9 @@ Bốn minh họa tối thiểu theo kế hoạch: ca sai quyền (T02, đạt t�
 
 | Việc | Cần từ ai | Hạn theo kế hoạch |
 | --- | --- | --- |
-| Đổi sang mã commit Hải Anh chốt (nếu khác 7041c99) và chạy lại mục 3 | Hải Anh (5-HA1) | 20/12 |
+| Đổi sang mã commit Hải Anh chốt và chạy lại mục 0 và mục 3 (26/12: chưa chốt, các nhánh CP5 chưa vào `main`) | Hải Anh (5-HA1) | quá hạn 20/12 |
+| Ghép luồng người báo/nhân viên CP5 (chưa có nhánh) rồi chạy lại T03, T04, T06, T07 trên giao diện | Dương | 27/12 |
+| Dựng chế độ E5 bằng 4 file Compose, chạy `--cp5-ai`, đo lại startup và p50/p95 trên máy trình chiếu | file model đã kiểm SHA-256; Thành Lê | 28/12–03/01 |
 | Seed fixture demo chính thức và chụp bản sao lưu "demo sạch" | Chúc, Dương, Sơn | 21–27/12 |
 | Điền máy đích, người có quyền, URL; chạy lại T11 trên máy đích; chạy demo từ máy thứ hai | Hải Anh | 28/12–03/01 |
 | T09 trên một điện thoại thật | Dương | 21–27/12 |

@@ -1,0 +1,22 @@
+
+> vastfix@0.1.0 typecheck
+> npm run db:generate && next typegen && tsc --noEmit
+
+
+> vastfix@0.1.0 db:generate
+> prisma generate --config database-starter/prisma7.config.ts
+
+Loaded Prisma config from database-starter\prisma7.config.ts.
+
+Prisma schema loaded from database-starter\prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\database-starter\generated\prisma in 152ms
+
+Generating route types...
+✓ Types generated successfully
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+exit=0

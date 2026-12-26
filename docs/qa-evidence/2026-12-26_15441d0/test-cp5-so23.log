@@ -1,0 +1,11 @@
+PASS CP3 upgrade preserves catalog, reports, closure, follow, feedback, notification and manual deadlines; extensions applied
+PASS explicit demo seed idempotent; eight illustrative floors, no invented coordinates, provisional SLA
+PASS CP5 SO2 read persists, deep link selects exact old closure, review and unreviewed filter remain independent; VI/EN
+PASS CP5 SO2 real logout/login in same profile resets count and notices, staff opens staff destination
+PASS CP5 SO3 catalog parent validation, explicit deactivation, active report options and preserved historic location
+PASS CP5 SO3 role confirmation, last-manager guard, open-work guard and persistent audit
+PASS CP5 SO3 actual 403 after role revocation hides catalog and account data
+PASS CP5 SO3 provisional SLA, due-time boundary, override reason, VI/EN filter preservation and matching map/metrics/overview/queue
+CP5 SO2/SO3 evidence: C:\Users\ad\PROJECT\VastFix-cp4\data\private\cp4-platform-4MgM5q\cp5-so23
+PASS 8 groups including CP5 SO2/SO3 and database setup
+exit=0

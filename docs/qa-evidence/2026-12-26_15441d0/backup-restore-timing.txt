@@ -1,0 +1,1 @@
+backup 6 s; restore 22 s

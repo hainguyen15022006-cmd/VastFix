@@ -1,0 +1,7 @@
+15441d0 Merge remote-tracking branch 'origin/feat/cp5-manager-finalization' into qa/cp5-trial-integration
+  d1dd9d6 Sỹ Chúc: feat: finalize CP5 workflow audit and SLA verification
+  852f158 ronaldo07az: feat(evaluation): finalize CP5 data evaluation, benchmarking and reproducibility
+  6416f67 thanhle-cyber: Prepare and verify VastFix CP5 AI demo
+  c49cc89 son ngo: feat: prepare CP5 manager presentation and demo rehearsal
+  5a7d7d6 son ngo: fix: finalize CP5 notifications and manager administration
+  bd8d927 son ngo: fix: finalize CP5 manager workflow and verify concurrent actions

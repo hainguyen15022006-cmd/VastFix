@@ -1,0 +1,12 @@
+Manifest khớp sha256 từng file.
+Đã pg_restore.
+Đã giải nén ảnh vào volume mới.
+{
+  "project": "vastfix-cp5t-restore",
+  "dbVolume": "vastfix-cp5t-restore_vastfix_stack_pgdata",
+  "photoVolume": "vastfix-cp5t-restore_vastfix_photo_data",
+  "backupDigest": "e6d958eec4740a145f79f63b1efd5f1168b248189f63b6c3a8c49e2001d032a3",
+  "restoredDigest": "e6d958eec4740a145f79f63b1efd5f1168b248189f63b6c3a8c49e2001d032a3",
+  "differences": 0,
+  "sample": []
+}

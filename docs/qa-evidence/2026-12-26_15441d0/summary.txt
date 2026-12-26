@@ -1,0 +1,12 @@
+test-cp2 exit=0
+test-cp3-manager-browser exit=0
+test-cp4-sla-browsers exit=0
+test-cp5-so23 exit=0
+test-cp5-demo exit=0
+test-ui exit=0
+test-workflow exit=0
+test-merges exit=0
+test-photos exit=0
+test-reporter-flow exit=0
+test-smtp exit=0
+pytest-ai exit=0

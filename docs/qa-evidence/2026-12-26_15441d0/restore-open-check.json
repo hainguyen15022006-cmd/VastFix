@@ -1,0 +1,14 @@
+{
+  "web": "http://127.0.0.1:3210",
+  "project": "vastfix-cp5t-restore",
+  "login": 200,
+  "issueId": "c4070000-0000-4000-8000-000000000001",
+  "issueStatus": 200,
+  "issueWorkflow": "SUBMITTED",
+  "photoId": "c4090000-0000-4000-8000-00000000000a",
+  "photoStatus": 200,
+  "photoType": "image/png",
+  "photoBytes": 91,
+  "photoSha256": "9d0f8b25d884276e7d668627e67fd5598092967d397bcfc830bfe7fb6f9e6363",
+  "anonymousPhotoStatus": 401
+}

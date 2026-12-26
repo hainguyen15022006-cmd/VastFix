@@ -1,0 +1,88 @@
+
+Running 83 tests using 1 worker
+
+[1/83] tests\ui\auth-startup.spec.ts:4:3 › /login cannot submit credentials before JavaScript is ready
+[2/83] tests\ui\auth-startup.spec.ts:4:3 › /register cannot submit credentials before JavaScript is ready
+[3/83] tests\ui\cp2-duong.spec.ts:22:1 › CP2 fixture: staff starts once, records exact notes and submits uploaded evidence
+[4/83] tests\ui\cp2-duong.spec.ts:64:1 › CP2 fixture: 409 locks writes until reload
+[5/83] tests\ui\cp2-duong.spec.ts:74:34 › CP2 fixture: 401 clears private detail after action
+[6/83] tests\ui\cp2-duong.spec.ts:74:34 › CP2 fixture: 403 clears private detail after action
+[7/83] tests\ui\cp2-duong.spec.ts:80:50 › CP2 fixture: merged locks work
+[8/83] tests\ui\cp2-duong.spec.ts:80:50 › CP2 fixture: reviewRequired locks work
+[9/83] tests\ui\cp2-duong.spec.ts:84:1 › CP2 fixture: return reason, old evidence and mobile English layout
+[10/83] tests\ui\cp2-duong.spec.ts:95:1 › CP2 fixture: upload rejects invalid files, retries and preserves completion draft
+[11/83] tests\ui\cp2-duong.spec.ts:115:1 › CP2 fixture: pagination failure retains records, auth failure clears them
+[12/83] tests\ui\cp2-duong.spec.ts:129:1 › CP2 fixture: reporter detail is read only and photos use protected IDs
+[13/83] tests\ui\cp2-duong.spec.ts:139:1 › CP2 fixture: malformed response never unlocks actions
+[14/83] tests\ui\cp2-duong.spec.ts:146:1 › CP2 fixture: upload authorization loss removes private job content
+[15/83] tests\ui\cp2-duong.spec.ts:155:1 › CP2 fixture: removing an uploaded draft calls DELETE and keeps it on conflict
+[16/83] tests\ui\cp2-duong.spec.ts:174:1 › CP2 fixture: reload removes consumed draft after a committed submit loses its follow-up response
+[17/83] tests\ui\cp2-duong.spec.ts:199:1 › CP2 staff preserves precise indoor location
+[18/83] tests\ui\cp2-duong.spec.ts:204:1 › CP2 revoked work upload 404 clears protected job
+[19/83] tests\ui\cp3-manager.spec.ts:8:1 › overview sends the server snapshot threshold to the overdue queue and its next page
+[20/83] tests\ui\cp3-manager.spec.ts:38:1 › manager filters feedback and records a review note through the detail endpoint
+[21/83] tests\ui\cp3-manager.spec.ts:65:1 › notification read survives reload and the followed destination handles revoked access
+[22/83] tests\ui\cp3-manager.spec.ts:90:1 › notification pagination and a changed session discard the previous account's list
+[23/83] tests\ui\cp5-manager-layout.spec.ts:7:1 › mobile workspace menu can be opened by keyboard and keeps the queue at the top
+[24/83] tests\ui\cp5-manager-layout.spec.ts:26:1 › projector queue at 1280x720 has readable labels and fits the full table
+[25/83] tests\ui\cp5-manager-so23.spec.ts:6:1 › a denied role-history request removes the previously loaded account list
+[26/83] tests\ui\cp5-manager-so23.spec.ts:18:1 › a forbidden SLA preview clears the protected policy and its forms
+[27/83] tests\ui\cp5-manager-so23.spec.ts:32:1 › manager map loses its previously loaded issue data when metrics rejects the role
+[28/83] tests\ui\duong-cp34.spec.ts:9:1 › feedback uses the effective issue and revalidates a stale closure
+[29/83] tests\ui\duong-cp34.spec.ts:28:1 › category response for old description cannot overwrite a current manual choice
+[30/83] tests\ui\duong-cp34.spec.ts:53:1 › tile failure preserves the keyboard-accessible list and server total
+[31/83] tests\ui\manager-queue.spec.ts:28:1 › queue uses the contract and keeps descriptions unchanged across languages
+[32/83] tests\ui\manager-queue.spec.ts:54:1 › local search handles Vietnamese without accents and is limited to loaded rows
+[33/83] tests\ui\manager-queue.spec.ts:68:1 › empty success is distinct from request failure
+[34/83] tests\ui\manager-queue.spec.ts:76:3 › 401 has a distinct safe state and does not render response data
+[35/83] tests\ui\manager-queue.spec.ts:76:3 › 403 has a distinct safe state and does not render response data
+[36/83] tests\ui\manager-queue.spec.ts:76:3 › 500 has a distinct safe state and does not render response data
+[37/83] tests\ui\manager-queue.spec.ts:86:1 › network failure can be retried successfully
+[38/83] tests\ui\manager-queue.spec.ts:96:1 › malformed successful response is not presented as an empty queue
+[39/83] tests\ui\manager-queue.spec.ts:103:1 › all six workflow statuses are offered and locale changes ignore late responses
+[40/83] tests\ui\manager-queue.spec.ts:123:1 › overview status links apply the queue filter on arrival and reload
+[41/83] tests\ui\manager-queue.spec.ts:139:1 › mobile queue and accessible detail dialog fit the screen
+[42/83] tests\ui\manager-queue.spec.ts:159:1 › reporter content is rendered as text, never as HTML
+[43/83] tests\ui\manager-queue.spec.ts:167:1 › production keeps development DB page private and health route unlocalized
+[44/83] tests\ui\manager-queue.spec.ts:179:1 › integrated real backend requires a session without demo fallback
+[45/83] tests\ui\manager-queue.spec.ts:185:1 › pagination sends the cursor, deduplicates rows and can retry a failed page
+[46/83] tests\ui\manager-queue.spec.ts:206:1 › losing manager permission during pagination clears previously loaded rows
+[47/83] tests\ui\manager-queue.spec.ts:216:1 › refresh aborts a pending page and never appends its stale response
+[48/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture SUBMITTED shows sections
+[49/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture TRIAGED shows sections
+[50/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture ASSIGNED shows sections
+[51/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture IN_PROGRESS shows sections
+[52/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture AWAITING_REVIEW shows sections
+[53/83] tests\ui\manager-workflow-fixture.spec.ts:24:3 › detail fixture CLOSED shows sections
+[54/83] tests\ui\manager-workflow-fixture.spec.ts:42:1 › manager triages with version and reloads fresh detail
+[55/83] tests\ui\manager-workflow-fixture.spec.ts:61:1 › manager close requires evidence review
+[56/83] tests\ui\manager-workflow-fixture.spec.ts:86:1 › manager assigns verified staff and sends current version
+[57/83] tests\ui\manager-workflow-fixture.spec.ts:98:1 › conflict reloads issue and shows stale version warning
+[58/83] tests\ui\manager-workflow-fixture.spec.ts:113:3 › return-work sends reason and version
+[59/83] tests\ui\manager-workflow-fixture.spec.ts:113:3 › reopen sends reason and version
+[60/83] tests\ui\manager-workflow-fixture.spec.ts:113:3 › return-to-triage sends reason and version
+[61/83] tests\ui\manager-workflow-fixture.spec.ts:125:1 › merge comparison posts source target versions and reason
+[62/83] tests\ui\manager-workflow-fixture.spec.ts:141:1 › review-required issue can be reviewed with category, priority, due date and reason
+[63/83] tests\ui\manager-workflow-fixture.spec.ts:157:1 › reverse uses mergeId and the displayed target version
+[64/83] tests\ui\manager-workflow-fixture.spec.ts:173:1 › reverse on a stale target reloads and requires a fresh reason
+[65/83] tests\ui\manager-workflow-fixture.spec.ts:195:1 › mutation permission loss clears protected detail
+[66/83] tests\ui\manager-workflow-fixture.spec.ts:207:1 › changing source during fetch clears stale comparison
+[67/83] tests\ui\manager-workflow-fixture.spec.ts:223:1 › detail distinguishes missing and forbidden responses
+[68/83] tests\ui\manager-workflow-fixture.spec.ts:230:1 › English mobile detail keeps original report text and keyboard tabs
+[69/83] tests\ui\manager-workflow-fixture.spec.ts:243:1 › forbidden detail shows a safe message
+[70/83] tests\ui\reporter-form.spec.ts:16:1 › CP2 fixture: report photo is uploaded once and retained after rejected submission
+[71/83] tests\ui\reporter-form.spec.ts:57:1 › submits exact v1 data once without requesting suggestions and shows receipt
+[72/83] tests\ui\reporter-form.spec.ts:75:1 › outdoor payload has no indoor IDs and requires a coordinate pair
+[73/83] tests\ui\reporter-form.spec.ts:92:1 › changing building clears dependent fields and whitespace does not submit
+[74/83] tests\ui\reporter-form.spec.ts:107:1 › suggestions render safe text and localized reasons without probabilities
+[75/83] tests\ui\reporter-form.spec.ts:122:3 › ok with empty suggestions has a distinct message and permits submission
+[76/83] tests\ui\reporter-form.spec.ts:122:3 › unavailable with empty suggestions has a distinct message and permits submission
+[77/83] tests\ui\reporter-form.spec.ts:133:1 › late suggestions cannot overwrite an edited draft and AI cannot block submit
+[78/83] tests\ui\reporter-form.spec.ts:150:1 › unknown reason codes and malformed AI results never appear as valid suggestions
+[79/83] tests\ui\reporter-form.spec.ts:158:1 › expired session preserves the draft and offers sign-in in another tab
+[80/83] tests\ui\reporter-form.spec.ts:168:1 › uncertain submission is not retried automatically or reported as success
+[81/83] tests\ui\reporter-form.spec.ts:178:1 › catalog failure retries and empty catalog still permits outdoor reporting
+[82/83] tests\ui\reporter-form.spec.ts:191:1 › English mobile form is usable and long results fit viewport
+[83/83] tests\ui\reporter-form.spec.ts:210:1 › auth routes retain original URLs after locale integration
+  83 passed (57.2s)
+exit=0

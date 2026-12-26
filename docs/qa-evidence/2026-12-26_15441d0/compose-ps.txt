@@ -1,0 +1,7 @@
+SERVICE         STATUS                      PORTS
+ai              Up 29 seconds (healthy)     127.0.0.1:8200->8000/tcp
+db              Up 29 seconds (healthy)     127.0.0.1:5504->5432/tcp
+mailpit         Up 28 seconds (healthy)     127.0.0.1:8205->8025/tcp
+migrate         Exited (0) 19 seconds ago   
+sla-reminders   Up 19 seconds               3000/tcp
+web             Up 19 seconds (healthy)     127.0.0.1:3200->3000/tcp

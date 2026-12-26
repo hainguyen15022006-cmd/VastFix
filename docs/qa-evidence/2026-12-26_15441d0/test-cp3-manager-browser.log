@@ -1,0 +1,13 @@
+PASS additive CP2 upgrade preserves all old table rows; no invented legacy closure snapshot
+PASS signed grants: auth, user/issue scope, expiry, tampering, same-origin, repeat, zero reports/events, private image denial
+PASS real workflow close snapshots deduplicated reporters/followers, no staff/manager entitlement by role
+PASS Chrome and PostgreSQL: overdue queue, persisted read and review, staff assignment, follower summary
+PASS CP3 collaboration API: owner-only notices, idempotent read, feedback, manager review, authorization and no workflow mutation
+PASS database constraints: participant FK, single feedback/cycle, mandatory reason, notification dedupe and source type
+PASS reverse restores original follow/Report, detaches target rights, old closure preserved; reopen and reclose create independent snapshot
+PASS concurrent follow and close: one edge, consistent closure snapshot
+PASS failed notification insert rolls back assignment and event before successful retry
+PASS owner-scoped follow and notification pagination, no duplicates and foreign cursor rejected
+PASS classify proxy: DB allowlist, VI/EN, abstention, malformed/unknown/timeout/503 fallback and report submission
+PASS 11 CP3 foundation groups
+exit=0
